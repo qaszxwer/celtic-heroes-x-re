@@ -1,0 +1,7 @@
+
+void sendDeleteNumberOfItem(void)
+
+{
+  return;
+}
+

@@ -15,7 +15,9 @@ This repo is the persistent findings store — decompile output and reports land
 | `decompiled/ghidra-out8/`, `ghidra-out8b/` | Thunk-resolved names (57/59) |
 | `decompiled/ghidra-out9/` | The 13 former NOFUNC thunks, force-created + decompiled |
 | `decompiled/ghidra-out10/` | The thunks' 10 unnamed runtime-helper callees + their callees (40 bodies) |
+| `decompiled/ghidra-out11/12/13/` | Phase 3: 67 exact-range decompiles (reply processors, senders, dispatch, inventory mutation) |
 | `reports/thunk_callees_findings.md` | Identity of every helper/thunk — all are runtime stubs, no hidden game logic |
+| `reports/dupe_analysis_report_phase3.md` | Phase 3: no client dedup, spinlock wrapper, resync overwrite mechanism |
 | `tools/` | Pyghidra/Ghidra 12.2 driver scripts (decomp, symbolize, label, thunk-resolve) |
 | `data/rva_map.json` | RVA → full method name map (76,586 methods, from Il2CppInspectorRedux stubs) |
 
@@ -27,4 +29,5 @@ This repo is the persistent findings store — decompile output and reports land
 ## Status
 - 2026-12-13: all 70 target functions decompiled; dupe report + test script written.
 - 2026-12-17: thunk callees resolved (ghidra-out10 + findings note) — the 13 thunks are runtime/cleanup/dispatch stubs; no hidden game logic. Decompile phase is complete.
-- Next: in-game confirmation of the 6 ranked races (`reports/dupe_test_script.md`) — needs a device/two accounts.
+- 2026-12-17: phase 3 — 67 exact-range decompiles (out11/12/13) + findings; exact-range recipe in `tools/decomp_all2.py`.
+- Next: in-game confirmation of the ranked races (`reports/dupe_test_script.md`) — needs a device/two accounts.

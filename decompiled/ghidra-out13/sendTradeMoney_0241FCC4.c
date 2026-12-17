@@ -1,0 +1,7 @@
+
+void sendTradeMoney(void)
+
+{
+  return;
+}
+

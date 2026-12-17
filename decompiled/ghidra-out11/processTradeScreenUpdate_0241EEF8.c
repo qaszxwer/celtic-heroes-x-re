@@ -1,0 +1,7 @@
+
+void processTradeScreenUpdate(void)
+
+{
+  return;
+}
+
