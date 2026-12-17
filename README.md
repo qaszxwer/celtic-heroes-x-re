@@ -14,6 +14,8 @@ This repo is the persistent findings store — decompile output and reports land
 | `decompiled/ghidra-out7/` | Symbolized bodies (57) |
 | `decompiled/ghidra-out8/`, `ghidra-out8b/` | Thunk-resolved names (57/59) |
 | `decompiled/ghidra-out9/` | The 13 former NOFUNC thunks, force-created + decompiled |
+| `decompiled/ghidra-out10/` | The thunks' 10 unnamed runtime-helper callees + their callees (40 bodies) |
+| `reports/thunk_callees_findings.md` | Identity of every helper/thunk — all are runtime stubs, no hidden game logic |
 | `tools/` | Pyghidra/Ghidra 12.2 driver scripts (decomp, symbolize, label, thunk-resolve) |
 | `data/rva_map.json` | RVA → full method name map (76,586 methods, from Il2CppInspectorRedux stubs) |
 
@@ -24,4 +26,5 @@ This repo is the persistent findings store — decompile output and reports land
 
 ## Status
 - 2026-12-13: all 70 target functions decompiled; dupe report + test script written.
-- Next: resolve the unnamed IL2CPP runtime helpers called by the ghidra-out9 thunks; deeper handler analysis as needed.
+- 2026-12-17: thunk callees resolved (ghidra-out10 + findings note) — the 13 thunks are runtime/cleanup/dispatch stubs; no hidden game logic. Decompile phase is complete.
+- Next: in-game confirmation of the 6 ranked races (`reports/dupe_test_script.md`) — needs a device/two accounts.
