@@ -81,6 +81,19 @@ BATCHES = {
         (0x2483780, "GetResurrectItem"), (0x26C4368, "processSigilCountsMessage"),
         (0x2624A4C, "craftItem"), (0x26CB3B8, "SendUnequipItem"),
     ]),
+    15: ("ghidra-out15", [
+        # Voucher system (VoucherComm)
+        (0x2411A8C, "InitVoucherMessage"), (0x2412310, "VoucherReceiveMessage"),
+        (0x24123AC, "CodeAlreadyReedemed"), (0x24123DC, "CodeSuccesfullyReedemed"),
+        (0x2412700, "CodeWrong"), (0x2412730, "ErrorInNetwork"),
+        # WaitForBalanceAndProcess coroutine state machine
+        (0x23D72B8, "MoveNext"),
+    ]),
+    16: ("ghidra-out16", [
+        # Real voucher send/apply (VoucherSystem GUI class)
+        (0x24115DC, "SendCodeMessage"), (0x2410D24, "SuccesfullyReedemedCode"),
+        (0x2411148, "AlreadyReedemedCode"), (0x241121C, "ErrorCode"),
+    ]),
 }
 
 def load_ranges():
