@@ -1,0 +1,7 @@
+
+void RefreshRemoteTradeInventory(void)
+
+{
+  return;
+}
+

@@ -51,6 +51,36 @@ BATCHES = {
         (0x241BB78, "SendRequestSendInfo"), (0x26B0FEC, "HashSign"),
         (0x26C5B18, "createMessage"),
     ]),
+    14: ("ghidra-out14", [
+        # Clan bank
+        (0x26BF304, "processClanBankLogMessageReply"), (0x26BF678, "processClanBankBuySlotMessageReply"),
+        (0x26CBE14, "sendClanBankLogMessage"), (0x26CBE48, "sendClanBankBuySlotMessage"),
+        (0x26CB800, "ReadClanBankSlotSettings"),
+        # Token vendor / barbershop / shop
+        (0x2635E2C, "ProcessTokenVendorReply"), (0x2636E8C, "ProcessPurchaseItemReply"),
+        (0x263724C, "SendPurchaseItemRequest"), (0x2633E14, "ProcessPurchaseCustomisationsReply"),
+        (0x2634100, "SendPurchaseCustomisationRequest"), (0x2633DC8, "BarbershopProcessMessage"),
+        (0x241DCDC, "ProcessShopRequestReply"), (0x241DB0C, "SendShopRequest"),
+        # Quest rewards / currency / offers
+        (0x26C0574, "processQuestCompleteReply"), (0x26C4A28, "processQuestRewardPreviewMessage"),
+        (0x26C29C4, "ProcessCurrencyInfoUpdate"), (0x26C3D10, "ProcessOfferMessage"),
+        (0x26C3F90, "ProcessAttemptPremiumPurchase"), (0x26C4514, "processSpecialOffers"),
+        # Skills / attributes / abilities
+        (0x26C68B4, "requestAttributeUpdate"), (0x26BD614, "ProcessBuySkillReplyMessage"),
+        (0x26C6964, "SendBuySkillMessage"), (0x26B9E20, "processLearnAbilityReply"),
+        (0x26CB0CC, "requestLearnAbility"),
+        # Mailbox real processing
+        (0x2417970, "ReadMailFromBuffer"), (0x2418660, "ReadMailMessage"),
+        (0x2418A2C, "GetAttachedInventory"), (0x2418A94, "ReadAttachedItems"),
+        (0x2417B38, "ReadMailUpdate"),
+        # Trade window UI
+        (0x2542E9C, "RefreshLocalTradeInventory"), (0x25436BC, "RefreshRemoteTradeInventory"),
+        (0x2545610, "LocalTradeInventoryHasItem"), (0x2545760, "RemoteTradeInventoryHasItem"),
+        # Respawn / sigils / craft / unequip
+        (0x26C1D08, "processPlayerRespawn"), (0x26CC754, "SendResurrectionMessage"),
+        (0x2483780, "GetResurrectItem"), (0x26C4368, "processSigilCountsMessage"),
+        (0x2624A4C, "craftItem"), (0x26CB3B8, "SendUnequipItem"),
+    ]),
 }
 
 def load_ranges():
