@@ -1,5 +1,16 @@
 # HANDOFF — state at end of 2026-12-19 session
 
+## RESUME (read this first in a new session)
+1. This file = current state + next actions.
+2. `README.md` = layout table (every report / ghidra-out dir / sweep JSON) + status timeline.
+3. Reports in order: `reports/dupe_analysis_report.md` (board 1-8) → phase3 → phase4 →
+   phase5 → phase6 → phase7 → phase8 (board 24) → phase9 (adversarial) → phase10 (enum,
+   board 25) → phase11 (board 29). Bodies in `decompiled/ghidra-out4..26`.
+4. Auto-memory `celtic-heroes-x-apk-dupe` carries the phase summary + commits.
+5. Decompile recipe quirks (pyghidra exact-range, one process per batch, JAVA_TOOL_OPTIONS,
+   rm Xproj.lock) are in `tools/decomp_b2*.py` docstrings.
+6. Open work: decryptor C# cross-check (task #9), device frida + dupe_test_script.md.
+
 ## Where things stand
 - **Phases 1–11 complete.** 247+101+15+13+~85 Ghidra-decompiled bodies (ghidra-out4..26,
   ah8, mail dirs), all 15 NetworkHandler classes covered, dupe board at **29**
