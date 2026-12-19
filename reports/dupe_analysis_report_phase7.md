@@ -119,12 +119,20 @@ Plus corrections: FUN_0243C3CC/FUN_026F219C relabeled; AH economy constants
 
 ## 6. Blocked / open
 
-- **Cpp2IL body recovery** blocked by safety classifier (SamboyCoding/Cpp2IL
-  never named by user) — pending approval. Would yield real C# bodies.
-- Mystery-chest ITM-4 sender still not located (chest UI is popup-driven;
-  sender likely via ItemShop subtype 4 from a not-yet-decompiled UI method).
-- In-game confirmation (device + 2 accounts); frida-il2cpp-bridge live trace
-  ready once device attached — would also grab the session key (§4).
+- **Mystery-chest sender RESOLVED:** xrefs show `requestBuyItemShopItem` ← 0x2657134,
+  which lies inside `CUI_ItemShop.BuyItem(int itemID)` (0x2657090–0x2657168). The
+  chest is opened by **buying its stockID** via ItemShop 18001 sub 2
+  (ITM_BUY_ITEM_REQUEST); the server replies sub 4 (ITM_OPEN_ITEM_SHOP_MYSTERY_CHEST)
+  → `processOpenItemShop`. Race = spam BuyItem on a chest stockID before the sub-4
+  reply lands. GUIMagicBox is purely the reward popup.
+- **Cpp2IL body recovery** — run after user approval; results appended in §7.
+- In-game confirmation (device + 2 accounts); frida trace script ready at
+  `frida/ch_trace.js` (hooks HashSign + 5 senders + 5 reply processors + session
+  key dump) — run with `frida -U -f com.onethumbmobile.celticheroes -l ch_trace.js`.
+
+## 7. Cpp2IL body recovery (post-approval)
+
+_(appended when the run completes)_
 
 ## Artifacts
 
