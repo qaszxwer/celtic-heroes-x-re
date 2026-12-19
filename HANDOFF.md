@@ -1,11 +1,13 @@
 # HANDOFF — state at end of 2026-12-19 session
 
 ## Where things stand
-- **Phases 1–8 complete.** 247+101+~85 Ghidra-decompiled bodies (ghidra-out4..24,
+- **Phases 1–9 complete.** 247+101+15+~85 Ghidra-decompiled bodies (ghidra-out4..25,
   ah8, mail dirs), all 15 NetworkHandler classes covered, dupe board at **24**
-  (reports/dupe_analysis_report{,_phase3..8}.md), test script with 10 races
-  (dupe_test_script.md). Phase 8 = 8 surface agents verdict each race with
-  file:line evidence; board 1-17 updated + 7 new (18-24); mislabels corrected (S4).
+  (reports/dupe_analysis_report{,_phase3..9}.md), test script with 10 races.
+  Phase 8 = 8 surface agents verdict each race; board 1-17 updated + 7 new (18-24).
+  Phase 9 = adversarial verification: 9 CONFIRMED (#1, #3/#18, #6/#19/#20, #4, #7,
+  #23, #14), #13 persistent-dedup leg REFUTED. Ranked survivors:
+  **#1 → #3/#18 → #6/#19/#20 → #4 → #7 → #23 → #14**.
 - **Key facts:** client is a pass-through (no dedup anywhere); WBaP drain is an
   unguarded straight-line burst; HashSign = HMACSHA256(fmt, m_sessionID, cmd) —
   session-derived key, frida-extractable; IAP 19001 has no local transactionId
