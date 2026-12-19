@@ -1,0 +1,7 @@
+
+void isTradeItem(void)
+
+{
+  return;
+}
+

@@ -1,0 +1,14 @@
+0254a690	ldr x8,[x20]
+0254a694	cbz x8,0x0254bc4c
+0254a698	fmov s9,s0
+0254a69c	fmov s10,s1
+0254a6a0	adrp x23,0x53c5000
+0254a6a4	fmov s8,s2
+0254a6a8	fmov s11,s3
+0254a6ac	ldrb w9,[x23, #0x8dd]
+0254a6b0	ldr s12,[x8, #0x44]
+0254a6b4	cbnz w9,0x0254a6cc
+0254a6b8	adrp x0,0x5091000
+0254a6bc	ldr x0,[x0, #0x440]
+0254a6c0	bl 0x0234b264
+0254a6c4	mov w8,#0x1

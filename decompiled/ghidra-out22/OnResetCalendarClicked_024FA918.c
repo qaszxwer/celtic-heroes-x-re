@@ -1,0 +1,7 @@
+
+void OnResetCalendarClicked(void)
+
+{
+  return;
+}
+

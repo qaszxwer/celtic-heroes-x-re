@@ -1,0 +1,58 @@
+02633a7c	bl 0x02634004
+02633a80	ldr x0,[x19, #0x98]
+02633a84	cbz x0,0x02633c3c
+02633a88	ldr x2,[x20]
+02633a8c	mov w1,wzr
+02633a90	bl 0x03aa5984
+02633a94	cbz x0,0x02633c3c
+02633a98	ldr x1,[x0, #0x18]
+02633a9c	mov x0,x19
+02633aa0	bl 0x02634248
+02633aa4	ldr x0,[x19, #0x98]
+02633aa8	cbz x0,0x02633c3c
+02633aac	ldr w8,[x0, #0x18]
+02633ab0	cmp w8,#0x1
+02633ab4	b.lt 0x02633be8
+02633ab8	ldr x0,[x21]
+02633abc	ldr w8,[x0, #0xe4]
+02633ac0	cbnz w8,0x02633acc
+02633ac4	bl 0x0234b3dc
+02633ac8	ldr x0,[x21]
+02633acc	ldr x8,[x0, #0xb8]
+02633ad0	ldr w8,[x8]
+02633ad4	cmn w8,#0x1
+02633ad8	b.eq 0x02633be8
+02633adc	adrp x23,0x509e000
+02633ae0	ldr x23,[x23, #0xc98]
+02633ae4	ldr x20,[x19, #0x98]
+02633ae8	ldr x0,[x23]
+02633aec	ldr w8,[x0, #0xe4]
+02633af0	cbnz w8,0x02633afc
+02633af4	bl 0x0234b3dc
+02633af8	ldr x0,[x23]
+02633afc	ldr x8,[x0, #0xb8]
+02633b00	ldr x21,[x8, #0x8]
+02633b04	cbnz x21,0x02633b58
+02633b08	ldr w9,[x0, #0xe4]
+02633b0c	cbnz w9,0x02633b1c
+02633b10	bl 0x0234b3dc
+02633b14	ldr x8,[x23]
+02633b18	ldr x8,[x8, #0xb8]
+02633b1c	ldr x0,[x25]
+02633b20	ldr x22,[x8]
+02633b24	bl 0x0234b4f8
+02633b28	adrp x8,0x509e000
+02633b2c	mov x1,x22
+02633b30	mov x3,xzr
+02633b34	ldr x8,[x8, #0xc80]
+02633b38	mov x21,x0
+02633b3c	ldr x2,[x8]
+02633b40	bl 0x02eac80c
+02633b44	ldr x8,[x23]
+02633b48	mov x1,x21
+02633b4c	ldr x0,[x8, #0xb8]
+02633b50	str x21,[x0, #0x8]!
+02633b54	bl 0x0234b210
+02633b58	cbz x20,0x02633c3c
+02633b5c	ldr x2,[x24]
+02633b60	mov x0,x20

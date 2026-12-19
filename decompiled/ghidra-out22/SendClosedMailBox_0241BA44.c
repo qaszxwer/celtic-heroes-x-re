@@ -1,0 +1,7 @@
+
+void SendClosedMailBox(void)
+
+{
+  return;
+}
+

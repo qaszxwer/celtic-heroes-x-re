@@ -1,9 +1,11 @@
 # HANDOFF — state at end of 2026-12-19 session
 
 ## Where things stand
-- **Phases 1–7 complete.** 247 Ghidra-decompiled bodies (ghidra-out4..21), all 15
-  NetworkHandler classes covered, 17 dupe candidates ranked (reports/dupe_analysis
-  _report{,_phase3..7}.md), test script with 10 races (dupe_test_script.md).
+- **Phases 1–8 complete.** 247+101+~85 Ghidra-decompiled bodies (ghidra-out4..24,
+  ah8, mail dirs), all 15 NetworkHandler classes covered, dupe board at **24**
+  (reports/dupe_analysis_report{,_phase3..8}.md), test script with 10 races
+  (dupe_test_script.md). Phase 8 = 8 surface agents verdict each race with
+  file:line evidence; board 1-17 updated + 7 new (18-24); mislabels corrected (S4).
 - **Key facts:** client is a pass-through (no dedup anywhere); WBaP drain is an
   unguarded straight-line burst; HashSign = HMACSHA256(fmt, m_sessionID, cmd) —
   session-derived key, frida-extractable; IAP 19001 has no local transactionId
@@ -16,18 +18,19 @@
   v39 → unusable. Replaced by stripesvr/il2cpp-metadata-decryptor (v0.1.0,
   C:\Users\PC\Desktop\X\decryptor\MetadataDecryptor.exe, GUI running PID 29328).
 
-## Next action (in progress when context ran out)
-1. Decryptor GUI: drag `C:\Users\PC\Desktop\X\base.apk` again, run **C# extraction**
-   (dump.cs + DummyDll) and **Method bodies** (Code\<Ns>\<Class>.cs). Decrypt-only
-   already done — output byte-identical to probe/global-metadata.dat (sha d18416ed…),
-   so metadata was NOT encrypted; only the two extra modes matter. Output →
+## Next action
+1. Decryptor GUI (PID 29328): run **C# extraction** (dump.cs + DummyDll) and
+   **Method bodies** (Code\<Ns>\<Class>.cs) on base.apk. Decrypt-only already done
+   (byte-identical to probe metadata, sha d18416ed…). Output →
    `Desktop\Decrypted Metadata\base\`. Bodies ~30–60 min (86.7 MB .so).
-2. When dump.cs + Code\ land: cross-check the 17 candidates against real C#
-   (esp. CH_TradeNetworkHandler, DailyReward, GUIMagicBox/ItemShop chest path,
-   ProcessIapConfirmation), then write phase 8 report + commit/push.
+2. When dump.cs + Code\ land: cross-check the 24 candidates against real C#
+   (priority: CH_TradeNetworkHandler, UI_MailOpen/CPlayerMail, AuctionHouse
+   senders, InAppPurchaseManager/ConsumeAsync, CGame pickup, clan-bank,
+   special-offers), append to phase-8 report, commit/push.
 3. Device work (when a phone is available): `frida -U -f com.onethumbmobile.celticheroes
    -l frida/ch_trace.js` — grabs session key + traces senders/replies; then run
    dupe_test_script.md tests 1–10.
+4. Optional: decompile the 12 un-decompiled guard sites listed in phase-8 S5.
 
 ## Repo layout reminders
 - Local clone: `C:\Users\PC\Desktop\X\repo` (origin qaszxwer/celtic-heroes-x-re).

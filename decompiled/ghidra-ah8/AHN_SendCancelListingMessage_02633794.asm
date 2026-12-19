@@ -1,0 +1,29 @@
+02633794	ldr x28,[x28, #0x520]
+02633798	ldr x29,[x29, #0xc90]
+0263379c	ldr x25,[x25, #0xc78]
+026337a0	ldr x27,[x27, #0xc88]
+026337a4	ldr x24,[x24, #0xc70]
+026337a8	ldr x26,[x26, #0xc10]
+026337ac	ldr x1,[x8]
+026337b0	add x8,sp,#0x8
+026337b4	bl 0x03aa67e4
+026337b8	ldr x8,[sp, #0x18]
+026337bc	ldur q0,[sp, #0x8]
+026337c0	str x8,[sp, #0x30]
+026337c4	add x8,sp,#0x20
+026337c8	str q0,[sp, #0x20]
+026337cc	stp xzr,x8,[sp, #0x8]
+026337d0	ldr x1,[x28]
+026337d4	add x0,sp,#0x20
+026337d8	bl 0x03671184
+026337dc	tbz w0,#0x0,0x026339fc
+026337e0	ldr x0,[x29]
+026337e4	bl 0x0234b4f8
+026337e8	mov x1,xzr
+026337ec	mov x21,x0
+026337f0	bl 0x02635dd4
+026337f4	cbz x21,0x02633c10
+026337f8	ldr x1,[sp, #0x30]
+026337fc	mov x20,x21
+02633800	str x1,[x20, #0x10]!
+02633804	mov x0,x20
