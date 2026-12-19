@@ -1,0 +1,588 @@
+<!-- Captain Bredon -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2987 0</startCondition>
+<startGoto>CURRENT_DUNES</startGoto>
+</start>
+
+<start>
+<startCondition>FACTION_LESS_THAN 5 0</startCondition>
+<startGoto>OPEN_DISLIKED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2987</startCondition>
+<startGoto>OPEN_MASTER</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The reaver stares through you, as if you do not exist. For whatever reason it hasn't attacked you.\n\n[FFFF33]You are overcome by a prophetic feeling that perhaps now is not the time to approach this creature, and it may be best to seek other avenues of progression for the time being.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Post-Intro Quest Master -->
+
+<line>
+<lineTag>OPEN_MASTER</lineTag>
+<lineText>A wise choice to seek the grit and might of our armies, [class].\n\nThese vile and mindless channelers that make up the Lichborne's eldritch armies must be culled and put in their place, before their magic runs rampant.\n\nTruly the touch of [CC00FF]Crom[-] runs deep in their bloodline, and we must snuff it out, lest all of Dal Riata be threatened!</lineText>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3007</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3002</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 5 -1</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: The Reaver Forces</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_REAVER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3007</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3007 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 5 -1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find Phylactery Shards?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_REAVER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3007 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 5 -1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Phylactery Shards!</choiceText>
+<choiceAction>STAGE_COMPLETE 3007 1</choiceAction>
+<choiceGoto>DONE_REAVER</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3008</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 5 0</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Reave Asunder</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ASUNDER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3008</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3008 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 5 0</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find Phylactery Crystals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_ASUNDER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3008 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 5 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Phylactery Crystals!</choiceText>
+<choiceAction>STAGE_COMPLETE 3008 1</choiceAction>
+<choiceGoto>DONE_ASUNDER</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3009</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 5 1</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Phylactery</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PHYLACTERY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3009</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3009 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 5 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find the Phylactery Casing?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_PHYLACTERY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3009 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 5 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Casing!</choiceText>
+<choiceAction>STAGE_COMPLETE 3009 1</choiceAction>
+<choiceGoto>DONE_PHYLACTERY</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3010</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 5 1</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Annals of History</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HISTORY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3010</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3010 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 5 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Sorcerer Thazad?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_HISTORY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3010 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 5 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've defeated Thazad!</choiceText>
+<choiceAction>STAGE_COMPLETE 3010 1</choiceAction>
+<choiceGoto>DONE_HISTORY</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3011</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 5 2</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Bond of Bone</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOND</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3011</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3011 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 5 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do I acquire the Keystone Orb?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BOND</choiceGoto>
+</choice>
+<!-- Weekly Quest-->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3037</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 5 2</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Weekly: Time for a Lich Hunt</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_LICH_HUNT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3037</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3037 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 5 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Archlich Thanasis?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_LICH_HUNT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3037 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 5 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've defeated Archlich Thanasis!</choiceText>
+<choiceAction>STAGE_COMPLETE 3037 1</choiceAction>
+<choiceGoto>DONE_LICH_HUNT</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>FACTION_GREATER_THAN 5 -1</choiceCondition>
+<choiceCondition>FACTION_LESS_THAN 5 4</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How should I proceed?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FACTION_INFO</choiceGoto>
+</choice>
+
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Across The Dunes -->
+
+<line>
+<lineTag>CURRENT_DUNES</lineTag>
+<lineText>You seem to be seeking a purpose in this tumultuous wasteland, [class]. If that is true, I would be honoured to grant you a grand one indeed. I am Bredon, the General of the loyal, Commander of the armies of this orderly force of great warriors! Our mission is to? \n\n[FFFF33]Bredon stares off into space, lost in thought, his words hanging in the air...[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Mission to...?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DUNES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DUNES_2</lineTag>
+<lineText>[FFFF33]Bredon shakes his head, as if to clear and refocus his mind.[-]\n\nTake care of the Lichborne monstrosities! Vile channelers and spellcasters that have felt the touch of the [CC00FF]Dark God[-].\n\nIf you were to join our forces, we could finally beat back their assault and establish a greater foothold upon Rath Paras!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll consider it...</choiceText>
+<choiceAction>STAGE_COMPLETE 2987 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- The Reaver Forces -->
+
+<line>
+<lineTag>OPEN_REAVER</lineTag>
+<lineText>The darkened and corrupted sorcerers that roam this land and challenge our forces are known as Liches, [class]. It is of the utmost importance that we start making inroads into defeating them.\n\nMany low ranking Liches carry [FFFF33]Phylactery Shards[-]. Recover ten and return them to me, so that we can see the magics placed upon them safely dissipated.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on it!</choiceText>
+<choiceAction>QUEST_ADD 3007</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_REAVER</lineTag>
+<lineText>[class], I don't think you understand the urgency of my request here this day.\n\n[FFFF33]You must defeat low ranking Liches and retrieve ten Phylactery Shards, then return them to me with all due haste![-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_REAVER</lineTag>
+<lineText>I sense a foul touch upon you [class], the dark touch of [CC00FF]Crom[-] placed upon foul relics...\n\nAm I correct in assuming that you have recovered the [FFFF33]Phylactery Shards[-] from those vile fiends out there in the ruins?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Of course.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_REAVER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_REAVER_2</lineTag>
+<lineText>Excellent! I will ensure that our forces dispose of these shards correctly. Such artifacts, tainted by the touch of the [CC00FF]dark god[-], should not be free to spread their taint as they please.\n\nPlease accept our gratitude, [class]. We greatly appreciate your assistance in this matter. Should you find any other shards, let me know at once!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: The Reaver Forces</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_REAVER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>My pleasure!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Reave Asunder -->
+
+<line>
+<lineTag>OPEN_ASUNDER</lineTag>
+<lineText>Now that you have a bit of experience dealing with these horrid spellcasters under your belt, I think it's time we gave you a real test of mettle!\n\nYour target this day will be the higher ranking Liches, the ones that carry a [FFFF33]Phylactery Crystal[-] to enhance their vile power. [FFFF33]Bring me ten Phylactery Crystals so that we may safely contain them, out of the reach of the Liches.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on it!</choiceText>
+<choiceAction>QUEST_ADD 3008</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ASUNDER</lineTag>
+<lineText>[class], I don't think you understand the urgency of my request here this day.\n\n[FFFF33]You must seek out and defeat high ranking Liches and retrieve ten Phylactery Crystals, then return them to me as soon as is possible![-]. The longer high ranking Liches roam these ruins, the more danger Dal Riata is in!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_ASUNDER</lineTag>
+<lineText>I do not even need to ask if you have retrieved the Phylactery Crystals, [class]. I can feel waves of foul energy cascading from you.\n\nQuickly now, pass the crystals to me, lest you start to feel their effects in a greater magnitude than you currently are!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Of course.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_ASUNDER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_ASUNDER_2</lineTag>
+<lineText>These foul things will require more than just safe storage, the souls of the damned reside within these crystals, used by the Liches as fuel for their horrid reanimated state.\n\nYou have done a great service for us, and all of Dal Riata yet again [class], we sincerely thank you. If you find any other crystals, please don't hesitate to bring them here as well.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Reave Asunder</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ASUNDER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>My pleasure.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- The Phylactery -->
+
+<line>
+<lineTag>OPEN_PHYLACTERY</lineTag>
+<lineText>Ah, [class], it's good to see you again! I have a particularly perilous mission for you, one that I'm sure you can handle.\n\nThose vile Liches store their souls in twisted relics, known as Phylacteries. Our scouts have discovered an intact [FFFF33]Phylactery Casing[-] that lies in a ruined temple to the north east, guarded by Liches who intend to imprison a grand soul within.\n\nSeek it out, and return it to me so that it can be kept as merely a casing and nothing more.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on it!</choiceText>
+<choiceAction>QUEST_ADD 3009</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PHYLACTERY</lineTag>
+<lineText>[class], don't forget about your mission. Our scouts have discovered an intact [FFFF33]Phylactery Casing[-] that lies in a ruined temple to the north east, guarded by Liches who intend to imprison a grand soul within.\n\n[FFFF33]Seek out the Phylactery Casing, and return it to me so that it can be kept as merely a casing and nothing more.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_PHYLACTERY</lineTag>
+<lineText>My scouts have already reported back to me regarding your success, [class].\n\nQuickly, hand over the Phylactery Casing so that we can keep it from the Liches, and prevent them from creating more of their foul kind.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Of course.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_PHYLACTERY_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_PHYLACTERY_2</lineTag>
+<lineText>Excellent work! This should buy us time and stop the Liches from creating more of their kind, at least in the short term.\n\nHowever, we do have another matter that has come to our attention that requires your skilled hand to deal with...</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3010</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Annals of History</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HISTORY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to prepare.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Annals of History -->
+
+<line>
+<lineTag>OPEN_HISTORY</lineTag>
+<lineText>My scouts have returned to me with a worrying report.\n\nAs I understand it, a high ranking Lich Sorcerer known as Thazad has managed to leave these ruins in search of components that will power a fiendish ritual. This must not come to pass.\n\nSeek out [FF3300]Sorcerer Thazad[-] in [FFFF33]The Otherworld[-] and stop him, so that our position here is no longer at risk.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on it!</choiceText>
+<choiceAction>QUEST_ADD 3010</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HISTORY</lineTag>
+<lineText>Back so soon [class]?\n\nRemember, it is of the utmost importance that you [FFFF33]Travel to The Otherworld and seek out [FF3300]Sorcerer Thazad[-]. Best him in combat so that his dark ritual cannot come to pass![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_HISTORY</lineTag>
+<lineText>You return [class], and with the air of someone that has accomplished something great.\n\nAm I correct in my line of thinking? Is [FF3300]Sorcerer Thazad[-] no more?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Of course.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_HISTORY_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_HISTORY_2</lineTag>
+<lineText>Fantastic news! We had feared for some time that the Liches were plotting something dark that may turn the tide, but for now we remain with our edge intact, thanks in large part to you.\n\nI bestow upon you my gratitude, [class]. Truly you are a warrior of great repute.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to prepare.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Bond of Bone -->
+
+<line>
+<lineTag>OPEN_BOND</lineTag>
+<lineText>You have battled your way to an honoured stature amongst our ranks [class], and I know of why. You seek to enter great Rath Parras and strike at [CC00FF]Crom[-] himself, do you not?\n\n[00CC00]Quartermaster Rigvald[-] is in possession of the Keystone Orb that your allies require as a catalyst to break the seal on his prison. [FFFF33]Bring him a small donation to our cause, and Rigvald will happily bestow the Keystone Orb upon you![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on it!</choiceText>
+<choiceAction>QUEST_ADD 3011</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BOND</lineTag>
+<lineText>There is little more instruction I can provide you, [class]. [FFFF33]Pay a visit to Quartermaster Rigvald, provide a small donation to our cause, and bring the Keystone Orb back to your ally in the base camp[-].\n\nHopefully it is of use to you, and you can inflict some form of damage upon the [CC00FF]Dark God[-] before his touch graps more firmly upon Dal Riata.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Time for a Lich Hunt: Weekly Quest -->
+
+<line>
+<lineTag>OPEN_LICH_HUNT</lineTag>
+<lineText>I sense something is afoot, [class]. The leader of the Lichborne, [FF3300]Archlich Thanasis[-], has been spotted on to the northeast of the Corrupted Gardens upon a great plateau. Strike the wretched Lich before their plans come to fruition.\n\n
+It would be foolhardy to attack the Archlich alone, and see [00CC00]Quartermaster Rigvald[-] for a solution to the vile aura emanating from the foe.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on it!</choiceText>
+<choiceAction>QUEST_ADD 3037</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LICH_HUNT</lineTag>
+<lineText>Hurry, I dare not think of what that vile Lich has planned? \n\nDefeat [FF3300]Archlich Thanasis[-] upon the plateau to the northeast!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_LICH_HUNT</lineTag>
+<lineText>Whatever the Archlich was attempting to achieve would have been of great detriment to us all. You have saved us from the Lich menace, for now.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>For now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_LICH_HUNT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_LICH_HUNT_2</lineTag>
+<lineText>This eternal struggle is just that, eternal. I suspect the Archlich to return soon enough. \n\nReturn to me [00CCFF]next week[-], and I will once again reward you for action against the Lichborne.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to prepare.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- FACTION INFO -->
+
+<line>
+<lineTag>OPEN_FACTION_INFO</lineTag>
+<lineText>As you climb in our ranks [class], we will open your mind to the possibilities and benefits of aiding our tireless struggle against the fiends in these ruins.\n\n[FFFF33]Defeating the [FF3300]Liches[-], and completing tasks for our forces will increase your standing amongst us.[-] Once you have been promoted to an appropriate rank, more tasks will become available to you.\n\n[00CCFF]If you are unsure of how to progress, reaching the next tier of Faction Standing is always a good next step.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- DISLIKED WITH FACTION INFO -->
+
+<line>
+<lineTag>OPEN_DISLIKED</lineTag>
+<lineText>You seek our kinship after the slaughter you've laid at our doorstep? We can't simply overlook the stance you've taken against us, [class].\n\nLeave and don't come back until you've set right the wrongs of your past.\n\n[00CCFF]Your Faction standing with the Reavers is currently too low to accept any of their quests. You must defeat Liches in the gardens to restore your Reaver Faction Points to Neutral before Captain Bredon will offer you any quests.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Depart.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,723 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1483</startCondition>
+<startGoto>POSTCOMP_SIXTH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1483 1</startCondition>
+<startGoto>TURN_IN_SIXTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1483</startCondition>
+<startGoto>CURRENT_SIXTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1483</startCondition>
+<startGoto>OPEN_QUEST_SIXTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1482</startCondition>
+<startGoto>OPEN_QUEST_SIXTH_LOW_LEVEL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1482 1</startCondition>
+<startGoto>TURN_IN_FIFTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1482</startCondition>
+<startGoto>CURRENT_FIFTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1482</startCondition>
+<startGoto>OPEN_QUEST_FIFTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1479</startCondition>
+<startGoto>POSTCOMP_FOURTH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1479 1</startCondition>
+<startGoto>TURN_IN_FOURTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1479</startCondition>
+<startGoto>CURRENT_FOURTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1479</startCondition>
+<startGoto>OPEN_QUEST_FOURTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1478</startCondition>
+<startGoto>OPEN_QUEST_FOURTH_LOW_LEVEL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1478 1</startCondition>
+<startGoto>TURN_IN_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1478</startCondition>
+<startGoto>CURRENT_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1478</startCondition>
+<startGoto>OPEN_QUEST_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1476</startCondition>
+<startGoto>POSTCOMP_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1476 3</startCondition>
+<startGoto>TURN_IN_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1476</startCondition>
+<startGoto>CURRENT_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1476</startCondition>
+<startGoto>OPEN_QUEST_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1474</startCondition>
+<startGoto>POSTCOMP_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1474 1</startCondition>
+<startGoto>TURN_IN_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1474</startCondition>
+<startGoto>CURRENT_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1474</startCondition>
+<startGoto>OPEN_QUEST_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1473</startCondition>
+<startGoto>OPEN_QUEST_FIRST_LOW_LEVEL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1471</startCondition>
+<startGoto>OPEN_PRE_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hi, I'm Chieftain Diarmuid. Please leave now.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FIRST_LOW_LEVEL</lineTag>
+<lineText>Hi, I'm Chieftain Diarmuid. You're not the right level to take my quests. Please come back when you're level 133.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PRE_QUEST</lineTag>
+<lineText>Hi, I'm Chieftain Diarmuid. I'm still studying the Tablets you collected, but Shieldbearer Seara could do with your help. Why don't you go and speak to her?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Seara.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FIRST</lineTag>
+<lineText>Hi, I'm Chieftain Diarmuid. Thanks for helping Ambros the Healer get those Tablets. I've been reading them and they point to a mysterious Final Tablet that details how the evil can be banished. I've spoken to Kiara the Diviner and she tells me that the Tablet was broken up into pieces. I need you to help get them.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tablets of Fingal.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TABLETS_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Boggan Quest 2</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_FIRST</lineTag>
+<lineText>I need you to go to Boggan Altar 1 and destroy it, then loot Tablet Fragment 1 from inside and bring it back to me. The Boggan will defend their Altar though, so be careful! Will you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Fragment.</choiceText>
+<choiceAction>QUEST_ADD 1474</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FIRST</lineTag>
+<lineText>I need you to go to Boggan Altar 1 and destroy it, then loot Tablet Fragment 1 from inside and bring it back to me. The Boggan will defend their Altar though, so be careful!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Fragment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TABLETS_INFO</lineTag>
+<lineText>Some things about the tablets. Don't forget you've already got the first six or so, so this should be about the Tablet Fragments!</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1474</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1474</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_FIRST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FIRST</lineTag>
+<lineText>Welcome back, [name]. Do you have Tablet Fragment 1?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here it is.</choiceText>
+<choiceAction>STAGE_COMPLETE 1474 1</choiceAction>
+<choiceGoto>TURN_IN_FIRST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FIRST_2</lineTag>
+<lineText>Excellent work, [name]. You've done well, but there are still more tablet fragments to find. In the meantime, I owe Kiara a favour for finding where the Tablet Fragments are kept. I would ask you to go and speak with her. Will you go?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_FIRST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FIRST_3</lineTag>
+<lineText>Thank you. Go and help Kiara, then return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_FIRST</lineTag>
+<lineText>Go and help Kiara, then return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SECOND</lineTag>
+<lineText>It's good to see you again, [class]. Did you help Kiara, I trust all is well with her?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Boggan Interim Quest 1</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SECOND</lineTag>
+<lineText>What's that? Some of our own have been captured by the Boggan? I cannot allow this - [name], will you go into the Boggan tunnels and find the captives?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the captives.</choiceText>
+<choiceAction>QUEST_ADD 1476</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SECOND</lineTag>
+<lineText>I need you to venture into the Boggan Tunnels and find our missing warriors, who have been taken prisoner by the Boggan. I've marked their likely locations on your map.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find the captives.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_SECOND</lineTag>
+<lineText>You're back, [name]. Did you find the prisoners?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I found them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1476 3</choiceAction>
+<choiceGoto>TURN_IN_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_SECOND_2</lineTag>
+<lineText>Well done, [name], I'm sure those brave warriors will be able to return to us soon. In the meantime, Shieldbearer Seara needs your help. Why don't you go and speak with her?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_SECOND</lineTag>
+<lineText>Shieldbearer Seara needs your help, why don't you go and speak with her?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_THIRD_LOW_LEVEL</lineTag>
+<lineText>I need your help again, but you lack the experience to do what I ask of you. Come back to me when you reach level 142 and we'll talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_THIRD</lineTag>
+<lineText>Greetings once again, [name]. I need your help again. We've already learned to fear the teeth and claws of the ferocious Boggan Warbeasts, but I've just heard from our scouts that the Boggan are breeding a new kind of warbeast, larger and more fearsome than ever!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Boggan Quest 4</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_THIRD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_THIRD</lineTag>
+<lineText>I need you to go into the lair of the Green Boggan and recover five Greater Warbeast Eggs. Will you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the eggs.</choiceText>
+<choiceAction>QUEST_ADD 1478</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_THIRD</lineTag>
+<lineText>I need you to travel to the lair of the Green Boggan and recover five Greater Warbeast Eggs.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the eggs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_THIRD</lineTag>
+<lineText>Welcome back, [name]. Have you got the Greater Warbeast Eggs?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 1478 1</choiceAction>
+<choiceGoto>TURN_IN_THIRD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_THIRD_2</lineTag>
+<lineText>Well done, [name]! With these eggs in our possession, we've stopped the Boggans' plot before it came to fruition. I will talk to Kiara the Diviner and see if she can divine the location of the next Tablet Fragment. Come back to me soon, and I'll have another mission for you. Farewell for now, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FOURTH_LOW_LEVEL</lineTag>
+<lineText>I've talked to Kiara and she says the location of Boggan Altar 2 is further into the tunnels. I can't send you in there until I know you're ready. Come back to me when you reach level 145.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FOURTH</lineTag>
+<lineText>Hello again, [name]. Boggan Altar 2 is located deeper into the tunnels.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Boggan Quest 5</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_FOURTH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_FOURTH</lineTag>
+<lineText>I want you to venture into the tunnels, destroy Boggan Altar 2, recover Tablet Fragment 2, and bring it back to me. Can you do that?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Fragment.</choiceText>
+<choiceAction>QUEST_ADD 1479</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FOURTH</lineTag>
+<lineText>I want you to venture into the tunnels, destroy Boggan Altar 2, recover Tablet Fragment 2, and bring it back to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Fragment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FOURTH</lineTag>
+<lineText>Welcome back, [name]. Do you have Tablet Fragment 4.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 1479 1</choiceAction>
+<choiceGoto>TURN_IN_FOURTH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FOURTH_2</lineTag>
+<lineText>Good work, [class]. We now have half of the four Tablet Fragments. In due course, I will ask you to go and recover the next Tablet Fragment, but for the time being, I believe Kiara the Diviner needs your help again. You should go and speak to her.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to Kiara.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_FOURTH</lineTag>
+<lineText>Thanks for helping me, [name]. You should go and speak to Kiara the Diviner now.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to Kiara.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_FOURTH_2</lineTag>
+<lineText>Thank you for helping Kiara, [name]. It seems as if Shieldbearer Seara could use your help now. Help her, then come and speak with me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to Seara.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FIFTH_LOW_LEVEL</lineTag>
+<lineText>Thank you for helping Shieldbearer Seara, [name]. I need your help again, but you're still not experienced enough. Come back to me when you're level 152.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FIFTH</lineTag>
+<lineText>Welcome back, [name]. I now need you to continue your quest of collecting the Tablet Fragments.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Boggan Quest 6</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_FIFTH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_FIFTH</lineTag>
+<lineText>I need you to go and destroy Boggan Altar 3 and recover Tablet Fragment 3, then bring it back to me. Will you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Fragment.</choiceText>
+<choiceAction>QUEST_ADD 1482</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help you right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FIFTH</lineTag>
+<lineText>I need you to go and destroy Boggan Altar 3 and recover Tablet Fragment 3, then bring it back to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Fragment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FIFTH</lineTag>
+<lineText>Welcome back, [name]. Do you have Tablet Fragment 3?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, please take it.</choiceText>
+<choiceAction>STAGE_COMPLETE 1482 1</choiceAction>
+<choiceGoto>TURN_IN_FIFTH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FIFTH_2</lineTag>
+<lineText>Excellent work, [name]. I must find the location of the fourth and final Tablet Fragment from Kiara the Diviner now. Come back to me soon and you can help me again. Farewell for now, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SIXTH_LOW_LEVEL</lineTag>
+<lineText>Greetings once again, [name]. I have found out the location of the final Tablet Fragment from Kiara the Diviner. Unfortuntely, you lack the experience for what I would ask of you. Come back and speak to me when you reach level 155.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SIXTH</lineTag>
+<lineText>Greetings once again, [name]. I have found out the location of the final Tablet Fragment from Kiara the Diviner. The Boggan have realised that we are close to getting all the pieces of the final Tablet of Fingal, and they have broken open Boggan Altar 4. Tablet Fragment 4 is now in the hands of the powerful Purple Boggan Chief.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Boggan Quest 7</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SIXTH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SIXTH</lineTag>
+<lineText>I need you to seek out and defeat the Purple Boggan Chief, loot Tablet Fragment 4 from him, then return it to me. Will you help me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Fragment.</choiceText>
+<choiceAction>QUEST_ADD 1483</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help you right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SIXTH</lineTag>
+<lineText>I need you to seek out and defeat the Purple Boggan Chief, loot Tablet Fragment 4 from him, then return it to me. I've marked where we believe him to be on your map.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Fragment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_SIXTH</lineTag>
+<lineText>I'm glad to see you've made it back safely, [name]. Tell me, did you defeat Purple Boggan Chief and recover Tablet Fragment 4?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here's the tablet.</choiceText>
+<choiceAction>STAGE_COMPLETE 1483 1</choiceAction>
+<choiceGoto>TURN_IN_SIXTH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_SIXTH_2</lineTag>
+<lineText>Excellent work, now let's have a look at what this tablet says when we put it all together.\n\nHmm... interesting. The writing on this tablet indicates that Fingal's Hammer is somewhere in these tunnels, and that when one of Fingal's descendents holds it, the evil will be banished.\n\nBut where is the hammer? I suppose that will be our next task.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_SIXTH</lineTag>
+<lineText>Come back to me soon, and we will look for Fingal's Hammer. Perhaps in this way we will banish the evil from Carrowmore Tunnels together!\n\nFor now, [name], farewell. Go, with my thanks.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

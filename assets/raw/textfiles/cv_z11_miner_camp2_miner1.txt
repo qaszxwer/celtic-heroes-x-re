@@ -1,0 +1,60 @@
+<xml>
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hello there [class], I've seen plenty of things in my day, but I never thought I'd see the inside of Fingal's Cave!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Who's Fingal?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RESPONSE_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll leave you alone.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RESPONSE_1</lineTag>
+<lineText>You've not heard of Fingal the fair before? Now there's a warrior of legend! Drove all the evil out of Lir's reach and down into the depths of Carrowmore Tunnels, or so the tales tell.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RESPONSE_2</choiceGoto>
+
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll leave you alone.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RESPONSE_2</lineTag>
+<lineText>These caverns hold some of the finest stone in all Dal Riatta, but a cave in years ago sealed them away. It's only by chance, or fortune of the gods that they've been reopened.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

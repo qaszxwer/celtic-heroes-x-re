@@ -1,0 +1,91 @@
+<!-- Bobbins the Guard -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 179 3</startCondition>
+<startCondition>HAVE_ITEM 17991 1</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 179 3</startCondition>
+<startGoto>NO_BRIBE</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Huhhh... Bobbins not supposed to talk to strangers... you'd better get out of here [race] or you'll get Bobbins in trouble.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NO_BRIBE</lineTag>
+<lineText>Where's my loot, [race]? Go back and fetch me Morden's Bribe.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Duh-huh-huh. 'Ello [class]. My name is... uh... ooh. I forgot it again.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Bobbins?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>I'm Bobbins? Yeah... dat sounds about right. What's dat you got there? Is it a present? Duh... wait a minute and let me fink... why has dis [race] got me a present? Hold on, is it my birthday?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Happy birthday Bobbins.</choiceText>
+<choiceAction>STAGE_COMPLETE 179 3</choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>Duh, thanks [class]. Wow, you are da best, even for a [race].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

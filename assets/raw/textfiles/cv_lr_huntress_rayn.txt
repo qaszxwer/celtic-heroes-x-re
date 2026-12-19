@@ -1,0 +1,171 @@
+<xml>
+
+<!-- Huntress Rayn -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+
+
+<start>
+<startCondition>QUEST_COMPLETE 2593</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2593 5</startCondition>
+<startGoto>CURRENT_WOLF_ROBENA</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2593 4</startCondition>
+<startGoto>CURRENT_WOLF_5</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2593 3</startCondition>
+<startGoto>CURRENT_WOLF_CONRA</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2593 2</startCondition>
+<startGoto>CURRENT_WOLF_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2593 1</startCondition>
+<startGoto>CURRENT_WOLF_REDMANE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2593</startCondition>
+<startCondition>STAGE_AVAILABLE 2593 0</startCondition>
+<startGoto>CURRENT_WOLF</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I come to these cliffs often to listen to the wind, [class], hearing it's words and allowing it to guide me in my search for greater challenges.\n\nFeel free to join me in contemplation, this land is meant to be shared.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Wolf Taming -->
+
+<line>
+<lineTag>CURRENT_WOLF</lineTag>
+<lineText>[name], I presume?\n\nNo need to look so surprised, the winds informed me of your arrival, and of the knowledge you seek.\n\nI cannot help you directly, but the great Wolfmother, Conra, can. However, first you must prove yourself worthy of an audience with her.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What must I do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_WOLF_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WOLF_2</lineTag>
+<lineText>The Redmane wolves threaten the Wolfmother's domain, disregarding her desire for balance among the wolfpacks of Lir's Reach. Defeat three of their kind and return to me to prove that your intentions are noble.\n\nTheir pack can be found just south of Highshore Village.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall defeat them.</choiceText>
+<choiceAction>STAGE_COMPLETE 2593 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WOLF_3</lineTag>
+<lineText>It is good to see you return, [name].\n\nBy heeding the Wolfmother's call, you have proven yourself worthy of an audience with her.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is she?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_WOLF_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WOLF_4</lineTag>
+<lineText>The Wolfmother resides to the south of Lir's Reach, overlooking the path to Shalemont Ravine from her den upon the cliff.\n\nThe winds have informed her of your deeds, and she should allow you to approach her.\n\n[FFFF33]Cast Natural Divination on her to attune yourself to wolfkind, then return to me.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction>STAGE_COMPLETE 2593 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WOLF_5</lineTag>
+<lineText>I can sense the connection between you and the Wolfmother [name], a remarkable gift.\n\n[FFFF33]You should return to Druid Robena, to consolidate what you have learnt here today.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction>STAGE_COMPLETE 2593 4</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Ah [name], a welcome surprise to see you again.\n\nI hope that your time spent here still serves you well, and wish you every success in whatever endeavours you undertake.\n\nIf you ever need a place to sit and think, you are always welcome to join me here on the cliffs.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_WOLF_REDMANE</lineTag>
+<lineText>Do you not seek to earn the Wolfmother's favour?\n\n[FFFF33]Defeat three Redmane Wolves, found just south of Highshore Village, then return to me.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WOLF_CONRA</lineTag>
+<lineText>You can find Conra the Wolfmother to the south of Lir's Reach, overlooking the path to Shalemont Ravine.\n\n[FFFF33]Approach her and cast Natural Divination to attune yourself to wolfkind, then return to me.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>At once!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WOLF_ROBENA</lineTag>
+<lineText>The bonds you have forged today are remarkable [name].\n\n[FFFF33]You should return to Druid Robena, to consolidate what you have learnt while it is still fresh.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+
+</xml>

@@ -1,0 +1,342 @@
+<xml>
+	
+
+	<!--Repetable Quest "Thirsty Soul"-->
+
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3305</startCondition>
+		<startGoto>OPEN_QUESTS_LIST</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3305 1</startCondition>
+		<startGoto>HAND_IN_ITEM_ALE</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_AVAILABLE 3305</startCondition>
+		<startGoto>QUEST_THIRSTY</startGoto>
+	</start>
+
+
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>You smell of weakeness... Return when you are stronger. I have no use of you now!</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Leave.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		
+	</line>
+
+
+	<line>
+		<lineTag>QUEST_THIRSTY</lineTag>
+		<lineText>I sense your presence, I hear the heavy sounds of your stomps clash with the silence of the damn cave. I can't see you but I can smell. You reek of glory and victory. Who is before me? Make yourself known!</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I am [name]. I mean no trouble.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>QUEST_THIRSTY_CONVO_1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Leave</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_THIRSTY_CONVO_1</lineTag>
+		<lineText>Ah [name]. I have seen you!</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>You have?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>QUEST_THIRSTY_CONVO_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_THIRSTY_CONVO_2</lineTag>
+		<lineText>Well, I once was a great warrior, even greater than you! I slayed vile creatures, the same creatures that now keep my sanity intact. They... they have seen you. </lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Tell me more.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>QUEST_THIRSTY_CONVO_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_THIRSTY_CONVO_3</lineTag>
+		<lineText>The land you are walking on was once my home. One day when I returned with treasures for my Glora, my beauftily wife Glora, there was no one, everyone was missing, gone. I searched and I searched but the more I stayed, the sicker I got.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Sick? Sick from what?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>QUEST_THIRSTY_CONVO_4</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_THIRSTY_CONVO_4</lineTag>
+		<lineText>Rotting I say! I rot every second, more and more, day by day. But it seems I just can't find peace. My once fearfull presence in the valley is faiding away. Help me, make my last days bearable.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>How can I help?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>QUEST_THIRSTY_CONVO_5</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_THIRSTY_CONVO_5</lineTag>
+		<lineText>First get me some Fish Stale Ale from the crazy fellow down the bridge. Tipsy Soe his name was, I think. Before we start this journey I need a bit of what he is offering.</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Thirsty Soul</choiceText>
+			<choiceAction>QUEST_ADD 3305</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+
+	<line>
+		<lineTag>HAND_IN_ITEM_ALE</lineTag>
+		<lineText>He is a bit mad, right? Just as I remember him.\n\nTrow the cup my way, let us see if he still got it.</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Hand him the Fish Stale Ale</choiceText>
+			<choiceAction>STAGE_COMPLETE 3305 1</choiceAction>
+			<choiceGoto>OPEN_QUESTS_LIST</choiceGoto>
+		</choice>
+	</line>
+
+
+
+	<line>
+		<lineTag>OPEN_QUESTS_LIST</lineTag>
+		<lineText>Let's see with what you can help!</lineText>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3302</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Daily:Essence of the Past</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>QUEST_FLOWERS</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3302 1</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Daily:Essence of the Past</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>HAND_IN_FLOWERS</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3303</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Daily:Unseen Memories</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>QUEST_EYES</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3303 1</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Daily:Unseen Memories</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>HAND_IN_EYES</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3304</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Weekly:The Bitter Taste of Revenge</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>QUEST_REVENGE</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3304 1</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Weekly:The Bitter Taste of Revenge</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>CONVO_WITH_AODH</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>I'll be back soon.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<!--Repetable Quest "Essence of the Past"-->
+
+	<line>
+		<lineTag>QUEST_FLOWERS</lineTag>
+		<lineText>I can still remember the smell. Have you stumbled upon some Forget-Me-Not flowers? Glora used to cover the villige and her hairs with them while I was gone.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>You want me to pick some up for you if there are?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>QUEST_FlOWERS_1</choiceGoto>
+		</choice>
+		
+	</line>
+
+	<line>
+		<lineTag>QUEST_FlOWERS_1</lineTag>
+		<lineText>Please do. I had made my hounds pick some for me before but the flower is toxic so it never reached the tip of my fingers.</lineText>
+		<choice>
+			<choiceOptions>[Y]</choiceOptions>
+			<choiceText>Will do!</choiceText>
+			<choiceAction>QUEST_ADD 3302</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+
+		<choice>
+			<choiceOptions>[N]</choiceOptions>
+			<choiceText>Leave.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>OPEN_QUESTS_LIST</choiceGoto>
+		</choice>
+		
+	</line>
+
+	<line>
+		<lineTag>HAND_IN_FLOWERS</lineTag>
+		<lineText>Glora, is it you?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>No, but I bring her flowers.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>HAND_IN_FLOWERS_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>HAND_IN_FLOWERS_1</lineTag>
+		<lineText>Give them to me! I will plant them here. Probably they will die soon, but by the time they do I may too.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Here you go.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3302 1</choiceAction>
+			<choiceGoto>POSTCOM_FLOWERS</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>POSTCOM_FLOWERS</lineTag>
+		<lineText>Come tomorrow [name]. Check on me. I may need more flowers for this hell hole I am in.</lineText>
+		<choice>
+			<choiceOptions>[Y]</choiceOptions>
+			<choiceText>I will.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!--Repetable Quest "Unseen Memories"-->
+
+
+	<line>
+		<lineTag>QUEST_EYES</lineTag>
+		<lineText>The hounds, they are all I have now. They bring me food and water, offer protection from the beasts learking in the tunnels of the cave and bring sight from the outside world.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Sight? How?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>QUEST_EYES_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_EYES_1</lineTag>
+		<lineText>I have been blessed [name].Fate has given me a chance.\n\nKeep the questions to yourself for now. The truth can be horid. Bring me "sight" from whom my hounds couldn't.</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Okay...</choiceText>
+			<choiceAction>QUEST_ADD 3303</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>HAND_IN_EYES</lineTag>
+		<lineText>Ah, you are still alive? Interesting... Okay, hand them over and look away if you have a weak stomach.\n\n[i]You watch him as he slowly remove what was left from the pair of eyes he had aleary in, pushing the new eyeballs in place. With every change he stayed silent, focust, as if watching a play unravel before him and mummbeling "No". Until that silient "Yes"...    </lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>What is happening?</choiceText>
+			<choiceAction>STAGE_COMPLETE 3303 1</choiceAction>
+			<choiceGoto>POSTCOM_MEMOERIES</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>POSTCOM_MEMOERIES</lineTag>
+		<lineText>I see it, part of it. But now I wish I didn't. My mind is in ruins. Come tommorow again [name]. Gather more memories for me to see!</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>See you tomorrow.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<!--Repetable Quest "Bitter Revenge"-->
+
+	<line>
+		<lineTag>QUEST_REVENGE</lineTag>
+		<lineText>I now know who did it. Who burned down my villiage and took my Glora away from me! But how did they find them, is still I question I don't have an answer to. Avenge me [name]</lineText>
+		<choice>
+			<choiceOptions>[Y]</choiceOptions>
+			<choiceText>I will!</choiceText>
+			<choiceAction>QUEST_ADD 3304</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+
+		<lineTag>CONVO_WITH_AODH</lineTag>
+		<lineText>I see you did the job.\n\nPeople say revenge is sweet but this one feels bitter. We have not wiped them all yet.\n\n I saw Glora you know, in one of the Watchers memories. She was calling for me, and where was I? Treasures, I hunted treasures.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>And how did they find the village?</choiceText>
+			<choiceAction>STAGE_COMPLETE 3304 1</choiceAction>
+			<choiceGoto>POSTCOM_REVANGE</choiceGoto>
+		</choice>
+
+	</line>
+
+	<line>
+
+		<lineTag>POSTCOM_REVANGE</lineTag>
+		<lineText>The creatures only got orders. It seems someone else is at the bottom of this mystery. Hopefully some day I will find out. Come back again when you have time. Slay them all for me!</lineText>
+		<choice>
+			<choiceOptions></choiceOptions>
+			<choiceText>I will do whatever I can.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+
+
+	</line>
+
+	
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>POST_COMETOMORROW</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>You are finished for today. Come by again soon to check on me! </choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		
+	</line>
+
+</xml>

@@ -1,0 +1,503 @@
+<!-- Regulus the Spellweaver -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 292</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 292 11</startCondition>
+<startGoto>MONSTER_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 292 10</startCondition>
+<startGoto>CURRENT_FIRE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 292 9</startCondition>
+<startGoto>MONSTER_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 292 8</startCondition>
+<startGoto>CURRENT_ROCK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 292 7</startCondition>
+<startGoto>MONSTER_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 292 6</startCondition>
+<startGoto>CURRENT_WRAITH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 292 5</startCondition>
+<startGoto>MONSTER_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 292 4</startCondition>
+<startGoto>CURRENT_DRYAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 292 3</startCondition>
+<startGoto>MONSTER_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 292 2</startCondition>
+<startGoto>CURRENT_KELPIE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 292 1</startCondition>
+<startGoto>MONSTER_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 292 0</startCondition>
+<startGoto>CURRENT_EYE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 292</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>What do you want, [class]? I'm minding my own business. As should you!\n\nPerhaps, when you have gained more experience, we may be of some use to one another.\n\nUntil you have reached level 80, I'm afraid I cannot help you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Ah, [race], I seek the aid of a powerful [class] to complete a number of tasks for me.\n\nThe way you dress I'd say you're up for the part and, if you complete my task, I have a key which will allow you to venture into Gelebron's tower and salvage great treasures!\n\nAre you worthy to assist me? Hmmm...?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What tower is this?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_TOWER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Test of Regulus</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>I propose a trial of your might against six of the most powerful creatures in the Otherworld... and they also happen to be my enemies. What luck!\n\nDefeat them all, and you will be my chosen champion and receive the key to Gelebron's tower and all the riches it holds.\n\nWill you accept this challenge, [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I accept the challenge.</choiceText>
+<choiceAction>QUEST_ADD 292</choiceAction>
+<choiceGoto>QUEST_EYE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't accept right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_EYE</lineTag>
+<lineText>First I need you to defeat either The All-Seeing One, The All-Knowing One, The Far-Seeing One or a Minion of the Eyes.\n\nThey can be found in the field to the east of here, and I am happy to provide more knowledge about the eyes if you wish.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Eyes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_EYE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_KELPIE</lineTag>
+<lineText>So, [class], you're back!\n\nNow I need you to defeat either The Swamp Lord, The Swamp King, The Swampcaller or a Minion of the Swamp Lord.\n\nThey can be found in the marsh between here and Gelebron's tower. I am happy to provide more knowledge about the kelpies if you're interested.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Kelpies.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_KELPIE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_DRYAD</lineTag>
+<lineText>Very good, [name]. The third enemy I wish to see defeated is either Woodcrown the Ancient, Gnarlroot the Ancient, Tangleroot the Elder or a Minion of Woodcrown.\n\nThey can be found beyond the swamp in the middle of the area around Gelebron's tower. I'm happy to discuss the dryads further if you are interested.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Dryads.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_DRYAD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_WRAITH</lineTag>
+<lineText>Not dead yet, [race]? You're halfway there, though it gets harder from here on out.\n\nYour fourth challenge is to defeat either The Chained King, The Chained Emperor, The Chained Prince or a Chained Minion.\n\nThey can be found outside the citadel of Rath Parras, to the south of this location and I can explain more about the wraiths if you want.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Wraiths.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_WRAITH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ROCK</lineTag>
+<lineText>I am impressed, my helper, though your next task is harder still - you must defeat either Grommak the Stonelord, Ragnok the Stonelord, Krogg the Stonechief or one of Grommak's Minions.\n\nThey can be found beyond the marsh to the east by a large rock outcropping and if you want to know more about the rock golems then all you need to do is ask.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Rock Golems.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ROCK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_FIRE</lineTag>
+<lineText>Well, well, well, [name]. I'm amazed you're still alive and starting to believe you can take on any foe! My final trial is your toughest challenge yet however.\n\nI need you to defeat either Pyrus the Lavalord, Ignus the Lavalord, Mantus the Lavachief or one of Pyrus' Minions. They can be found to the south of the lava field on the route towards Aggragoth's Lair and I can tell you more about magma golems if you want.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Magma Golems.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_FIRE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MONSTER_DEAD</lineTag>
+<lineText>You're back, [name]. Have you slain the beast?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 292 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 292 1</choiceAction>
+<choiceGoto>QUEST_KELPIE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 292 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 292 3</choiceAction>
+<choiceGoto>QUEST_DRYAD</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 292 5</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 292 5</choiceAction>
+<choiceGoto>QUEST_WRAITH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 292 7</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 292 7</choiceAction>
+<choiceGoto>QUEST_ROCK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 292 9</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 292 9</choiceAction>
+<choiceGoto>QUEST_FIRE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 292 11</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 292 11</choiceAction>
+<choiceGoto>ALL_DEAD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ALL_DEAD</lineTag>
+<lineText pageNext="What should I do now?">Well, [name], at least you've saved me from having to honour many debts and you've also earned this - the Tower Key.\n\nAlas, I cannot enter with you as I haven't got the, erm, correct equipment required for adventure but perhaps, one day, our paths will cross again... unless you have been torn to shreds by the minions Gelebron has gathered about him of course.\n\nAlthough even in that state you may still be of use to me.</lineText>
+
+<lineText>Now off you go, gather those tower riches and don't come crying to me if something big and nasty lops one of your limbs off.\n\nIts more dangerous in there than it is out here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+<line>
+<lineTag>INFO_TOWER</lineTag>
+<lineText pageNext="Next.">To the east lies the tower of Gelebron, a powerful wizard who has long inhabited the Otherworld.\n\nThe dark god Crom's evil has corrupted and overthrown the Wardens and I mark that he is preparing to break free of his prison.\n\nGelebron and I have long been rivals, yet this place has twisted him and now the lust for power burns brightly in his heart. I fear his actions, combined with those of the Blackstone Cabal, will simply aid Crom's release.</lineText>
+
+<lineText pageNext="Next.">Within the tower are extensive magical tomes, which I have long desired to stea... that is, peruse.\n\nHow fitting then, that his slide to evil - and the necessity of his disposal, should come just when I came to... ah... pay him a visit?\n\nNot to mention the vast treasures I have heard of within. Enough to get any [class] to help me, eh?</lineText>
+
+<lineText>Of course, Gelebron must be defeated and his arcane knowledge destroyed, lest they be used against us, but rumour has it that he has become powerful, too powerful even for me to defeat.\n\nNow I need a skilled champion like you, [name] to defeat some enemies I have made in the Otherworld so I can give you the key.\n\nI assure you, our co-operation could prove profitable for us both.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_EYE</lineTag>
+<lineText>Ah, the eyes themselves!\n\nI have been wisely informed that they are servants of Crom himself, searching for any opportunities to aid his release and troubling any heroes who would prolong his confinement in the citadel of Rath Parras.\n\nEver watching, ever vigilant... beware.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_KELPIE</lineTag>
+<lineText>The horned Kelpies that have come up from the deep swamps in answer to Crom's call.\n\nSome say that the swamps in the Otherworld lead through underwater tunnels to the Fomorian realm of Lochlann... but I am sure that such talk is mere fallacy.\n\nEven such a man of learning as myself has never encountered any who has glimpsed that realm.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DRYAD</lineTag>
+<lineText>The dryads in the Otherworld were once good, the oldest, wisest and mightiest in all the forests.\n\nYet as the sickness tainted this land, caused by the poison Crom and his brethren spread, their roots drank deep from the contaminated groundwater. This twisted and warped them, causing them to wreak a trail of destruction, destroying any who get in their way.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_WRAITH</lineTag>
+<lineText>Long ago The Chained King used to be a monarch in the lands of Dal Riata, dedicating himself to The Morrigan, the goddess of battle and strife, the queen of evil.\n\nYet she became jealous when he took a mortal wife and upon his death, she bound him in chains as a punishment, so he could never rest, and could never forget his vows to her.\n\nEven now, it is said that you can hear his mournful cries echoing across the land.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_ROCK</lineTag>
+<lineText>No one really knows where these vast rock golems came from. It is rumoured they were summoned by the Blackstone Cabal but I have my doubts...\n\nTheir construction smacks of something more ancient and insidious and it is said that they were building the very tower behind me when Gelebron arrived and took control.\n\nHowever now they are formidable enemies who could lead Crom's eventual assault on Dal Riata.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_FIRE</lineTag>
+<lineText>The magma golems were formed when Gelebron commanded the rock golems to dig deep into the ground surrounding the foundations of the tower, seeking valuable and mystical stone to form the tower itself.\n\nAs they mined deeper they were coated in enchanted armour which changed their form to that which you see now.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_EYE</lineTag>
+<lineText>I need you to defeat either The All-Seeing One, The All-Knowing One, The Far-Seeing One or a Minion of the Eyes.\n\nThey can be found in the field to the east of here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_KELPIE</lineTag>
+<lineText>I need you to defeat either The Swamp Lord, The Swamp King, The Swampcaller or a Minion of the Swamp Lord.\n\nThey can be found in the marsh between here and Gelebron's tower.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DRYAD</lineTag>
+<lineText>The third enemy I wish to see defeated is either Woodcrown the Ancient, Gnarlroot the Ancient, Tangleroot the Elder or a Minion of Woodcrown.\n\nThey can be found beyond the swamp in the middle of the area around Gelebron's tower.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WRAITH</lineTag>
+<lineText>Your fourth challenge is to defeat either The Chained King, The Chained Emperor, The Chained Prince or a Chained Minion.\n\nThey can be found outside the citadel of Rath Parras, to the south of this location.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ROCK</lineTag>
+<lineText>Now you must defeat either Grommak the Stonelord, Ragnok the Stonelord, Krogg the Stonechief or one of Grommak's Minions.\n\nThey can be found beyond the marsh to the east by a large rock outcropping.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FIRE</lineTag>
+<lineText>I need you to defeat either Pyrus the Lavalord, Ignus the Lavalord, Mantus the Lavachief or one of Pyrus' Minions. They can be found to the south of the lava field on the route towards Aggragoth's Lair.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>What more do you want me to do, [name]?\n\nNow Farewell and if anyone asks just tell them that you met me somewhere else. Understand?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Tower of Gallan Marrak</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GALLAN_MARRAK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GALLAN_MARRAK</lineTag>
+<lineText>The tower courses with the dark arts. Wizardry I tell you!\n\nIt is clear that Gelebron has turned from his, rather annoying, righteous path to one of darkness. Let me tell you, if I'd have had those types of opportunities that tower and all its power would be mine... all mine.\n\nLife can be annoying like that.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Wizards and Wizardry</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WIZARDS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WIZARDS</lineTag>
+<lineText>You want to hear more, I'll expect payment next time!\n\nWizardry twists the elemental nature of all magic to the wizards dark desires, feeding on their greed and corrupting their inner souls. These dark practices cause schisms in the nature of the world where evil can sink its claws in deeper.\n\nIn my day... but that's another story. Now be off with you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>
+

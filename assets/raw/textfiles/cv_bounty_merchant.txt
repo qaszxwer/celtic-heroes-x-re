@@ -1,0 +1,32 @@
+<xml>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome [name].\n\nWould you like to see what wares I am selling today?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes Please!</choiceText>
+<choiceAction>TOKENVENDOR 9</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Thank you for visiting.\n\nCome back soon!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

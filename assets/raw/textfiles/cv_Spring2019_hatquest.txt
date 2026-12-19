@@ -1,0 +1,875 @@
+<xml>
+
+<stringSub originalString="NPC">
+<stringSubLine replacementString="[FF00FF]Druid Alanna[-]"/>
+</stringSub>
+
+<stringSub originalString="HAT">
+<stringSubLine replacementString="[00FFFF]Floral Wreath of Ostara[-]"/>
+</stringSub>
+
+<stringSub originalString="RARE">
+<stringSubLine replacementString="[00FFFF]Glimmering[-]"/>
+</stringSub>
+
+<stringSub originalString="ITEM">
+<stringSubLine replacementString="[FFFF00]Eggs of Ostara[-]"/>
+</stringSub>
+
+<stringSub originalString="RARE_ITEM">
+<stringSubLine replacementString="[FFFF00]Bejewelled Eggs of Ostara[-]"/>
+</stringSub>
+
+<stringSub originalString="MOB">
+<stringSubLine replacementString="[FF0000]Possessed Wisps[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_RED">
+<stringSubLine replacementString="[FFFF00]30[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_PINK">
+<stringSubLine replacementString="[FFFF00]40[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_ORANGE">
+<stringSubLine replacementString="[FFFF00]50[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_YELLOW">
+<stringSubLine replacementString="[FFFF00]90[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_GREEN">
+<stringSubLine replacementString="[FFFF00]140[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_TURQUOISE">
+<stringSubLine replacementString="[FFFF00]200[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_BLUE">
+<stringSubLine replacementString="[FFFF00]300[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_PURPLE">
+<stringSubLine replacementString="[FFFF00]400[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_BLACK">
+<stringSubLine replacementString="[FFFF00]650[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_WHITE">
+<stringSubLine replacementString="[FFFF00]900[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_RED_RARE">
+<stringSubLine replacementString="[FFFF00]5[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_PINK_RARE">
+<stringSubLine replacementString="[FFFF00]10[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_ORANGE_RARE">
+<stringSubLine replacementString="[FFFF00]15[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_YELLOW_RARE">
+<stringSubLine replacementString="[FFFF00]20[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_GREEN_RARE">
+<stringSubLine replacementString="[FFFF00]30[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_TURQUOISE_RARE">
+<stringSubLine replacementString="[FFFF00]40[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_BLUE_RARE">
+<stringSubLine replacementString="[FFFF00]50[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_PURPLE_RARE">
+<stringSubLine replacementString="[FFFF00]60[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_BLACK_RARE">
+<stringSubLine replacementString="[FFFF00]70[-]"/>
+</stringSub>
+
+<stringSub originalString="NUM_WHITE_RARE">
+<stringSubLine replacementString="[FFFF00]85[-]"/>
+</stringSub>
+
+<stringSub originalString="BLESS">
+<stringSubLine className = "Warrior" replacementString="Ostara bless you, good Warrior"/>
+<stringSubLine className = "Druid" replacementString="Ostara bless you, good Druid"/>
+<stringSubLine className = "Ranger" replacementString="Ostara bless you, good Ranger"/>
+<stringSubLine className = "Mage" replacementString="Ostara bless you, good Mage"/>
+<stringSubLine className = "Rogue" replacementString="Ostara bless you, good Rogue"/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_CURRENT 3170</startCondition>
+<startGoto>TURN_IN_HAT_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3171</startCondition>
+<startGoto>TURN_IN_HAT_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3172</startCondition>
+<startGoto>TURN_IN_HAT_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3173</startCondition>
+<startGoto>TURN_IN_HAT_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3174</startCondition>
+<startGoto>TURN_IN_HAT_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3175</startCondition>
+<startGoto>TURN_IN_HAT_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3176</startCondition>
+<startGoto>TURN_IN_HAT_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3177</startCondition>
+<startGoto>TURN_IN_HAT_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3178</startCondition>
+<startGoto>TURN_IN_HAT_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3179</startCondition>
+<startGoto>TURN_IN_HAT_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 3179</startCondition>
+<startGoto>TURN_IN_HAT_ALL</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN_QUEST_1</lineTag>
+<lineText>"Blessings of Ostara upon you, [class]! I am [NPC]. \n\nThe peaceful wisps of the forest have been possessed by a destructive force and have been stealing our [ITEM], in an attempt ruin our celebration of renewal and fertility. \n\n Without the [ITEM] we won't be able to decorate the castle and bring joy to the citizens of Dal Riata. Please help me recover them. I will reward you with the [00FFFF][HAT][-] and even the [00FFFF][RARE] [HAT][-]."</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 10</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[HAT]</choiceText>
+<choiceGoto>LOW_LEVEL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 9</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 3170</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Red [HAT]</choiceText>
+<choiceGoto>QUEST_START_HAT_RED</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3171</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3170</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Pink [HAT]</choiceText>
+<choiceGoto>QUEST_START_HAT_PINK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3172</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3171</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Orange [HAT]</choiceText>
+<choiceGoto>QUEST_START_HAT_ORANGE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3173</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3172</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Yellow [HAT]</choiceText>
+<choiceGoto>QUEST_START_HAT_YELLOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3174</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3173</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Green [HAT]</choiceText>
+<choiceGoto>QUEST_START_HAT_GREEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3175</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3174</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Turquoise [HAT]</choiceText>
+<choiceGoto>QUEST_START_HAT_TURQUOISE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3176</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3175</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Blue [HAT]</choiceText>
+<choiceGoto>QUEST_START_HAT_BLUE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3177</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3176</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Purple [HAT]</choiceText>
+<choiceGoto>QUEST_START_HAT_PURPLE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3178</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3177</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Black [HAT]</choiceText>
+<choiceGoto>QUEST_START_HAT_BLACK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3179</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3178</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>White [HAT]</choiceText>
+<choiceGoto>QUEST_START_HAT_WHITE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 3170</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[RARE] [HAT]</choiceText>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LOW_LEVEL</lineTag>
+<lineText>"Return to me when you are level 10 and we will talk again."</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_HAT_RED</lineTag>
+<lineText>"I need you to defeat the [MOB] and return [NUM_RED] [ITEM] to me. Do this, and I shall reward you with a Red [HAT].\n\n[BLESS]."</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will return with the [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3170</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_HAT_PINK</lineTag>
+<lineText>"I need you to defeat the [MOB] and return [NUM_PINK] [ITEM] to me. Do this, and I shall reward you with a Pink [HAT].\n\n[BLESS]."</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will return with the [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3171</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_HAT_ORANGE</lineTag>
+<lineText>"I need you to defeat the [MOB] and return [NUM_ORANGE] [ITEM] to me. Do this, and I shall reward you with a Orange [HAT].\n\n[BLESS]."</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will return with the [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3172</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_HAT_YELLOW</lineTag>
+<lineText>"I need you to defeat the [MOB] and return [NUM_YELLOW] [ITEM] to me. Do this, and I shall reward you with a Yellow [HAT].\n\n[BLESS]."</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will return with the [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3173</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_HAT_GREEN</lineTag>
+<lineText>"I need you to defeat the [MOB] and return [NUM_GREEN] [ITEM] to me. Do this, and I shall reward you with a Green [HAT].\n\n[BLESS]."</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will return with the [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3174</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_HAT_TURQUOISE</lineTag>
+<lineText>"I need you to defeat the [MOB] and return [NUM_TURQUOISE] [ITEM] to me. Do this, and I shall reward you with a Turquoise [HAT].\n\n[BLESS]."</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will return with the [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3175</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_HAT_BLUE</lineTag>
+<lineText>"I need you to defeat the [MOB] and return [NUM_BLUE] [ITEM] to me. Do this, and I shall reward you with a Blue [HAT].\n\n[BLESS]."</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will return with the [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3176</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_HAT_PURPLE</lineTag>
+<lineText>"I need you to defeat the [MOB] and return [NUM_PURPLE] [ITEM] to me. Do this, and I shall reward you with a Purple [HAT].\n\n[BLESS]."</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will return with the [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3177</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_HAT_BLACK</lineTag>
+<lineText>"I need you to defeat the [MOB] and return [NUM_BLACK] [ITEM] to me. Do this, and I shall reward you with a Black [HAT].\n\n[BLESS]."</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will return with the [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3178</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_HAT_WHITE</lineTag>
+<lineText>"I need you to defeat the [MOB] and return [NUM_WHITE] [ITEM] to me. Do this, and I shall reward you with a White [HAT].\n\n[BLESS]."</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will return with the [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3179</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>"Are you interested in having me enchant any of the wreathes you have received with a spectacular glimmer?"</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3180</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3170</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[RARE] Red [HAT]</choiceText>
+<choiceGoto>QUEST_START_RARE_RED</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CURRENT_QUEST 3180</choiceCondition>
+<choiceCondition>STAGE_COMPLETE 3180 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[RARE] Red [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3180 1</choiceAction>
+<choiceGoto>FINISH_RARE_ALL</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3181</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3171</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[RARE] Pink [HAT]</choiceText>
+<choiceGoto>QUEST_START_RARE_PINK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CURRENT_QUEST 3181</choiceCondition>
+<choiceCondition>STAGE_COMPLETE 3181 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[RARE] Pink [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3181 1</choiceAction>
+<choiceGoto>FINISH_RARE_ALL</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3182</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3172</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[RARE] Orange [HAT]</choiceText>
+<choiceGoto>QUEST_START_RARE_ORANGE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CURRENT_QUEST 3182</choiceCondition>
+<choiceCondition>STAGE_COMPLETE 3182 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[RARE] Orange [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3182 1</choiceAction>
+<choiceGoto>FINISH_RARE_ALL</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3183</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3173</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[RARE] Yellow [HAT]</choiceText>
+<choiceGoto>QUEST_START_RARE_YELLOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CURRENT_QUEST 3183</choiceCondition>
+<choiceCondition>STAGE_COMPLETE 3183 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[RARE] Yellow [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3183 1</choiceAction>
+<choiceGoto>FINISH_RARE_ALL</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3184</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3174</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[RARE] Green [HAT]</choiceText>
+<choiceGoto>QUEST_START_RARE_GREEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CURRENT_QUEST 3184</choiceCondition>
+<choiceCondition>STAGE_COMPLETE 3184 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[RARE] Green [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3184 1</choiceAction>
+<choiceGoto>FINISH_RARE_ALL</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3185</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3175</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[RARE] Turquoise [HAT]</choiceText>
+<choiceGoto>QUEST_START_RARE_TURQUOISE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CURRENT_QUEST 3185</choiceCondition>
+<choiceCondition>STAGE_COMPLETE 3185 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[RARE] Turquoise [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3185 1</choiceAction>
+<choiceGoto>FINISH_RARE_ALL</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3186</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3176</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[RARE] Blue [HAT]</choiceText>
+<choiceGoto>QUEST_START_RARE_BLUE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CURRENT_QUEST 3186</choiceCondition>
+<choiceCondition>STAGE_COMPLETE 3186 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[RARE] Blue [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3186 1</choiceAction>
+<choiceGoto>FINISH_RARE_ALL</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3187</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3177</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[RARE] Purple [HAT]</choiceText>
+<choiceGoto>QUEST_START_RARE_PURPLE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CURRENT_QUEST 3187</choiceCondition>
+<choiceCondition>STAGE_COMPLETE 3187 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[RARE] Purple [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3187 1</choiceAction>
+<choiceGoto>FINISH_RARE_ALL</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3188</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3178</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[RARE] Black [HAT]</choiceText>
+<choiceGoto>QUEST_START_RARE_BLACK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CURRENT_QUEST 3188</choiceCondition>
+<choiceCondition>STAGE_COMPLETE 3188 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[RARE] Black [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3188 1</choiceAction>
+<choiceGoto>FINISH_RARE_ALL</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3189</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3179</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[RARE] White [HAT]</choiceText>
+<choiceGoto>QUEST_START_RARE_WHITE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CURRENT_QUEST 3189</choiceCondition>
+<choiceCondition>STAGE_COMPLETE 3189 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[RARE] White [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3189 1</choiceAction>
+<choiceGoto>FINISH_RARE_ALL</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>Trade for Bejewelled Ostara Eggs.</choiceText>
+<choiceAction>TOKENVENDOR 380</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_RARE_RED</lineTag>
+<lineText>"I need [RARE_ITEM] to enchant the Red [HAT] with a beautiful glisten. They are not commonly found, but please bring me [NUM_RED_RARE] [RARE_ITEM] and I shall reward you with a Red [RARE] [HAT]."</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>I will return with the [RARE] [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3180</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_RARE_PINK</lineTag>
+<lineText>"I need [RARE_ITEM] to enchant the Pink [HAT] with a beautiful glisten. They are not commonly found, but please bring me [NUM_PINK_RARE] [RARE_ITEM] and I shall reward you with a Pink [RARE] [HAT]."</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>I will return with the [RARE] [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3181</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_RARE_ORANGE</lineTag>
+<lineText>"I need [RARE_ITEM] to enchant the Orange [HAT] with a beautiful glisten. They are not commonly found, but please bring me [NUM_ORANGE_RARE] [RARE_ITEM] and I shall reward you with a Orange [RARE] [HAT]."</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>I will return with the [RARE] [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3182</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_RARE_YELLOW</lineTag>
+<lineText>"I need [RARE_ITEM] to enchant the Yellow [HAT] with a beautiful glisten. They are not commonly found, but please bring me [NUM_YELLOW_RARE] [RARE_ITEM] and I shall reward you with a Yellow [RARE] [HAT]."</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>I will return with the [RARE] [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3183</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_RARE_GREEN</lineTag>
+<lineText>"I need [RARE_ITEM] to enchant the Green [HAT] with a beautiful glisten. They are not commonly found, but please bring me [NUM_GREEN_RARE] [RARE_ITEM] and I shall reward you with a Green [RARE] [HAT]."</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>I will return with the [RARE] [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3184</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_RARE_TURQUOISE</lineTag>
+<lineText>"I need [RARE_ITEM] to enchant the Turquoise [HAT] with a beautiful glisten. They are not commonly found, but please bring me [NUM_TURQUOISE_RARE] [RARE_ITEM] and I shall reward you with a Turquoise [RARE] [HAT]."</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>I will return with the [RARE] [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3185</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_RARE_BLUE</lineTag>
+<lineText>"I need [RARE_ITEM] to enchant the Blue [HAT] with a beautiful glisten. They are not commonly found, but please bring me [NUM_BLUE_RARE] [RARE_ITEM] and I shall reward you with a Blue [RARE] [HAT]."</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>I will return with the [RARE] [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3186</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_RARE_PURPLE</lineTag>
+<lineText>"I need [RARE_ITEM] to enchant the Purple [HAT] with a beautiful glisten. They are not commonly found, but please bring me [NUM_PURPLE_RARE] [RARE_ITEM] and I shall reward you with a Purple [RARE] [HAT]."</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>I will return with the [RARE] [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3187</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_RARE_BLACK</lineTag>
+<lineText>"I need [RARE_ITEM] to enchant the Black [HAT] with a beautiful glisten. They are not commonly found, but please bring me [NUM_BLACK_RARE] [RARE_ITEM] and I shall reward you with a Black [RARE] [HAT]."</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>I will return with the [RARE] [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3188</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_START_RARE_WHITE</lineTag>
+<lineText>"I need [RARE_ITEM] to enchant the White [HAT] with a beautiful glisten. They are not commonly found, but please bring me [NUM_WHITE_RARE] [RARE_ITEM] and I shall reward you with a White [RARE] [HAT]."</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>I will return with the [RARE] [ITEM]</choiceText>
+<choiceAction>QUEST_ADD 3189</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Maybe next time</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_HAT_ALL</lineTag>
+<lineText>?You have returned, my good [class]! Have you brought me the [ITEM]??</lineText>
+<choice>
+<choiceCondition>STAGE_COMPLETE 3170 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Red [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3170 1</choiceAction>
+<choiceGoto>FINISH_HAT_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 3171 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Pink [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3171 1</choiceAction>
+<choiceGoto>FINISH_HAT_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 3172 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Orange [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3172 1</choiceAction>
+<choiceGoto>FINISH_HAT_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 3173 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yellow [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3173 1</choiceAction>
+<choiceGoto>FINISH_HAT_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 3174 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Green [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3174 1</choiceAction>
+<choiceGoto>FINISH_HAT_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 3175 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Turquoise [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3175 1</choiceAction>
+<choiceGoto>FINISH_HAT_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 3176 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Blue [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3176 1</choiceAction>
+<choiceGoto>FINISH_HAT_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 3177 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Purple [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3177 1</choiceAction>
+<choiceGoto>FINISH_HAT_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 3178 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Black [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3178 1</choiceAction>
+<choiceGoto>FINISH_HAT_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 3179 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>White [HAT]</choiceText>
+<choiceAction>STAGE_COMPLETE 3179 1</choiceAction>
+<choiceGoto>FINISH_HAT_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[RARE] [HAT]</choiceText>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing this time.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FINISH_HAT_ALL</lineTag>
+<lineText>?Thank you! These [ITEM] shall help us celebrate the festival and become our beacon of unity against the darkness. Please accept this [HAT]. Return to me, if you wish to help again, [class].?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until next time.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FINISH_RARE_ALL</lineTag>
+<lineText>"Oh, my good [class]! Hundreds of blessings upon you! With these [RARE_ITEM], I can now bless a [HAT] for you. May its light forever be a beacon in these dark times."</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until next time.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

@@ -1,0 +1,78 @@
+<!-- Randolph the Serf -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+ 
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2320</startCondition>
+<startGoto>INFO_DEAD_END</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2320 4</startCondition>
+<startGoto>INFO_DEAD</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I'm Randolph... I'm... struggling... to... breathe.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll leave you be.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DEAD_END</lineTag>
+<lineText>Did... you...pass...on...my message.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I did.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DEAD</lineTag>
+<lineText>I'm Randolph... I'm struggling... to... breathe.\n\nFind... Ginessa's jewels... [FFFF33]show them to... Leigh MacLeod...[-] traitor... </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Leigh MacLeod.</choiceText>
+<choiceAction>STAGE_COMPLETE 2320 4</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

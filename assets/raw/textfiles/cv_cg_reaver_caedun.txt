@@ -1,0 +1,210 @@
+<!-- Battlemaster 1 -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 3088 0</startCondition>
+<startGoto>OPEN_CAMPAIGN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 3088 1</startCondition>
+<startGoto>OPEN_CAMPAIGN_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 3088 2</startCondition>
+<startGoto>OPEN_CAMPAIGN_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 3088 3</startCondition>
+<startGoto>OPEN_CAMPAIGN_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 3088 4</startCondition>
+<startGoto>CURRENT_CAMPAIGN_4</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 3088</startCondition>
+<startCondition>QUEST_AVAILABLE 3089 0</startCondition>
+<startGoto>OPEN_LIQUIDATING_LICH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 3089 0</startCondition>
+<startGoto>CURRENT_LIQUIDATING_LICH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 3089 1</startCondition>
+<startGoto>COMPLETE_LIQUIDATING_LICH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 3089</startCondition>
+<startGoto>POST_COMPLETE_LIQUIDATING_LICH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 3088</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 3089 0</startCondition>
+<startGoto>COMPLETE_CAMPAIGN</startGoto>
+</start>
+
+
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The reaver stares through you, as if you do not exist. For whatever reason it hasn't attacked you.\n\n[FFFF33]You are overcome by a prophetic feeling that perhaps now is not the time to approach this creature, and it may be best to seek other avenues of progression for the time being.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Post-Intro Quest Master -->
+
+<line>
+<lineTag>OPEN_CAMPAIGN</lineTag>
+<lineText>Word has it that you're the reinforcements.\n\nI can't lie, [class], we may have secured this location but our numbers are dwindling.\n\nOur overconfidence in pushing further North into Lichborne territory has left the Spire site open to attack from the centre rampart.\n\nBefore we can focus our attention back to the aptly name Spire of Strife, we need to thin the tide of defending Lichborne in the area, specifically the Lich Warders that continue to conjure protective shields\n\nDestroy as many as you can!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do what I can.</choiceText>
+<choiceAction>STAGE_COMPLETE 3088 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CAMPAIGN_CURRENT</lineTag>
+<lineText>We need to quell the Lichborne defences, [name].\n\nTheir numbers may seem endless, but we need to keep pushing.\n\nDestroy as many as can. Get to it!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll see to it.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Campaign 1 Pages -->
+<line>
+<lineTag>OPEN_CAMPAIGN_2</lineTag>
+<lineText>Excellent work, [name].\n\nAs you were stemming the flow of Lich lackies, I was able to pass over the battlefield uninhibited by wayward projectiles... it didn't look good for us.\n\nThat central rampart is more of an issue than we thought, we have no choice but pull back and reinforce our lines.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>But what about the Spire?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN_CAMPAIGN_2_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CAMPAIGN_2_2</lineTag>
+<lineText>There's only one thing we can do, [name]. We have to destroy it.\n\nWe have no choice if we want to keep our foothold on this wall, but we can't allow it to fall into the Lichborne's hands. My men will draw fire, but I need you to move in and total that Spire.\n\nOnce it's done, take advantage of the commotion and retreat. We'll regroup here, but I need you to report back to Warlord Lagavul immediately. It's essential that we let him know of our efforts without delay.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll see to it.</choiceText>
+<choiceAction>STAGE_COMPLETE 3088 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CAMPAIGN_3</lineTag>
+<lineText>What are you doing, [name]? The more time we waste, the more of my men's lives are at stake.\n\nDestroy that Spire!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll see to it.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CAMPAIGN_4</lineTag>
+<lineText>Impressive work, but I need you to report our situation to Warlord Lagavul as quickly as possible!\n\nI'll ensure we reinforce our lines to secure our position here, but it's vital that Lagavul has up to date information to draw up his next plan of attack.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return to Warlord Lagavul now.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_CAMPAIGN</lineTag>
+<lineText>Glad to see you again, [name]. Our failure to obtain the Spire will haunt me for eternity, but knowing we denied our enemy on the cusp of victory will have to make do.\n\nThis wasn't the first fight, and it won't be the last. You should check with Warlord Lagavul to see where you can help next.\n\nDon't worry, I'll do everything I can to ensure we keep our position here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>It was good to fight alongside you, Caedun.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Liquidating Lich Repeatable Quest -->
+<line>
+<lineTag>OPEN_LIQUIDATING_LICH</lineTag>
+<lineText>Welcome back, [name]. I'm still haunted by our failure to obtain the spire, but we have more pressing matters now.\n\nEven with the Spire destroyed, the Lichborne continue to maintain their presence on the wall. They've also dispatched additional Lich Warders to the area.\n\nIt seems they would rather cower behind conjured wards than fight with honour.\n\nWe need those Warders out of the picture if we're to resume an aerial assault, [name].\n\nTake them out and so we can maintain pressure.</lineText>
+
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Gladly.</choiceText>
+<choiceAction>QUEST_ADD 3089</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LIQUIDATING_LICH</lineTag>
+<lineText>Those Lich Warders aren't going to kill themselves, [name]. Keep thinning their numbers to remove the protective shields they keep conjuring.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll keep at it.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_LIQUIDATING_LICH</lineTag>
+<lineText>Impressive work as always, [name].\n\nNot only is our position secure for the moment, but we might even be able to push them back a little.\n\nThanks again for the aid.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Anytime.</choiceText>
+<choiceAction>STAGE_COMPLETE 3089 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POST_COMPLETE_LIQUIDATING_LICH</lineTag>
+<lineText>We appreciate your assistance as always, [name], but this fight is long from finished.\n\nWe may have the situation under control for now, but check back with us tomorrow, the situation can always go south when you least expect it.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll check back tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

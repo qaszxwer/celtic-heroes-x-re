@@ -1,0 +1,81 @@
+<xml>
+
+<start>
+<startCondition>LEVEL_LESS_THAN 10</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2594</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2594</startCondition>
+<startGoto>FISH_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2594</startCondition>
+<startGoto>OPEN_QUEST_FISH</startGoto>
+</start>
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ah, [name], welcome to Lir's Pier. I am here to help all young adventurers like yourself learn about the sea and all the wonderful fish that can be caught. \n\nHowever you may struggle with this task, [00CCFF]please return and speak with me when you are over level 10.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will!</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FISH</lineTag>
+<lineText>Ah, [name], welcome to Lir's Pier. I am here to help all young adventurers like yourself learn about the sea and all the wonderful fish that can be caught.\n\nWould you be interested in learning the craft?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I would!</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN_QUEST_FISH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FISH_2</lineTag>
+<lineText>So you'd like to learn more of Fishing would you? Well why dont you speak to my old friend [00CC00]Cilean Asgair?[-] Last I heard she was planning to take her boat out to sea. \n\n[FFFF33]If you're quick you can find her on the Pier just behind me,[-] she's always willing to share her knowledge with Heroes looking to take up Fishing. </lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Plenty of Fish in the Sea.</choiceText>
+<choiceAction>QUEST_ADD 2594</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FISH_CURRENT</lineTag>
+<lineText>My friend [00CC00]Cilean Asgair[-] is planning to take her boat out to sea. \n\n[FFFF33]She is on the Pier just behind me, but you better be quick before she leaves.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>How goes the Fishing? \n\nThere is an old wive's tale that speaks of sunken treasure off the coasts of Lir's Reach. I have spent long years trying to find some, with no luck. \n\nIf you find a Sunken Chest it could be full of great riches! I wish you luck.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+</xml>

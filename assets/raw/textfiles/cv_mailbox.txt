@@ -1,0 +1,62 @@
+<xml> <!-- Postmaster Conversation -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>A mailbox used throughout the Celtic lands for the sending and receiving of mail.</lineText>
+<choice>
+<choiceOptions>[M]</choiceOptions>
+<choiceText>Access Mail.</choiceText>
+<choiceAction>MAIL</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Notifications.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NOTIFICATIONS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Using Stamps.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STAMPS_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Stamps.</choiceText>
+<choiceAction>SHOP 100</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>That's all for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>STAMPS_1</lineTag>
+<lineText>Postage Stamps are required for sending mail and can be purchased from any mailbox. Each mail requires one Postage Stamp, and attaching items requires an additional Postage Stamp for each attached item. Gold can be attached to a mail without the need for additional Postage Stamps.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOTIFICATIONS</lineTag>
+<lineText>Notifications allow you to see when you have new mail waiting for you, even if you're not playing Celtic Heroes! You can receive notifications on your device and via email - set how you receive your notifications in the 'Other' tab in the Options menu.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+</xml>
+
+

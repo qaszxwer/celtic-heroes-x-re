@@ -1,0 +1,115 @@
+<!-- Fishing Fashion Vendor -->
+
+<xml>
+
+<start>
+<startCondition>LEVEL_FISH_LESS_THAN 40</startCondition>
+<startGoto>LEVEL_TOO_LOW</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Highlander, you seem like an angler of some skill. Tell me, have you ever seen a Mark of Nodens? They are coins of bronze, silver or gold, found while fishing or within fishing caches.\n\nCollecting Marks is something of a rite of passage amongst us fishermen. Bring them to me and I can exchange them for some unique clothing, suitable for an angler of your level. As you raise in level, I can also offer more prestigious varieties of this fashion.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What fashion can I get?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>At your current level, I would be willing to trade you the following sets.</lineText>
+<choice>
+<choiceCondition>LEVEL_FISH_GREATER_THAN 39</choiceCondition>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>Journeyman Fashion</choiceText>
+<choiceAction>TOKENVENDOR 84</choiceAction>
+<choiceGoto>AFTER_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_FISH_GREATER_THAN 79</choiceCondition>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>Adept Fashion</choiceText>
+<choiceAction>TOKENVENDOR 85</choiceAction>
+<choiceGoto>AFTER_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_FISH_GREATER_THAN 119</choiceCondition>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>Expert Fashion</choiceText>
+<choiceAction>TOKENVENDOR 86</choiceAction>
+<choiceGoto>AFTER_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_FISH_GREATER_THAN 159</choiceCondition>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>Master Fashion</choiceText>
+<choiceAction>TOKENVENDOR 87</choiceAction>
+<choiceGoto>AFTER_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_FISH_GREATER_THAN 199</choiceCondition>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>Grandmaster Fashion</choiceText>
+<choiceAction>TOKENVENDOR 88</choiceAction>
+<choiceGoto>AFTER_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_SHOP</lineTag>
+<lineText>Thank you! If you find any Marks of Nodens, be sure and think of me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEVEL_TOO_LOW</lineTag>
+<lineText>Sorry, Highlander, I don't mean to be rude but my wares are reserved for more... seasoned anglers than yourself. Come back when you've reached Fishing Level 40 and we can talk more.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

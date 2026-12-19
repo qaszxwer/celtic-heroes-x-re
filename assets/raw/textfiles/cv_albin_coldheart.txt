@@ -1,0 +1,207 @@
+<!-- Albin Coldheart -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 119</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 119 3</startCondition>
+<startGoto>GOT_STUFF_SNOW</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 119 2</startCondition>
+<startGoto>CURRENT_SNOW</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 119 1</startCondition>
+<startCondition>HAVE_ITEM 17601 5</startCondition>
+<startGoto>GOT_STUFF_GOBLINS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 119 0</startCondition>
+<startGoto>CURRENT_GOBLINS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 119</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition> </startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!--
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>I am Albin Fireheart, an emissary of the Yuletide goddess Brigid, who makes sure that Spring always follows Winter. Every year Brigid and her followers must do battle with the minions of Callech, the cold winter goddess who is set upon casting the lands into eternal Winter. I am here to ensure that Callech is not victorious, and I am looking for allies in my struggle.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Defence of Winter.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>I am Albin Fireheart, an emissary of the Winter goddess Brigid, who makes sure that Spring always follows Winter. Every year Brigid and her followers must do battle with the minions of Callech, the cold winter goddess who is set upon casting the lands into eternal Winter. I am here to ensure that Callech is not victorious, and I am looking for allies in my struggle.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Defence of Winter.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>Callech has sent her minions, the Frost Spirits, to Lir's Reach with 'Snowflake Gems' that are infused with a portion of her power. I fear they intend to use the Snowflake Gems for some grand and evil sorcery. I need you to recover five of these gems and bring them back to me, so we can stop Callech before it is too late!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the gems.</choiceText>
+<choiceAction>QUEST_ADD 119</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_STUFF_GOBLINS</lineTag>
+<lineText>You're back, [name]. Have you recovered the Snowflake Gems?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 119 1</choiceAction>
+<choiceGoto>GOT_STUFF_2_GOBLINS</choiceGoto>
+</choice>
+</line>
+
+
+
+<line>
+<lineTag>GOT_STUFF_2_GOBLINS</lineTag>
+<lineText>This is good, but alas, my friend, I fear it is already too late! The Frost Spirits have summoned a host of Snowstorm Golems! These monstrous creatures can create a blizzard of such titanic proportions that will cause all of Lir's Reach to freeze over - we must destroy at least two of the beasts before they turn the whole region to ice!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the Snowmen.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_STUFF_SNOW</lineTag>
+<lineText>Do you bring good news, [name]? Have you defeated the Snowstorm Golems?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 119 3</choiceAction>
+<choiceGoto>GOT_STUFF_2_SNOW</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>GOT_STUFF_2_SNOW</lineTag>
+<lineText>I am glad. With the Snowflake Gems in our grasp and the Snowstorm Golems defeated, the minions of Callech will not be able to freeze Lir's Reach, and Spring will come again once Winter is over. We have much to thank you for, [name]. Here, take this Yulestave - it is a weapon wielded by all of Brigid's most trusted allies, and fires magical snowballs at your foes. Please accept it as a gift from Brigid, and a memento of your heroic actions this Yuletide.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>GOT_STUFF_2_SNOW</lineTag>
+<lineText>I am glad. With the Snowflake Gems in our grasp and the Snowstorm Golems defeated, the minions of Callech will not be able to freeze Lir's Reach, and Spring will come again once Winter is over. We have much to thank you for, [name]. Here, take this Yulestave - it is a weapon wielded by all of Brigid's most trusted allies, and fires magical snowballs at your foes. Please accept it as a gift from Brigid, and a memento of your heroic actions in her name.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GOBLINS</lineTag>
+<lineText>I need you to recover five Snowflake Gems, [name]. You can find them on Frost Spirits, which can be found all over Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SNOW</lineTag>
+<lineText>You need to defeat two Snowstorm Golems, [name], before they freeze the land itself and turn Lir's Reach into a block of ice!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have the thanks of Brigid and all her followers, [name]. I hope the turning wheels of the seasons will cause our paths to cross again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

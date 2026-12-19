@@ -1,0 +1,216 @@
+<!-- Dying Soul -->
+
+<xml>
+
+<start>
+<startCondition>LEVEL_LESS_THAN 5</startCondition>
+<startGoto>OPEN_LEVEL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2232</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 2232 0</startCondition>
+<startGoto>SKILLS_CLOSE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2232 0</startCondition>
+<startGoto>SKILLS_OPEN</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>My name is Grace Drummond. A pyromancer for the Riders of Epona, [class].\n\nYou seek to learn the skills of my art but first you must speak to Robert the Bruised!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_LEVEL</lineTag>
+<lineText>My name is Grace Drummond. A pyromancer for the Riders of Epona, [class].\n\nYou seek to learn the skills of my art but first you must reach Level 5 and then you should speak to Robert the Bruised!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SKILLS_OPEN</lineTag>
+<lineText>Ah, [name], I heard you speaking to Robert. I am a pyromancer for the Riders of Epona, Grace Drummond is my name.\n\nI have decided to stay in Farcrag Castle as Robert feels that the spells I can teach will aid you with your bounty quests. Whilst the spells I can teach you do no damage to targets I have developed them so we can mark places with different colours of fire.\n\nDo you want to learn these skills?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes please!</choiceText>
+<choiceAction>STAGE_COMPLETE 2232 0</choiceAction>
+<choiceGoto>SKILLS_CLOSE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SKILLS_CLOSE</lineTag>
+<lineText>When you leave you will be able to cast Signal, Beacon and Guiding Fire which can be used when completing bounty quests and yet, I foresee they will be useful in the future too.\n\nNow go and hunt down the bounties on that board!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Pyromancy?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_PYROMANCY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Riders of Epona?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_RIDERS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do just that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I have passed the knowledge to you and you can now use the Signal Fire, Beacon Fire and Guiding Fire skills.\n\nThese will not only be useful to help Sabrina but I can see them being useful for other quests in the future.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Pyromancy?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_PYROMANCY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Riders of Epona?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_RIDERS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Story Info -->
+
+<line>
+<lineTag>INFO_PYROMANCY</lineTag>
+<lineText>Pyromancy is the art of controlling fire: Not the same control that a mage has, who uses fire to protect and destroy.\n\nPyromancy involves using your talents to create different colours and flames so you can signal people over great distances and show when you have been victorious.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2232 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILLS_CLOSE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2232</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_POWDER</lineTag>
+<lineText>Deep within the earth Donn's forces of evil have uncovered a hidden secret.\n\nIt is said there are powders which, when mixed correctly, can let off a devastating force of such power that it can destroy sheer rock faces and bring down the strongest walls.\n\nDonn's forces are converging on Farcrag Castle with the intention of destroying it.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2232 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILLS_CLOSE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2232</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_RIDERS</lineTag>
+<lineText>For centuries the Riders of Epona have ridden across the lands.\n\nFormed to guard the Temple of Epona in darker times but then, as the darkness was driven back, becoming a force for good and forming a Riders Lodge in the foothills overlooking the Plains of Sonnach to gather our forces.\n\nWe ride to help the weak and needy, fighting evil wherever it rears its head.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2232 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILLS_CLOSE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2232</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_BLADE</lineTag>
+<lineText>The Banshee Blades were created to drive back the forces of evil, our mages enchanting each with a chance to give a magical neural blast, the Banshee Cry.\n\nThere is also a very rare offhand version, called the Phantomblade, which were stolen by Donn's skeletal army. The more powerful [FFFF33]Phantomblade[-] skeletons you defeat the more powerful the Phantomblade you will get and they will stay when Samhain is over.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2232 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILLS_CLOSE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2232</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

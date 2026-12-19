@@ -1,0 +1,739 @@
+<xml>
+
+<!-- Danil the Fleet -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<!-- Logic -->
+
+<start>
+<startCondition>QUEST_COMPLETE 2664</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2664</startCondition>
+<startGoto>DONE_DANIL</startGoto>
+</start>
+
+<!-- Open -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Shhh!\n\nBack off wouldya? I'm trying to remain undetected, and you're not helping matters.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Sorry...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Danil the Fleet -->
+
+<line>
+<lineTag>DONE_DANIL</lineTag>
+<lineText>Hey! Shhh!\n\nBack off quietly and I won't have'ta hurt you...</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Introduce yourself.</choiceText>
+<choiceAction>STAGE_COMPLETE 2664 1</choiceAction>
+<choiceGoto>DONE_DANIL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_DANIL_2</lineTag>
+<lineText>Oh, Finlow sent you huh? I don't know why, I'm doing just fine out here!\n\nThat said, an extra pair of hands wouldn't necessarily go to waste...</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What can I do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<!-- Quest Master Page -->
+
+<line>
+<lineTag>OPEN_QUEST_ALL</lineTag>
+<lineText>I've got a lot on my plate, [name] was it?\n\nGive me a hand here and I'll put in a good word back in the den for you, assuming we get out alive...</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2669</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2920</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2921</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Death By Drevin</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DREVIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2669</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2669 2</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2669 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Drevin holed up?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DREVIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2669 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Drevin is no more.</choiceText>
+<choiceAction>STAGE_COMPLETE 2669 2</choiceAction>
+<choiceGoto>CURRENT_DREVIN_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2669 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What should I do now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DREVIN_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2922</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Drevin's Dreaded Double</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DREVIN_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2922</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2922 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where's the double holed up?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DREVIN_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2922 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Drevin's double is dead.</choiceText>
+<choiceAction>STAGE_COMPLETE 2922 2</choiceAction>
+<choiceGoto>CURRENT_DREVIN_AGAIN_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2922 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What should I do now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DREVIN_AGAIN_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2668</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Mucus Mutagen</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MUCUS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2668</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2668 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the crawlers?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_MUCUS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2668 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got a sample!</choiceText>
+<choiceAction>STAGE_COMPLETE 2668 1</choiceAction>
+<choiceGoto>DONE_MUCUS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2666</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Drained Husks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HUSKS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2666</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2666 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the husks?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_HUSKS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2666 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've defeated the Husks!</choiceText>
+<choiceAction>STAGE_COMPLETE 2666 2</choiceAction>
+<choiceGoto>DONE_HUSKS</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2920</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Cull Those Husks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HUSKS_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2920</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2920 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the husks?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_HUSKS_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2920 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've defeated the Husks!</choiceText>
+<choiceAction>STAGE_COMPLETE 2920 2</choiceAction>
+<choiceGoto>DONE_HUSKS_AGAIN</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2667</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Blackstone Shakedown.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHAKEDOWN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2667</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2667 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find Blackstone Caches?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SHAKEDOWN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2667 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've recovered the caches!</choiceText>
+<choiceAction>STAGE_COMPLETE 2667 1</choiceAction>
+<choiceGoto>DONE_SHAKEDOWN</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2921</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Another Shakedown</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHAKEDOWN_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2921</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2921 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find Blackstone Caches?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SHAKEDOWN_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2921 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've recovered the caches!</choiceText>
+<choiceAction>STAGE_COMPLETE 2921 1</choiceAction>
+<choiceGoto>DONE_SHAKEDOWN_AGAIN</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 120</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Got any tougher tasks?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MUCUS_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Maybe in a bit.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Drained Husks -->
+
+<line>
+<lineTag>OPEN_HUSKS</lineTag>
+<lineText>Those damned husks keep shambling around this part of the sewer, and to be frank [name], they really creep me out.\n\n[FFFF33]If you could defeat ten [FF3300]Drained Husks[-] and three [FF3300]Virulent Husks[-], I'd feel a lot more comfortable.[-]\n\nAs comfortable as you can be in the sewers anyway...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it!</choiceText>
+<choiceAction>QUEST_ADD 2666</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HUSKS</lineTag>
+<lineText>You having a bit of trouble [name]? I don't blame you, they creep me out too.\n\n[FFFF33]Defeat ten [FF3300]Drained Husks[-] and three [FF3300]Virulent Husks[-] for me, they're found all throughout these western tunnels we're stuck in.[-]\n\nWho built this place anyway? And the smell...</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_HUSKS</lineTag>
+<lineText>Yeuch! Well you certainly smell the part...\n\nShould I to assume that the stench actually means positive things for our continued activity down here?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I thinned out those husks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_HUSKS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_HUSKS_2</lineTag>
+<lineText>Wonderful stuff. [FFFF33]There never seems to be a shortage of them though, so I mean, if you fancy dealing with a few more, I certainly wouldn't complain...[-]</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2668</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to move on!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MUCUS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2668</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next, Danil?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MUCUS_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll cull more husks!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HUSKS_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need a breather.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Cull Those Husks -->
+
+<line>
+<lineTag>OPEN_HUSKS_AGAIN</lineTag>
+<lineText>There's still plenty of those hideous husks lurking in these tunnels [name], and I'd really rather they weren't.\n\n[FFFF33]If you could defeat another ten [FF3300]Drained Husks[-] and three more [FF3300]Virulent Husks[-], I'd appreciate it![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem!</choiceText>
+<choiceAction>QUEST_ADD 2920</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HUSKS_AGAIN</lineTag>
+<lineText>[FFFF33]You'll need to complete your current tasks before I can give you any other quests, [name].[-]You having a bit of trouble?\n\nRemember, [FFFF33]Defeat ten more [FF3300]Drained Husks[-] and another three [FF3300]Virulent Husks[-] for me, they're found all throughout these western tunnels we're stuck in.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_HUSKS_AGAIN</lineTag>
+<lineText>Yeuch! Yep, you've still got that pungent smell [name]...\n\nShould I assume that the stench actually means positive things for our continued activity down here?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I thinned out those husks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_HUSKS_AGAIN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_HUSKS_AGAIN_2</lineTag>
+<lineText>Wonderful stuff. [FFFF33]There never seems to be a shortage of them though, so I mean, if you fancy dealing with a few more, I certainly wouldn't complain...[-]</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2668</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next, Danil?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MUCUS_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2668</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to do more!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MUCUS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll cull more husks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HUSKS_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need a breather.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Blackstone Shakedown -->
+
+<line>
+<lineTag>OPEN_SHAKEDOWN</lineTag>
+<lineText>Finlow wanted me to get my hands on as many of our foes supplies from these tunnels as I could, but I've not managed to find too many unattended.\n\n[FFFF33]I need you to recover five Blackstone Caches from any of the [FF3300]Blackstone Cabal members[-] in these tunnels, and bring them back to me so I can crack them open![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the caches.</choiceText>
+<choiceAction>QUEST_ADD 2667</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SHAKEDOWN</lineTag>
+<lineText>Remember [name], [FFFF33]I need you to bring me five Blackstone Caches. Any [FF3300]Blackstone Cabal member[-] in these western tunnels could be carrying one![-]\n\nThe quicker you get a hold of them, the faster we'll be able to dismantle their operations here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SHAKEDOWN</lineTag>
+<lineText>Fairly hefty aren't they? But look at you, carrying five of the things!\n\nJust how big is that backpack of yours?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Change the subject...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SHAKEDOWN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SHAKEDOWN_2</lineTag>
+<lineText>Ah yes, I suppose I should get to cracking them open!\n\n[FFFF33]That said, Finlow did say to get as many as possible, so if you fancy grabbing some more...[-]</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2668</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to move on!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MUCUS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2668</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next, Danil?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MUCUS_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll get some more caches!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHAKEDOWN_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Maybe later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Another Shakedown -->
+
+<line>
+<lineTag>OPEN_SHAKEDOWN_AGAIN</lineTag>
+<lineText>Since you're clearly keen for more work [name], I'll gladly give you some!\n\n[FFFF33]I need you to recover five more Blackstone Caches from any of the [FF3300]Blackstone Cabal members[-] in these tunnels, and bring them back to me so I can crack 'em open![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get more.</choiceText>
+<choiceAction>QUEST_ADD 2921</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SHAKEDOWN_AGAIN</lineTag>
+<lineText>[FFFF33]You'll need to complete your current tasks before I can give you any other quests, [name].[-]\n\n[FFFF33]I need you to bring me five Blackstone Caches. Any [FF3300]Blackstone Cabal member[-] in these western tunnels could be carrying one![-]\n\nThe quicker you get a hold of them, the faster we'll be able to dismantle their operations here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SHAKEDOWN_AGAIN</lineTag>
+<lineText>Here we are, the hero of the hour!\n\nOr at the very least, someone with a bunch of useful caches for me!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Here you are.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SHAKEDOWN_AGAIN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SHAKEDOWN_AGAIN_2</lineTag>
+<lineText>I suppose I should get to cracking them open!\n\n[FFFF33]That said, Finlow did say to get as many as possible, so if you fancy grabbing some more...[-]</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2668</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next, Danil?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MUCUS_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2668</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to do more!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MUCUS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll grab more boxes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHAKEDOWN_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Maybe later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Mucus Mutagen -->
+
+<line>
+<lineTag>MUCUS_NOT</lineTag>
+<lineText>While I admire your ambition [name], [FFFF33]there's no way I'm giving you anything tougher to do til you're at least [00CCFF]Level 120[-], til we've cleared out at least one set of husks, AND til we've recovered some Blackstone Caches.[-]\n\nDon't look at me like that, I don't want your blood on my hands is all!\n\nNow, are we gonna get to work or not?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I suppose that's reasonable...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Who needs quests!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MUCUS</lineTag>
+<lineText>My prevailing theory is that I can replicate the poison the Blackstone are giving to the Hawkhurst with a little something special, but you're not gonna like it...\n\n[FFFF33]I want you to seek out a [FF3300]Resilient Crawler[-] within these western tunnels,[-] and bring me a sample of [FFFF33]Crawler Mucus[-] from it.\n\nDon't look at me like that, it's rude.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Fine...</choiceText>
+<choiceAction>QUEST_ADD 2668</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Crawler Mucus?! Nope.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MUCUS</lineTag>
+<lineText>Good question! I saw one of the big ones around the entrance to [FFFF33]Crookback Hollow[-], go have a peek there I guess?\n\nRemember, you're after a [FFFF33][FF3300]Resilient Crawler[-] within these western tunnels,[-] and I need a sample of [FFFF33]Crawler Mucus[-] from it.\n\nYes I'm still serious.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks I guess...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MUCUS</lineTag>
+<lineText>Well I assume if you're back here and smelling like that, then you've got what I asked for?\n\nNo hard feelings eh?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the sample.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_MUCUS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MUCUS_2</lineTag>
+<lineText>Try as I might though...I don't think I've cracked this poison brewing malarkey.\n\nI was hoping it wouldn't have to come to this, but I think we're going to have to go after the [FF3300]Hawkhurst's chief poisoner...[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Anything that isn't crawlers...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DREVIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Need anything else?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to dry off...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Death By Drevin -->
+
+<line>
+<lineTag>OPEN_DREVIN</lineTag>
+<lineText>Well, since I can't manage to puzzle out how this poison is made, it's time for a bit of a gambit.\n\n[FF3300]"Drevin the Dreaded"[-] is the Hawkhurst's chief poisoner, and we happen to know that he carries a little book that contains all his techniques, his [FFFF33]Manual of Many Toxins[-].\n\nWe need that book, [name].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is it?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DREVIN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DREVIN_2</lineTag>
+<lineText>Unfortunately he carries it everywhere, so we've only got one option.\n\n[FFFF33]Track down [FF3300]Drevin the Dreaded[-] in these tunnels and defeat him, and bring me his Manual of Many Toxins.[-]\n\nAnd be careful [name], Drevin is a fearsome opponent.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2669</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Let me prepare.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DREVIN</lineTag>
+<lineText>[FFFF33]When you first enter these western tunnels and come to a choice of left or right, go right. That's where he's operating out of.[-]\n\nGood luck, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DREVIN_2</lineTag>
+<lineText>[FFFF33]I need you to deliver the book to [00CC00]Finlow[-] back in the den, if it's not too much bother [name]? Tell him I'm alive and well.[-]\n\nIn the meantime...I'll keep meddling in affairs here and disrupting the plans of the remaining Hawkhurst and Blackstone.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Will do!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Drevin's Dreaded Double -->
+
+<line>
+<lineTag>OPEN_DREVIN_AGAIN</lineTag>
+<lineText>We've got a slight problem on our hands [name].\n\n[FF3300]"Drevin the Dreaded"[-] is back, at least in some shape or form. We think it's a body double or an understudy, and we fear he's also got a copy of the real Drevin's [FFFF33]Manual of Many Toxins[-].\n\nWe need to deny them even copies of that horrid thing!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Same again Danil?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DREVIN_AGAIN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DREVIN_AGAIN_2</lineTag>
+<lineText>Unfortunately that looks like the only option we've got available to us.\n\n[FFFF33]Track down [FF3300]Drevin the Dreaded's double[-] in these tunnels and defeat him, and bring me his copy of the Manual of Many Toxins.[-]\n\nWatch yourself [name], these doubles mean business!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2922</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Let me prepare.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DREVIN_AGAIN</lineTag>
+<lineText>[FFFF33]When you first enter these western tunnels and come to a choice of left or right, go right. That's where the double's operating out of.[-]\n\nGood luck, [name], hopefully they don't have too many replacements waiting in the wings!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DREVIN_AGAIN_2</lineTag>
+<lineText>[FFFF33]I need you to deliver the copy of that book to [00CC00]Finlow[-] back in the den so that he can dispose of it, if it's not too much bother [name]?[-]\n\nI'll be here keeping an eye out, as usual, if you want to pay me a visit after and keep building your strength up!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Will do!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+
+</xml>

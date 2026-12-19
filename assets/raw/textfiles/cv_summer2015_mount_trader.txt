@@ -1,0 +1,58 @@
+<!-- Summer2015 Mount Trader -->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 10000</startCondition>
+<startGoto>OPEN_ENOUGH</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I am Galena one of the Ancient Order of Brath.\n\nAlas, you have too little coin to purchase anything - return to me when you have at least 10,000 gold, and I will be happy to show you all the mounts to offer.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ENOUGH</lineTag>
+<lineText>I am Galena one of the Ancient Order of Brath, learned in the skill of crafting flying devices that carry you into the air.\n\nYou have enough coin to purchase my wares, so I am happy to show you what I have to offer - spirit staffs that will aid you in your travels about Dal Riata.\n\nWould you like to see what you can buy?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Please show me.</choiceText>
+<choiceAction>SHOP 1084</choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

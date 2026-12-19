@@ -1,0 +1,1001 @@
+<!-- Ginessa of the Tor -->
+ 
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2329</startCondition>
+<startGoto>OPEN_INFO</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2337 0</startCondition>
+<startGoto>DONE_LADY</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2326 6</startCondition>
+<startGoto>DONE_TRUTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2326</startCondition>
+<startGoto>CURRENT_TRUTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2336</startCondition>
+<startCondition>QUEST_AVAILABLE 2326</startCondition>
+<startGoto>OPEN_TRUTH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2325 6</startCondition>
+<startGoto>DONE_TRAITOR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2325</startCondition>
+<startGoto>CURRENT_TRAITOR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2335</startCondition>
+<startCondition>QUEST_AVAILABLE 2325</startCondition>
+<startGoto>OPEN_TRAITOR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2336 0</startCondition>
+<startGoto>DONE_SPIES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2335 0</startCondition>
+<startGoto>DONE_LIES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2324 1</startCondition>
+<startGoto>CURRENT_TRAPS_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2324</startCondition>
+<startGoto>CURRENT_TRAPS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2324</startCondition>
+<startGoto>OPEN_TRAPS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2320</startCondition>
+<startCondition>LEVEL_GREATER_THAN 61</startCondition>
+<startGoto>NO_OPEN_TRAPS_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2320</startCondition>
+<startCondition>LEVEL_LESS_THAN 62</startCondition>
+<startGoto>NO_OPEN_TRAPS_LEVEL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2320 7</startCondition>
+<startGoto>DONE_DISAPPEARED</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2320 6</startCondition>
+<startGoto>CURRENT_DISAPPEARED_COLLECT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2320</startCondition>
+<startGoto>CURRENT_DISAPPEARED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2320</startCondition>
+<startGoto>OPEN_DISAPPEARED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 2320</startCondition>
+<startCondition>QUEST_COMPLETE 2319</startCondition>
+<startGoto>NO_OPEN_DISAPPEARED</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2319 4</startCondition>
+<startGoto>DONE_SCENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2319</startCondition>
+<startGoto>CURRENT_SCENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2319</startCondition>
+<startGoto>OPEN_SCENT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2318 3</startCondition>
+<startGoto>DONE_MEET</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2318</startCondition>
+<startGoto>CURRENT_MEET</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 2318</startCondition>
+<startCondition>QUEST_COMPLETE 2317</startCondition>
+<startGoto>NO_OPEN_MEET</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2318</startCondition>
+<startGoto>OPEN_MEET</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2317 4</startCondition>
+<startGoto>DONE_GLIMMER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2317</startCondition>
+<startGoto>CURRENT_GLIMMER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2317</startCondition>
+<startGoto>OPEN_GLIMMER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2320</startCondition>
+<startGoto>DONE_DISAPPEARED_2</startGoto>
+</start>
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CC00]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+
+
+<!-- Quest Lines -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>My name is Ginessa of the Tor, [race]. I have been trapped here against my will and am looking for aid but I feel you have yet to learn more about Stonevale.\n\nPerhaps you should speak to others closer to the entrance to these vale in order to learn more.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Meeting a Lady -->
+
+<line>
+<lineTag>DONE_LADY</lineTag>
+<lineText>I'm busy, [race]. What can I do for you?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Keeghan sent me!</choiceText>
+<choiceAction>STAGE_COMPLETE 2337 0</choiceAction>
+<choiceGoto>OPEN_GLIMMER</choiceGoto>
+</choice>
+</line>
+
+<!-- Glimmer of the Sun -->
+
+<line>
+<lineTag>OPEN_GLIMMER</lineTag>
+<lineText>So, [race]. You are the one who helped that brave druid Keeghan Stewart get access to the farm.\n\nI thought that great bear would surely eat him alive, as he distracted it as we escaped, but how fortunate he survived long enough to call upon your aid.\n\nHe asked about me, how nice. Such a generous soul as you seem to be yourself.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Can I help you?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GLIMMER_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm busy just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GLIMMER_2</lineTag>
+<lineText>Well, [race], now that you ask there is a teeny, weeny thing you can do for me.\n\nYou see as a lady of great class I write many letters, often highlighting certain phrases and passages in different colours but alas, my set of coloured quills was lost to those terrible Glimmerwing Fae who are just across that bridge as we tried to escape in that direction and I was forced back here.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Who are you?</choiceText>
+<choiceGoto>INFO_GINESSA</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Glimmer of the Sun</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_GLIMMER_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_GLIMMER_3</lineTag>
+<lineText>You are lovely, [race]. Perhaps I should get to know your name? But lets see how you do in battle first.\n\nI saw those nasty Glimmerwing Fae Peons, Piercers and Mythfiends on the south bank picking through my stuff, so in reality any of them could have my quills. There are four colours, Rose, Flaxen, Azure and Verdant and I'll be awfully grateful if you get them back.\n\nThat satisfying clink of coin eh!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm convinced.</choiceText>
+<choiceAction>QUEST_ADD 2317</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GLIMMER</lineTag>
+<lineText>Are those my quills I see? Oh, I see they are... what joy!\n\nNow pass them here and lets have a look at you. Yes...yes, I can use you further Highlan...\n\nWell I suppose I should know your name? Quickly now.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 51</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'm [name].</choiceText>
+<choiceAction>STAGE_COMPLETE 2317 4</choiceAction>
+<choiceGoto>OPEN_MEET</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 52</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'm [name].</choiceText>
+<choiceAction>STAGE_COMPLETE 2317 4</choiceAction>
+<choiceGoto>NO_OPEN_MEET</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Meeting of the Minds -->
+
+<line>
+<lineTag>NO_OPEN_MEET</lineTag>
+<lineText>You seem unable to complete the tasks I have to hand, [race].\n\nYou should return to me once you have reached the skills and talents that Level 52 brings.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll take my leave!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MEET</lineTag>
+<lineText>Well, [race]. I'm sure it is a great honour to work for me.\n\nOh don't look at me with such awe, so many others have said so.\n\nNow I have my pens let me scribble down some quick notes for the druids of Danu who reside here.\n\nIf you have time you can deliver these letters for me but feel free to come back later.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Meeting of the Minds.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MEET_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll take my leave!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MEET_2</lineTag>
+<lineText>I always like to let the important people in the area let me know I'm here, [name].\n\nThe druids of Danu clearly aren't aware of my arrival so I'd like you to deliver a letter to each of them and let me know what their response is.\n\nYou should speak to Rhona the Druid, Pedrek the Druid and Brothag the Druid in that order. Now off with you.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll deliver the letters.</choiceText>
+<choiceAction>QUEST_ADD 2318</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MEET</lineTag>
+<lineText>Did you deliver the letters for me, [class].\n\nI'd love to know what each druid said.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What did they mean?</choiceText>
+<choiceGoto>INFO_MESSAGES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Let me tell you.</choiceText>
+<choiceAction>STAGE_COMPLETE 2318 3</choiceAction>
+<choiceGoto>DONE_MEET_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MEET_2</lineTag>
+<lineText>That's glorious news, [name]. Your naturally heroic demeanour clearly garnered the responses I had hoped for.\n\nFrom the information they gave I am now quite aware of how bad the situation is for the druids of Danu within Stonevale and can act accordingly.\n\nYou can go now. Or help me retrieve my scent, a lady certainly needs to smell good.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Scent?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SCENT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return later!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+<!-- Scent of a Woman -->
+
+<line>
+<lineTag>OPEN_SCENT</lineTag>
+<lineText>So, as I'm sure you will know, [class]... well perhaps not... but anyway, any woman of my standing needs her scents to smell fine, especially when having to wait near a farm.\n\nUnfortunately when those fae stole my quills the Glimmerwing Mythfiends stole my scent bottles and I would certainly reward you further if you got them for me!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Scent of a Woman.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SCENT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return later!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SCENT_2</lineTag>
+<lineText>So my four bottles of scent have been stolen by Glimmerwing Mythfiends who gather such things for Lady Korrigan, a far more powerful fae who will be tough to defeat.\n\nI know the Mythfiends have the Verdant, Azure and Flaxen Scent Bottles but Lady Korrigan will certainly have the Rose one by now, it is the most expensive of the lot.\n\nWill you get them please?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Those colours?</choiceText>
+<choiceGoto>INFO_COLOUR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the scent.</choiceText>
+<choiceAction>QUEST_ADD 2319</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SCENT</lineTag>
+<lineText>Ah you are back, [race].\n\nDid you bring back the bottles of scent I requested?</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 55</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I did.</choiceText>
+<choiceAction>STAGE_COMPLETE 2319 4</choiceAction>
+<choiceGoto>DONE_SCENT_2A</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 54</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I did.</choiceText>
+<choiceAction>STAGE_COMPLETE 2319 4</choiceAction>
+<choiceGoto>DONE_SCENT_2B</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SCENT_2A</lineTag>
+<lineText>Ah, delightful. My perfume will ensure I smell wonderful, as I should, and some of these scents, when combined produce an even more alluring aroma.\n\nThere is something else you could do for me but I feel you are not quite ready yet, [class].\n\nCome back to me when you are Level 55 and we can talk.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SCENT_2B</lineTag>
+<lineText>Ah, delightful. My perfume will ensure I smell wonderful, as I should, and some of these scents, when combined produce an even more alluring aroma.\n\nThere is something else you could do for me [class], exploring down the southern path for my missing retinue, or you can return later, the choice is yours.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What now...My Lady.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DISAPPEARED</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- The Disappeared -->
+
+<line>
+<lineTag>NO_OPEN_DISAPPEARED</lineTag>
+<lineText>There is something else you could do for me but I feel you are not quite ready yet, [race].\n\nCome back to me when you are Level 55 and we can talk.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DISAPPEARED</lineTag>
+<lineText>Well, [race]. I welcomed your help in obtaining my quills, scent and talking to those dull druids.\n\nNow I need to find out what happened to my retinue of guards and my servant. They chased off down that southern path over there, desperate to please their mistress in their search for my jewels.\n\nI do hope they are alright... The people of course... and my jewelry.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Disappeared.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DISAPPEARED_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm busy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DISAPPEARED_2</lineTag>
+<lineText>So I had a ring, brooch and pendant which are all family heirlooms but I know the path south is awash with Sleatskean Imps.\n\nIf you could speak to my people and retrieve the three items I would be most grateful indeed.\n\nI'm sick with worry.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do as you ask.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DISAPPEARED_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DISAPPEARED_3</lineTag>
+<lineText>You're so compliant aren't you, [race].\n\nIt is so admirable to find a hero of your prowess and might who would help a lady in distress.\n\nNow off you go, talk to my guard, captain and Randolph my Serf as quickly as possible and retrieve my jewels.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I am away!</choiceText>
+<choiceAction>QUEST_ADD 2320</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_DISAPPEARED</lineTag>
+<lineText>You survived that too, [name].\n\nLet's hope you brought my jewelry back as well so your journey wasn't a total waste of time.\n\nYes, yes. This is all in order and seems relatively undamaged after being in the hands of those grubby imps.\n\nOh and, while I remember, did you find my retinue?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I did.</choiceText>
+<choiceAction>STAGE_COMPLETE 2320 7</choiceAction>
+<choiceGoto>DONE_DISAPPEARED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_DISAPPEARED_2</lineTag>
+<lineText>I think that is all I need from you for now, [name].\n\nI'm sure you will be useful to me once you have completed some other tasks in Stonevale, so please come back... You look like you might have questions?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Your Retinue.</choiceText>
+<choiceGoto>INFO_RETINUE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Your jewelry.</choiceText>
+<choiceGoto>INFO_JEWELS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Leigh MacLeod.</choiceText>
+<choiceGoto>INFO_LEIGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Tricks and Traps -->
+
+<line>
+<lineTag>NO_OPEN_TRAPS_LEVEL</lineTag>
+<lineText>I think that is all I need from you for now, [name].\n\nI'm sure you will be useful to me once you have completed some other tasks in Stonevale, so please come back when you are Level 62.\n\nYou look like you might have questions?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Your Retinue.</choiceText>
+<choiceGoto>INFO_RETINUE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Your jewelry.</choiceText>
+<choiceGoto>INFO_JEWELS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Leigh MacLeod.</choiceText>
+<choiceGoto>INFO_LEIGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NO_OPEN_TRAPS_QUEST</lineTag>
+<lineText>I think that is all I need from you for now, [name].\n\nI'm sure you will be useful to me once you have completed some other tasks in Stonevale, so please come back... You look like you might have questions?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Your Retinue.</choiceText>
+<choiceGoto>INFO_RETINUE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Your jewelry.</choiceText>
+<choiceGoto>INFO_JEWELS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Leigh MacLeod.</choiceText>
+<choiceGoto>INFO_LEIGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_TRAPS</lineTag>
+<lineText>Glad to see you back, [name], and in good time too as I have become aware of a most concerning fact.\n\nIt appears, from evidence I have gathered, that Leigh MacLeod is indeed a Connacht spy and everything he has been asking you to do is a carefully planned ruse to entrap you in his web of lies.\n\nWe need to put a stop to his activity. Will you help?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Tricks and Traps.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TRAPS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TRAPS_2</lineTag>
+<lineText>I have written a letter to trick Leigh; one which will make him investigate a lead outside Stonevale where we can trap him and his Connacht friends.\n\nHe must presume that you found the letter on a corpse of one of my agents and you brought it to him unaware of his connections. If you coat it in the blood of bears from the secret grove on the lake he is bound to believe you.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll sort it out.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TRAPS_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TRAPS_3</lineTag>
+<lineText>The secret grove can be found off the path which leads from the Northern Woods to Stonevale Farm. If you look carefully at your map you will see there is a small opening at the northern edge of the lake and you will find the Cruel Bears there.\n\nI need you to defeat three of them and then take the letter to Leigh, explaining that you found it.\n\nThe rest, as they say, will be history.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm off!</choiceText>
+<choiceAction>QUEST_ADD 2324</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- True Lies -->
+
+<line>
+<lineTag>DONE_LIES</lineTag>
+<lineText>So, [name]. Is Leigh now putty in your hands.\n\nHas he read the letter and travelled off to explore Shalemont Ravine in the hopes he and his Connacht spies can uncover the truth and fall into our trap?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>He certainly has!</choiceText>
+<choiceAction>STAGE_COMPLETE 2335 0</choiceAction>
+<choiceGoto>DONE_LIES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_LIES_2</lineTag>
+<lineText>Excellent work, [name]. Soon his machinations will be over and we will be free of his plans.\n\nI need something else done urgently before he returns.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceGoto>OPEN_TRAITOR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Hidden Spies -->
+
+<line>
+<lineTag>DONE_SPIES</lineTag>
+<lineText>So, [name]. Is Leigh now putty in your hands.\n\nHas he read the letter and travelled off to explore Shalemont Ravine in the hopes he and his Connacht spies can uncover the truth and fall into our trap?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>He knows what he needs to!</choiceText>
+<choiceAction>STAGE_COMPLETE 2336 0</choiceAction>
+<choiceGoto>DONE_SPIES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SPIES_2</lineTag>
+<lineText>That sounds as if you have done excellent work, [name]. You don't sound too sure but I will trust you.\n\nSoon his machinations will be over and we will be free of his plans.\n\nI need something else done urgently before he returns.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What's that?</choiceText>
+<choiceGoto>OPEN_TRUTH</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Traitor, Traitor -->
+
+<line>
+<lineTag>OPEN_TRAITOR</lineTag>
+<lineText>Now we need to act quickly, [name], as I expect Leigh MacLeod to be dead by morning and we need to gather as much information from his very spirit and mind as we can, his plans and contacts, before it passes from his body.\n\nWill you help to gather the tools I need?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Traitor, Traitor.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TRAITOR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TRAITOR_2</lineTag>
+<lineText>The Fire Effigy Imps, worship at the burning effigy at the end of the lower path that leads west of the village. They have items that I need to gather information from Leigh's mind.\n\nI need you to loot five of each Pyre Coal, Ember Coal and Hearth Coal from any of the Fire Effigy Imps and then one Scorched Timber, Fire Crystal and Living Magma from the Fire Effigy Renders, Mastermages, Lairlords and Denchiefs and return to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get all those items.</choiceText>
+<choiceAction>QUEST_ADD 2325</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TRAITOR</lineTag>
+<lineText>Do you have all the items I require, [race]?\n\nCan I do a divination spell that will reveal Leigh's secrets?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here they are!</choiceText>
+<choiceAction>STAGE_COMPLETE 2325 6</choiceAction>
+<choiceGoto>DONE_TRAITOR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TRAITOR_2</lineTag>
+<lineText>Then as soon as I hear about his demise I shall perform the ritual and all his information and contacts will be mine.\n\nYour help here has been invaluable [name]. I could not have overthrown him without you.\n\nBe happy in a job well done!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Hunt the Truth -->
+
+<line>
+<lineTag>OPEN_TRUTH</lineTag>
+<lineText>Now we need to act quickly, [name], as I expect Leigh MacLeod to be dead by morning and we need to gather as much information from his very spirit and mind as we can, his plans and contacts, before it passes from his body.\n\nWill you help to gather the tools I need?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Hunt the Truth.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TRUTH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TRUTH_2</lineTag>
+<lineText>The Fire Effigy Imps, worship at the burning effigy at the end of the lower path that leads west of the village. They have items that I need to gather information from Leigh's mind.\n\nI need you to loot five of each Pyre Coal, Ember Coal and Hearth Coal from any of the Fire Effigy Imps and then one Scorched Timber, Fire Crystal and Living Magma from the Fire Effigy Renders, Mastermages, Lairlords and Denchiefs and return to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get all those items.</choiceText>
+<choiceAction>QUEST_ADD 2326</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TRUTH</lineTag>
+<lineText>Do you have all the items I require, [race]?\n\nCan I do a divination spell that will reveal Leigh's secrets?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have them!</choiceText>
+<choiceAction>STAGE_COMPLETE 2326 6</choiceAction>
+<choiceGoto>DONE_TRUTH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TRUTH_2</lineTag>
+<lineText>Then as soon as I hear about his demise I shall perform the ritual and all his information and contacts will be mine.\n\nYour help here has been invaluable [name]. I could not have overthrown him without you.\n\nBe happy in a job well done!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>We shall see.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Current Quest Info -->
+
+<line>
+<lineTag>CURRENT_GLIMMER</lineTag>
+<lineText>There are four colours of quill I am missing, Rose, Flaxen, Azure and Verdant and I'll be awfully grateful if you get them back.\n\nI saw those nasty Glimmerwing Fae Peons, Piercers and Mythfiends on the south bank picking through my stuff, so in reality any of them could have them.\n\nThen bring them back to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get your quills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MEET</lineTag>
+<lineText>I need you to speak to Rhona the Druid and Pedrek the Druid, who are right here in the Stonevale Farm.\n\nAlso Brothag the Druid who is at the Northern Woods Leystone.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SCENT</lineTag>
+<lineText>I know the Glimmerwing Mythfiends have the Verdant, Azure and Flaxen Scent Bottles but Lady Korrigan will certainly have the Rose one by now, it is the most expensive of the lot.\n\nWill you get them and return them to me please.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find the scent</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DISAPPEARED</lineTag>
+<lineText>I need you to find my guard, then my ring, my captain, then my brooch, Randolf my Serf and then my pendant as quickly as possible.\n\nThey are all somewhere down the southern path. The Sleatskean Imps will have my jewels and my retinue should be hunting for them there too.\n\nCome back to me when you have finished everything.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the job done!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DISAPPEARED_COLLECT</lineTag>
+<lineText>I'm a little busy at the moment, [race].\n\nAre you sure you have completed everything that is required of you before returning to me?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the job done!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TRAPS</lineTag>
+<lineText>The secret grove can be found off the path which leads from the Northern Woods to Stonevale Farm.\n\nIf you look carefully at your map you will see there is a small opening at the northern edge of the lake and you will find the Cruel Bears there.\n\nI need you to defeat three of them and then take the letter to Leigh, explaining that you found it. The rest, as they say, will be history.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get it done.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TRAPS_2</lineTag>
+<lineText>Ah. I see you have defeated the cruel bears and are now ready to show the bloodied letter to Leigh.\n\nThe sooner you speak to him the sooner this will be over.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Leigh.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TRUTH</lineTag>
+<lineText>The Fire Effigy Imps, worship at the burning effigy at the end of the lower path that leads west of the village. They have items that I need to gather information from Leigh's mind.\n\nI need you to loot five of each Pyre Coal, Ember Coal and Hearth Coal from any of the Fire Effigy Imps and then one Scorched Timber, Fire Crystal and Living Magma from the Fire Effigy Renders, Mastermages, Lairlords and Denchiefs and return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Information -->
+
+<line>
+<lineTag>OPEN_INFO</lineTag>
+<lineText>Even though I may have played you like a puppet and we may disagree on things I am still happy to tell you what I know.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Ginessa of the Tor.</choiceText>
+<choiceGoto>INFO_GINESSA_END</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceGoto>POSTCOMP_ULA</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_GINESSA</lineTag>
+<lineText>I am Lady Ginessa Vania of the Tor, my husband Callum being the Lord of our manor and keep.\n\nAlas my husband has been long gone to war, to fight the Connacht scum, and I find myself helping in the only way a lady can, by trying to gather aid from our allies and provide a fund to fight our enemies.\n\nYet times are hard and all our friends seem to have troubles, leaving me to wonder if we are truly blessed by the gods.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2317</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GLIMMER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_MESSAGES</lineTag>
+<lineText>Ah. Mere notes of my concern.\n\nQuestions to be asked as to how a lady of my standing could help them and ensuring that I am aware of the problems they face.\n\nYou seem confused by my answer? Was there more?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>They seemed scared?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_MESSAGES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_MESSAGES_2</lineTag>
+<lineText>I feel they were merely shocked by all and sundry that is going on around them.\n\nFearful that their powers of nature could not quell the corruption that seems to have seeped into this fine vale.\n\nWorried that their livelihoods will be affected and with that, the lands fall foul of other invaders.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2318 3</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Erm... alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_MEET</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_COLOUR</lineTag>
+<lineText>What... Oh you are wondering why the colours match the quills you gathered for me earlier.\n\nYou do have a lot of questions don't you, [name]. I'm sure others find that quite endearing about you.\n\nA lady likes her things to match, nothing more, [class]. I'm sure if you moved in the circles I do you would fully understand.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2319</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>That explains it.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SCENT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_RETINUE</lineTag>
+<lineText>Well, [race], you know how it is.\n\nThese people swear loyalty to you and you insist that they do not run down the dangerous path to rescue your jewels and they go and do it anyway.\n\nIt is very sad but I suppose that accidents do happen.</lineText>
+<choice>
+<choiceAction>STAGE_COMPLETE 2320 7</choiceAction>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>That's a bit harsh.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_DISAPPEARED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_JEWELS</lineTag>
+<lineText>Yes family heirlooms I tell you, [class].\n\nYes, they may be old and battered, handed down from one to another so they can be used to aid our cause, but they are a treasured posession.\n\nOne we use to unlock many doors we find, inferred doors, not actual ones.</lineText>
+<choice>
+<choiceAction>STAGE_COMPLETE 2320 7</choiceAction>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_DISAPPEARED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_LEIGH</lineTag>
+<lineText>That old fool is here is he? He has always hated my husband and suggested we are in league with true evil.\n\nWell, [name], I am sure you realise how trustworthy I am and I hope this doesn't put you off working for me in the future.\n\nI'm certainly not a spy like he suggests; oh no!</lineText>
+<choice>
+<choiceAction>STAGE_COMPLETE 2320 7</choiceAction>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>That explains it.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_DISAPPEARED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_GINESSA_END</lineTag>
+<lineText>Ah, [class]. You will never know who I really am or work for.\n\nAlways at risk that I shall reveal the enforcement you carried out on my behalf. Helped gather the poisons and implements of my trade and threatening the local druids.\n\nI like to see your face screw up in the anger you feel towards me as, even though Leigh still lives, I am still alive myself and uncaptured.\n\nWe may meet again!</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2325</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I hope not.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2326</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I hope not.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_INFO</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

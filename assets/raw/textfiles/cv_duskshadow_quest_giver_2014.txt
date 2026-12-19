@@ -1,0 +1,553 @@
+<!-- Shalemont Darkshadow Armour Quest Giver -->
+
+<xml>
+
+<stringSub originalString = "ITEM_HANDS_NUM">
+<stringSubLine replacementString = "five"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_HANDS_NAME">
+<stringSubLine replacementString = "Stolen MacCroin Rings"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_HANDS_LOCATION">
+<stringSubLine replacementString = "in the northwest of Shalemont Ravine"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_FEET_NUM">
+<stringSubLine replacementString = "five"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_FEET_NAME">
+<stringSubLine replacementString = "Stolen MacCroin Brooches"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_FEET_LOCATION">
+<stringSubLine replacementString = "in the west of Shalemont Ravine"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_HELMET_NUM">
+<stringSubLine replacementString = "five"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_HELMET_NAME">
+<stringSubLine replacementString = "Stolen MacCroin Goblets"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_HELMET_LOCATION">
+<stringSubLine replacementString = "in the southwest of Shalemont Ravine"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_LEGS_NUM">
+<stringSubLine replacementString = "five"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_LEGS_NAME">
+<stringSubLine replacementString = "Stolen MacCroin Torcs"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_LEGS_LOCATION">
+<stringSubLine replacementString = "in the east of Shalemont Ravine, near the Connacht encampment"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_TORSO_NUM">
+<stringSubLine replacementString = "five"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_TORSO_NAME">
+<stringSubLine replacementString = "Stolen MacCroin Idols"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_TORSO_LOCATION">
+<stringSubLine replacementString = "in the east of Shalemont Ravine, near Bromhold Keep"/>
+</stringSub>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 1421</startCondition>
+<startCondition>QUEST_COMPLETE 1422</startCondition>
+<startCondition>QUEST_COMPLETE 1423</startCondition>
+<startCondition>QUEST_COMPLETE 1424</startCondition>
+<startCondition>QUEST_COMPLETE 1425</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<!--<lineText>Greetings, [race] - I'm afraid we can offer you but a poor welcome here in Shalemont Ravine. Our soldiers are fighting bravely, but the common folk of Clan MacCroin have also suffered - our homes have been pillaged and our belongings stolen by the Connacht. I seek a noble [class] to raise morale and give hope back to my people, and I can offer some valuable armour as a reward.</lineText>-->
+<lineText>Greetings, [race]. While our soldiers are fighting bravely, the common folk of Clan MacCroin have also suffered - our homes have been pillaged and our belongings stolen by the Connacht.\n\nI seek a noble [class] to raise morale and give hope back to my people, and I can offer some valuable armour as a reward.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Connacht Invasion.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LORE_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 29</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Duskshadow Armour.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 30</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Duskshadow Armour.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEVEL_TOO_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LORE_INFO</lineTag>
+<!--<lineText>The Connachts have crushed their enemies, seen us driven before them, and heard the lamentation of our women.</lineText>-->
+<lineText pageNext = "Next.">I am but a simple crofter, though success has perhaps favoured me a little better than most. I cannot tell you much about the Connachts' motivations, but I can testify to their thirst for plunder, and the wilful destruction they have wrought upon our home. \n\nStill, the land endures, and where once we planted crops and grazed our herds, we may yet live to do so again.</lineText>
+
+<lineText>For now, though, a dark cloud hangs over our future. The forces of Connacht are at our door and those of our clan who survived the initial attack are losing heart, and losing hope.\n\nIf some of their stolen possessions could be returned to them, it would rekindle the fighting spirit that we MacCroins are known for and remind us that we can endure the storm that surrounds us, however loudly it might rage.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEVEL_TOO_LOW</lineTag>
+<lineText>Alas, I fear that the tasks I would set you would see you perish to the blades of the Connacht - a fate too many of my friends have already suffered.\n\nI will wait until you have gained more experience in battle before asking anything of you - return to me when you have reached level 30 and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>For your assistance, I will reward you with a piece of Duskshadow Armour. Which piece are you interested in?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1421</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Duskshadow Gloves</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_GLOVES</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1421</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1421 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Duskshadow Gloves</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_GLOVES</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1421 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Duskshadow Gloves</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_HANDS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1422</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Duskshadow Shoes</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BOOTS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1422</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1422 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Duskshadow Shoes</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BOOTS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1422 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Duskshadow Shoes</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_FEET</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1423</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Duskshadow Cowl</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_HELM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1423</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1423 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Duskshadow Cowl</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_HELM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1423 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Duskshadow Cowl</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_HELMET</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1424</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Duskshadow Leggings</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_LEGGINGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1424</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1424 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Duskshadow Leggings</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_LEGGINGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1424 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Duskshadow Leggings</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_LEGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1425</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Duskshadow Robe</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ROBE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1425</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1425 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Duskshadow Robe</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_ROBE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1425 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Duskshadow Robe</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_TORSO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_GLOVES</lineTag>
+<lineText>I need you to get [ITEM_HANDS_NUM] [ITEM_HANDS_NAME].\n\nYou can get these from any Connacht soldiers, but I suspect you will have most success [ITEM_HANDS_LOCATION].\n\nWill you get the [ITEM_HANDS_NAME], [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction>QUEST_ADD 1421</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_BOOTS</lineTag>
+<lineText>The Connacht soldiers have made off with a number of valuable brooches, and I would like you to aid in the return of at least five of these items.\n\nYou can get these from any Connacht soldiers, but I suspect you will have most success [ITEM_FEET_LOCATION].\n\nWill you get the [ITEM_FEET_NAME], [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction>QUEST_ADD 1422</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_HELM</lineTag>
+<lineText>I would like you to get [ITEM_HELMET_NUM] [ITEM_HELMET_NAME] for me.\n\nYou may find such items on any Connacht soldier, but I suspect you will have most success [ITEM_HELMET_LOCATION].\n\nWill you get the [ITEM_HELMET_NAME], [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction>QUEST_ADD 1423</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_LEGGINGS</lineTag>
+<lineText>A great many torcs were taken from the bodies of our dead, and I would ask you to return five of these to me.\n\nAny Connacht soldier may carry a torc, but I suspect you will have most success [ITEM_LEGS_LOCATION].\n\nWill you get the [ITEM_LEGS_NAME], [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction>QUEST_ADD 1424</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ROBE</lineTag>
+<lineText>The Connacht have stolen the idols of the gods which bring us fortune during the harvest. I ask that you find five of these idols for me.\n\nAlthough you can get them from any Connacht soldier, you will likely have most success [ITEM_TORSO_LOCATION].\n\nWill you get the [ITEM_TORSO_NAME], [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction>QUEST_ADD 1425</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GLOVES</lineTag>
+<lineText>I need you to get [ITEM_HANDS_NUM] [ITEM_HANDS_NAME].\n\nYou can get these from any Connacht soldiers, but I suspect you will have most success in [ITEM_HANDS_LOCATION].\n\nBring these items to me, and I will reward you with the Duskshadow Gloves.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BOOTS</lineTag>
+<lineText>I need you to get [ITEM_FEET_NUM] [ITEM_FEET_NAME].\n\nYou can get [ITEM_FEET_NAME] from any Connacht soldiers, but I suspect you will have most success in [ITEM_FEET_LOCATION].\n\nBring these items to me, and I will reward you with the Duskshadow Gloves.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HELM</lineTag>
+<lineText>I need you to get [ITEM_HELMET_NUM] [ITEM_HELMET_NAME].\n\nYou can get these from any Connacht soldiers, but I suspect you will have most success in [ITEM_HELMET_LOCATION].\n\nBring these items to me, and I will reward you with the Duskshadow Gloves.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LEGGINGS</lineTag>
+<lineText>I need you to get [ITEM_LEGS_NUM] [ITEM_LEGS_NAME].\n\nYou can get these from any Connacht soldiers, but I suspect you will have most success in [ITEM_LEGS_LOCATION].\n\nBring these items to me, and I will reward you with the Duskshadow Gloves.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ROBE</lineTag>
+<lineText>I need you to get [ITEM_TORSO_NUM] [ITEM_TORSO_NAME].\n\nYou can get these from any Connacht soldiers, but I suspect you will have most success in [ITEM_TORSO_LOCATION].\n\nBring these items to me, and I will reward you with the Duskshadow Gloves.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_HANDS</lineTag>
+<lineText>Ah, I see you have the [ITEM_HANDS_NAME]. May I have them?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Please, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1421 1</choiceAction>
+<choiceGoto>TURN_IN_HANDS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FEET</lineTag>
+<lineText>Ah, I see you have the [ITEM_FEET_NAME]. May I have them?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Please, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1422 1</choiceAction>
+<choiceGoto>TURN_IN_FEET_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_HELMET</lineTag>
+<lineText>Ah, I see you have the [ITEM_HELMET_NAME]. May I have them?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Please, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1423 1</choiceAction>
+<choiceGoto>TURN_IN_HELMET_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_LEGS</lineTag>
+<lineText>Ah, I see you have the [ITEM_LEGS_NAME]. May I have them?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Please, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1424 1</choiceAction>
+<choiceGoto>TURN_IN_LEGS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_TORSO</lineTag>
+<lineText>Ah, I see you have the [ITEM_TORSO_NAME]. May I have them?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Please, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1425 1</choiceAction>
+<choiceGoto>TURN_IN_TORSO_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_HANDS_2</lineTag>
+<lineText>Thank you for these, [name], they will bring hope to our clan.\n\nHere are the Duskshadow Gloves I promised - they have been in my family for generations, and it's said that when a [class] wears them, they gain the power to command the spirits of the dead.\n\nI hope they are of some use to you. Farewell, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FEET_2</lineTag>
+<lineText>Thank you for these, [name], they will bring hope to our clan.\n\nHere are the Duskshadow Shoes I promised - they have been in my family for generations, and it's said that when a [class] wears them, they gain the power to command the spirits of the dead.\n\nI hope they are of some use to you. Farewell, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_HELMET_2</lineTag>
+<lineText>Thank you for these, [name], they will bring hope to our clan.\n\nHere is the Duskshadow Cowl I promised - it has been in my family for generations, and it's said that when a [class] wears it, they gain the power to command the spirits of the dead.\n\nI hope it is of some use to you. Farewell, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_LEGS_2</lineTag>
+<lineText>Thank you for these, [name], they will bring hope to our clan.\n\nHere are the Duskshadow Leggings I promised - they have been in my family for generations, and it's said that when a [class] wears them, they gain the power to command the spirits of the dead.\n\nI hope they are of some use to you. Farewell, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_TORSO_2</lineTag>
+<lineText>Thank you for these, [name], they will bring hope to our clan.\n\nHere is the Duskshadow Robe I promised - it has been in my family for generations, and it's said that when a [class] wears it, they gain the power to command the spirits of the dead.\n\nI hope it is of some use to you. Farewell, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have done all that I have asked of you, [name], and have restored hope to the common folk of Clan MacCroin.\n\nYou have all the parts of the Duskshadow Armour now, and I have nothing left to give you save my gratitutde.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Connacht Invasion.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LORE_INFO_POSTCOMP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LORE_INFO_POSTCOMP</lineTag>
+<!--<lineText>The Connachts have crushed their enemies, seen us driven before them, and heard the lamentation of our women.</lineText>-->
+<lineText pageNext = "Next.">I am but a simple crofter, though success has perhaps favoured me a little better than most. I cannot tell you much about the Connachts' motivations, but I can testify to their thirst for plunder, and the wilful destruction they have wrought upon our home. \n\nStill, the land endures, and where once we planted crops and grazed our herds, we may yet live to do so again.</lineText>
+
+<lineText>Even though a dark cloud hangs over our future, your help in returning the stolen possessions of my kinsmen has rekindled the fighting spirit that we MacCroins are known for and has reminded us that we can endure the storm that surrounds us, however loudly it might rage.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

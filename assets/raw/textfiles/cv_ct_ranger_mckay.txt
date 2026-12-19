@@ -1,0 +1,1427 @@
+<!-- Ranger McKay -->
+
+<xml>
+
+<stringSub originalString="class_stat">
+<stringSubLine className="WARRIOR"  replacementString="Strength"/>
+<stringSubLine className="DRUID" replacementString="Focus"/>
+<stringSubLine className="RANGER" replacementString="Dexterity"/>
+<stringSubLine className="MAGE" replacementString="Focus"/>
+<stringSubLine className="ROGUE" replacementString="Dexterity"/>
+</stringSub>
+
+<stringSub originalString="class_skill">
+<stringSubLine className="WARRIOR"  replacementString="Taunt"/>
+<stringSubLine className="DRUID" replacementString="Grasping Roots"/>
+<stringSubLine className="RANGER" replacementString="Light Heal"/>
+<stringSubLine className="MAGE" replacementString="Lure of Fire"/>
+<stringSubLine className="ROGUE" replacementString="Poison Weapon"/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 1836</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1836 0</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1836 0</startCondition>
+<startGoto>CURRENT_SEER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1836</startCondition>
+<startGoto>CROOKBACK_RETURNING_6</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1835 3</startCondition>
+<startGoto>CROOKBACK_RETURNING</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1835</startCondition>
+<startGoto>CURRENT_MORDEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1835</startCondition>
+<startCondition>QUEST_COMPLETE 1830</startCondition>
+<startGoto>DONE_SKILL_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1835</startCondition>
+<startCondition>QUEST_COMPLETE 1831</startCondition>
+<startGoto>DONE_SKILL_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1835</startCondition>
+<startCondition>QUEST_COMPLETE 1832</startCondition>
+<startGoto>DONE_SKILL_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1835</startCondition>
+<startCondition>QUEST_COMPLETE 1833</startCondition>
+<startGoto>DONE_SKILL_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1835</startCondition>
+<startCondition>QUEST_COMPLETE 1834</startCondition>
+<startGoto>DONE_SKILL_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1830 0</startCondition>
+<startGoto>DONE_SKILL_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1831 0</startCondition>
+<startGoto>DONE_SKILL_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1832 0</startCondition>
+<startGoto>DONE_SKILL_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1833 0</startCondition>
+<startGoto>DONE_SKILL_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1834 0</startCondition>
+<startGoto>DONE_SKILL_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1830 0</startCondition>
+<startCondition>HAVE_ITEM 1071 1</startCondition>
+<startGoto>CURRENT_SKILL_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1831 0</startCondition>
+<startCondition>HAVE_ITEM 1063 1</startCondition>
+<startGoto>CURRENT_SKILL_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1832 0</startCondition>
+<startCondition>HAVE_ITEM 1084 1</startCondition>
+<startGoto>CURRENT_SKILL_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1833 0</startCondition>
+<startCondition>HAVE_ITEM 1074 1</startCondition>
+<startGoto>CURRENT_SKILL_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1833 0</startCondition>
+<startCondition>HAVE_ITEM 1079 1</startCondition>
+<startGoto>CURRENT_SKILL_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1830 0</startCondition>
+<startGoto>DROPPED_BOOK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1831 0</startCondition>
+<startGoto>DROPPED_BOOK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1832 0</startCondition>
+<startGoto>DROPPED_BOOK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1833 0</startCondition>
+<startGoto>DROPPED_BOOK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1833 0</startCondition>
+<startGoto>DROPPED_BOOK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1829</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>GOBLINS_DEAD_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1829</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>GOBLINS_DEAD_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1829</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>GOBLINS_DEAD_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1829</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>GOBLINS_DEAD_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1829</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>GOBLINS_DEAD_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1829 0</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>GOBLINS_DEAD_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1829 0</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>GOBLINS_DEAD_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1829 0</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>GOBLINS_DEAD_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1829 0</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>GOBLINS_DEAD_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1829 0</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>GOBLINS_DEAD_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1829</startCondition>
+<startGoto>CURRENT_FORAGERS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1829</startCondition>
+<startGoto>OPEN_QUEST_4</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 170 0</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>OPEN_QUEST_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 170 0</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>OPEN_QUEST_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 170 0</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>OPEN_QUEST_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 170 0</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>OPEN_QUEST_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 170 0</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>OPEN_QUEST_ROGUE</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Be careful when walking the Western Road, friend. It is seldom patrolled, and I've heard talk of strange beasts that lurk by the side of the path.\n\nKeep your eyes open and your weapon ready if you travel that way, [class].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_WARRIOR</lineTag>
+<lineText>Hail friend, what brings you to Farcrag Plateau?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The Meeting</choiceText>
+<choiceAction>STAGE_COMPLETE 170 1</choiceAction>
+<choiceGoto>OPEN_QUEST_WARRIOR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_WARRIOR_2</lineTag>
+<lineText>Ah so you are trying to get into Crookback Hollow undetected? See that tunnel in the rocks before us, that is the entrance to Crookback Hollow, an old mine that riddles the rock on which Farcrag Castle is built.\n\nIt was abandoned long ago when the gem seams began to dry up, and the Crookbacks began to infest the tunnels shortly after.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_WARRIOR_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_WARRIOR_3</lineTag>
+<lineText>The old mine tunnels are a treacherous place. Here, take these Dauntless Boots - they are sturdy and will serve you well on your adventures.\n\nWhen you're walking through the dirt in Crookback Hollow, you'll be grateful for a good pair of boots.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Making an Entrance</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_DRUID</lineTag>
+<lineText>Hail friend, what brings you to Farcrag Plateu?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The Meeting</choiceText>
+<choiceAction>STAGE_COMPLETE 170 1</choiceAction>
+<choiceGoto>OPEN_QUEST_DRUID_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_DRUID_2</lineTag>
+<lineText>Ah so you are trying to get into Crookback Hollow undetected? See that tunnel in the rocks before us, that is the entrance to Crookback Hollow, an old mine that riddles the rock on which Farcrag Castle is built.\n\nIt was abandoned long ago when the gem seams began to dry up, and the Crookbacks began to infest the tunnels shortly after.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_DRUID_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_DRUID_3</lineTag>
+<lineText>The old mine tunnels are a treacherous place. Here, take these Meadowsun Sandals - they are sturdy and will serve you well on your adventures.\n\nWhen you're walking through the dirt in Crookback Hollow, you'll be grateful for a good pair of sandals.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Making an Entrance</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_RANGER</lineTag>
+<lineText>Hail friend, what brings you to Farcrag Plateu?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The Meeting</choiceText>
+<choiceAction>STAGE_COMPLETE 170 1</choiceAction>
+<choiceGoto>OPEN_QUEST_RANGER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_RANGER_2</lineTag>
+<lineText>Ah so you are trying to get into Crookback Hollow undetected? See that tunnel in the rocks before us, that is the entrance to Crookback Hollow, an old mine that riddles the rock on which Farcrag Castle is built.\n\nIt was abandoned long ago when the gem seams began to dry up, and the Crookbacks began to infest the tunnels shortly after.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_RANGER_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_RANGER_3</lineTag>
+<lineText>The old mine tunnels are a treacherous place. Here, take these Crestseeker Boots - they are sturdy and will serve you well on your adventures.\n\nWhen you're walking through the dirt in Crookback Hollow, you'll be grateful for a good pair of boots.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Making an Entrance</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_MAGE</lineTag>
+<lineText>Hail friend, what brings you to Farcrag Plateu?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The Meeting</choiceText>
+<choiceAction>STAGE_COMPLETE 170 1</choiceAction>
+<choiceGoto>OPEN_QUEST_MAGE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_MAGE_2</lineTag>
+<lineText>Ah so you are trying to get into Crookback Hollow undetected? See that tunnel in the rocks before us, that is the entrance to Crookback Hollow, an old mine that riddles the rock on which Farcrag Castle is built.\n\nIt was abandoned long ago when the gem seams began to dry up, and the Crookbacks began to infest the tunnels shortly after.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_MAGE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_MAGE_3</lineTag>
+<lineText>The old mine tunnels are a treacherous place. Here, take these Spellbound Shoes - they are sturdy and will serve you well on your adventures.\n\nWhen you're walking through the dirt in Crookback Hollow, you'll be grateful for a good pair of shoes.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Making an Entrance</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_ROGUE</lineTag>
+<lineText>Hail friend, what brings you to Farcrag Plateu?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The Meeting</choiceText>
+<choiceAction>STAGE_COMPLETE 170 1</choiceAction>
+<choiceGoto>OPEN_QUEST_ROGUE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_ROGUE_2</lineTag>
+<lineText>Ah so you are trying to get into Crookback Hollow undetected? See that tunnel in the rocks before us, that is the entrance to Crookback Hollow, an old mine that riddles the rock on which Farcrag Castle is built.\n\nIt was abandoned long ago when the gem seams began to dry up, and the Crookbacks began to infest the tunnels shortly after.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ROGUE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_ROGUE_3</lineTag>
+<lineText>The old mine tunnels are a treacherous place. Here, take these Dusklight Boots - they are sturdy and will serve you well on your adventures.\n\nWhen you're walking through the dirt in Crookback Hollow, you'll be grateful for a good pair of boots.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Making an Entrance</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>If you go into the tunnels straight away, the Crookback Caveguards around the entrance will spot you and you'll have no chance to finding the man I was tracking.\n\nWhy not dispatch some of the Caveguards first so you can make your entry undetected?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll dispatch them.</choiceText>
+<choiceAction>QUEST_ADD 1829</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_WARRIOR</lineTag>
+<lineText>You're back, [name]. Have you disposed of the Crookback Caveguards?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1829 1</choiceAction>
+<choiceGoto>GOBLINS_DEAD_WARRIOR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_WARRIOR_2</lineTag>
+<lineText>Excellent. Not only will this allow you to slip into Crookback Hollow unnoticed, but you've also helped Clan MacLir - those Caveguards have been ranging far out from Crookback Hollow and have been ambushing carts on the Southern Road.\n\nYour actions will have put a stop to that.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Taunt</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_WARRIOR_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_WARRIOR_3</lineTag>
+<lineText>As a reward for helping with the Caveguards, please accept this skill book. It contains everything you need to learn the Taunt skill.\n\nTaunt is a skill that you can use to provoke your enemies and make them more hostile towards you.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_WARRIOR_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_WARRIOR_4</lineTag>
+<lineText>This skill will prove valuable in your quest, and you should learn how to use it properly before you venture into the tunnels.\n\nLearn the skill by reading the skill book, equip it to your hotbar, and practice using it on the Crookbacks outside the entrance to Crookback Hollow at least once, then come back to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction>QUEST_ADD 1830</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Learning skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEARNING_SKILLS_WARRIOR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEARNING_SKILLS_WARRIOR</lineTag>
+<lineText>You can learn new skills by reading skill books, like the one I just gave you.\n\nTo read a skill book, find the book in the 'other' section of your inventory, tap on it, and then tap the 'use' button.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Inventory.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEARNING_SKILLS_WARRIOR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEARNING_SKILLS_WARRIOR_2</lineTag>
+<lineText>You can access the inventory by tapping the menu button in the upper-left corner of the screen, and then tapping the 'Inventory' button.\n\nOnce you have learned the skill, you can equip it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Equipping a Skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEARNING_SKILLS_WARRIOR_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEARNING_SKILLS_WARRIOR_3</lineTag>
+<lineText>To equip a new skill, go to your Skills menu page. Here you'll see the skills you have are displayed on the right, while the skills you have equipped appear in the Hotbar on the left.\n\nDrag your new skill from right to left into a space in the Hotbar, and it's ready to use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_WARRIOR_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_DRUID</lineTag>
+<lineText>You're back, [name]. Have you disposed of the Crookback Caveguards?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1829 1</choiceAction>
+<choiceGoto>GOBLINS_DEAD_DRUID_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_DRUID_2</lineTag>
+<lineText>Excellent. Not only will this allow you to slip into Crookback Hollow unnoticed, but you've also helped Clan MacLir - those Caveguards have been ranging far out from Crookback Hollow and have been ambushing carts on the Southern Road. Your actions will have put a stop to that.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Grasping Roots</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_DRUID_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_DRUID_3</lineTag>
+<lineText>As a reward for helping with the Caveguards, please accept this skill book. It contains everything you need to learn the Grasping Roots skill.\n\nGrasping Roots is a spell that calls upon the power of the earth to bind your foes in place while you can safely assault them from range.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_DRUID_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_DRUID_4</lineTag>
+<lineText>This skill will prove valuable in your quest, and you should learn how to use it properly before you venture into the tunnels.\n\nLearn the skill by reading the skill book, equip it to your hotbar, and practice using it on the Crookbacks outside the entrance to Crookback Hollow at least once, then come back to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction>QUEST_ADD 1831</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Learning skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEARNING_SKILLS_DRUID</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEARNING_SKILLS_DRUID</lineTag>
+<lineText>You can learn new skills by reading skill books, like the one I just gave you.\n\nTo read a skill book, find the book in the 'other' section of your inventory, tap on it, and then tap the 'use' button.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Inventory.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEARNING_SKILLS_DRUID_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEARNING_SKILLS_DRUID_2</lineTag>
+<lineText>You can access the inventory by tapping the menu button in the upper-left corner of the screen, and then tapping the 'Inventory' button.\n\nOnce you have learned the skill, you can equip it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Equipping a Skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEARNING_SKILLS_DRUID_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEARNING_SKILLS_DRUID_3</lineTag>
+<lineText>To equip a new skill, go to your Skills menu page. Here you'll see the skills you have are displayed on the right, while the skills you have equipped appear in the Hotbar on the left.\n\nDrag your new skill from right to left into a space in the Hotbar, and it's ready to use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_DRUID_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_RANGER</lineTag>
+<lineText>You're back, [name]. Have you disposed of the Crookback Caveguards?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1829 1</choiceAction>
+<choiceGoto>GOBLINS_DEAD_RANGER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_RANGER_2</lineTag>
+<lineText>Excellent. Not only will this allow you to slip into Crookback Hollow unnoticed, but you've also helped Clan MacLir - those Caveguards have been ranging far out from Crookback Hollow and have been ambushing carts on the Southern Road.\n\nYour actions will have put a stop to that.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Light Heal</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_RANGER_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_RANGER_3</lineTag>
+<lineText>As a reward for helping with the Caveguards, please accept this skill book. It contains everything you need to learn the Light Heal skill.\n\nLight Heal is a useful healing skill that allows you to restore some health to yourself or to an ally.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_RANGER_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_RANGER_4</lineTag>
+<lineText>This skill will prove valuable in your quest, and you should learn how to use it properly before you venture into the tunnels.\n\nLearn the skill by reading the skill book, equip it to your hotbar, and practice using it on yourself or an ally at least once, then come back to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction>QUEST_ADD 1832</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Learning skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEARNING_SKILLS_RANGER</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEARNING_SKILLS_RANGER</lineTag>
+<lineText>You can learn new skills by reading skill books, like the one I just gave you.\n\nTo read a skill book, find the book in the 'other' section of your inventory, tap on it, and then tap the 'use' button.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Inventory.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEARNING_SKILLS_RANGER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEARNING_SKILLS_RANGER_2</lineTag>
+<lineText>You can access the inventory by tapping the menu button in the upper-left corner of the screen, and then tapping the 'Inventory' button.\n\nOnce you have learned the skill, you can equip it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Equipping a Skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEARNING_SKILLS_RANGER_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEARNING_SKILLS_RANGER_3</lineTag>
+<lineText>To equip a new skill, go to your Skills menu page. Here you'll see the skills you have are displayed on the right, while the skills you have equipped appear in the Hotbar on the left.\n\nDrag your new skill from right to left into a space in the Hotbar, and it's ready to use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_RANGER_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_MAGE</lineTag>
+<lineText>You're back, [name].\n\nHave you disposed of the Crookback Caveguards?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1829 1</choiceAction>
+<choiceGoto>GOBLINS_DEAD_MAGE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_MAGE_2</lineTag>
+<lineText>Excellent. Not only will this allow you to slip into Crookback Hollow unnoticed, but you've also helped Clan MacLir - those Caveguards have been ranging far out from Crookback Hollow and have been ambushing carts on the Southern Road.\n\nYour actions will have put a stop to that.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Lure of Fire</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_MAGE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_MAGE_3</lineTag>
+<lineText>As a reward for helping with the Caveguards, please accept this skill book. It contains everything you need to learn the Lure of Fire skill.\n\nLure of Fire is a spell that lowers an enemy's resistance to heat-based attacks, making them more vulnerable to attacks and spells that use heat and fire, like your Fire Bolt spell.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_MAGE_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_MAGE_4</lineTag>
+<lineText>This skill will prove valuable in your quest, and you should learn it before you venture into the tunnels.\n\nLearn the skill by reading the skill book, equip it to your hotbar, and practice using it on the Crookbacks outside the entrance to Crookback Hollow at least once, then come back to me. Oh, and try following it up with a Fire Bolt when you do!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction>QUEST_ADD 1833</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Learning skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEARNING_SKILLS_MAGE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEARNING_SKILLS_MAGE</lineTag>
+<lineText>You can learn new skills by reading skill books, like the one I just gave you.\n\nTo read a skill book, find the book in the 'other' section of your inventory, tap on it, and then tap the 'use' button.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Inventory.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEARNING_SKILLS_MAGE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEARNING_SKILLS_MAGE_2</lineTag>
+<lineText>You can access the inventory by tapping the menu button in the upper-left corner of the screen, and then tapping the 'Inventory' button.\n\nOnce you have learned the skill, you can equip it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Equipping a Skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEARNING_SKILLS_MAGE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEARNING_SKILLS_MAGE_3</lineTag>
+<lineText>To equip a new skill, go to your Skills menu page. Here you'll see the skills you have are displayed on the right, while the skills you have equipped appear in the Hotbar on the left.\n\nDrag your new skill from right to left into a space in the Hotbar, and it's ready to use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_MAGE_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_ROGUE</lineTag>
+<lineText>You're back, [name].\n\nHave you disposed of the Crookback Caveguards?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1829 1</choiceAction>
+<choiceGoto>GOBLINS_DEAD_ROGUE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_ROGUE_2</lineTag>
+<lineText>Excellent. Not only will this allow you to slip into Crookback Hollow unnoticed, but you've also helped Clan MacLir - those Caveguards have been ranging far out from Crookback Hollow and have been ambushing carts on the Southern Road.\n\nYour actions will have put a stop to that.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Poison Weapon</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_ROGUE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_ROGUE_3</lineTag>
+<lineText>As a reward for helping with the Caveguards, please accept this skill book. It contains everything you need to learn the Poison Weapon skill.\n\nPoison Weapon allows a Rogue to apply deadly poison to their own weapon or those of an ally, adding extra damage to each attack.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_ROGUE_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_ROGUE_4</lineTag>
+<lineText>This skill will prove valuable in your quest, and you should learn how to use it properly before you venture into the tunnels. Learn the skill by reading the skill book, equip it to your hotbar, and practice using it on yourself or an ally at least once, then come back to me. And try attacking some of these Crookbacks once you've used the skill!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction>QUEST_ADD 1834</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Learning skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEARNING_SKILLS_ROGUE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEARNING_SKILLS_ROGUE</lineTag>
+<lineText>You can learn new skills by reading skill books, like the one I just gave you.\n\nTo read a skill book, find the book in the 'other' section of your inventory, tap on it, and then tap the 'use' button.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Inventory.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEARNING_SKILLS_ROGUE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEARNING_SKILLS_ROGUE_2</lineTag>
+<lineText>You can access the inventory by tapping the menu button in the upper-left corner of the screen, and then tapping the 'Inventory' button.\n\nOnce you have learned the skill, you can equip it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Equipping a Skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEARNING_SKILLS_ROGUE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEARNING_SKILLS_ROGUE_3</lineTag>
+<lineText>To equip a new skill, go to your Skills menu page. Here you'll see the skills you have are displayed on the right, while the skills you have equipped appear in the Hotbar on the left.\n\nDrag your new skill from right to left into a space in the Hotbar, and it's ready to use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_ROGUE_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_WARRIOR</lineTag>
+<lineText>Have you mastered your Taunt skill yet, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1830 1</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_DRUID</lineTag>
+<lineText>Have you mastered your Grasping Roots skill yet, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1831 1</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_RANGER</lineTag>
+<lineText>Have you mastered your Light Heal skill yet, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1832 1</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_MAGE</lineTag>
+<lineText>Have you mastered your Lure of Fire skill yet, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1833 1</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_ROGUE</lineTag>
+<lineText>Have you mastered your Poison Weapon skill yet, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1834 1</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_2</lineTag>
+<lineText>Well done, learning what each of your skills do and when to use them is an important part of becoming a great [class].\n\nNow, let's move on to the matter at hand.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Man in Black</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_3</lineTag>
+<lineText pageNext="How can I find him?">I saw a suspicious-looking man entering Crookback Hollow not long ago. He sounds like this man Morden that you are planning to meet.\n\nThe tunnels are dangerous so he is not likely to have travelled far inside.</lineText>
+
+<lineText>Fortunately, one of Lord MacLir's agents, Boris the Sneaky, is already in Crookback Hollow on other business. He may have seen Morden.\n\nTalk to Boris, and see if he will give you Morden's whereabouts.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Anything else?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_4</lineTag>
+<lineText>Crookback Hollow can be dangerous. The Crookbacks will attack you on sight if they find you in their lair, so make sure that you have spent your stat and skill points before you enter Crookback Hollow.\n\nNow, are you ready to find Morden?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find him.</choiceText>
+<choiceAction>QUEST_ADD 1835</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Stat and skill points?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POINTS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POINTS</lineTag>
+<lineText>Every level you gain gives you five Stat Points and one Skill Point to spend on your stats and skills. Spending them makes you more powerful.\n\nWould you like me to explain about spending these points?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Stat Points.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STAT_POINTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Skill Points.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILL_POINTS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>STAT_POINTS</lineTag>
+
+<lineText pageNext="Upgrading Stats.">Each level you gain gives you five points to put into your stats.\n\nYou have four stats: Strength affects the amount of damage you do. Dexterity affects your chance to hit with your weapons, as well as your chance to dodge your enemies' attacks. Focus affects your total energy, while Vitality affects your total health.</lineText>
+
+<lineText pageNext="Which Stat to upgrade?">You can upgrade your stats to make yourself more powerful.\n\nTap the menu button in the upper-left corner of the screen, and go to the Stats Page.\n\nFrom here you can upgrade your stats with any points you have available.</lineText>
+
+<lineText>As a [class], many of your skills become more powerful the more points you put into [class_stat], so make sure you allocate plenty of points to [class_stat].\n\nThat being said, a good balance of stats is always useful.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Back to the quest.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SKILL_POINTS</lineTag>
+<lineText pageNext="Upgrading skills.">Each level you gain gives you one point to put into your skills. Upgrading skills by putting points into them makes them more powerful.</lineText>
+
+<lineText pageNext="Energy costs.">To upgrade a skill, tap the menu button in the upper-left corner of the screen, and go to the Skills Page.\n\nFrom here you can tap the skill you want to upgrade to allocate points to it.</lineText>
+
+<lineText>A quick word of warning: upgrading your skills makes them more powerful, but also makes them cost more energy. Make sure that you have enough total energy to use a skill before you upgrade it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Back to the quest.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_WARRIOR</lineTag>
+<lineText>The Taunt skill will prove valuable in your quest, and you should learn how to use it properly before you venture into the tunnels.\n\nLearn the skill by reading the skill book, equip it to your hotbar, and practice using it on the Crookbacks outside the entrance to Crookback Hollow at least once, then come back to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Learning skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_WARRIOR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_WARRIOR_2</lineTag>
+<lineText>You can learn new skills by reading skill books, like the one I just gave you.\n\nTo read a skill book, find the book in the 'other' section of your inventory, tap on it, and then tap the 'use' button.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Inventory.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_WARRIOR_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_WARRIOR_3</lineTag>
+<lineText>You can access the inventory by tapping the menu button in the upper-left corner of the screen, and then tapping the 'Inventory' button.\n\nOnce you have learned the skill, you can equip it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Equipping a Skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_WARRIOR_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_WARRIOR_4</lineTag>
+<lineText>To equip a new skill, go to your Skills menu page. Here you'll see the skills you have are displayed on the right, while the skills you have equipped appear in the Hotbar on the left.\n\nDrag your new skill from right to left into a space in the Hotbar, and it's ready to use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_WARRIOR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_DRUID</lineTag>
+<lineText>The Grasping Roots skill will prove valuable in your quest, and you should learn how to use it properly before you venture into the tunnels.\n\nLearn the skill by reading the skill book, equip it to your hotbar, and practice using it on the Crookbacks outside the entrance to Crookback Hollow at least once, then come back to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Learning skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_DRUID_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_DRUID_2</lineTag>
+<lineText>You can learn new skills by reading skill books, like the one I just gave you.\n\nTo read a skill book, find the book in the 'other' section of your inventory, tap on it, and then tap the 'use' button.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Inventory.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_DRUID_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_DRUID_3</lineTag>
+<lineText>You can access the inventory by tapping the menu button in the upper-left corner of the screen, and then tapping the 'Inventory' button.\n\nOnce you have learned the skill, you can equip it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Equipping a Skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_DRUID_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_DRUID_4</lineTag>
+<lineText>To equip a new skill, go to your Skills menu page. Here you'll see the skills you have are displayed on the right, while the skills you have equipped appear in the Hotbar on the left.\n\nDrag your new skill from right to left into a space in the Hotbar, and it's ready to use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_DRUID</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_RANGER</lineTag>
+<lineText>The Light Heal skill will prove valuable in your quest, and you should learn how to use it properly before you venture into the tunnels.\n\nLearn the skill by reading the skill book, equip it to your hotbar, and practice using it on yourself or an ally at least once, then come back to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Learning skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_RANGER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_RANGER_2</lineTag>
+<lineText>You can learn new skills by reading skill books, like the one I just gave you.\n\nTo read a skill book, find the book in the 'other' section of your inventory, tap on it, and then tap the 'use' button.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Inventory.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_RANGER_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_RANGER_3</lineTag>
+<lineText>You can access the inventory by tapping the menu button in the upper-left corner of the screen, and then tapping the 'Inventory' button.\n\nOnce you have learned the skill, you can equip it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Equipping a Skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_RANGER_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_RANGER_4</lineTag>
+<lineText>To equip a new skill, go to your Skills menu page. Here you'll see the skills you have are displayed on the right, while the skills you have equipped appear in the Hotbar on the left.\n\nDrag your new skill from right to left into a space in the Hotbar, and it's ready to use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_RANGER</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_MAGE</lineTag>
+<lineText>The Lure of Fire skill will prove valuable in your quest, and you should learn how to use it properly before you venture into the tunnels.\n\nLearn the skill by reading the skill book, equip it to your hotbar, and practice using it on the Crookbacks outside the entrance to Crookback Hollow at least once, then come back to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Learning skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_MAGE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_MAGE_2</lineTag>
+<lineText>You can learn new skills by reading skill books, like the one I just gave you.\n\nTo read a skill book, find the book in the 'other' section of your inventory, tap on it, and then tap the 'use' button.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Inventory.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_MAGE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_MAGE_3</lineTag>
+<lineText>You can access the inventory by tapping the menu button in the upper-left corner of the screen, and then tapping the 'Inventory' button.\n\nOnce you have learned the skill, you can equip it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Equipping a Skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_MAGE_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_MAGE_4</lineTag>
+<lineText>To equip a new skill, go to your Skills menu page. Here you'll see the skills you have are displayed on the right, while the skills you have equipped appear in the Hotbar on the left.\n\nDrag your new skill from right to left into a space in the Hotbar, and it's ready to use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_MAGE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_ROGUE</lineTag>
+<lineText>The Poison Weapon skill will prove valuable in your quest, and you should learn how to use it properly before you venture into the tunnels.\n\nLearn the skill by reading the skill book, equip it to your hotbar, and practice using it on yourself or an ally at least once, then come back to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Learning skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_ROGUE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_ROGUE_2</lineTag>
+<lineText>You can learn new skills by reading skill books, like the one I just gave you.\n\nTo read a skill book, find the book in the 'other' section of your inventory, tap on it, and then tap the 'use' button.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Inventory.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_ROGUE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_ROGUE_3</lineTag>
+<lineText>You can access the inventory by tapping the menu button in the upper-left corner of the screen, and then tapping the 'Inventory' button.\n\nOnce you have learned the skill, you can equip it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Equipping a Skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_ROGUE_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_ROGUE_4</lineTag>
+<lineText>To equip a new skill, go to your Skills menu page. Here you'll see the skills you have are displayed on the right, while the skills you have equipped appear in the Hotbar on the left.\n\nDrag your new skill from right to left into a space in the Hotbar, and it's ready to use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_ROGUE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MORDEN</lineTag>
+<lineText>I saw a suspicious-looking man named entering Crookback Hollow not long ago. He sounds like this man Morden that you are planning to meet.\n\nThe tunnels are dangerous so he is not likely to have travelled far inside. Fortunately, one of Lord MacLir's agents, Boris the Sneaky, is already in Crookback Hollow on other business. He may have seen Morden. Talk to Boris, and see if he will give you Morden's whereabouts.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CROOKBACK_RETURNING</lineTag>
+<lineText>It's good to see you again, [name]. I'm glad you survived Crookback Hollow in one piece!\n\nAs if we didn't have enough trouble with the Crookbacks, now we have this Curse to deal with. Did you find the man you were tracking?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I did.</choiceText>
+<choiceAction>STAGE_COMPLETE 1835 4</choiceAction>
+<choiceGoto>CROOKBACK_RETURNING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CROOKBACK_RETURNING_2</lineTag>
+<lineText>I see... so he confirmed our fears. These black-robed men are behind the Curse, and behind the Pictish attacks.\n\nAlas that this Morden was only their servant - if he were truly within their ranks we could have squeezed the whole truth out of him there and then!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Seer.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CROOKBACK_RETURNING_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CROOKBACK_RETURNING_3</lineTag>
+<lineText>So, a Seer from Kernow has been tracking these black-robed men all the way from her own land, and now they plan to assassinate her?\n\nWe must stop this from happening.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Tell me about Seers.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CROOKBACK_RETURNING_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CROOKBACK_RETURNING_4</lineTag>
+<lineText>Seers are individuals who have the ability to see things that are not visible to the rest of us. They can see the winds of magic and the twisting paths of fate.\n\nSome even claim that their visions let them see into the Otherworld.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Kernow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CROOKBACK_RETURNING_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CROOKBACK_RETURNING_5</lineTag>
+<lineText>Kernow is a land far to the south of Lir's Reach. I have never been there myself, but occasionally visitors from that land come here.\n\nKernow is a mighty power, and their knights are feared and respected in every land.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Seer.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CROOKBACK_RETURNING_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CROOKBACK_RETURNING_6</lineTag>
+<lineText>If our enemies have some reason to fear this Seer, and to flee from her, we should do everything in our power to protect her.\n\nYou should go to Highshore Village, meet the Seer, and try to find out about these assassins. If she's the key to breaking the Curse, then you may be the only person who can save Lir's Reach. Will you go and talk to her?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to her.</choiceText>
+<choiceAction>QUEST_ADD 1836</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SEER</lineTag>
+<lineText>If our enemies have some reason to fear this Seer, and to flee from her, we should do everything in our power to protect her.\n\nYou should go to Highshore Village, meet the Seer, and try to find out about these assassins. If she's the key to breaking the Curse, then you may be the only person who can save Lir's Reach. Will you go and talk to her?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to her.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FORAGERS</lineTag>
+<lineText>If you go into the tunnels straight away, the Crookback Caveguards around the entrance will spot you and you'll have no chance to finding the man I was tracking.\n\nYou need to dispatch at least four Caveguards before you can make your entry undetected.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll dispatch them.</choiceText>
+<choiceAction>QUEST_ADD 1829</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DROPPED_BOOK</lineTag>
+<lineText>You've dropped your [class_skill] skill book, [name]? How did that happen?\n\nNever mind, I can give you a replacement for five gold, if you like.</lineText>
+<choice>
+    <choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+    <choiceText>Yes please.</choiceText>
+    <choiceAction>SHOP 2015</choiceAction>
+    <choiceGoto>CURRENT_SKILL_WARRIOR</choiceGoto>
+</choice>
+    <choice>
+        <choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2016</choiceAction>
+        <choiceGoto>CURRENT_SKILL_DRUID</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2017</choiceAction>
+        <choiceGoto>CURRENT_SKILL_RANGER</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2018</choiceAction>
+        <choiceGoto>CURRENT_SKILL_MAGE</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2019</choiceAction>
+        <choiceGoto>CURRENT_SKILL_ROGUE</choiceGoto>
+    </choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I'll keep watching the entrance to Crookback Hollow in case Morden decides to make a move.\n\nIf I'm in a good mood, I'll bolas him and throw him in the castle jail. If I'm in a bad mood, he'll end up with an arrow in his chest before he's gone ten paces.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

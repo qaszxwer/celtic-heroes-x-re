@@ -1,0 +1,90 @@
+<!-- Sack of Grain. -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 455</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 455 2</startCondition>
+<startGoto>SEARCHED_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 455 1</startCondition>
+<startGoto>SEARCHED_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 455 1</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>It's a sack of grain, mercifully free from the depradations of mice, rats, and other vermin.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>You cannot see Hogan's key in this pile of sacks. The next place to look on Hogan's list is in the storage crates in the cellar. You should go there now.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction>STAGE_COMPLETE 455 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SEARCHED_CURRENT</lineTag>
+<lineText>You've already searched these sacks. You should go and search the crates in the cellar.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SEARCHED_AFTER</lineTag>
+<lineText>You've already searched these sacks. The cellar key wasn't there.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>
+

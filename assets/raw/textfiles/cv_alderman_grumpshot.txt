@@ -1,0 +1,154 @@
+<!-- Sergeant Grumpshot -->
+
+<xml>
+
+<stringSub originalString="class_legs">
+<stringSubLine className="WARRIOR"  replacementString="these [FFFF33]Dauntless Greaves[-]"/>
+<stringSubLine className="RANGER" replacementString="these [FFFF33]Meadowsun Leggings[-]"/>
+<stringSubLine className="DRUID" replacementString="these [FFFF33]Crestseeker Greaves[-]"/>
+<stringSubLine className="MAGE" replacementString="this [FFFF33]Spellbound Skirt[-]"/>
+<stringSubLine className="ROGUE" replacementString="these [FFFF33]Dusklight Breeches[-]"/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 187</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 187</startCondition>
+<startGoto>CURRENT_DOCK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 187</startCondition>
+<startGoto>CURRENT_DOCK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 273 0</startCondition>
+<startCondition>HAVE_ITEM 15058 4</startCondition>
+<startGoto>CURRENT_SUPPLIES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 273</startCondition>
+<startGoto>CURRENT_SUPPLIES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 186 0</startCondition>
+<startCondition>QUEST_AVAILABLE 273</startCondition>
+<startGoto>OPEN_QUEST_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 186 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>These are dangerous times, [race], but we MacLir Guards do our best to make sure that the settlements of Lir's Reach remain safe.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>By Nuada I'm glad you're here!\n\nOur supply train has gone missing, between here and the tavern, meaning our troops do not have the weaponry they need to fight off the new enemy who has just landed on the Northen Peninsula; the Skullcrushers.\n\nThe MacLir forces could surely use your assistance, [class]. Are you able to help us?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What do you need?</choiceText>
+<choiceAction>STAGE_COMPLETE 186 0</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>I'm sure the attack was the work of Harry Flint and his gang.\n\nHarry was once a MacLir Guard but turned to banditry when times got tough, surrounding himself with other ne'er do wells.\n\nThe cart was headed east, on this road, so you should follow it, find the Military Supplies and take them to Faolan MacLir.\n\nThat, though, is just what I am going to have to ask you to do, [name].</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Ambushed Supplies.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>We need to recover the Military Supplies that were stolen and deliver them to Faolan MacLir and our troops at the Eastern Dock.\n\n[FFFF33]I need you to travel east along the road, locate the cart, recover four chests of Military Supplies and take them to [00CC00]Faolan MacLir[-].[-]\n\nIt won't be easy, as I reckon there will be Flintblade Bandits about, but I'd rather trust a [class] for the task than anyone else.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the supplies.</choiceText>
+<choiceAction>QUEST_ADD 273</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SUPPLIES</lineTag>
+<lineText>We need to recover the Military Supplies that were stolen and deliver them to Faolan MacLir and our troops at the Eastern Dock.\n\n[FFFF33]I need you to travel east along the road, locate the cart, recover four chests of Military Supplies and take them to [00CC00]Faolan MacLir[-].[-]\n\nIt won't be easy, as I reckon there will be Flintblade Bandits about, but I'd rather trust a [class] for the task than anyone else.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the supplies.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DOCK</lineTag>
+<lineText>I've heard about you, [name]. They say you're indeed a powerful [class] - a true hero straight out of the old legends! Well those people need your help now more than ever.\n\nI'm asking you, please go to the Eastern Dock leystone, speak to Faolan MacLir and help our men!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll help them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I'm sure I speak for all the Clan MacLir guards when I say I'm glad that you came along when you did.\n\nLir's Reach is much safer now thanks to you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

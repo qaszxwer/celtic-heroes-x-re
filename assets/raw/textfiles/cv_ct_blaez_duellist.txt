@@ -1,0 +1,165 @@
+<!-- Blaez the Duellist -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_CURRENT 1892</startCondition>
+<startGoto>CURRENT_LORD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1892</startCondition>
+<startGoto>OPEN_QUEST_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1891 4</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>En garde, [class]! Ha, you weren't expecting that, eh? I am Raymond Blaze, premiere duellist from the land of Gaul. If you do want to duel, you've come to the right place. This courtyard is the only place you can duel other players in Dal Riata.\n\nWould you like me to tell you about Duelling now? Don't worry, we can talk about it later if you like.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Duelling.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Let's talk later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>A duel is a one-on-one match between you and another player. Like the group combat in the Arena, this is a form of PvP combat.\n\nIf you want to challenge a player to a duel, select the player by tapping on them, and bring up the information page by tapping the action button in the lower-right corner of the screen. When you're on the information page, tap the 'duel' button, and you will issue your challenge.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_3</lineTag>
+<lineText>If your challenge is accepted, you'll begin to duel. When duelling, players have five minutes to dispatch their opponent.\n\nPlayers can move around to get a better position, but straying too far or - gods forbid - running away, will automatically make you lose the duel.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_4</lineTag>
+<lineText>In player-versus-player combat, you have both a 'Rank' and a 'Rating'. Your rank represents the total amount of fame and reknown you have earned in combat against other players.\n\nYou get a unique kind of experience when fighting other players that contributes directly towards your rank. Rating is a temporary indication of your skill based upon combats you have recently taken part in.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_5</lineTag>
+<lineText>You can only duel in designated Duelling Areas.\n\nThis courtyard is the only Duelling Area in Lir's Reach, so if you want to test your mettle against a rival player, come here!</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1891 4</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 1891 4</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_6</lineTag>
+<lineText>Well, I think that's just about everything for now.\n\nHave you taken in that information, [race], or would you like me to explain again?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Explain again please.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I've got it.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>En garde, [class]! If you want to duel, you've come to the right place. A duel is a one-on-one match between you and another player where you have five minutes to dispatch your opponent.\n\nI can tell you more about duelling if you like, or we can bring the tour to a close.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Duelling.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Finish Tour.</choiceText>
+<choiceAction>STAGE_COMPLETE 1891 4</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Ah, what timing, my friend! I see that Lord MacLir is ready to hold court now.\n\nYou should go and talk to him - he's outside the keep, just south of the fountain in the middle of this courtyard.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to him.</choiceText>
+<choiceAction>QUEST_ADD 1892</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LORD</lineTag>
+<lineText>I see that Lord MacLir is ready to hold court now.\n\nYou should go and talk to him - he's outside the keep, just south of the fountain in the middle of this courtyard.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

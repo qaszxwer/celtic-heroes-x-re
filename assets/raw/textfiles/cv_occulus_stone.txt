@@ -1,0 +1,53 @@
+<xml>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3275 1</startCondition>
+		<startGoto>EXPAC_5_QUEST_2</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]A cold, cracked orb dominates the courtyard, lost of any lustre its crystaline facets might have once held.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave it.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_2</lineTag>
+		<lineText>[i]A cold, cracked orb dominates the courtyard, lost of any lustre its crystaline facets might have once held.[/i]\n\nYou spy your warped reflection on its surface, and you feel some sort of lingering power seeping from it.\n\nWhatever magic it held has long turned long dormant.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Recall any information you might have learned.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q1_0_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q1_0_1</lineTag>
+		<lineText>[i]Could this have been the sphere depicted in the sides of the leystones? Curious that it would just be...here, unprotected and left to weather valley's whistling wind.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Take note and move on.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q1_0_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q1_0_2</lineTag>
+		<lineText>[i]A wave of clarify runs across your mind, like a refreshing drink or a soft breeze. It is fleeting.[/i]\n\n[i]Though broken and desolate, you feel the familiar sensation of a leystone under your touch.[/i]\n\n[i]You can use this to travel across realms.[/i]</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Leave the stone be.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3275 1</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

@@ -1,0 +1,200 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1497</startCondition>
+<startGoto>LIT_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1497 2</startCondition>
+<startGoto>LIT_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1497 2</startCondition>
+<startGoto>LIT_COMPLETE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1497 1</startCondition>
+<startGoto>LIT_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1497 0</startCondition>
+<startGoto>LIT_OPEN</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>My name is Crian. I am a MacCroin sage, a learned man, who has studied many books and arts.\n\nHere I stand by my honourable friend Mage Fallon, providing my guidance in the art of war so we can survive the onslaught of the Connacht scum who have invaded our very homeland.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LIT_OPEN</lineTag>
+<lineText>Hail [class]. Have you come to assist us against the Connacht Forces?\n\nBy Nuada's blade I hope so, as we have been trapped here when our forces were driven back to our camp to the North.\n\nBut no, I can see in your eyes you have another query.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Payton's Request!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LIT_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Connacht Forces?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CONNACHT_FORCES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LIT_QUEST</lineTag>
+<lineText>So Peyton the Mage needs my help identifying the symbols you describe does she? Had this been a better day I would have provided my guidance for free, but in these times of hardship I must ask for something in return.\n\nWhilst we concentrate on keeping the archers at bay we need someone else to disrupt the Connacht forces, slaying five Connacht Greatswords so they cannot rally their troops.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll fight for your cause!</choiceText>
+<choiceAction>STAGE_COMPLETE 1497 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LIT_CURRENT</lineTag>
+<lineText>The Connacht Greatswords can be found across the river in the large camp to the Southwest of Shalemont Ravine.\n\nYou need to defeat five of them and then return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LIT_COMPLETE</lineTag>
+<lineText>Thank you [class]. With those Greatswords defeated you've given us time to regroup.\n\nNow those symbols you described to me. They're Skullcrusher in origin, from an ancient dark tome and carry considerable power over life and death.\n\nI warrant a Skullcrusher Warlock is involved, they hide amongst the rest of us by shaving their beards and often trick others into helping them.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Skullcrusher Warlocks</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WARLOCKS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'll return to Payton!</choiceText>
+<choiceAction>STAGE_COMPLETE 1497 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LIT_AFTER</lineTag>
+<lineText>You gave us a chance to rest and heal, [name]. For that you have our thanks and we will always be truly grateful.\n\nHowever news of Skullcrusher Warlocks in the land of Dal Riata are troubling and I hope they are all caught soon.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Skullcrusher Warlocks</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WARLOCKS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Quest and Story Info -->
+
+<line>
+<lineTag>QUEST_INFO</lineTag>
+<lineText>The Connacht Greatswords are located in the camp across the river, in the Southwest of Shalemont Ravine.\n\nIf there are none to be seen slay some other Connacht troops in the camp and they are sure to appear eventually.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CONNACHT_FORCES</lineTag>
+<lineText>The Connacht attacked our keep when our forces were weakened and drove us into the ravine.\n\nHere we have been fighting a defensive battle, hoping that Clan MacLir and others will come to our aid so we can finally drive them back and free our home.\n\nIf you have not visited the Northern camp yet there may be further ways you can aid us there.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LIT_OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WARLOCKS</lineTag>
+<lineText>The Skullcrushers may think they strike fear through mighty warriors and bezerkers but their warlocks have read the ancient Umbral Tomes of dark magic and seek mastery over life and death.\n\nDo not underestimate their power, [name], as they are malevolent, cunning and seek only to twist and control life with their magic. They should be driven from our shores as soon as you have the chance and power.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1497 2</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LIT_COMPLETE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 1497 2</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LIT_AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1497</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LIT_AFTER</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

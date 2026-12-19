@@ -1,0 +1,235 @@
+<xml>
+
+	<start>
+	<startCondition>QUEST_COMPLETE 3364</startCondition>
+	<startCondition>QUEST_COMPLETE 3365</startCondition>
+	<startGoto>COME_BACK_NEXT_WEEK</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3364</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3365</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+
+
+<start>
+	<startCondition>QUEST_CURRENT 3364</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+
+
+<start>
+	<startCondition>QUEST_CURRENT 3365</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+
+
+
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Hello! A dark danger is upon us. Make sure you have spoken and helped Lady Eira of Eile first and at least level 70! Then I will be able to give you some tasks.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_HUB</lineTag>
+	<lineText>Ah... You?ve come at last, brave one. The winds spoke your name last night, shivering through my bones like the breath of death. The darkness has stirred again.\n\nEvery week I will offer you quests so you can help us! We must stop the rising darkness!</lineText>
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3364</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Echo?s End</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>ECHOES_ANN_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3364</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Echo?s End</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>ECHOES_ANN_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_COMPLETE 3364</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Echo?s End</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>ECHOES_ANN_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>LEVEL_LESS_THAN 70</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Echo?s End</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>ECHOES_ANN_1_NOT_AVAILABLE</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3365</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>The Third Whisper</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>WHISPER_ANN_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3365</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>The Third Whisper</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>WHISPER_ANN_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_COMPLETE 3365</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>The Third Whisper</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>WHISPER_ANN_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>LEVEL_LESS_THAN 200</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>The Third Whisper</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>WHISPER_ANN_1_NOT_AVAILABLE</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	
+
+
+</line>
+
+<!-- Echoes not available  -->
+
+
+<line>
+	<lineTag>ECHOES_ANN_1_NOT_AVAILABLE</lineTag>
+	<lineText>I fear you are not strong enough to help or not knowledgeable enough for the challenge I can give you. Make sure you are at least level 70 so we know you have a chance to survive!</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<!-- Echoes available  -->
+
+
+<line>
+	<lineTag>ECHOES_ANN_1</lineTag>
+	<lineText>Morrigan has awakened once more from the Void Between. That cursed witch of shadow and secrets has sent her children to feast on hope. And they are not leaderless.\n\nThey march behind a new horror... the one they call Dream Echo Eye. A creature born of forgotten sleep, its gaze turns courage into madness. You must find and slay their leaders!</lineText>
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3364</choiceCondition>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Then I?ll cut this eyes from the shadows they hides in!</choiceText>
+		<choiceAction>QUEST_ADD 3364</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3364</choiceCondition>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Got it! I am hunting them down.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_COMPLETE 3364</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>What's next?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>COME_BACK_NEXT_WEEK</choiceGoto>
+	</choice>
+</line>
+
+<!-- Whisper not available  -->
+
+<line>
+	<lineTag>WHISPER_ANN_1_NOT_AVAILABLE</lineTag>
+	<lineText>I fear you are not strong enough to help or not knowledgeable enough for the challenge I can give you. Make sure you are at least level 200 so we know you have a chance to survive!</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- Whisper available  -->
+
+<line>
+	<lineTag>WHISPER_ANN_1</lineTag>
+	<lineText>Her reach is long, her roots deep. But slay her children, and you weaken her will. One day, perhaps... you?ll stand before her. But not today. Today, we fight the Legacy Bosses she sent!</lineText>
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3365</choiceCondition>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Tell your people to hold fast. I?ll bring them peace... or die in the attempt.</choiceText>
+		<choiceAction>QUEST_ADD 3365</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3365</choiceCondition>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Got it! I am hunting them down.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_COMPLETE 3365</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>What's next?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>COME_BACK_NEXT_WEEK</choiceGoto>
+	</choice>
+</line>
+
+
+
+<line>
+	<lineTag>COME_BACK_NEXT_WEEK</lineTag>
+	<lineText>You seem to have completed what I had for you. Great work! Come back next week if you are willing to risk your life again...</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+
+
+
+</xml>

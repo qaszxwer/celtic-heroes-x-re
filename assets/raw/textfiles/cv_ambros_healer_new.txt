@@ -1,0 +1,524 @@
+<!-- New Ambros the Healer Conversation -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1472</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1472 1</startCondition>
+<startGoto>TURN_IN_FIFTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1472</startCondition>
+<startGoto>CURRENT_FIFTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1472</startCondition>
+<startGoto>OPEN_QUEST_FIFTH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1471 1</startCondition>
+<startGoto>TURN_IN_FOURTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1471</startCondition>
+<startGoto>CURRENT_FOURTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1471</startCondition>
+<startGoto>OPEN_QUEST_FOURTH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1470 5</startCondition>
+<startGoto>TURN_IN_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1470</startCondition>
+<startGoto>CURRENT_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1470</startCondition>
+<startGoto>OPEN_QUEST_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1469</startCondition>
+<startGoto>OPEN_QUEST_THIRD_LOW_LEVEL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1469 2</startCondition>
+<startGoto>TURN_IN_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1469</startCondition>
+<startGoto>CURRENT_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1469</startCondition>
+<startGoto>OPEN_QUEST_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1468 1</startCondition>
+<startGoto>TURN_IN_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1468</startCondition>
+<startGoto>CURRENT_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1468</startCondition>
+<startGoto>OPEN_QUEST_FIRST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings, [class]. I'm Ambros, a Druid of the Fianna. We're searching for the Tablets of Fingal, rumoured to be buried somewhere in the scorpion-infested tunnels north of here. We could use the help of an able [class], but I don't think you're quite powerful enough to take on the challenges that might face you in those tunnels. Return when you reach level 90 and we'll talk again.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tablets of Fingal?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TABLETS_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FIRST</lineTag>
+<lineText>Hello, [class]. I'm Ambros, a Druid of the Fianna. We're searching for the Tablets of Fingal, rumoured to be buried somewhere in the scorpion-infested tunnels north of here. Our exploration has run aground, though, and now we need your help.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tablets of Fingal?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TABLETS_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Spider Quest 1</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_FIRST</lineTag>
+<lineText>Several Fianna have been poisoned by the Scorpions' venom, and I fear they don't have long to live. I need you bring me five Scorpion Stingers so I can make an antidote. You can loot them from any Scorpion in the tunnels north of here. Will you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Stingers.</choiceText>
+<choiceAction>QUEST_ADD 1468</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TABLETS_INFO</lineTag>
+<lineText>Some stuff about tablets.</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 1468</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 1468</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 1468</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1468</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1470</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_THIRD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FIRST</lineTag>
+<lineText>I need you bring me five Scorpion Stingers so I can make an antidote. You can loot them from any Scorpion in the tunnels north of here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Stingers.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FIRST</lineTag>
+<lineText>Hello again, [class]. Do you have the Scorpion Stingers?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, please take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1468 1</choiceAction>
+<choiceGoto>TURN_IN_FIRST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FIRST_2</lineTag>
+<lineText>Well done, [name]! With these Scorpion Stingers, I'll be able to create an andidote to the venom and heal my wounded friends. You've saved many lives today, [class], and I have no doubt that we will need your help again in future. For now though, I must attend to creating the antidote. Farewell, and I look forward to speaking with you again soon.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SECOND</lineTag>
+<lineText>It's good to see you again, [name]. You'll be pleased to know that, thanks to your efforts, the Fianna who were poisoned by the Scorpions' venom are well on the way to recovery. Those Scorpions are dangerous indeed, and my supplies of antidote are all but spent. Should the Scorpions attack out encampment, I fear we would be in grave danger.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Spider Quest 1A</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SECOND</lineTag>
+<lineText>The scorpions make their nests deep in the tunnels north of here. I need you to destroy two Black Scorpion Nests and two Red Scorpion Nests - this will buy us some time while the injured Fianna recover fully. Will you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll destroy the nests.</choiceText>
+<choiceAction>QUEST_ADD 1469</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SECOND</lineTag>
+<lineText>I need you to destroy two Black Scorpion Nests and two Red Scorpion Nests - this will buy us some time while the injured Fianna recover fully.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll destroy the nests.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_SECOND</lineTag>
+<lineText>Did you destroy the scorpion nests, [class]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I destroyed the nests.</choiceText>
+<choiceAction>STAGE_COMPLETE 1469 2</choiceAction>
+<choiceGoto>TURN_IN_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_SECOND_2</lineTag>
+<lineText>Well done, [name]! The scorpions will be too busy rebuilding those nests to attack us now, but I imagine it won't be long before I'll be calling upon your help to destroy those nests again. Farewell for now, [class].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_THIRD_LOW_LEVEL</lineTag>
+<lineText>It's good to see you again, [name]. I need your help, but I don't believe you have the experience to handle what I'd ask of you. Return to me when you have reached level 100 and we'll talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_THIRD</lineTag>
+<lineText>It's good to see you again, [name]. You'll be pleased to hear that the poisoned Fianna are almost ready to go back on duty thanks to your swift assistance. However, it'll be a while before any of us dare venture into those tunnels again. I noticed, though, that you don't seem to be so badly affected by the scorpions' poison. For that reason, I must entrust to you the duty of recovering the Tablets of Fingal.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tablets of Fingal?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TABLETS_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Spider Quest 2</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_THIRD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_THIRD</lineTag>
+<lineText>I need you to take a shovel from the rack next to me and head to the Dig Sites in the tunnels - I'll mark them on your map. When you find a Dig Site, equip the Shovel like a weapon and use it on the Dig Site to get the Tablet of Fingal buried underneath. When you have the tablets, return to me. Will you find the tablets, [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the tablets.</choiceText>
+<choiceAction>QUEST_ADD 1470</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_THIRD</lineTag>
+<lineText>I need you to take a shovel from the rack next to me and head to the Dig Sites in the tunnels - I'll mark them on your map. When you find a Dig Site, equip the Shovel like a weapon and use it on the Dig Site to get the Tablet of Fingal buried underneath. When you have the tablets, return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the tablets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_THIRD</lineTag>
+<lineText>Do you have the Tablets of Fingal, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here are the tablets.</choiceText>
+<choiceAction>STAGE_COMPLETE 1470 5</choiceAction>
+<choiceGoto>TURN_IN_THIRD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_THIRD_2</lineTag>
+<lineText>Well done! Wait though... what is this, I thought there were six tablets! Did you not find a sixth tablet, [name]? No? Hmm... this is very puzzling. Without the sixth tablet, the others do not make sense. Evidently, we must find it, wherever it is. Rest easy for the moment, [name], but return to me soon. Hopefully then I will have found the answer to this riddle.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FOURTH</lineTag>
+<lineText>Hello again, [name]. I've been talking to MAGE, a Fianna Mage skilled in the arts of divination. She informs me that the sixth Tablet of Fingal is in the possesion of a great and terrible creature, [SPIDER_BOSS].</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Spider Quest 3</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_FOURTH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_FOURTH</lineTag>
+<lineText>[SPIDER_BOSS] lurks in the tunnels north of here - I'll mark where we estimate the creature's lair to be on your map. I need you to defeat [SPIDER_BOSS] and retreive the sixth Tablet of Fingal. Are you ready for this challenge?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the tablet.</choiceText>
+<choiceAction>QUEST_ADD 1471</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not ready yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FOURTH</lineTag>
+<lineText>I need you to defeat [SPIDER_BOSS] and retreive the sixth Tablet of Fingal.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the tablet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FOURTH</lineTag>
+<lineText>I'm glad to see you've returned safely, [name]. Have you defeated [SPIDER_BOSS] and retrieved the Sixth Tablet of Fingal?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got the tablet.</choiceText>
+<choiceAction>STAGE_COMPLETE 1471 1</choiceAction>
+<choiceGoto>TURN_IN_FOURTH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FOURTH_2</lineTag>
+<lineText>Thank you, [name]! Ah, now we have all the tablets. I've been reading what we have so far, and it's indisputably the writing of our founder, Fingal. Now Diarmuid will see we're not just chasing ghosts down here. In fact, we might be in the process of saving all of Dal Riata! I can say no more for the moment though. I must give these tablets to Diarmuid. Speak to him when you have the chance - I'm sure he will have need of you 'ere long. Thank you, [name], and farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FIFTH</lineTag>
+<lineText>It's good to see you again, [name]. Although you've recovered all the Tablets of Fingal that were hidden in the tunnels north of here, I am still worried about the creatures that lurk there. I need to create some more of my antidote, and I think Spider Fangs are the ingredient to use.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Spider Quest 3A</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_FIFTH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_FIFTH</lineTag>
+<lineText>The Spider's venom is more potent that that of the Scorpions, so I think it will make an even better antidote. I need you to brave the tunnels yet again and obtain ten Spider Fangs for me - you can loot these from any spider in the tunnels. Will you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Spider Fangs</choiceText>
+<choiceAction>QUEST_ADD 1472</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FIFTH</lineTag>
+<lineText>I need you to brave the tunnels yet again and obtain ten Spider Fangs for me - you can loot these from any spider in the tunnels.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Spider Fangs</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FIFTH</lineTag>
+<lineText>It's good to see you, [name]. Have you managed to get the Spider Fangs I asked for?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here they are.</choiceText>
+<choiceAction>STAGE_COMPLETE 1472 1</choiceAction>
+<choiceGoto>TURN_IN_FIFTH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FIFTH_2</lineTag>
+<lineText>Ah, these are wonderful specimens. With a little work, I'll soon have a good supply of antidote to use on any Fianna who strays too close to the spiders. Thank you for your help once again, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>With a little work, I'll soon have a good supply of antidote to use on any Fianna who strays too close to the spiders. Thank you for your help once again, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

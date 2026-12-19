@@ -1,0 +1,166 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1915</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1915</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1915 7</startCondition>
+<startCondition>HAVE_ITEM 19557 1</startCondition>
+<startCondition>HAVE_ITEM 19558 1</startCondition>
+<startCondition>HAVE_ITEM 19559 1</startCondition>
+<startCondition>HAVE_ITEM 19560 1</startCondition>
+<startCondition>HAVE_ITEM 19561 1</startCondition>
+<startCondition>HAVE_ITEM 19567 1</startCondition>
+<startCondition>HAVE_ITEM 19568 1</startCondition>
+<startGoto>GOT_PAGES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1915</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>OPEN_CLASS</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome to Farcrag Castle, [race]. You're safe here, but be wary if you step outside these walls. The Celtic lands are dangerous for those who are not prepared.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CLASS</lineTag>
+<lineText>Welcome to Farcrag Castle, [race]. I've heard tell of a book written by a famous [class] that can grant you a powerful new skill. I would tell you of this legend, but I do not want to see an inexperienced [class] like you embarking on such a dangerous quest. Come back to me when you are level 45, and I will tell you more.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Ah, [class]. I've seen you here in Farcrag Castle before. You bear the marks of a seasoned adventurer now, but still I see that you are keen for more. Tell me, have you ever heard of Melisant the Learned?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Melisant the Learned?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Melisant the Learned was a skilled mage who learned her craft in the Otherworld, and in time became one of the most powerful Mages Dal Riata has even known. In an age long past, it is said that when the great volcano in the Otherworld erupted, she halted the flow of molten rock using her famous 'Freeze' spell.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Freeze</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText pageNext="What did he say?">Melisant wrote the details of the Freeze spell in her Lexicon, a mighty tome that was for many years kept in the library of Bromhold Keep - Clan MacCroin's castle in Shalemont Ravine. I was speaking to a traveller coming from Shalemont just the other day, and do you know what he said?</lineText>
+
+<lineText pageNext="A twist?">He told me that an army of Connacht soldiers has invaded Shalemont Ravine and stormed the keep. Apparently the Connacht champion, a giant of a man named Atrisal, let the assault on the great library himself and took Melisant the Learned's Lexicon for himself. Now, there's a twist to the tale.</lineText>
+
+<lineText pageNext="Next.">Aye, it seems that Atrisal and his retinue were taking the Lexicon back to the Connacht lands, and their path took them through Stonevale. Now Stonevale has long been a land of magic and mystery. It seems that the Connacht soldiers were set upon by all sorts of magical beasts, with only Atrisal himself surviving the encounter. His attackers ripped the pages from Melisant the Learned's Lexicon, leaving only the cover and bindings in Atrisal's possession.</lineText>
+
+<lineText>We need to ensure that the Connacht do not learn Melisant's secret techniques and use them against us, so we have to recover the Lexicon. If you can find the pages of Melisant the Learned's Lexicon, along with the cover and bindings, I believe I will be able to bind them back together so that you can learn the powerful Freeze spell, and use it to vanqush our enemies.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the pages.</choiceText>
+<choiceAction>QUEST_ADD 1915</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PAGES</lineTag>
+<lineText>Have you recovered everything I need to repair Melisant the Learned's Lexicon?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1915 7</choiceAction>
+<choiceGoto>GOT_PAGES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PAGES_2</lineTag>
+<lineText>Good work, [name]! Now, let's see what we have here. All the pages seem to be in order... let's join them together, add the cover and bindings... and there we go! Melisant the Learned's Lexicon is yours, my friend, as are the secrets of the Freeze spell. Use it well, to defend your friends and bring ruin to your enemies!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will, thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>We need to ensure that the Connacht do not learn Melisant's secret techniques and use them against us, so we have to recover the Lexicon. If you can find the pages of Melisant the Learned's Lexicon, along with the cover and bindings, I believe I will be able to bind them back together so that you can learn the powerful Freeze spell, and use it to vanqush our enemies.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the pages.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Hail, [race]. Good to see you in Farcrag Castle once again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

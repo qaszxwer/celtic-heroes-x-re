@@ -1,0 +1,67 @@
+<!-- Ginessa Guard -->
+ 
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2320</startCondition>
+<startGoto>INFO_DEAD_END</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2320 0</startCondition>
+<startGoto>INFO_DEAD</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The guards body is twisted by many blows from Sleatskean weapons.\n\nYou are unclear what he was doing here and he will not be telling you any tales in this state.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DEAD_END</lineTag>
+<lineText>The guards was one of Ginessa's retinue and yet you do not even know his name.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DEAD</lineTag>
+<lineText>The guards body is twisted by many blows from Sleatskean weapons.\n\nIt is clear he lost his life trying to retrieve Ginessa's jewelry and you feel an obligation to fight the Sleatskean in his honour.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall avenge you.</choiceText>
+<choiceAction>STAGE_COMPLETE 2320 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

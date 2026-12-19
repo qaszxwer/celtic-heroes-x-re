@@ -1,0 +1,170 @@
+<xml>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3268</startCondition>
+		<startGoto>POST_MAIN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3268 1</startCondition>
+		<startGoto>POST_MAIN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_CURRENT 3268</startCondition>
+		<startGoto>OPEN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3267</startCondition>
+		<startGoto>OPEN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3267 1</startCondition>
+		<startGoto>OPEN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_CURRENT 3267</startCondition>
+		<startGoto>OPEN</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>They're out for me...They're all out for me...\n\n[i]His voice is a hushed, hissing whisper. His arms clutch his body in panic.[/i]\n\nYou there! Stay back! Not another step!</lineText>
+		<choice>
+			<choiceOptions></choiceOptions>
+			<choiceText>Not going to hurt you.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>OPEN_2</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3268 1</choiceCondition>
+			<choiceOptions></choiceOptions>
+			<choiceText>[i]Bring Mirain's pastries close.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>MAIN_QUEST</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>OPEN_2</lineTag>
+		<lineText>It's what they all say! Stay back! I'm not afraid to defend myself!\n\n[i]He's thin and frail, haven't eaten in days. He stands no chance of even nudging you.[/i]</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>I'll leave you alone. I'm backing off.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3267 1</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>MAIN_QUEST</lineTag>
+		<lineText>[i]Enchanted by the scent, he snatches the pastry from your hand and gobble it up in a mess.[/i]\n\nYou again! What do you want? I told you, I'll fight back...?\n\nWhat happened? Who are you?</lineText>
+		<choice>
+			<choiceOptions></choiceOptions>
+			<choiceText>Not an enemy. You were in a delusion.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>MAIN_QUEST_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>MAIN_QUEST_2</lineTag>
+		<lineText>Delusion? I suppose it makes sense...? I'm not so sure. Everyone looked so frightful, their eyes...
+		\n\nOh, gods, no more! I can still see their eyes. Get back, please! Leave me be.\n\n[i]He clutches at himself, shaking. The madness is largely gone, but the fear still lingers.[/i]</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Leave him be.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3268 1</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>POST_MAIN</lineTag>
+		<lineText>[i]He clutches at himself, shaking. The madness is largely gone, but the fear still lingers.[/i]</lineText>
+		<choice>
+			<choiceOptions></choiceOptions>
+			<choiceText>[i]Leave him be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!-- Unused conditions
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3271</startCondition>
+		<startGoto>POST_OP</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3271 3</startCondition>
+		<startGoto>POST_OP</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3271 3</startCondition>
+		<startGoto>QUEST_OP_2</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_AVAILABLE 3271</startCondition>
+		<startGoto>POST_MAIN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_NOT_AVAILABLE 3271</startCondition>
+		<startGoto>POST_MAIN</startGoto>
+	</start>
+
+-->
+
+<!-- Cut quest
+
+	<line>
+		<lineTag>QUEST_OP_2</lineTag>
+		<lineText>[i]The man is still gaunt and isolated, but he's not longer hissing and isn't chasing you off.[/i]\n\nThe fear...It's still there, you know. I can still see their eyes...</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3271 3</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Bring the food close.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>QUEST_OP_3</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>I'm sorry.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_OP_3</lineTag>
+		<lineText>[i]He approaches with caution, fearful of you, and eats meekly.[/i]\n\nI think it's working...I don't know. I hope it's working.\n\nYou don't look so frightening anymore, [class]. Do you think it's all in my head? Do you?</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Speedy recovery to you.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3271 3</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>POST_OP</lineTag>
+		<lineText>You don't look so frightening anymore, [class]. Do you think it's all in my head? Do you?</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>I can't say.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+-->
+
+</xml>

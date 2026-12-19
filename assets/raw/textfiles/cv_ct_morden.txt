@@ -1,0 +1,435 @@
+<!-- Morden -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 179</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 179 3</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>GOBLINS_BRIBED_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 179 3</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>GOBLINS_BRIBED_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 179 3</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>GOBLINS_BRIBED_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 179 3</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>GOBLINS_BRIBED_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 179 3</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>GOBLINS_BRIBED_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 179</startCondition>
+<startGoto>CURRENT_BRIBE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 179</startCondition>
+<startGoto>GOBLINS_DEAD_5</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 178 0</startCondition>
+<startGoto>GOBLINS_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 178 0</startCondition>
+<startGoto>CURRENT_GOBLINS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 178</startCondition>
+<startCondition>STAGE_COMPLETE 177 2</startCondition>
+<startGoto>OPEN_QUEST_6</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 177 2</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I'd leave this land well alone, [race]. The power of my masters will soon bring it to its knees.\n\nNow go! Leave me to scheme in peace...</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Halt, stranger. Where are the Darkfell Picts I was to meet with?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They sent me.</choiceText>
+<choiceAction>STAGE_COMPLETE 177 2</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>They did? Oh, this is just too perfect. A noble [race] working for the Darkfell Picts?\n\nPerhaps the age of heroes is coming to an end sooner than any of us thought. And a good thing too.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Why is that good?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>I'll tell you why. I could have been like you, you know, but those [class] trainers thought I was too weak... a pale-faced, greasy-haired stripling too small to hold a weapon or use a skill!\n\nWell, they won't laugh at me when my masters arrive.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Masters?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>Yes, the black-robed men. Oh, you thought it was I that hired the Picts? No, I'm just a go-between.\n\nThe black-robed men are much more powerful that.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Black-robed Men?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_5</lineTag>
+<lineText>They won't tell me their real names, but they said they saw potential in me - something those [class]s never did! Now I work for them.\n\nAnyway, enough talk - have you destroyed the lighthouse and stopped more heroes arriving by boat in Lir's Reach?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The lighthouse is destroyed.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_6</lineTag>
+<lineText>Excellent. Our employers will be pleased with your success... Hold, [class] - what was that? I thought I heard a noise outside the cavern. Crookbacks spying on us, no doubt.\n\nWell, before we continue our discussion, I have a task for you.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Silence is Golden</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_7</lineTag>
+<lineText>This is the most secretive location I could find for this meeting. Clan MacLir dare not venture into Crookback Hollow. However, the Crookbacks themselves are nosy creatures, and I do not want to be discovered or interrupted when we are talking.\n\nI need you to dispose of the Crookback Spies just east of here, so that we can conduct our discussion in peace.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get rid of them.</choiceText>
+<choiceAction>QUEST_ADD 178</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD</lineTag>
+<lineText>Have you disposed of the Crookback Spies, [class]?
+</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 178 1</choiceAction>
+<choiceGoto>GOBLINS_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_2</lineTag>
+<lineText>Then let's talk. You and your friends, the Darkfell Picts, have done well.\n\nThe first stage of our plan is complete, and my masters' great curse is weakening the MacClir soldiers so they won't have the strength to oppose us.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Curse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_3</lineTag>
+<lineText>The Curse is the great work of my masters. It is powered by magic from the Otherworld, and I'm told it causes visions of the great Cro...\n\nNo, I have said too much, and there are more pressing matters at hand. I need you to help me secure my escape from this place without alerting the guards to our presence.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Bribes</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_4</lineTag>
+<lineText>The Crookback guards here are due to change shifts shortly.\n\nI've bribed the guards who are starting their shift to let me pass, but I still have to deliver the payment - all useless baubles of course, but the Crookbacks, stupid creatures that they are, are under the impression I am giving them valuable jewels.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_5</lineTag>
+<lineText pageNext="What would you ask of me?">If I don't deliver the payment soon, those guards will find me, and I'll end up as the main course for this evening's feast! Unfortunately I left the payments in the room east of here. I can't pick them up without being caught by the Crookbacks.\n\nHow fortuitous then that the Darkfell Picts sent you here.</lineText>
+
+<lineText>I am glad you ask, [name]. I need you to pick up the payments and bring them to the three guards I have bribed.\n\nWell, [class]? Are you going to help me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the guards.</choiceText>
+<choiceAction>QUEST_ADD 179</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_BRIBED_WARRIOR</lineTag>
+<lineText>Thank the dark gods it's you, [class]. I half imagined my doom coming for me, with little pointy ears and sharp teeth!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Fear not, you're safe.</choiceText>
+<choiceAction>STAGE_COMPLETE 179 3</choiceAction>
+<choiceGoto>GOBLINS_BRIBED_WARRIOR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_BRIBED_WARRIOR_2</lineTag>
+<lineText>Good, then I might as well give you this Shoreline Sword. I found it on a fallen adventurer down here in Crookback Hollow.\n\nI believe it's quite powerful, but I don't know the first thing about combat. I was going to use it to defend myself if I had to, but I'm sure you'll get much more use out of it than I.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_BRIBED_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_BRIBED_DRUID</lineTag>
+<lineText>Thank the dark gods it's you, [class]. I half imagined my doom coming for me, with little pointy ears and sharp teeth!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Fear not, you're safe.</choiceText>
+<choiceAction>STAGE_COMPLETE 179 3</choiceAction>
+<choiceGoto>GOBLINS_BRIBED_DRUID_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_BRIBED_DRUID_2</lineTag>
+<lineText>Good, then I might as well give you this Shoreline Staff. I found it on a fallen adventurer down here in Crookback Hollow.\n\nI believe it's quite powerful, but I don't know the first thing about combat. I was going to use it to defend myself if I had to, but I'm sure you'll get much more use out of it than I.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_BRIBED_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_BRIBED_RANGER</lineTag>
+<lineText>Thank the dark gods it's you, [class]. I half imagined my doom coming for me, with little pointy ears and sharp teeth!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Fear not, you're safe.</choiceText>
+<choiceAction>STAGE_COMPLETE 179 3</choiceAction>
+<choiceGoto>GOBLINS_BRIBED_RANGER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_BRIBED_RANGER_2</lineTag>
+<lineText>Good, then I might as well give you this Shoreline Bow. I found it on a fallen adventurer down here in Crookback Hollow.\n\nI believe it's quite powerful, but I don't know the first thing about combat. I was going to use it to defend myself if I had to, but I'm sure you'll get much more use out of it than I.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_BRIBED_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_BRIBED_MAGE</lineTag>
+<lineText>Thank the dark gods it's you, [class]. I half imagined my doom coming for me, with little pointy ears and sharp teeth!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Fear not, you're safe.</choiceText>
+<choiceAction>STAGE_COMPLETE 179 3</choiceAction>
+<choiceGoto>GOBLINS_BRIBED_MAGE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_BRIBED_MAGE_2</lineTag>
+<lineText>Good, then I might as well give you this Shoreline Wand. I found it on a fallen adventurer down here in Crookback Hollow.\n\nI believe it's quite powerful, but I don't know the first thing about combat. I was going to use it to defend myself if I had to, but I'm sure you'll get much more use out of it than I.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_BRIBED_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_BRIBED_ROGUE</lineTag>
+<lineText>Thank the dark gods it's you, [class].\n\nI half imagined my doom coming for me, with little pointy ears and sharp teeth!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Fear not, you're safe.</choiceText>
+<choiceAction>STAGE_COMPLETE 179 3</choiceAction>
+<choiceGoto>GOBLINS_BRIBED_ROGUE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_BRIBED_ROGUE_2</lineTag>
+<lineText>Good, then I might as well give you this Shoreline Dagger. I found it on a fallen adventurer down here in Crookback Hollow.\n\nI believe it's quite powerful, but I don't know the first thing about combat. I was going to use it to defend myself if I had to, but I'm sure you'll get much more use out of it than I.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_BRIBED_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_BRIBED_3</lineTag>
+<lineText>We have talked long enough, and I plan to be long gone before the Crookbacks we bribed discover the true value of their payment.\n\nI must give you new orders for your Pictish friends before you go. My masters, the black-robed men, are being tracked by a Seer from Kernow. She has foiled many of my masters' plans, and still has the potential to stop them.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>A Seer?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_BRIBED_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_BRIBED_4</lineTag>
+<lineText>Yes, she has arrived in Lir's Reach only recently. We have hired assassins to dispose of her when the time is right.\n\nThey will lurk nearby until your forces provide a distraction.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_BRIBED_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_BRIBED_5</lineTag>
+<lineText>Now your friends the Darkfell Picts have burned down the lighthouse, they need to move inland towards Highshore village, killing any who oppose them. This will provide the assassins with the cover they need to strike.\n\nThat's all I have for you now, [race]. I'll ask my masters to remember you when their victory over Lir's Reach is complete.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction>STAGE_COMPLETE 177 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I'm getting out of here, as soon as the coast is clear.\n\nWe shouldn't be seen leaving together though. People could grow suspicious.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_FINAL</lineTag>
+<lineText>The Crookbacks I bribed have discovered I fobbed them off with a load of worthless rubbish! They're furious, [name]! Now I'm going to be trapped here forever!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Serves you right, creep!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BRIBE</lineTag>
+<lineText>The Crookback guards here are due to change shifts shortly. I've bribed the guards who are starting their shift to let me pass, but I still have to deliver the payment.\n\nIt's in the room just east of here - all useless baubles of no real worth, but the Crookbacks, stupid creatures that they are, are under the impression I am giving them valuable jewels.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BRIBE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BRIBE_2</lineTag>
+<lineText>If I don't deliver the payment soon, those guards will come and find me, and I'll end up as the main course for this evening's feast! Of course, I can't sneak through these tunnels myself to find the guards. How fortuitous then that the Darkfell Picts sent you here.\n\nThere are three guards I have bribed, and I need you to deliver their payments to them. Well, [class]? Are you going to help me?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find the guards.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GOBLINS</lineTag>
+<lineText>This is the most secretive location I could find for this meeting. Clan MacLir dare not venture into Crookback Hollow. However, the Crookbacks themselves are nosy creatures, and I do not want to be discovered or interrupted when we are talking.\n\nI need you to dispose of the Crookback Spies that are listening in on us, so that we can conduct our discussion in secrecy.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get rid of them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

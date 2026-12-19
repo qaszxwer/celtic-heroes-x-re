@@ -1,0 +1,280 @@
+<xml>
+
+<!--
+<stringSub originalString = "">
+<stringSubLine replacementString = ""/>
+</stringSub>
+-->
+
+<stringSub originalString = "TASK_MINE">
+<stringSubLine replacementString = "loot five Tokens of Fealty from the Argent Hounds on this bridge"/>
+</stringSub>
+
+<stringSub originalString = "TASK_OTHER_A">
+<stringSubLine replacementString = "seek out Sentinel Epsilon, who has other challenges for you"/>
+</stringSub>
+
+<stringSub originalString = "TASK_OTHER_B">
+<stringSubLine replacementString = "complete the three challenges set for you by Sentinel Epsilon"/>
+</stringSub>
+
+<stringSub originalString = "TURN_IN_TEXT_NPC">
+<stringSubLine replacementString = "Have you got the Tokens of Fealty"/>
+</stringSub>
+
+<stringSub originalString = "TURN_IN_TEXT_PLAYER">
+<stringSubLine replacementString = "I have the Tokens"/>
+</stringSub>
+
+<stringSub originalString = "NEXT_FLOOR">
+<stringSubLine replacementString = "Infernal Armouries"/>
+</stringSub>
+
+<stringSub originalString = "CHALLENGE_NPC">
+<stringSubLine replacementString = "Sentinel Epsilon"/>
+</stringSub>
+
+<stringSub originalString = "LEVEL">
+<stringSubLine replacementString = "170"/>
+</stringSub>
+
+<stringSub originalString = "TOWER_NAME">
+<stringSubLine replacementString = "Tower of Gallan Marrak"/>
+</stringSub>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 1709</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1709 1</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1709 0</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1709</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<!--<lineText>Hello, [class]. My name is Vance, and I am responsible for guiding those who would seek to gain access to the [NEXT_FLOOR].\n\nUnfortunately, you are not ready for such a task at present. Please return to me when you reach level [LEVEL].</lineText>-->
+<lineText>Hello, [class], my name is Vance. I've come to the [TOWER_NAME] to search for the missing Tokens of Fealty, that were once given to the wizard Gelebron by the goddess Branwen in recognition of his dedication to her.\n\nSince Gelebron now follows a darker path, I have come to reclaim what Tokens I can, but such a task is not easy. If you would help me, return when you reach level 170, and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hello, [class], my name is Vance. I've come to the [TOWER_NAME] to search for the missing Tokens of Fealty, that were once given to the wizard Gelebron by the goddess Branwen in recognition of his dedication to her.\n\nSince Gelebron now follows a darker path, I have come to reclaim what Tokens I can, but such a task is not easy.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tokens of Fealty</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Gift of Branwen</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>The goddess Branwen granted each of her loyal subjects a Token of Fealty, to reward them for their actions. Of all these subjects the wizard Gelebron was conferred with the most for his actions providing salvation to mankind.\n\nThose Tokens are now used as trophies by the evil forces that lurk in this the [TOWER_NAME], and they need to be returned to Branwen's temple to be cleansed.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Onyxhounds</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ONYXHOUNDS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Chasm of Doch Gul</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DOCH_GUL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 1709</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1709</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ONYXHOUNDS</lineTag>
+<lineText>Take care when tackling the Onyxhounds, [class]. They're not simple dogs of war but carved from the onyx spyrestone found in the depths of Doch Gul, the chasm beneath us, and animated by malicious wizards determined to protect their Gelebron.\n\nNot only are their teeth and claws sharper than the keenest flint but their powerful armour has been crafted to defend them. </lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Chasm of Doch Gul</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DOCH_GUL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tokens of Fealty</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 1709</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1709</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DOCH_GUL</lineTag>
+<lineText>The chasm of Doch Gul surrounds Gelebron's tower, creating a vast void with only this bridge allowing access.\n\nLegend tells the enchanted spyrestone, used to build the tower, was mined from this gorge and that deep below untamed dark magick surges across the ravine claiming the lives of the poor wretches sent to mine the depths.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Onyxhounds</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ONYXHOUNDS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tokens of Fealty</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 1709</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1709</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>With each step Gelebron, the master of this tower, took on the path to corruption he cast off trappings of his past life. The first to be discarded were the Tokens of Fealty given to him by the goddess Branwen.\n\nI need you to [TASK_MINE] so I can cleanse them in Branwen's temple, and will reward you for your assistance. Will you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Tokens.</choiceText>
+<choiceAction>QUEST_ADD 1709</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help you now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I need you to [TASK_MINE]. You can loot the tokens from any enemy on this floor.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN</lineTag>
+<lineText>Welcome back, [class]. [TURN_IN_TEXT_NPC]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TURN_IN_TEXT_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1709 1</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_2</lineTag>
+<lineText>Well done, [name]. I will return these Tokens of Fealty to Branwen's temple now.\n\nMay the goddess watch over you on your travels, [name]. Farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>May Branwen watch over you on your journey, [name].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tokens of Fealty</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

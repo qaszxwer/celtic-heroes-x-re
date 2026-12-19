@@ -1,0 +1,162 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 414</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 8</startCondition>
+<startGoto>CURRENT_NPC_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 5</startCondition>
+<startGoto>CURRENT_NPC_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 4</startCondition>
+<startGoto>Mice_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 3</startCondition>
+<startGoto>CURRENT_Mice</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 2</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 1</startCondition>
+<startGoto>NOT_DONE_PREVIOUS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 0</startCondition>
+<startGoto>NOT_DONE_PREVIOUS</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition> </startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Look at these Mice, swarming out of the warehouse where I store my grain! My father, Drummond the Quartermaster, has promised to hire a mouse-catcher to deal with this problem, but still no-one has come to help. I hope that the mouse-catcher turns up soon, or my entire supply of grain will be lost to the hairy little devils!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Have you been sent by my father, Drummond? He said he'd find a mouse-catcher to help with this infestation. Now I'm no town dandy, you know - I'm a man of the country, so I'm hardly afraid of bashing the odd mouse... but a swarm of them is more than even I can deal with! Will you help me, and drive off the Mice? Bashing three Village Mice should be enough to control the numbers.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'll bash the Mice.</choiceText>
+<choiceAction>STAGE_COMPLETE 414 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>Mice_DEAD</lineTag>
+<lineText>You've returned, [race]. Have you driven off the Village Mice?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 414 4</choiceAction>
+<choiceGoto>Mice_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>Mice_DEAD_2</lineTag>
+<lineText>Then I am in your debt, good [class]. I only hope that you are in time to help my younger brother, Baird. He told me yesterday that he'd seen a mouse in the cellar of the Tavern where he works. Seeing how quickly these Mice multiply, Daghda only knows how many of them will be there now! Please, go down to the Tavern and talk to Baird, before it's too late!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Baird.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_Mice</lineTag>
+<lineText>I need you to bash three Village Mice and return to me. You can find the Mice all around this barn.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll kill the Mice.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_NPC_1</lineTag>
+<lineText>I hear that you have helped Baird too. Truly you are as formidable a mouse-catcher as you are a [class], [race]. You should return to Farcrag Castle and seek talk to my father, Drummond. He will give you your payment.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Drummond.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_NPC_3</lineTag>
+<lineText>My younger brother, Baird, has told me of an infestation of Mice in cellar of the Tavern, where he works. Travel to the Tavern in the east of Lir's Reach and talk to Baird.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Baird.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_PREVIOUS</lineTag>
+<lineText>Are you [name], the mouse-catcher? A [class] and a slayer of Mice, eh? Truly you are a [race] of many talents. I am glad that you have come to my aid, but you should help my father, Drummond, before you help me. You can find him in Farcrag Castle.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have my gratitude, friend. A [class] and a slayer of Mice, eh? It would seem that you are a [race] of many talents. My grain will be safe for today, thanks to you. I'll begin to turn it into flour as soon as I can. Of course, it's only a matter of time until the Mice replenish their numbers. Perhaps I'll be seeing you again soon, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

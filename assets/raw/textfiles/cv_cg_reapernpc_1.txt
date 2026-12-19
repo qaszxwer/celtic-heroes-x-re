@@ -1,0 +1,57 @@
+<xml>
+<start>
+<startCondition>STAGE_AVAILABLE 2987 0</startCondition>
+<startGoto>DUNES_OPEN</startGoto>
+</start>
+
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hello [name], I wish you greetings from all Reapers here in the Corrupted Gardens.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Good Bye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--ACCROSS THE DUNES -->
+
+<line>
+<lineTag>DUNES_OPEN</lineTag>
+<lineText>So who are you then? You don't look quite thin enough to be one of my soldiers. \n\nWe protect that which was entrusted to us by the gods eons ago and destroy any that have been corrupted by the evil of Crom.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What do you protect?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DUNES_STORY_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DUNES_STORY_1</lineTag>
+<lineText>Ha! That secret has been guarded longer than you can imagine, do you think I would just tell an unknown stranger? \n\nWe have guarded this land for years beyond counting with our Lich allies, until they recently fell under the control of Crom. We must defeat them if we are ever to save this land.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>It was worth a shot.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DUNES_STORY_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DUNES_STORY_2</lineTag>
+<lineText>If you prove yourself worthy then I may be willing to tell you more. \n\nThink upon what I have said and return if you wish to join us in the fight against the corruption of Crom </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will, thank you.</choiceText>
+<choiceAction>STAGE_COMPLETE 2987 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+</xml>

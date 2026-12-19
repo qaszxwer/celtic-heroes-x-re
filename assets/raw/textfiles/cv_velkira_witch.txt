@@ -1,0 +1,103 @@
+<!-- Velkira the Witch -->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 1000000</startCondition>
+<startGoto>OPEN_SHOP_HIGH</startGoto>
+</start>
+
+<start>
+<startCondition>HAS_COINS 300000</startCondition>
+<startGoto>OPEN_SHOP_MED</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition> </startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_SHOP_LOW</lineTag>
+<lineText>Welcome, [class]. I am Velkira, crafter of magic brooms. With the amount of gold you have at the moment, I suggest you take a look at my cheapest selection of brooms. If you return with more gold, I'll be happy to show you some of my more expensive brooms. Would you like to take a look at the brooms now?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 1061</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP_MED</lineTag>
+<lineText>Welcome, [class]. I am Velkira, crafter of magic brooms. With the amount of gold you have at the moment, I suggest you take a look at my premium selection of brooms. If you return with more gold, I'll be happy to show you my best brooms. Would you like to take a look at the brooms now?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 1062</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP_HIGH</lineTag>
+<lineText>Welcome, [class]. I am Velkira, crafter of magic brooms. With the amount of gold you have at the moment, you can afford my best selection of brooms. Would you like to take a look at the brooms now?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 1063</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>You won't regret buying a magic broom from me, [name]. While I'm here, your business is always my pleasure.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

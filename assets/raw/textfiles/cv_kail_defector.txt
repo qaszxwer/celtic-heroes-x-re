@@ -1,0 +1,324 @@
+<!-- Kail the Defector -->
+
+<xml>
+
+    
+<start>
+<startCondition>STAGE_AVAILABLE 2558 14</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2558</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2558</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+    
+<start>
+<startCondition>STAGE_AVAILABLE 79 14</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 79</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 79</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startCondition>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I can feel my pursuers closing in on me even now... as a soldier, I am ashamed to have to hide, but what can one man do against the champions of Connacht?\n\nMaybe you can help me, [class], but I think you still lack the experience. Return to me when you are level 30 and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<!--<lineText>It is a soldier's lot to turn farmlands into battlefields, to make clear streams run red with blood. Our consolation is that we fight to keep our homes safe.\n\nHow cruel a fate then, to be forced to inflict such on your own home. That is why I left MacRoth, traitor to his own land. That is why I am hunted, but at least I will die with a clear conscience, and will go to the Blessed Isles with truth and honour in my heart.</lineText>-->
+<lineText>Greetings, [class]. Shalemont Ravine is my home, but I followed the treacherous MacRoth to join the forces of Connacht.\n\nWell no more! I have left his service, and though I am hunted, at least I will die with a clear conscience, and will go to the Blessed Isles with truth and honour in my heart.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 79</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Defector</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 79</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 79 14</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Defector.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DEFECTOR_CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 79 14</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've defeated the Champions!</choiceText>
+<choiceAction>STAGE_COMPLETE 79 14</choiceAction>
+<choiceGoto>COMPLETE_DEFECTOR</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2558</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Squires in Training</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SQUIRES_OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2558</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2558 14</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Squires in Training.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SQUIRES_CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2558 14</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've defeated the Squires!</choiceText>
+<choiceAction>STAGE_COMPLETE 2558 14</choiceAction>
+<choiceGoto>SQUIRES_COMPLETE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>QUEST</lineTag>
+<!--<lineText>You would aid me? I welcome that, for I have no wish to die. I would ask you to kill the fourteen champions who hunt me. They each lead one type of Connacht soldier, and all of them are here in Shalemont Ravine. Here, I will write their names down in your Quest Log for you. But be careful, [name], these are elite soldiers and will not easily be beaten. In return for your assistance, I will give you a powerful Super Combination Elixir that I was given by a Connacht Warlock.</lineText>-->
+<lineText>You would aid me? I welcome that, for I have no wish to die.\n\nI need you to defeat the fourteen champions who hunt me. They each lead Connacht soldiers across Shalemont Ravine. Be careful though, [name], these are elite soldiers and will not easily be beaten - you will likely need friends to assist you.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About Kail.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help you.</choiceText>
+<choiceAction>QUEST_ADD 79</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DEFECTOR_CURRENT</lineTag>
+<lineText>How do you fare against the champions of Connacht, [name]?\n\nFor days now I have lived in fear of unseen eyes watching me, imagining that every shifting shadow or curious sound is a sign of my doom. Until you kill all fourteen of those champions, I will not be safe.\n\nThese champions will be difficult to dispatch alone so be sure to form a group to defeat them.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About Kail.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_DEFECTOR</lineTag>
+<lineText>You return, [name]. Have you slain all the champions, or do they now hunt you too, as well as me?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated them.</choiceText>
+<choiceAction>STAGE_COMPLETE 79 14</choiceAction>
+<choiceGoto>COMPLETE_DEFECTOR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_DEFECTOR_2</lineTag>
+<lineText>Can it be so? Then perhaps now I am truly free... loyalty is a virtue, but misplaced loyalty is capable of rotting the hearts of the noblest of men. You have saved my life today, [name]. In return, the experience you have learned and the gold I can give is ample reward. I hope you find it useful and, once again, you have my thanks.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText pageNext="Next.">You would know more of me? Very well - I was once a trusted soldier of Lord MacRoth, but when he brought war to Dal Riata, I could not stand by and let my homeland be destroyed.\n\nTrue, it is a soldier's lot to turn farmlands into battlefields, to make clear streams run red with blood, but our consolation is that we fight to keep our homes safe.\n\nHow cruel a fate then, to be forced to inflict such on your own home.</lineText>
+
+<lineText>That is why I defected to lend my skills and knowledge to Clan MacCroin, but MacRoth does not quickly forget such an act - he has sent fourteen of the greatest champions of Connacht against me - former comrades who will now not rest until my head adorns the battlements of Bromhold Keep.\n\nThat is why I need the help of heroes like you, [name], for if I stand against any of these champions I will surely perish.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 79</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 79</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DEFECTOR_CURRENT</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Squires Quest-->
+
+<line>
+<lineTag>SQUIRES_OPEN_QUEST</lineTag>
+<!--<lineText>It is a soldier's lot to turn farmlands into battlefields, to make clear streams run red with blood. Our consolation is that we fight to keep our homes safe.\n\nHow cruel a fate then, to be forced to inflict such on your own home. That is why I left MacRoth, traitor to his own land. That is why I am hunted, but at least I will die with a clear conscience, and will go to the Blessed Isles with truth and honour in my heart.</lineText>-->
+<lineText>You would aid me? Thank you, for I have no wish to die.\n\nI need you to defeat the fourteen Squires who are training with the Connacht Champions. They are being trained to hunt me and other traitors of the Connacht and must be defeated. \n\nBe careful though, [name], these Squires will not easily be beaten - you will likely need friends to assist you.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Squires in Training</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SQUIRES_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SQUIRES_QUEST</lineTag>
+<!--<lineText>You would aid me? I welcome that, for I have no wish to die. I would ask you to kill the fourteen champions who hunt me. They each lead one type of Connacht soldier, and all of them are here in Shalemont Ravine. Here, I will write their names down in your Quest Log for you. But be careful, [name], these are elite soldiers and will not easily be beaten. In return for your assistance, I will give you a powerful Super Combination Elixir that I was given by a Connacht Warlock.</lineText>-->
+<lineText>You would aid me? I welcome that, for I have no wish to die.\n\nThe great leaders of the Connacht have taken many into their service and have begun to train them in the arts of war, as Squires. Their hatred for me grows and you must defeat them before they overwhelm this camp in search of me. \n\nBe careful though, [name], even these Squires will not easily be beaten - you will likely need friends to assist you.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About Kail.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SQUIRES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help you.</choiceText>
+<choiceAction>QUEST_ADD 2558</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>INFO_SQUIRES</lineTag>
+<lineText pageNext="Next.">You would know more of me? Very well - I was once a trusted soldier of Lord MacRoth, but when he brought war to Dal Riata, I could not stand by and let my homeland be destroyed.\n\nTrue, it is a soldier's lot to turn farmlands into battlefields, to make clear streams run red with blood, but our consolation is that we fight to keep our homes safe.\n\nHow cruel a fate then, to be forced to inflict such on your own home.</lineText>
+
+<lineText>That is why I defected to lend my skills and knowledge to Clan MacCroin, but MacRoth does not quickly forget such an act - he has sent fourteen of the greatest champions of Connacht against me - former comrades who will now not rest until my head adorns the battlements of Bromhold Keep.\n\nThat is why I need the help of heroes like you, [name], for if I stand against any of these champions I will surely perish.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2558</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SQUIRES_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2558</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SQUIRES_CURRENT</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>SQUIRES_CURRENT</lineTag>
+<lineText>How do you fare against the Squires of the Connacht Champions, [name]?\n\nFor days now I have lived in fear of unseen eyes watching me, imagining that every shifting shadow or curious sound is a sign of my doom. Until you kill all fourteen of those Squires, I will not be safe.\n\nThese Squires will be difficult to dispatch alone so be sure to form a group to defeat them.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About Kail.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SQUIRES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SQUIRES_COMPLETE</lineTag>
+<lineText>You return, [name]. Have you slain all off those pesky Squires, or do they now hunt you too, as well as me?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated them.</choiceText>
+<choiceAction>STAGE_COMPLETE 2558 14</choiceAction>
+<choiceGoto>SQUIRES_COMPLETE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SQUIRES_COMPLETE_2</lineTag>
+<lineText>Can it be so? Then perhaps now I am truly free... loyalty is a virtue, but misplaced loyalty is capable of rotting the hearts of the noblest of men. You have saved my life today, [name]. In return, the experience you have learned and the gold I can give is ample reward. I hope you find it useful and, once again, you have my thanks.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+<!-- -->
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

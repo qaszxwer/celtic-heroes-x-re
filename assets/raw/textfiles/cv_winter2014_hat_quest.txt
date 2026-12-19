@@ -1,0 +1,1533 @@
+<!-- Winter2014 Hat Quest -->
+
+<!-- QUEST_IDS: Red, Pink, Orange, Yellow, Green, Turquoise, Blue, Purple, Black, White
+Use find and replace to switch out these ids for future quests.
+Non-Repeatable
+1650
+1651
+1652
+1653
+1654
+1655
+1656
+1657
+1658
+1659
+
+Repeatable
+1660
+1661
+1662
+1663
+1664
+1665
+1666
+1667
+1668
+1669
+
+-->
+
+<xml>
+
+<stringSub originalString="TEXT_CHARACTER_INTRO">
+<stringSubLine className = "Warrior" replacementString="Greetings, Warrior. I am Kennis of the Snow, and I have journeyed here with Jack Frost"/>
+<stringSubLine className = "Druid" replacementString="Greetings, Druid. I am Kennis of the Snow, and I have journeyed here with Jack Frost"/>
+<stringSubLine className = "Ranger" replacementString="Greetings, Ranger. I am Kennis of the Snow, and I have journeyed here with Jack Frost"/>
+<stringSubLine className = "Mage" replacementString="Greetings, Mage. I am Kennis of the Snow, and I have journeyed here with Jack Frost"/>
+<stringSubLine className = "Rogue" replacementString="Greetings, Rogue. I am Kennis of the Snow, and I have journeyed here with Jack Frost"/>
+</stringSub>
+
+<stringSub originalString="TEXT_OPEN_LOW_LEVEL">
+<stringSubLine replacementString="I need your help, but unfortunately you lack the experience for the task I would set before you"/>
+</stringSub>
+
+<stringSub originalString="LEVEL_REQUIREMENT">
+<stringSubLine replacementString="10"/>
+</stringSub>
+
+<stringSub originalString="TEXT_EVENT">
+<stringSubLine replacementString="Taranis, the thunder god, has set out to ruin yule and plunge Dal Riata into an endless winter"/>
+</stringSub>
+
+<stringSub originalString="TEXT_REWARD">
+<stringSubLine replacementString="Help me, and I will reward you with a special Top Hat"/>
+</stringSub>
+
+<stringSub originalString="EVENT_HATS_NAME">
+<stringSubLine replacementString="Top Hats"/>
+</stringSub>
+
+<stringSub originalString="HAT_NAME_RED">
+<stringSubLine replacementString="Red Top Hat"/>
+</stringSub>
+
+<stringSub originalString="HAT_NAME_PINK">
+<stringSubLine replacementString="Pink Top Hat"/>
+</stringSub>
+
+<stringSub originalString="HAT_NAME_ORANGE">
+<stringSubLine replacementString="Orange Top Hat"/>
+</stringSub>
+
+<stringSub originalString="HAT_NAME_YELLOW">
+<stringSubLine replacementString="Yellow Top Hat"/>
+</stringSub>
+
+<stringSub originalString="HAT_NAME_GREEN">
+<stringSubLine replacementString="Green Top Hat"/>
+</stringSub>
+
+<stringSub originalString="HAT_NAME_TURQUOISE">
+<stringSubLine replacementString="Turquoise Top Hat"/>
+</stringSub>
+
+<stringSub originalString="HAT_NAME_BLUE">
+<stringSubLine replacementString="Blue Top Hat"/>
+</stringSub>
+
+<stringSub originalString="HAT_NAME_PURPLE">
+<stringSubLine replacementString="Purple Top Hat"/>
+</stringSub>
+
+<stringSub originalString="HAT_NAME_BLACK">
+<stringSubLine replacementString="Black Top Hat"/>
+</stringSub>
+
+<stringSub originalString="HAT_NAME_WHITE">
+<stringSubLine replacementString="White Top Hat"/>
+</stringSub>
+
+<stringSub originalString="TEXT_NEXT_PAGE">
+<stringSubLine replacementString="More colours."/>
+</stringSub>
+
+<stringSub originalString="NUM_RED">
+<stringSubLine replacementString="3"/>
+</stringSub>
+
+<stringSub originalString="NUM_PINK">
+<stringSubLine replacementString="5"/>
+</stringSub>
+
+<stringSub originalString="NUM_ORANGE">
+<stringSubLine replacementString="10"/>
+</stringSub>
+
+<stringSub originalString="NUM_YELLOW">
+<stringSubLine replacementString="25"/>
+</stringSub>
+
+<stringSub originalString="NUM_GREEN">
+<stringSubLine replacementString="50"/>
+</stringSub>
+
+<stringSub originalString="NUM_TURQUOISE">
+<stringSubLine replacementString="80"/>
+</stringSub>
+
+<stringSub originalString="NUM_BLUE">
+<stringSubLine replacementString="100"/>
+</stringSub>
+
+<stringSub originalString="NUM_PURPLE">
+<stringSubLine replacementString="300"/>
+</stringSub>
+
+<stringSub originalString="NUM_BLACK">
+<stringSubLine replacementString="500"/>
+</stringSub>
+
+<stringSub originalString="NUM_WHITE">
+<stringSubLine replacementString="1000"/>
+</stringSub>
+
+<stringSub originalString="TEXT_REQUEST_1">
+<stringSubLine replacementString="Taranis' servants have stolen the presents destined for the people of Lir's Reach and have scattered them across the land"/>
+</stringSub>
+
+<stringSub originalString="TEXT_REQUEST_2">
+<stringSubLine replacementString="I need you to get"/>
+</stringSub>
+
+<stringSub originalString="QUEST_ITEM_NAME">
+<stringSubLine replacementString="Red Yuletide Present"/>
+</stringSub>
+
+<stringSub originalString="QUEST_ITEM_LOCATION">
+<stringSubLine replacementString="that you can find scattered around Lir's Reach, Farcrag Castle, the Tavern, Crookback Hollow, Dustwither Catacombs and the Arena"/>
+</stringSub>
+
+<stringSub originalString="TEXT_TURN_IN_PROMISE">
+<stringSubLine replacementString="Bring the presents back to me and I will reward you with"/>
+</stringSub>
+
+<stringSub originalString="TEXT_HAT_INFORMATION_1">
+<stringSubLine replacementString="These Top Hats are a traditional type of festive headgear worn by the people of the frosty northern lands"/>
+</stringSub>
+
+<stringSub originalString="TEXT_HAT_INFORMATION_2">
+<stringSubLine replacementString="They come in a variety of different colours, and some are even enchanted to emit sparks of magical power. If you're lucky, you may receive one of these rare hats"/>
+</stringSub>
+
+<stringSub originalString="TEXT_CONFIRM_QUEST">
+<stringSubLine replacementString="I'll get the presents"/>
+</stringSub>
+
+<stringSub originalString="TEXT_TURN_IN_NPC">
+<stringSubLine className = "WARRIOR" replacementString="Welcome back, Warrior. Do you have the presents?"/>
+<stringSubLine className = "DRUID" replacementString="Welcome back, Druid. Do you have the presents?"/>
+<stringSubLine className = "RANGER" replacementString="Welcome back, Ranger. Do you have the presents?"/>
+<stringSubLine className = "MAGE" replacementString="Welcome back, Mage. Do you have the presents?"/>
+<stringSubLine className = "ROGUE" replacementString="Welcome back, Rogue. Do you have the presents?"/>
+</stringSub>
+
+<stringSub originalString="TEXT_TURN_IN_PLAYER">
+<stringSubLine replacementString="I have the presents"/>
+</stringSub>
+
+<stringSub originalString="TEXT_TURN_IN_NPC_NEXT_1">
+<stringSubLine replacementString="Well done"/>
+</stringSub>
+
+<stringSub originalString="TEXT_TURN_IN_NPC_NEXT_2">
+<stringSubLine replacementString="I'll give these presents back to their rightful owners, and hopefully they'll bring a little more cheer to Lir's Reach this Yuletide"/>
+</stringSub>
+
+<stringSub originalString="TEXT_TURN_IN_NPC_NEXT_3">
+<stringSubLine replacementString="as a reward for your efforts, and may fortune treat you kindly until next we meet"/>
+</stringSub>
+
+<!--
+<stringSub originalString="">
+<stringSubLine replacementString=""/>
+</stringSub>
+-->
+
+<start>
+<startCondition>STAGE_AVAILABLE 1669 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1668 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1667 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1666 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1665 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1664 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1663 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1662 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1661 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1660 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1659 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1658 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1657 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1656 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1655 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1654 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1653 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1652 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1651 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1650 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1669</startCondition>
+<startGoto>CURRENT_WHITE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1668</startCondition>
+<startGoto>CURRENT_BLACK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1667</startCondition>
+<startGoto>CURRENT_PURPLE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1666</startCondition>
+<startGoto>CURRENT_BLUE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1665</startCondition>
+<startGoto>CURRENT_TURQUOISE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1664</startCondition>
+<startGoto>CURRENT_GREEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1663</startCondition>
+<startGoto>CURRENT_YELLOW</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1662</startCondition>
+<startGoto>CURRENT_ORANGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1661</startCondition>
+<startGoto>CURRENT_PINK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1660</startCondition>
+<startGoto>CURRENT_RED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1659</startCondition>
+<startGoto>CURRENT_WHITE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1658</startCondition>
+<startGoto>CURRENT_BLACK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1657</startCondition>
+<startGoto>CURRENT_PURPLE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1656</startCondition>
+<startGoto>CURRENT_BLUE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1655</startCondition>
+<startGoto>CURRENT_TURQUOISE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1654</startCondition>
+<startGoto>CURRENT_GREEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1653</startCondition>
+<startGoto>CURRENT_YELLOW</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1652</startCondition>
+<startGoto>CURRENT_ORANGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1651</startCondition>
+<startGoto>CURRENT_PINK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1650</startCondition>
+<startGoto>CURRENT_RED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1669</startCondition>
+<startGoto>OPEN_QUEST_5</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1668</startCondition>
+<startGoto>OPEN_QUEST_5</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1667</startCondition>
+<startGoto>OPEN_QUEST_4</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1666</startCondition>
+<startGoto>OPEN_QUEST_4</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1665</startCondition>
+<startGoto>OPEN_QUEST_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1664</startCondition>
+<startGoto>OPEN_QUEST_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1663</startCondition>
+<startGoto>OPEN_QUEST_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1662</startCondition>
+<startGoto>OPEN_QUEST_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1661</startCondition>
+<startGoto>OPEN_QUEST_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1660</startCondition>
+<startGoto>OPEN_QUEST_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1659</startCondition>
+<startGoto>OPEN_QUEST_5</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1658</startCondition>
+<startGoto>OPEN_QUEST_5</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1657</startCondition>
+<startGoto>OPEN_QUEST_4</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1656</startCondition>
+<startGoto>OPEN_QUEST_4</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1655</startCondition>
+<startGoto>OPEN_QUEST_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1654</startCondition>
+<startGoto>OPEN_QUEST_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1653</startCondition>
+<startGoto>OPEN_QUEST_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1652</startCondition>
+<startGoto>OPEN_QUEST_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1651</startCondition>
+<startGoto>OPEN_QUEST_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1650</startCondition>
+<startGoto>OPEN_QUEST_1</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_LOW_LEVEL</lineTag>
+<lineText>[TEXT_CHARACTER_INTRO]. [TEXT_OPEN_LOW_LEVEL]. Return to me when you are level [LEVEL_REQUIREMENT] and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_1</lineTag>
+<lineText>[TEXT_CHARACTER_INTRO]. [TEXT_EVENT].\n\n[TEXT_REWARD].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[EVENT_HATS_NAME]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAT_INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1650</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_RED]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_RED</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1660</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_RED]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_RED</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1651</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_PINK]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_PINK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1661</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_PINK]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_PINK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1659</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Previous.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1669</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Previous.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1652</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[TEXT_NEXT_PAGE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1662</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[TEXT_NEXT_PAGE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>[TEXT_CHARACTER_INTRO]. [TEXT_EVENT].\n\n[TEXT_REWARD].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[EVENT_HATS_NAME]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAT_INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1652</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_ORANGE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ORANGE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1662</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_ORANGE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ORANGE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1653</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_YELLOW]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_YELLOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1663</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_YELLOW]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_YELLOW</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Previous.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1654</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[TEXT_NEXT_PAGE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1664</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[TEXT_NEXT_PAGE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>[TEXT_CHARACTER_INTRO]. [TEXT_EVENT].\n\n[TEXT_REWARD].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[EVENT_HATS_NAME]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAT_INFO_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1654</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_GREEN]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_GREEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1664</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_GREEN]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_GREEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1655</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_TURQUOISE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_TURQUOISE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1665</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_TURQUOISE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_TURQUOISE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Previous.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1656</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[TEXT_NEXT_PAGE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1666</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[TEXT_NEXT_PAGE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>[TEXT_CHARACTER_INTRO]. [TEXT_EVENT].\n\n[TEXT_REWARD].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[EVENT_HATS_NAME]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAT_INFO_4</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1656</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_BLUE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BLUE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1666</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_BLUE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BLUE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1657</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_PURPLE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_PURPLE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1667</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_PURPLE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_PURPLE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Previous.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1658</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[TEXT_NEXT_PAGE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1668</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[TEXT_NEXT_PAGE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_5</lineTag>
+<lineText>[TEXT_CHARACTER_INTRO]. [TEXT_EVENT].\n\n[TEXT_REWARD].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[EVENT_HATS_NAME]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAT_INFO_5</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1658</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_BLACK]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BLACK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1668</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_BLACK]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BLACK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1659</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_WHITE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_WHITE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1669</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[HAT_NAME_WHITE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_WHITE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Previous.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>[TEXT_NEXT_PAGE]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAT_INFO_1</lineTag>
+<lineText>[TEXT_HAT_INFORMATION_1].\n\n[TEXT_HAT_INFORMATION_2].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAT_INFO_2</lineTag>
+<lineText>[TEXT_HAT_INFORMATION_1].\n\n[TEXT_HAT_INFORMATION_2].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAT_INFO_3</lineTag>
+<lineText>[TEXT_HAT_INFORMATION_1].\n\n[TEXT_HAT_INFORMATION_2].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAT_INFO_4</lineTag>
+<lineText>[TEXT_HAT_INFORMATION_1].\n\n[TEXT_HAT_INFORMATION_2].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAT_INFO_5</lineTag>
+<lineText>[TEXT_HAT_INFORMATION_1].\n\n[TEXT_HAT_INFORMATION_2].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_RED</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_RED] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_RED]. Will you help?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1650</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1650</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1660</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1660</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_PINK</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_PINK] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_PINK]. Will you help?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1651</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1651</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1661</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1661</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ORANGE</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_ORANGE] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] an [HAT_NAME_ORANGE]. Will you help?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1652</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1652</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1662</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1662</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_YELLOW</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_YELLOW] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_YELLOW]. Will you help?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1653</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1653</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1663</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1663</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_GREEN</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_GREEN] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_GREEN]. Will you help?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1654</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1654</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1664</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1664</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_TURQUOISE</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_TURQUOISE] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_TURQUOISE]. Will you help?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1655</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1655</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1665</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1665</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_BLUE</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_BLUE] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_BLUE]. Will you help?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1656</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1656</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1666</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1666</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_PURPLE</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_PURPLE] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_PURPLE]. Will you help?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1657</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1657</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1667</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1667</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_BLACK</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_BLACK] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_BLACK]. Will you help?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1658</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1658</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1668</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1668</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_WHITE</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_WHITE] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_WHITE]. Will you help?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1659</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1659</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1669</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction>QUEST_ADD 1669</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RED</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_RED] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_RED].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PINK</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_PINK] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_PINK].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ORANGE</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_ORANGE] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_ORANGE].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_YELLOW</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_YELLOW] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_YELLOW].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GREEN</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_GREEN] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_GREEN].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TURQUOISE</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_TURQUOISE] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_TURQUOISE].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BLUE</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_BLUE] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_BLUE].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PURPLE</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_PURPLE] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_PURPLE].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BLACK</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_BLACK] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_BLACK].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WHITE</lineTag>
+<lineText>[TEXT_REQUEST_1]\n\n[TEXT_REQUEST_2] [NUM_WHITE] [QUEST_ITEM_NAME]s, [QUEST_ITEM_LOCATION].\n\n[TEXT_TURN_IN_PROMISE] a [HAT_NAME_WHITE].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>[TEXT_CONFIRM_QUEST].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_ALL</lineTag>
+<lineText>[TEXT_TURN_IN_NPC]</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1650 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1650 1</choiceAction>
+<choiceGoto>TURN_IN_RED</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1651 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1651 1</choiceAction>
+<choiceGoto>TURN_IN_PINK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1652 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1652 1</choiceAction>
+<choiceGoto>TURN_IN_ORANGE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1653 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1653 1</choiceAction>
+<choiceGoto>TURN_IN_YELLOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1654 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1654 1</choiceAction>
+<choiceGoto>TURN_IN_GREEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1655 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1655 1</choiceAction>
+<choiceGoto>TURN_IN_TURQUOISE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1656 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1656 1</choiceAction>
+<choiceGoto>TURN_IN_BLUE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1657 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1657 1</choiceAction>
+<choiceGoto>TURN_IN_PURPLE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1658 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1658 1</choiceAction>
+<choiceGoto>TURN_IN_BLACK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1659 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1659 1</choiceAction>
+<choiceGoto>TURN_IN_WHITE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1660 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1660 1</choiceAction>
+<choiceGoto>TURN_IN_RED</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1661 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1661 1</choiceAction>
+<choiceGoto>TURN_IN_PINK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1662 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1662 1</choiceAction>
+<choiceGoto>TURN_IN_ORANGE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1663 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1663 1</choiceAction>
+<choiceGoto>TURN_IN_YELLOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1664 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1664 1</choiceAction>
+<choiceGoto>TURN_IN_GREEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1665 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1665 1</choiceAction>
+<choiceGoto>TURN_IN_TURQUOISE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1666 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1666 1</choiceAction>
+<choiceGoto>TURN_IN_BLUE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1667 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1667 1</choiceAction>
+<choiceGoto>TURN_IN_PURPLE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1668 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1668 1</choiceAction>
+<choiceGoto>TURN_IN_BLACK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1669 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TEXT_TURN_IN_PLAYER].</choiceText>
+<choiceAction>STAGE_COMPLETE 1669 1</choiceAction>
+<choiceGoto>TURN_IN_WHITE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_RED</lineTag>
+<lineText>[TEXT_TURN_IN_NPC_NEXT_1], [NAME]. [TEXT_TURN_IN_NPC_NEXT_2].\n\nPlease accept this [HAT_NAME_RED] [TEXT_TURN_IN_NPC_NEXT_3].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_PINK</lineTag>
+<lineText>[TEXT_TURN_IN_NPC_NEXT_1], [NAME]. [TEXT_TURN_IN_NPC_NEXT_2].\n\nPlease accept this [HAT_NAME_PINK] [TEXT_TURN_IN_NPC_NEXT_3].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_ORANGE</lineTag>
+<lineText>[TEXT_TURN_IN_NPC_NEXT_1], [NAME]. [TEXT_TURN_IN_NPC_NEXT_2].\n\nPlease accept this [HAT_NAME_ORANGE] [TEXT_TURN_IN_NPC_NEXT_3].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_YELLOW</lineTag>
+<lineText>[TEXT_TURN_IN_NPC_NEXT_1], [NAME]. [TEXT_TURN_IN_NPC_NEXT_2].\n\nPlease accept this [HAT_NAME_YELLOW] [TEXT_TURN_IN_NPC_NEXT_3].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_GREEN</lineTag>
+<lineText>[TEXT_TURN_IN_NPC_NEXT_1], [NAME]. [TEXT_TURN_IN_NPC_NEXT_2].\n\nPlease accept this [HAT_NAME_GREEN] [TEXT_TURN_IN_NPC_NEXT_3].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_TURQUOISE</lineTag>
+<lineText>[TEXT_TURN_IN_NPC_NEXT_1], [NAME]. [TEXT_TURN_IN_NPC_NEXT_2].\n\nPlease accept this [HAT_NAME_TURQUOISE] [TEXT_TURN_IN_NPC_NEXT_3].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_BLUE</lineTag>
+<lineText>[TEXT_TURN_IN_NPC_NEXT_1], [NAME]. [TEXT_TURN_IN_NPC_NEXT_2].\n\nPlease accept this [HAT_NAME_BLUE] [TEXT_TURN_IN_NPC_NEXT_3].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_PURPLE</lineTag>
+<lineText>[TEXT_TURN_IN_NPC_NEXT_1], [NAME]. [TEXT_TURN_IN_NPC_NEXT_2].\n\nPlease accept this [HAT_NAME_PURPLE] [TEXT_TURN_IN_NPC_NEXT_3].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_BLACK</lineTag>
+<lineText>[TEXT_TURN_IN_NPC_NEXT_1], [NAME]. [TEXT_TURN_IN_NPC_NEXT_2].\n\nPlease accept this [HAT_NAME_BLACK] [TEXT_TURN_IN_NPC_NEXT_3].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_WHITE</lineTag>
+<lineText>[TEXT_TURN_IN_NPC_NEXT_1], [NAME]. [TEXT_TURN_IN_NPC_NEXT_2].\n\nPlease accept this [HAT_NAME_WHITE] [TEXT_TURN_IN_NPC_NEXT_3].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

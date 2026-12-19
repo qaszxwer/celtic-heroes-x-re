@@ -1,0 +1,125 @@
+<xml>
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Hello [name]. I sell a range of Legacy Boss Cosmetic Weapons and some Particle Legacy Boss Cosmetic Weapons for very unique fragments. You interested?</lineText>
+
+    <choice>
+    <choiceOptions>[P]</choiceOptions>
+    <choiceText>Legacy Boss Cosmetic Weapons</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>LEGACY_NON_VFX_WEAPONS</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[P]</choiceOptions>
+    <choiceText>Legacy Boss Particle Cosmetic Weapons</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>LEGACY_VFX_WEAPONS</choiceGoto>
+    </choice>
+
+	<choice>
+    <choiceOptions>[P]</choiceOptions>
+    <choiceText>Samhain Legacy Boss Particle Cosmetic Weapons</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>LEGACY_VFX_WEAPONS_SAMHAIN</choiceGoto>
+    </choice>
+
+	<choice>
+    <choiceOptions>[P]</choiceOptions>
+    <choiceText>Exchange Tab</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>EXCHANGE_TAB</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Nope, not interested right now.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>-1</choiceGoto>
+    </choice>
+
+</line>
+
+<line>
+	<lineTag>LEGACY_NON_VFX_WEAPONS</lineTag>
+	<lineText>So what you have to know is that the weapons that I offer are only from Legacy Bosses. The fragments I need for them are called [FFFF33]Weapon Cosmetic Legacy Fragment[-].\n\n The fragments are offered by Kane Dreadblade, he is right next to me. Do what he asks you and then we can make some deals.</lineText>
+	<choice>
+		<choiceOptions>[TVG]</choiceOptions>
+		<choiceText>Legacy Boss Cosmetic Weapons Shop</choiceText>
+		<choiceAction>TOKENVENDOR 728</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[TVG]</choiceOptions>
+		<choiceText>[FFFF33]NEW:Pin Weapon Cosmetic Shop[-]</choiceText>
+		<choiceAction>TOKENVENDOR 786</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Return.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>LEGACY_VFX_WEAPONS</lineTag>
+	<lineText>So what you have to know is that the weapons that I offer are only from Legacy Bosses but with a twist - they have effects. The fragments I need for them are called [FFFF33]Weapon Cosmetic Legacy Particle Fragment[-].\n\n The fragments can be gained in the Exchange tab for Weapon Legacy Samhain Bat Fragments.</lineText>
+	<choice>
+		<choiceOptions>[TVG]</choiceOptions>
+		<choiceText>Legacy Boss Cosmetic Particle Weapons Shop</choiceText>
+		<choiceAction>TOKENVENDOR 729</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[TVG]</choiceOptions>
+		<choiceText>[FFFF33]NEW:Flamebound Pin Weapon Cosmetic Shop[-]</choiceText>
+		<choiceAction>TOKENVENDOR 787</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Return.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>LEGACY_VFX_WEAPONS_SAMHAIN</lineTag>
+	<lineText>So what you have to know is that the weapons that I offer are only from Legacy Bosses but with a twist - they have effects. The fragments I need for them are called [FFFF33]Weapon Legacy Samhain Bat Fragment[-].\n\n The fragments are offered by Varyn, he can be found in the Castle. Do what he asks you and then we can make some more deals.</lineText>
+	<choice>
+		<choiceOptions>[TVG]</choiceOptions>
+		<choiceText>Samhain Legacy Boss Cosmetic Batwing Weapons Shop</choiceText>
+		<choiceAction>TOKENVENDOR 758</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Return.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>EXCHANGE_TAB</lineTag>
+	<lineText>In this tab you can exchange your [FFFF33]Weapon Legacy Samhain Bat Fragments[-] for [FFFF33]Weapon Cosmetic Legacy Particle Fragments[-]. </lineText>
+	<choice>
+		<choiceOptions>[TVG]</choiceOptions>
+		<choiceText>Exchange your fragments!</choiceText>
+		<choiceAction>TOKENVENDOR 785</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Return.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN</choiceGoto>
+	</choice>
+</line>
+
+
+</xml>

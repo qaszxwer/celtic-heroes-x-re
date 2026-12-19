@@ -1,0 +1,54 @@
+<xml>
+
+    <stringSub originalString="class_god">
+        <stringSubLine className="WARRIOR"  replacementString="Camulus"/>
+        <stringSubLine className="RANGER" replacementString="Flidais"/>
+        <stringSubLine className="DRUID" replacementString="Druantia"/>
+        <stringSubLine className="MAGE" replacementString="Nechtan"/>
+        <stringSubLine className="ROGUE" replacementString="Lugh"/>
+    </stringSub>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Brennan the Mighty led a group of my fellow guards to try and retake the lighthouse. Not long after they'd left, I saw more Pictish boats landing on the beach over there.\n\nThose guards are my friends, [class], and I fear for their lives - do you have any news of them?</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 1305</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm sorry, I do not.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1305</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>They are alive and well.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GUARDS_NEWS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GUARDS_NEWS</lineTag>
+<lineText>Praise the gods, friend, that you were there to aid them in their time of need. You've laid the groundwork - now we must wait for reinforcements to arrive before pushing forward to retake this headland.\n\nFarewell, [race], and may [class_god], god of [class]s, watch over you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

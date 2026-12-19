@@ -1,0 +1,228 @@
+<xml>
+
+<!-- Conall the Charming -->
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings, [name]! If you're seeking a touch of magic when it comes to your appearance, I may be able to help!\n\nI trade magical charms that change your appearance for Charm Tokens, allowing you to pick the type and colour of charm that suits you best.\n\nWould you like to browse?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3219 0 </choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Imp Taming</choiceText>
+<choiceAction>STAGE_COMPLETE 3219 0 </choiceAction>
+<choiceGoto>IMP_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVF]</choiceOptions>
+<choiceText>Browse Charms.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHARM</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Charm Vendor?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_CHARM</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Charm List -->
+
+<line>
+<lineTag>OPEN_CHARM</lineTag>
+<lineText>I think this style is just the thing for you, [name].\n\n Now which colour would you prefer?</lineText>
+<choice>
+<choiceOptions>[TVF]</choiceOptions>
+<choiceText>Red Charms.</choiceText>
+<choiceAction>TOKENVENDOR 170</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVF]</choiceOptions>
+<choiceText>Pink Charms.</choiceText>
+<choiceAction>TOKENVENDOR 171</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVF]</choiceOptions>
+<choiceText>Orange Charms.</choiceText>
+<choiceAction>TOKENVENDOR 172</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>More colours?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHARM_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing, thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CHARM_2</lineTag>
+<lineText>Here are some more colours to whet your palate!</lineText>
+<choice>
+<choiceOptions>[TVF]</choiceOptions>
+<choiceText>Yellow Charms.</choiceText>
+<choiceAction>TOKENVENDOR 173</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVF]</choiceOptions>
+<choiceText>Green Charms.</choiceText>
+<choiceAction>TOKENVENDOR 174</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVF]</choiceOptions>
+<choiceText>Turquoise Charms.</choiceText>
+<choiceAction>TOKENVENDOR 175</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVF]</choiceOptions>
+<choiceText>Blue Charms.</choiceText>
+<choiceAction>TOKENVENDOR 176</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>More colours?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHARM_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Previous colours?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHARM</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing, thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CHARM_3</lineTag>
+<lineText>These are some of the most exclusive colours!</lineText>
+<choice>
+<choiceOptions>[TVF]</choiceOptions>
+<choiceText>Purple Charms.</choiceText>
+<choiceAction>TOKENVENDOR 177</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVF]</choiceOptions>
+<choiceText>Black Charms.</choiceText>
+<choiceAction>TOKENVENDOR 178</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVF]</choiceOptions>
+<choiceText>White Charms.</choiceText>
+<choiceAction>TOKENVENDOR 179</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Back to the beginning?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHARM</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Previous colours?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHARM_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing, thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- After -->
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Thanks for looking at my wares, [name].\n\nI hope you found something to your taste?</lineText>
+<choice>
+<choiceOptions>[TVF]</choiceOptions>
+<choiceText>Keep trading?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Many thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Information -->
+
+<line>
+<lineTag>INFO_CHARM</lineTag>
+<lineText>My name is Conall the Charming and I trade in rare, appearance altering charms.\n\nTo buy my charms, you'll need Charm Tokens which are available from all seasonal mystery chests.\n\nThere is a Charm Token to match each colour of charm that I have available. Bring them to me to acquire a dashing charm of that particular colour!</lineText>
+<choice>
+<choiceOptions>[TVF]</choiceOptions>
+<choiceText>Keep trading?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Many thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Imp Taming -->
+
+<line>
+<lineTag>IMP_TAMING</lineTag>
+<lineText>You wish to...tame...an imp? And you require my expertise?\n\nYes I have often donned the appearance of such a creature, but I've never met an imp in person. But let's keep that between us...\n\nTell Robena you've learnt that to tame an imp you need a firm hand, and patience beyond your years.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Thank you</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

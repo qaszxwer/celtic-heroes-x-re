@@ -1,0 +1,58 @@
+<!-- Spring2015 Luxury Trader -->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 50000</startCondition>
+<startGoto>OPEN_ENOUGH</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I am Gayle, one of Herne's Hunters. When I am not hunting I spend time crafting special jewellery to aid our people during the great hunt.\n\nAlas, you do not have enough money to purchase my craft - return to me when you have at least 50,000 gold, and I will gladly show what I have to offer.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ENOUGH</lineTag>
+<lineText>I am Gayle, one of Herne's Hunters. When I am not hunting I spend time crafting special jewellery to aid our people during the great hunt.\n\nYou have enough to afford my craft, so please cast your eyes over my jewellery which is intertwined with rare magic to create powerful mystical items.\n\nWould you care to purchase something?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Please show me.</choiceText>
+<choiceAction>SHOP 1081</choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

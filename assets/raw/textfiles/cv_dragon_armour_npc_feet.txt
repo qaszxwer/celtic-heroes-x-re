@@ -1,0 +1,500 @@
+<xml>
+
+<stringSub originalString="MY_NAME">
+<stringSubLine replacementString="Brother Bloodclaw"/>
+</stringSub>
+
+<stringSub originalString="QUEST_NAME">
+<stringSubLine className = "WARRIOR" replacementString="Dragonlord Boots"/>
+<stringSubLine className = "DRUID" replacementString="Dragonlord Sandals"/>
+<stringSubLine className = "RANGER" replacementString="Dragonlord Treads"/>
+<stringSubLine className = "MAGE" replacementString="Dragonlord Shoes"/>
+<stringSubLine className = "ROGUE" replacementString="Dragonlord Footguards"/>
+</stringSub>
+
+<stringSub originalString="ARMOUR_LAST">
+<stringSubLine className = "WARRIOR" replacementString="Frozen Astral Boots"/>
+<stringSubLine className = "DRUID" replacementString="Frozen Cosmic Sandals"/>
+<stringSubLine className = "RANGER" replacementString="Frozen Lunar Boots"/>
+<stringSubLine className = "MAGE" replacementString="Frozen Celestial Shoes"/>
+<stringSubLine className = "ROGUE" replacementString="Frozen Zodiac Boots"/>
+</stringSub>
+
+<stringSub originalString="ARMOUR_ALL">
+<stringSubLine replacementString="Dragonlord Armour"/>
+</stringSub>
+
+<stringSub originalString="ARMOUR">
+<stringSubLine className = "WARRIOR" replacementString="Dragonlord Boots"/>
+<stringSubLine className = "DRUID" replacementString="Dragonlord Sandals"/>
+<stringSubLine className = "RANGER" replacementString="Dragonlord Treads"/>
+<stringSubLine className = "MAGE" replacementString="Dragonlord Shoes"/>
+<stringSubLine className = "ROGUE" replacementString="Dragonlord Footguards"/>
+</stringSub>
+
+<stringSub originalString="ITEM_1">
+<stringSubLine className = "WARRIOR" replacementString="Red Ritual Gem"/>
+<stringSubLine className = "DRUID" replacementString="Green Ritual Gem"/>
+<stringSubLine className = "RANGER" replacementString="Yellow Ritual Gem"/>
+<stringSubLine className = "MAGE" replacementString="Blue Ritual Gem"/>
+<stringSubLine className = "ROGUE" replacementString="Purple Ritual Gem"/>
+</stringSub>
+
+<stringSub originalString="ITEM_1_MULT">
+<stringSubLine className = "WARRIOR" replacementString="Red Ritual Gems"/>
+<stringSubLine className = "DRUID" replacementString="Green Ritual Gems"/>
+<stringSubLine className = "RANGER" replacementString="Yellow Ritual Gems"/>
+<stringSubLine className = "MAGE" replacementString="Blue Ritual Gems"/>
+<stringSubLine className = "ROGUE" replacementString="Purple Ritual Gems"/>
+</stringSub>
+
+<stringSub originalString="NUM_ITEM_1">
+<stringSubLine replacementString="two"/>
+</stringSub>
+
+<stringSub originalString="ITEM_2">
+<stringSubLine className = "WARRIOR" replacementString="Red Ritual Urn"/>
+<stringSubLine className = "DRUID" replacementString="Green Ritual Urn"/>
+<stringSubLine className = "RANGER" replacementString="Yellow Ritual Urn"/>
+<stringSubLine className = "MAGE" replacementString="Blue Ritual Urn"/>
+<stringSubLine className = "ROGUE" replacementString="Purple Ritual Urn"/>
+</stringSub>
+
+<stringSub originalString="ITEM_2_MULT">
+<stringSubLine className = "WARRIOR" replacementString="Red Ritual Urns"/>
+<stringSubLine className = "DRUID" replacementString="Green Ritual Urns"/>
+<stringSubLine className = "RANGER" replacementString="Yellow Ritual Urns"/>
+<stringSubLine className = "MAGE" replacementString="Blue Ritual Urns"/>
+<stringSubLine className = "ROGUE" replacementString="Purple Ritual Urns"/>
+</stringSub>
+
+<stringSub originalString="NUM_ITEM_2">
+<stringSubLine replacementString="two"/>
+</stringSub>
+
+<stringSub originalString="ITEM_1_MONSTER_1">
+<stringSubLine replacementString="Deepscale"/>
+</stringSub>
+
+<stringSub originalString="ITEM_1_MONSTER_1_DIRECTION">
+<stringSubLine replacementString="in the west of Fingal's Cave"/>
+</stringSub>
+
+<stringSub originalString="ITEM_1_MONSTER_2">
+<stringSubLine replacementString="Ulrob"/>
+</stringSub>
+
+<stringSub originalString="ITEM_1_MONSTER_2_DIRECTION">
+<stringSubLine replacementString="in the east of Carrowmore Tunnels"/>
+</stringSub>
+
+<stringSub originalString="ITEM_1_MONSTER_3">
+<stringSubLine replacementString="TEST"/>
+</stringSub>
+
+<stringSub originalString="ITEM_1_MONSTER_3_DIRECTION">
+<stringSubLine replacementString="TEST"/>
+</stringSub>
+
+<stringSub originalString="ITEM_2_MONSTER_1">
+<stringSubLine replacementString="Ulrob"/>
+</stringSub>
+
+<stringSub originalString="ITEM_2_MONSTER_1_DIRECTION">
+<stringSubLine replacementString="in the east of Carrowmore Tunnels"/>
+</stringSub>
+
+<stringSub originalString="ITEM_2_MONSTER_2">
+<stringSubLine replacementString="Bor-Ag-Valon"/>
+</stringSub>
+
+<stringSub originalString="ITEM_2_MONSTER_2_DIRECTION">
+<stringSubLine replacementString="in the northwest of Carrowmore Tunnels"/>
+</stringSub>
+
+<stringSub originalString="ITEM_2_MONSTER_3">
+<stringSubLine replacementString="Krem-Nor-Borok"/>
+</stringSub>
+
+<stringSub originalString="ITEM_2_MONSTER_3_DIRECTION">
+<stringSubLine replacementString="in the northwest of Carrowmore Tunnels"/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 421</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 422</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 423</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 424</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 425</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 421 2</startCondition>
+<startGoto>GOT_ITEMS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 422 2</startCondition>
+<startGoto>GOT_ITEMS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 423 2</startCondition>
+<startGoto>GOT_ITEMS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 424 2</startCondition>
+<startGoto>GOT_ITEMS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 425 2</startCondition>
+<startGoto>GOT_ITEMS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 421</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 422</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 423</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 424</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 425</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 421</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 422</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 423</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 424</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 425</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<stringSub originalString="">
+<stringSubLine replacementString=""/>
+</stringSub>
+
+<stringSub originalString="">
+<stringSubLine className = "WARRIOR" replacementString=""/>
+<stringSubLine className = "DRUID" replacementString=""/>
+<stringSubLine className = "RANGER" replacementString=""/>
+<stringSubLine className = "MAGE" replacementString=""/>
+<stringSubLine className = "ROGUE" replacementString=""/>
+</stringSub>
+
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I'm [MY_NAME] of the Order of the Dragon. We are seeking ancient artifacts hidden in these caverns, and require adventurers to help us. However, we must see proof that you are capable of assisting us. Once you have obtained the [ARMOUR_LAST], we will have the proof we need and will allow you to assist us.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Oh, a [race]. How charmingly common. I am [MY_NAME] of the Order of the Dragon. Our goal is to prolong our lives through secret alchemical rituals. To perform our next ritual, we require a number of ancient artifacts that are guarded by some of the most powerful creatures in these caverns.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_1</lineTag>
+<lineText>I have heard that [race]s like you are docile and make good workers. We need someone like that to recover the artifacts for us. If you obtain the artifacts I ask for and return them to me, I can reward you with a powerful relic from the history of our order - the [ARMOUR].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Order of the Dragon.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ORDER_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_NAME]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ORDER_INFO_QUEST</lineTag>
+<lineText>Immortality does not come cheap. New members must pay a small fortune to Archon Drachus before they are allowed entry, but the rewards - he has assured us - will be worth it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>The artifacts I am seeking are the [ITEM_1_MULT] and the [ITEM_2_MULT]. If you bring me [NUM_ITEM_1] [ITEM_1_MULT] and [NUM_ITEM_2] [ITEM_2_MULT] I will give you the [ARMOUR].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>[ITEM_1_MULT]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ITEM_1_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>[ITEM_2_MULT]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ITEM_2_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 421</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll obtain the items.</choiceText>
+<choiceAction>QUEST_ADD 421</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 422</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll obtain the items.</choiceText>
+<choiceAction>QUEST_ADD 422</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 423</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll obtain the items.</choiceText>
+<choiceAction>QUEST_ADD 423</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 424</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll obtain the items.</choiceText>
+<choiceAction>QUEST_ADD 424</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 425</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll obtain the items.</choiceText>
+<choiceAction>QUEST_ADD 425</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ITEM_1_INFO_QUEST</lineTag>
+<lineText>You can loot the [ITEM_1_MULT] from the following creatures: [ITEM_1_MONSTER_1], who can be found [ITEM_1_MONSTER_1_DIRECTION]; [ITEM_1_MONSTER_2], who can be found [ITEM_1_MONSTER_2_DIRECTION]; and [ITEM_1_MONSTER_3], who can be found [ITEM_1_MONSTER_3_DIRECTION].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ITEM_2_INFO_QUEST</lineTag>
+<lineText>You can loot the [ITEM_2_MULT] from the following creatures: [ITEM_2_MONSTER_1], who can be found [ITEM_2_MONSTER_1_DIRECTION]; [ITEM_2_MONSTER_2], who can be found [ITEM_2_MONSTER_2_DIRECTION]; and [ITEM_2_MONSTER_3], who can be found [ITEM_2_MONSTER_3_DIRECTION].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS</lineTag>
+<!--<lineText>You're back, [name]. Do you have the items that I require?</lineText>-->
+<lineText>Back so soon, [name]? Tell me, do you have the items I asked for already?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 421 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I do, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 421 2</choiceAction>
+<choiceGoto>GOT_ITEMS_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 422 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I do, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 422 2</choiceAction>
+<choiceGoto>GOT_ITEMS_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 423 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I do, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 423 2</choiceAction>
+<choiceGoto>GOT_ITEMS_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 424 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I do, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 424 2</choiceAction>
+<choiceGoto>GOT_ITEMS_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 425 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I do, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 425 2</choiceAction>
+<choiceGoto>GOT_ITEMS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2</lineTag>
+<!--<lineText>Well done, you have helped the Order of the Dragon to further our plans. Here is the [ARMOUR] as a reward. Farewell.</lineText>-->
+<lineText>Excellent work, [name]! You make an able minion. Here is the [ARMOUR] I promised as payment for your services. Perhaps, if you're lucky, you may serve me again one day. Farewell!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>The artifacts I am seeking are the [ITEM_1_MULT] and the [ITEM_2_MULT]. If you bring me [NUM_ITEM_1] [ITEM_1_MULT] and [NUM_ITEM_2] [ITEM_2_MULT] I will give you the [ARMOUR].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>[ITEM_1_MULT]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ITEM_1_INFO_CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>[ITEM_2_MULT]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ITEM_2_INFO_CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll obtain the items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ITEM_1_INFO_CURRENT</lineTag>
+<lineText>You can loot the [ITEM_1_MULT] from the following creatures: [ITEM_1_MONSTER_1], who can be found [ITEM_1_MONSTER_1_DIRECTION]; [ITEM_1_MONSTER_2], who can be found [ITEM_1_MONSTER_2_DIRECTION]; and [ITEM_1_MONSTER_3], who can be found [ITEM_1_MONSTER_3_DIRECTION].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ITEM_2_INFO_CURRENT</lineTag>
+<lineText>You can loot the [ITEM_2_MULT] from the following creatures: [ITEM_2_MONSTER_1], who can be found [ITEM_2_MONSTER_1_DIRECTION]; [ITEM_2_MONSTER_2], who can be found [ITEM_2_MONSTER_2_DIRECTION]; and [ITEM_2_MONSTER_3], who can be found [ITEM_2_MONSTER_3_DIRECTION].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have proved to be an able minion, [name]. Perhaps, if you're lucky, you may serve me again one day.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

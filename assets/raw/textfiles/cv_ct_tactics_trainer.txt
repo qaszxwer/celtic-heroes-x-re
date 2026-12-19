@@ -1,0 +1,209 @@
+<!-- Altus the Warrior -->
+
+<xml>
+
+<start>
+<startCondition>HAS_ABILITY 7</startCondition>
+<startCondition>HAS_ABILITY 0</startCondition>
+<startGoto>ALREADY_HAS</startGoto>
+</start>
+
+<start>
+<startCondition>HAS_ABILITY 7</startCondition>
+<startGoto>ABILITY_OTHER</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS WARRIOR</startCondition>
+<startCondition>HAS_COINS 10</startCondition>
+<startGoto>OPEN_CAN</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>OPEN_MONEY</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN_CANNOT</lineTag>
+<lineText>Good day, [class]. You have the bearing of a fighter about you, but skin that is still free of the scars and calluses gained from a life of war. My name is Altus, and I train people in Melee Combat.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What is Melee Combat?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CANNOT_TRAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CAN</lineTag>
+<lineText>Good day, [class]. You have the bearing of a fighter about you, but skin that is still free of the scars and calluses gained from a life of war. My name is Altus, and I train people in Melee Combat.</lineText>
+<choice>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Melee Combat training.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MONEY</lineTag>
+<lineText>Good day, [class]. You have the bearing of a fighter about you, but skin that is still free of the scars and calluses gained from a life of war. My name is Altus, and I train people in Melee Combat.</lineText>
+<choice>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Melee Combat training.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ALREADY_HAS</lineTag>
+<lineText>Look your enemy in the eye [name], knowing that your abilities armour you as surely as the hardest steel.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ABILITY_OTHER</lineTag>
+<lineText>You've been practicing, [name]. Already I see a new sharpness in your reflexes. You still need to know how to use a weapon effectively though. Go and see Godfrey the Warrior in Farcrag Castle. He's a tough old soldier, but he knows more tricks with a sword than anyone in Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CAN_TRAIN</lineTag>
+<lineText>In battle, the difference between life and death is as much down to your skills and training as it is to the thickness of your armour, or the sharpness of your blade. That's what training in Melee Combat is all about.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Train in Melee (10 Gold)</choiceText>
+<choiceAction>LEARN_ABILITY 7 10</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What is Melee Combat?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I don't want to train.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CAN_TRAIN_2</lineTag>
+<lineText>In battle, the difference between life and death is as much down to your skills and training as it is to the thickness of your armour, or the sharpness of your blade. That's what training in Melee Combat is all about.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Train in Melee (10 Gold)</choiceText>
+<choiceAction>  </choiceAction>
+<choiceGoto>NO_MONEY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What is Melee Combat?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I don't want to train.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CANNOT_TRAIN</lineTag>
+<lineText>Melee Combat is important for going toe-to-toe with enemies, but you need to be able to take the punches as well as dish them out. That's the warrior's lot, I'm afraid. A [class] like you can receive more useful training elsewhere.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NO_MONEY</lineTag>
+<lineText>The cost of training is ten gold, friend. Would that I could teach you what I know for less, but armour polish doesn't come cheap, does it? When you get ten gold, come back to me and I'll be happy to train you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>The Melee Combat ability governs your chance to successfuly use Melee Combat skills. The higher your ability, the more likely you are to successfully use a Melee Combat skill. Abilities improve the more you use them, so keep using Melee Combat skills, and you'll see that Melee Combat ability start to go up in no time!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>The Melee Combat ability governs your chance to successfuly use Melee Combat skills. The higher your ability, the more likely you are to successfully use a Melee Combat skill. Abilities improve the more you use them, so keep using Melee Combat skills, and you'll see that Melee Combat ability start to go up in no time!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN_2</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,123 @@
+<!-- Glamora the Fighter -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 165</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>OPEN_WARRIOR_2</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>OPEN_WARRIOR_1</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+-->
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText className="DRUID">You look like a powerful [class].\n\nI think you'd have made a good Warrior, but you have chosen another path and my training manuals would not be of much use to you.\n\nWhy don't you talk to [00CC00]Aspen the Druid[-] instead?</lineText>
+
+<lineText className="RANGER">You look like a powerful [class].\n\nI think you'd have made a good Warrior, but you have chosen another path and my training manuals would not be of much use to you.\n\nWhy don't you talk to [00CC00]Cathal the Ranger[-] instead?</lineText>
+
+<lineText className="MAGE">You look like a powerful [class].\n\nI think you'd have made a good Warrior, but you have chosen another path and my training manuals would not be of much use to you.\n\nWhy don't you talk to [00CC00]Evonne the Mage[-] instead?</lineText>
+
+<lineText className="ROGUE">You look like a powerful [class].\n\nI think you'd have made a good Warrior, but you have chosen another path and my training manuals would not be of much use to you.\n\nWhy don't you talk to [00CC00]Knavelaw the Rogue[-] instead?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WARRIOR_1</lineTag>
+<lineText>Yes, it is I, Glamora! A Warrior who has fought across desolate marshes where the dead do not rest and through corpse-strewn battlefields where the carrion crows wheel and cry overhead.\n\nNow, [class], as soon as you have spoken to Lord MacLir about the problems in Crookback Hollow you can return to me to learn my skills by reading my Training Manuals.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WARRIOR_2</lineTag>
+<lineText>Yes, it is I, Glamora! A Warrior who has fought across desolate marshes where the dead do not rest and through corpse-strewn battlefields where the carrion crows wheel and cry overhead.\n\nIf you have the gold you can learn from my Training Manuals.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Training Manuals.</choiceText>
+<choiceAction>SHOP 1056</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do I use Manuals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>Training Manuals can be read to acquire new skills. You can find Training Manuals in your Inventory, and can read them by tapping on the book icon and then tapping 'use'.\n\nIf you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Hotbar will equip it for use.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WARRIOR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Keep a sharp blade at your side, [race], and strike down all who stand in your path!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

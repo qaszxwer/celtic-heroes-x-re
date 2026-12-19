@@ -1,0 +1,279 @@
+<xml>
+
+<!--
+<stringSub originalString "">
+<stringSubLine replacementString ""/>
+</stringSub>
+-->
+
+<stringSub originalString = "TASK_MINE">
+<stringSubLine replacementString = "loot an Iron Crown, an Orb, a Stave, a Cloak of the King and an Iron Dagger from certain guards on this floor"/>
+</stringSub>
+
+<stringSub originalString = "TASK_OTHER_A">
+<stringSubLine replacementString = "seek out Sentinel Delta, who has other challenges for you"/>
+</stringSub>
+
+<stringSub originalString = "TASK_OTHER_B">
+<stringSubLine replacementString = "complete the three challenges set for you by Sentinel Delta"/>
+</stringSub>
+
+<stringSub originalString = "TURN_IN_TEXT_NPC">
+<stringSubLine replacementString = "Have you got the items I asked for"/>
+</stringSub>
+
+<stringSub originalString = "TURN_IN_TEXT_PLAYER">
+<stringSubLine replacementString = "I have them"/>
+</stringSub>
+
+<stringSub originalString = "NEXT_FLOOR">
+<stringSubLine replacementString = "Alchemical Quarters"/>
+</stringSub>
+
+<stringSub originalString = "CHALLENGE_NPC">
+<stringSubLine replacementString = "Sentinel Delta"/>
+</stringSub>
+
+<stringSub originalString = "LEVEL">
+<stringSubLine replacementString = "180"/>
+</stringSub>
+
+<stringSub originalString = "TOWER_NAME">
+<stringSubLine replacementString = "Tower of Gallan Marrak"/>
+</stringSub>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 1713</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1713 5</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1713</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1713</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail [class]. My name is Orla, a mercenary by trade. I have managed to fight my way to this point to complete my task but I am afraid I am not powerful enough to go further.\n\nI would ask for your assistance, but it seems as if you are in the same situation as I. Return to me when you reach level [LEVEL] and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hail [class]. My name is Orla, a mercenary by trade. I have managed to fight my way to this point to complete my task but I am afraid I am not powerful enough to go further.\n\nI seek certain valuable trappings of kings, long dead, who once walked these halls. Any aid you can offer me, [race], will be well rewarded.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gelebron</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Fallen Kings</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>As Gelebron's power grew the more capricious kings sought his council or more often his great powers. Seeking to ally themselves with one so powerful to strike fear into their enemies.\n\nYet none returned and many noble houses fell as the trappings of their rule were lost in the dark confines of this tower.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Guardians of the Tower</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TOWERGUARDS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Tower of Gallan Marrak</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GALLAN_MARRAK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 1713</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1713</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TOWERGUARDS</lineTag>
+<lineText>As Gelebron's power grew many mighty warlords, chieftains and kings sought his counsel in hopes he may aid them in their conquests of others.\n\nThey came with their mighty armies in tow, greed within their hearts and saw their leaders fall to Gelebron's might. Many fled but others stayed, seeking a new master and swearing loyalty to the arch-wizard, unaware that such an oath came with the price of a life of service.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gelebron</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Tower of Gallan Marrak</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GALLAN_MARRAK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 1713</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1713</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GALLAN_MARRAK</lineTag>
+<lineText>You are within the tower of Gallan Marrak, crafted from enchanted spyrestone and flowing with its power.\n\nIt is said that Gelebron found golems building the foundations and enslaved them to his will, making them build the tower to his own design and naming it Gallan Marrak, each floor telling the tale of his fall to evil.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gelebron</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Guardians of the Tower</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TOWERGUARDS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 1713</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1713</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>I am in the employ of a number of dignitaries who seek the regal trappings of kings that died in the tower when they sought Gelebron's council. Their forces were ambushed or oft converted into Gelebron's mighty army by nefarious magic.\n\nI must ask you to [TASK_MINE]. Can you help me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction>QUEST_ADD 1713</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help you now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I need you to [TASK_MINE].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN</lineTag>
+<lineText>You've returned, [name]. Do you have the items I seek?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here they are.</choiceText>
+<choiceAction>STAGE_COMPLETE 1713 5</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_2</lineTag>
+<lineText>Excellent work, [name], with these items I can leave this tower and return home.\n\nThank you for your help, [name], and farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Good luck in your travels, [name].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gelebron</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

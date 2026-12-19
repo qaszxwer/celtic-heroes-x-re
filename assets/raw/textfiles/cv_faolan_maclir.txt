@@ -1,0 +1,644 @@
+<!-- Faolan MacLir -->
+
+<xml>
+
+<stringSub originalString="class_legs">
+<stringSubLine className="WARRIOR"  replacementString="these [FFFF33]Dauntless Greaves[-]"/>
+<stringSubLine className="DRUID" replacementString="these [FFFF33]Meadowsun Leggings[-]"/>
+<stringSubLine className="RANGER" replacementString="these [FFFF33]Crestseeker Legguards[-]"/>
+<stringSubLine className="MAGE" replacementString="this [FFFF33]Spellbound Skirt[-]"/>
+<stringSubLine className="ROGUE" replacementString="these [FFFF33]Dusklight Breeches[-]"/>
+</stringSub>
+
+<stringSub originalString="class_chest">
+<stringSubLine className="WARRIOR"  replacementString="[FFFF33]Dauntless Breastplate[-]"/>
+<stringSubLine className="DRUID" replacementString="[FFFF33]Meadowsun Robe[-]"/>
+<stringSubLine className="RANGER" replacementString="[FFFF33]Crestseeker Cuirass[-]"/>
+<stringSubLine className="MAGE" replacementString="[FFFF33]Spellbound Gown[-]"/>
+<stringSubLine className="ROGUE" replacementString="[FFFF33]Dusklight Jerkin[-]"/>
+</stringSub>
+
+<stringSub originalString="class_skill">
+<stringSubLine className="WARRIOR"  replacementString="[FF9900]Frenzy[-]"/>
+<stringSubLine className="DRUID" replacementString="[FF9900]Shield of Bark[-]"/>
+<stringSubLine className="RANGER" replacementString="[FF9900]Rapid Shot[-]"/>
+<stringSubLine className="MAGE" replacementString="[FF9900]Energy Boost[-]"/>
+<stringSubLine className="ROGUE" replacementString="[FF9900]Fast Reflexes[-]"/>
+</stringSub>
+
+<stringSub originalString="class_skill_title">
+<stringSubLine className="WARRIOR"  replacementString="Frenzy"/>
+<stringSubLine className="DRUID" replacementString="Shield of Bark"/>
+<stringSubLine className="RANGER" replacementString="Rapid Shot"/>
+<stringSubLine className="MAGE" replacementString="Energy Boost"/>
+<stringSubLine className="ROGUE" replacementString="Fast Reflexes"/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 198</startCondition>
+<startGoto>POSTCOMP_SEER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 198</startCondition>
+<startGoto>CURRENT_SEER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 198</startCondition>
+<startGoto>HAGVAR_DEAD_7</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 197 0</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>HAGVAR_DEAD_HEALTH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 197 0</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>HAGVAR_DEAD_ENERGY</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 197 0</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>HAGVAR_DEAD_HEALTH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 197 0</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>HAGVAR_DEAD_ENERGY</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 197 0</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>HAGVAR_DEAD_HEALTH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 197 0</startCondition>
+<startGoto>CURRENT_HAGVAR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2430</startCondition>
+<startGoto>CURRENT_ARCHERS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2430</startCondition>
+<startGoto>SCRYERS_DEAD_4</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 190 0</startCondition>
+<startGoto>JOTUNS_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 196 3</startCondition>
+<startGoto>SCRYERS_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 196</startCondition>
+<startGoto>CURRENT_SCRYERS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 196</startCondition>
+<startGoto>DONE_SKILL_SECOND_4</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 190 0</startCondition>
+<startGoto>CURRENT_JOTUNS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 190</startCondition>
+<startGoto>SKULLCRUSHERS_DEAD_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 189 0</startCondition>
+<startGoto>SKULLCRUSHERS_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 189 0</startCondition>
+<startGoto>CURRENT_SKULLCRUSHERS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 189</startCondition>
+<startGoto>DONE_SKILL_FIRST_4</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 187 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 273 1</startCondition>
+<startGoto>GOT_SUPPLIES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 273</startCondition>
+<startGoto>CURRENT_SUPPLIES</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I wouldn't linger here, [race]. There are Skullcrusher Raiders to the north - powerful Norse warriors from across the sea. They could launch their assault against us at any moment.\n\nMy men and I will hold this tavern for as long as we can, but if you're able to, I would go to Highshore Village or Farcrag Castle, where it's safe.\n\nAt least, as safe as anywhere is these days.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SUPPLIES</lineTag>
+<lineText>Ah, [class], what are you doing here.\n\nMy gods, are you carrying the missing Military Supplies?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I am indeed.</choiceText>
+<choiceAction>STAGE_COMPLETE 273 2</choiceAction>
+<choiceGoto>GOT_SUPPLIES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SUPPLIES_2</lineTag>
+<lineText>Good work, [name].\n\nI'm sure I can find a fitting reward for you amongst these supplies too, let's see... ah yes, [class_legs] will protect you from the blows of your enemies.\n\nAll these items are destined for our brave men, protecting the Eastern Dock and Tavern from these vicious Skullcrushers.\n\nI feared we would be overrun!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Skullcrushers?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SKULLCRUSHER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Can I help?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_SKULLCRUSHER</lineTag>
+<lineText pageNext="[I]How?">Many generations ago our Clan defeated the Skullcrushers in a great battle where, it is said that, Brom MacLir slew a hundred men, and sank his blade into the chest of Magnus the Mad, the Skullcrusher Chieftain.\n\nSince then they have never forgotten, always sending raiding sorties to sink our ships and attack our shores.\n\nYet this time it feels different.</lineText>
+
+<lineText pageNext="[I]Like the Crookback's?">I have never seen them land in such great numbers, seizing the Northern Peninsula before we had time to react, setting up camp there, then travelling south to lay their bloody mark across the rest of Lir's Reach\n\nMuch as I have faith that my men can handle a minor raiding party this force is different, almost as if they are incensed by some dark evil forces who are driving them to frenzy!</lineText>
+
+<lineText pageNext="[I]We shall see.">Indeed... my you're right, [name], so right.\n\nIn fact the invasion of the Draken, the rise of the Crookback's, the affliction that has affected our able bodied men and women and this all seem to have stretched our forces so thin that I am not surprised that they have reached breaking point.\n\nPerhaps there is someone manipulating all these groups?</lineText>
+
+<lineText>But that's enough gossip, [class].\n\nWe're like a couple of old fishwives telling tales of yore, when the real history is actually happening about us.\n\nTime to be the hero you were born as, live up to that legacy of old and become a legend!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Can I help?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Help is most welcome, [class]. Indeed, given the viciousness of the marauding Skullcrushers, I'd even say it is necessary.\n\nHere let me teach you the skill [FF9900]Recuperate[-], explain how to use it and then send you out to deal with some Skullcrusher Scouts.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Recuperate</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>[FFFF33]The [FF9900]Recuperate Skill[-] restores your health over time in a similar way that [FF9900]Meditate[-] restores energy.[-]\n\nRemember that if you enter combat the effect will be cancelled, so always recuperate in a safe place where you won't be interrupted.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to take on the enemy!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_FIRST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_FIRST_3</lineTag>
+<lineText>The Skullcrushers seek to take this inn as the next step of their invasion.\n\nThey've had to land on beaches to the north so far but if they can capture the Eastern Dock they'll be able to land here with their Longships, bringing additional reinforcements to bear upon us.\n\nControlling this inn is the key to controlling the dock, so we have to hold it!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Skullcrushers</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_FIRST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_FIRST_4</lineTag>
+<lineText>We are pinned down here by Skullcrushers Scouts - lightly-armoured, mobile fighters who wield savage spiked clubs.\n\n[FFFF33]Defeating five of these [FF3300]Skullcrusher Scouts[-][-] would create a gap in their forces big enough for us to punch through their lines.\n\nCan you help us defeat them so we can advance?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the Scouts.</choiceText>
+<choiceAction>QUEST_ADD 189</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SKULLCRUSHERS_DEAD</lineTag>
+<lineText>How goes the battle, [name]?\n\nDo you bring news of victory over the Skullcrusher Scouts?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated them.</choiceText>
+<choiceAction>STAGE_COMPLETE 189 1</choiceAction>
+<choiceGoto>SKULLCRUSHERS_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SKULLCRUSHERS_DEAD_3</lineTag>
+<lineText>Great news, [name]. Now I need you to take on the Jotuns who landed with the Skullcrusher forces.\n\nThey are truly a terrifying sight - towering, ferocious giants standing the height of two men or more, with arms as thick as the trunk of a mighty oak!\n\nThe Skullcrushers play on our fears, as no-one from Clan MacLir has ever faced a Jotun before and lived... however I reckon you have the skills and power to [FFFF33]defeat two of their number![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll slay two Jotuns.</choiceText>
+<choiceAction>QUEST_ADD 190</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JOTUNS_DEAD</lineTag>
+<lineText>Have you done it, [name]?\n\nHave you defeated the Jotun Axegrinders?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They have been slain.</choiceText>
+<choiceAction>STAGE_COMPLETE 190 1</choiceAction>
+<choiceGoto>JOTUNS_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JOTUNS_DEAD_2</lineTag>
+<lineText>That's amazing news, [name]. Could you truly be a hero of legend?\n\nNot only have you defeated those gigantic brutes but you will have put the fear of the gods into the Skullcrusher forces.\n\nI can teach you [class_skill] to thank you for your help.</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[class_skill_title]?</choiceText>
+<choiceAction>STAGE_COMPLETE 171 1</choiceAction>
+<choiceGoto>WARRIOR_SKILL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[class_skill_title]?</choiceText>
+<choiceAction>STAGE_COMPLETE 171 1</choiceAction>
+<choiceGoto>DRUID_SKILL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[class_skill_title]?</choiceText>
+<choiceAction>STAGE_COMPLETE 171 1</choiceAction>
+<choiceGoto>RANGER_SKILL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[class_skill_title]?</choiceText>
+<choiceAction>STAGE_COMPLETE 171 1</choiceAction>
+<choiceGoto>MAGE_SKILL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[class_skill_title]?</choiceText>
+<choiceAction>STAGE_COMPLETE 171 1</choiceAction>
+<choiceGoto>ROGUE_SKILL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WARRIOR_SKILL</lineTag>
+<lineText>[FFFF33]By using the [class_skill], you can enter a powerful battle-rage, making your attacks do additional damage.[-]\n\nBe careful though, [name] - when in this state you will also be more vulnerable to your enemies attacks.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DRUID_SKILL</lineTag>
+<lineText>[FFFF33][class_skill] causes your skin to be clad in thick layers of armour like bark, which protect you from all types of physical damage.[-]\n\nYou aren't limited to casting on yourself either; any ally can also benefit from this skill.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RANGER_SKILL</lineTag>
+<lineText>[FFFF33][class_skill] is a [class] only skill that allows you to use to increase the speed of your bow or spear attacks.[-]\n\nThis means you hit far faster and more often than other classes while you are using the skill.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MAGE_SKILL</lineTag>
+<lineText>[FFFF33][class_skill] increases the rate at which your energy regenerates, allowing you to cast more spells on your adventures.[-]\n\nYou aren't limited to casting on yourself either - any ally can also benefit from this skill.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ROGUE_SKILL</lineTag>
+<lineText>[FFFF33]By using your [class_skill] you can increase your defence, allowing you to dodge and parry attacks more easily.[-]\n\nThis helps you evade enemy attacks as you cleverly avoid incoming blows.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>DONE_SKILL_SECOND_2</lineTag>
+<lineText>Your victory against the Jotuns has halted the Skullcrushers, but they are not easily deterred, and it is only a matter of time before they launch a fresh assault.\n\nFor every move we have made, the Skullcrushers have always been one step ahead of us, and we've just found out why.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Scryers.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_SECOND_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_SECOND_3</lineTag>
+<lineText>There are three masked figures to the north of here, using dark magick to help the Skullcrushers by using Scrying Skulls to see our every movement.\n\nThese are the same black-robed men that concern Lord MacLir. The Blackstone Cabal that you mentioned.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What! Blackstone again?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_SECOND_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_SECOND_4</lineTag>
+<lineText>These masked Scryers use magical Scrying Skulls to foretell our movements. [FFFF33]If you can get the Scrying Skulls from these three Blackstone Scryers[-], perhaps we can take away their advantage and begin to take the fight to them.\n\nWill you aid us in this, [class]?\n\n[FF9900]Remember if you're finding things a little hard there are many other tasks you can complete for others in and around the Tavern behind me, to help you prepare.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Skulls.</choiceText>
+<choiceAction>QUEST_ADD 196</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD</lineTag>
+<lineText>Have you defeated the Blackstone Scryers and recovered the Scrying Skulls, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here are the Skulls.</choiceText>
+<choiceAction>STAGE_COMPLETE 196 3</choiceAction>
+<choiceGoto>SCRYERS_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_2</lineTag>
+<lineText>Ha! Well done, [name], we've taken away their biggest advantage. Not only can we now get our people to safety, but we can strike back at the Skullcrushers without them expecting it.\n\nI'd like you to take this [class_chest]. It's a fine piece from our armoury, and was once worn by one of the most respected [class]s among my clan.\n\nYou'll need the protection it offers for what you must now face.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My thanks, Faolan.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SCRYERS_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_4</lineTag>
+<lineText>Now that the Scryers are no more, one of my best rogues has headed to scout out the Skullcrushers main camp.\n\nHer name is Cerys Shadowdancer and, as I've not heard back from her yet, I was wondering if you can go and give her a hand.\n\nLet's stop the Skullcrushers once and for all?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Arrows Loose.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SCRYERS_DEAD_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_6</lineTag>
+<lineText>[00CC00]Cerys Shadowdancer[-] is far too cunning to have been caught by the Skullcrushers but she will not advance, to scout the camp, if the threat to her life is too great.\n\nIn that case I told her to wait at the Northern Peninsula Leystone for backup, to aid her.\n\n[FFFF33]You can find the Northern Peninsula leystone north of the stone circle you will have clearly seen.[-] Good luck, [name].</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's do this.</choiceText>
+<choiceAction>QUEST_ADD 2430</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_HEALTH</lineTag>
+<lineText>Have you done it, [name]?\n\nHave you defeated Hagvar and quelled the Skullcrusher advance?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 197 1</choiceAction>
+<choiceGoto>HAGVAR_DEAD_HEALTH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_HEALTH_2</lineTag>
+<lineText>Then you've saved Lir's Reach from the Skullcrushers, [name]. Truly, you are a mighty [class], and we owe you a great debt for defeating this old enemy of our clan.\n\nWait, though, you look injured - you'd better take this [FFFF33]health potion[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Thanks for that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_ENERGY</lineTag>
+<lineText>Have you done it, [name]?\n\nHave you defeated Hagvar and quelled the Skullcrusher advance?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 197 1</choiceAction>
+<choiceGoto>HAGVAR_DEAD_ENERGY_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_ENERGY_2</lineTag>
+<lineText>Then you've saved Lir's Reach from the Skullcrushers, [name]. Truly, you are a mighty [class], and we owe you a great debt for defeating this old enemy of our clan.\n\nWait, though, you look exhausted - you'd better take this [FFFF33]energy potion[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Thanks for that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_7</lineTag>
+<lineText>We'll be alright here now thanks to your help, [name]. However, whilst you were fighting Hagvar, a messenger came from Highshore Village.\n\n[FFFF33][00CC00]Mirain the Seer[-], urgently wants you to meet her back in the village.[-] She says the ritual is complete and she has forseen the enemy.\n\nI've no idea what that means but [FFFF33]I'd head straight back to Highshore Village![-]\n\nI'm sure you have important work to do.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll go to Mirain.</choiceText>
+<choiceAction>QUEST_ADD 198</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SUPPLIES</lineTag>
+<lineText>We need to recover the Military Supplies that were stolen and bring them back here.\n\n[FFFF33]I need you to travel west along the road, locate the cart, recover four chests of Miltary Supplies and bring them to me.[-]\n\nIt won't be easy, as I reckon there will be Flintblade Bandits about, but I'd rather trust a [class] for the task than anyone else.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the supplies.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SEER</lineTag>
+<lineText>While you were fighting Hagvar, a messenger came from Highshore Village. It seems that your friend, [FFFF33][00CC00]Mirain the Seer[-] urgently wants you to meet her back in Highshore Village?[-]\n\nI'm sure you have important work to do.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go and meet her.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HAGVAR</lineTag>
+<lineText>Now you've disposed of the Blackstone Scryers, it's time to cut off the head of this Norse serpent.\n\nIt is not an easy task I ask of you, [class], but you are the only one who can [FFFF33]travel to the Skullcrusher's camp and defeat [FF3300]Hagvar the Hairy[-].[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat Hagvar.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SCRYERS</lineTag>
+<lineText>For every move we have made, the Skullcrushers have always been one step ahead of us, and we've just found out why.\n\nThere are three masked figures to the north of here - they are helping the Skullcrushers by using Scrying Skulls to see our every movement.\n\nThese are the same black-robed men we have seen amongst the Skullcrushers before - the Blackstone Cabal that you mentioned.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SCRYERS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SCRYERS_2</lineTag>
+<lineText>These masked Scryers use magical Scrying Skulls to foretell our movements. [FFFF33]If you can get the Scrying Skulls from these Blackstone Scryers[-], perhaps we can take away their advantage and begin to take the fight to them.\n\n[FF9900]If you find the scryers are too tough for you at the moment, [name], there are many other people in the area and inside the tavern who could use your help and you can gain experience aiding them![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_JOTUNS</lineTag>
+<lineText>The Skullcrushers have sent in their elite Jotun Axegrinders.\n\nThe Jotuns are truly a terrifying sight - towering, ferocious giants standing the height of two men or more, with arms as thick as the trunk of a mighty oak! [FFFF33]I need you to help us to slay two Jotuns, [name]![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll slay the Jotuns.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKULLCRUSHERS</lineTag>
+<lineText>We are pinned down here by Skullcrushers Scouts, lightly-armoured, mobile fighters who wield savage axes.\n\n[FFFF33]Defeating five of these [FF3300]Skullcrusher Scouts[-][-] would create a gap in their forces big enough for us to punch through their lines.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ARCHERS</lineTag>
+<lineText>[FFFF33]You need to find [00CC00]Cerys Shadowdancer[-] who I told to wait at the Northern Peninsula Leystone[-], for backup.\n\n[FFFF33]You can find the Northern Peninsula leystone north of the stone circle you will have clearly seen.[-]\n\nGood luck, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to Cerys.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_SEER</lineTag>
+<lineText>Since you vanquished Hagvar, the Skullcrushers' invasion has collapsed.\n\nAll that is left for us to do now is mop up the stragglers.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

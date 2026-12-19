@@ -1,0 +1,171 @@
+<!-- Fuggles the Jester -->
+
+<xml>
+
+<start>
+<startCondition>HAS_ABILITY 17</startCondition>
+<startGoto>ALREADY_HAS</startGoto>
+</start>
+
+<start>
+<startCondition>HAS_COINS 63</startCondition>
+<startGoto>OPEN_CAN</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN_MONEY</lineTag>
+<lineText>By Lir's beard, it's [name]! Oh, I've heard of you, [class], and maybe you've heard of me too? I'm Fuggles, master of novelty weapons, who slew the Mouse of Cheese Castle, stamped on the Cockroach of Naughtiness, and bravely swatted the Fly of Annoyance. Now it's your chance to learn from the best!</lineText>
+<choice>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Novelty item training.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CAN</lineTag>
+<lineText>By Lir's beard, it's [name]! Oh, I've heard of you, [class], and maybe you've heard of me too? I'm Fuggles, master of novelty weapons, who slew the Mouse of Cheese Castle, stamped on the Cockroach of Naughtiness, and bravely swatted the Fly of Annoyance. Now it's your chance to learn from the best!</lineText>
+<choice>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Novelty item training.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ALREADY_HAS</lineTag>
+<lineText>Have you come back to Fuggles for some advice, [name]? Well, I have three pieces of choice wisdom for you: always wear your helmet the right way around when going into battle, remember that your underpants go on before your trousers, and never trust a hungry dwarf.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CAN_TRAIN</lineTag>
+<lineText>So, you want to know how to kill a man from fifty paces with just a thought, do you? Yes... I'd love to know as well! In the meantime, I can teach you how to use any novelty weapons you come across, and all for the nice round sum of 63 gold.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Train in Novelty (63 Gold)</choiceText>
+<choiceAction>LEARN_ABILITY 17 63</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What's the Novelty ability?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I don't want to train.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CAN_TRAIN_2</lineTag>
+<lineText>So, you want to know how to kill a man from fifty paces with just a thought, do you? Yes... I'd love to know as well! In the meantime, I can teach you how to use any novelty weapons you come across, and all for the nice round sum of 63 gold.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Train in Novelty (63 Gold)</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NO_MONEY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What's the Novelty ability?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I don't want to train.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>CANNOT_TRAIN</lineTag>
+<lineText>The Novelty ability makes your attacks more effective. Sadly though, it is not an ability that a [class] can become accomplished in.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>NO_MONEY</lineTag>
+<lineText>For 63 gold, I'll train you to use Novelty weapons. I'll accept no less, I'm afraid - I may be a jester, but I'm no fool. No fool - ha! I'm going to write that one down.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>The Novelty ability makes your attacks with Novelty weapons, like brooms and sleds, more effective. The more you use Novelty weapons in combat, the more powerful you'll become with them in future as your ability increases.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>The Novelty ability makes your attacks with Novelty items, like brooms and sleds, more effective. The more you use Novelty items in combat, the more powerful you'll become with them in future as your ability increases.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN_2</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

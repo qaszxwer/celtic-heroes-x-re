@@ -1,0 +1,109 @@
+<xml>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3277 2</startCondition>
+		<startGoto>EXPAC_5_QUEST_4_POST</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3277 2</startCondition>
+		<startGoto>EXPAC_5_QUEST_4_TURNIN</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]She sees you, sees that you're not like the monsters surrounding the environs, and ignores you entirely.[/i]</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOption>[X]</choiceOption>
+			<choiceText>[i]Leave.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_4_TURNIN</lineTag>
+		<lineText>[i]This Dweller hardly speaks a word. She sees you, sees that you're not like the monsters surrounding the environs, and ignores you entirely.[/i]</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOption>[P]</choiceOption>
+			<choiceText>[i]Offer a cut of meat.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q4_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q4_3</lineTag>
+		<lineText>Clean food? For me?\n\n[i]The Dweller gives you a comically distrustful squint.[/i]</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOption>[P]</choiceOption>
+			<choiceText>Clean-ish, courtesy of your dweller peer.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q4_3_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q4_3_1</lineTag>
+		<lineText>Clean food.\n\n[i]She takes the food with comical reluctance, peeling it out of your proferring hand as if drawing a card from a magician's deck.[/i]\n\nFor me.\n\n[i]And she eats it like a wild dog, tearing it to shreds before your eyes.[/i]</lineText>
+		<choice>
+			<choiceCondition>[P]</choiceCondition>
+			<choiceOption></choiceOption>
+			<choiceText>I'm looking for the Seer of this valley.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q4_3_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q4_3_2</lineTag>
+		<lineText>[i]The word "Seer" flips some sort of lever in her head. She nods, before remembering she needs to speak.[/i]\n\nSeers speak for gods. Gods gone. Seer...somewhere. Somewhere near.\n\nI can't say. She won't let me.</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOption>[P]</choiceOption>
+			<choiceText>Won't let you?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q4_3_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q4_3_3</lineTag>
+		<lineText>Exiled. Out, and out forever. I cleaned Arches. Now too dangerous. Too dirty. Too close to the haze for too long.</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOption>[P]</choiceOption>
+			<choiceText>Where were you exiled from?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q4_3_4</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q4_3_4</lineTag>
+		<lineText>[i]There is another moment of confusion before she uncertainly points towards the mountain's base with her finger.[/i]\n\n[i]Then her direction wanes, left and right. A precise direction devolves into a general one. But you have your heading.[/i]</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOption>[C]</choiceOption>
+			<choiceText>I'm off.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3277 2</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_4_POST</lineTag>
+		<lineText>[i]The dweller roughly indicates in the direction of the mountainside again.[/i]\n\nI said all I can say. Go now. Don't get me in trouble.</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOption>[X]</choiceOption>
+			<choiceText>I'm off.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+</xml> 

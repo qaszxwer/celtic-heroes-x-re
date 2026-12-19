@@ -1,0 +1,207 @@
+<xml>
+
+<stringSub originalString="CLASS_WEAPON">
+<stringSubLine className = "WARRIOR" replacementString="blade"/>
+<stringSubLine className = "DRUID" replacementString="staff"/>
+<stringSubLine className = "RANGER" replacementString="bow"/>
+<stringSubLine className = "MAGE" replacementString="wand"/>
+<stringSubLine className = "ROGUE" replacementString="blade"/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 505</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 505 1</startCondition>
+<startGoto>TARGET_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 505</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 505</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail, [race]! I am Cabry, squire to Lord Ealdwin of Rheged. My master and I have accompanied the Fianna for some time, and have collected many powerful artifacts throughout our travels. We require the help of a brave adventurer, but I dare not ask for your help, good [class], for I fear you may not return from the danger into which I would send you. Return to me when you reach level 100 and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<!--<lineText>Hail, [race]! I am Cabry, squire to Lord Ealdwin of Rheged. I am not of the Fianna, but I have friends here, and now I accompany them on their quest. I have many powerful artifacts, gained from a life of adventure both in this land and lands beyond our own. I require the aid of a [class] such as you, and in return for your help I will sell you some of these valuable treasures.</lineText>-->
+<lineText>Hail, [race]! I am Cabry, squire to Lord Ealdwin of Rheged. My master and I have accompanied the Fianna for some time, and have collected many powerful artifacts throughout our travels. We require the help of a brave adventurer, friend - a [class] like you. In return for your assistance, Lord Ealdwin has allowed me to sell some of his valuable treasures.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Chasm Crawlers</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<!--<lineText>I need only a simple demonstration of your combat prowess, to show that you know how to wield a [CLASS_WEAPON]. In this cavern lurks a monster known as the Carrowmore Crawler. The beast is hard to spot, and even harder to slay. If you defeat one of them though, then I will know that any items I sell to you will be wielded with skill and treated with respect. Will you prove your skills to me now?</lineText>-->
+<lineText>Our presence here has not gone unnoticed - several monstrous Chasm Crawlers have emerged from the great chasm to the east, and even now they advance upon us. If these beasts block our path across the bridge, we will be cut off from both aid and escape. If you defeat three Chasm Crawlers, it will give me time to alert the Fianna to this new threat. Will you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the Crawlers.</choiceText>
+<choiceAction>QUEST_ADD 505</choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I need you to defeat three Chasm Crawlers. These creatures emerged from the great chasm some way north east of here. Good hunting, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat the Crawler.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TARGET_DEAD</lineTag>
+<lineText>Hello again, [name]. Have you defeated the Chasm Crawlers?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 505 1</choiceAction>
+<choiceGoto>TARGET_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TARGET_DEAD_2</lineTag>
+<lineText>Then you have my thanks. I have alerted the Fianna to the threat of these Chasm Crawlers, and additional patrols will be posted to ensure these creatures are kept away from this camp. My faith in you was well placed, [class], and I am happy to sell some of the treasures I carry, if you are interested. Would you like to see what I have?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Offhand Weapons</choiceText>
+<choiceAction>SHOP 10017</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Shields and Armour</choiceText>
+<choiceAction>SHOP 10023</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Jewellery</choiceText>
+<choiceAction>SHOP 10024</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No, thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>I am Cabry, squire to Lord Ealdwin of Rheged. My master and I have accompanied the Fianna for some time, and have collected many powerful artifacts throughout our travels.\n\nSince you have aided me, I will sell you some of these treasures. Would you like to see what I have?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Offhand Weapons</choiceText>
+<choiceAction>SHOP 10017</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Shields and Armour</choiceText>
+<choiceAction>SHOP 10023</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Jewellery</choiceText>
+<choiceAction>SHOP 10024</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No, thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>If you desire more powerful items, you should seek out Lord Ealdwin himself, for the greatest artifacts are held in my master's possession.\n\nHowever he left this camp with two Fianna guards, so I'm sure you can find him somewhere in this cavern. Now, [class] - would you like to purchase any more items from me?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Offhand Weapons</choiceText>
+<choiceAction>SHOP 10017</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Shields and Armour</choiceText>
+<choiceAction>SHOP 10023</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Jewellery</choiceText>
+<choiceAction>SHOP 10024</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No, thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

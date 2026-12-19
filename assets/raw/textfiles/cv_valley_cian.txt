@@ -1,0 +1,262 @@
+<xml>
+
+
+<!-- 6.0 Quests -->
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3356</startCondition>
+		<startGoto>POST_EX6</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3356 1</startCondition>
+		<startGoto>POST_EX6</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3356 0</startCondition>
+		<startGoto>EX6_Q2_0</startGoto>
+	</start>
+
+<!--Quest 3285 A Few Steps Greater -->
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3323 0</startCondition>
+		<startGoto>EX5_Q16_0_4</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3323 0</startCondition>
+		<startGoto>EX5_Q16_0_4</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_AVAILABLE 3323</startCondition>
+		<startGoto>EX5_Q16</startGoto>
+	</start>
+
+
+<!--Quest 3285 "Folks Unhidden" get-->
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3284</startCondition>
+		<startGoto>EX5_Q12</startGoto>
+	</start>
+
+<!--Quest 3284 "Ready and Able" turn in-->
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3284 2</startCondition>
+		<startGoto>EX5_Q11_2</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]A gossamer-thin presence lingers here. A glimpse of the future, maybe, but it is unresponsive now.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave it be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!--Quest 3284 "Ready and Able"-->
+
+	<line>
+		<lineTag>EX5_Q11_2</lineTag>
+		<lineText>Hey, you there! Fancy meeting you here, in the flesh, or maybe not so much.\n\nYour Seer, Mirain, performed some ritual, bid me close my eyes, and here I am. And here I remain for as long as I keep my eyes shut out in the 'real world'.\n\n[i]Though his presence and energy are palpable, Cian seems to be only an observe in this form and cannot interact tangibly.[/i]</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3284 2</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>What are you working on?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q11_2_1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave him be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q11_2_1</lineTag>
+		<lineText>Trying to discern the story of this castle. The village's chief won't let me see their Seer, but she relayed plenty of instructions.\n\nYou know what I discovered? This ruined castle feels vaguely like where we first met. The Infernal Armouries. But what this means...</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>You need more time.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3284 2</choiceAction>
+			<choiceGoto>EX5_Q12</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q12</lineTag>
+		<lineText>Don't think I'll idle around on one project, though. How unlike me!\n\nOnce you're acquianted yourself with the people up in the Village and the kind of magical talents they offer, come back to share with me, will you?\n\nThere's some delicious new schematics for you, possibly, maybe.</lineText>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3285</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Folks Unhidden.</choiceText>
+			<choiceAction>QUEST_ADD 3285</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave him be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!--Quest 3323 "A Few Steps Greater"-->
+
+	<line>
+		<lineTag>EX5_Q16</lineTag>
+		<lineText>Ah, you! Did Senga tell you? Don't answer that. Why else would you come to visit old Cian if you didn't hear of his newest venture from somewhere?\n\nThis place truly is connected to Divinity. You know how I know? The ideas, [class]! The ideas are flowing!</lineText>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3323</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>What have you got?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q16_0_1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave him be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q16_0_1</lineTag>
+		<lineText>You know of the Doch Gul armour, yes? Whatever variant, whatever focus, I believe I've hatched a plan to improve them manifold.\n\nBy now you've seen these Sanity Slivers all over the Valley, haven't you? These are traces of madness set loose. And we can use this.</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Are you sure this is safe?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q16_0_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q16_0_2</lineTag>
+		<lineText>Yes! No! Maybe. But if anyone can endure the risk, it's you. We'll use the anvil of the Hiddenfolks to hammer these Slivers into your Doch Gul gear, and the gear, resilient as they are, will reject it and become more resilient in the process. You see? Genius!</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>How are you going to do use the anvil as a projection?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q16_0_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q16_0_3</lineTag>
+		<lineText>Not to worry. Dear Seer Siani, bless her, has given me leave to imbue my skills into one of those creepy Eye tokens sold by the village merchant, what's his name, Morcan?\n\nGet that from him, place everything upon the anvil, and it shall be done.</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Let's get to work.</choiceText>
+			<choiceAction>QUEST_ADD 3323</choiceAction>
+			<choiceGoto>EX5_Q16_0_4</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q16_0_4</lineTag>
+		<lineText>Let's get to work, indeed! Remember what you need!\n\nGather the Sanity Sliver from all over the Valley, Condense them into something of use at Steelwrought Trusty, buy a Token of the Powers from Morcan the Merchant.\n\nThat'll do you. Let Senga know, too! She'll hammer out the crafter's nuances.</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>On it.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!-- 6.0.0 Quest -->
+
+	<line>
+		<lineTag>EX6_Q2_0</lineTag>
+		<lineText>Ah-ha! I was starting to wonder what happened to you. I'm a fool for doubting. How are you faring?\n\nHmm...Your look healthy enough. So you've shored up enough resilience from your own abilities - and your equipment, I hope - to keep your sanity afloat.\n\nBut by your expression...Something's on the mind. What is it?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Speak of the Faerie-Seer's (lack of) plan.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q2_0_1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Another time, perhaps.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q2_0_1</lineTag>
+		<lineText>She thinks this? What is wrong with the people here? Don't answer that. Seems she's either born this way, or not even her is safe from Crom's influence once you've spent however long she's been suffused in it.\n\nSo if she thinks Crom's return is randomly inevitable, that's where we ought to start. We need to determine a metric...But based on what?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>She said, the Seething Leystone 'bleeds' Crom.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q2_0_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q2_0_2</lineTag>
+		<lineText>Bleeds? That's the word she used? Curious...\n\nIt might not just be a figure of speech. The corruption coming from the Castle, the...evil we can feel standing here...\n\nAlright. This might be something we can use. Listen carefully, [class].</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>What must I do?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q2_0_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q2_0_3</lineTag>
+		<lineText>Commune with it, [class], like you would any regular leystone. Let it wash over you and pay attention to what comes  through.\n\nRely on your resilience and your equipment to keep yourself from falling to its hold. And don't let it pull you off somewhere we don't know.\n\nAs long as you don't remain in prolonged contact, it should be safe.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Will I not be in danger?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q2_0_4</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q2_0_4</lineTag>
+		<lineText>Danger? While dealing with a chthonic god? Yes, but that's inevitable. You won't be in [i]mortal[/i] danger, and most likely not the physical kind.\n\nBut disorientation, sickened sensation, vertigo...Those are high possibilities.\n\nTake a deep breath, and plunge. I'll be watching.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Let's go.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3356 0</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>POST_EX6</lineTag>
+		<lineText>The Seething Leystone is concerning. The Faerie-Seer is right. It bleeds his presence...infecting the Valley's monsters with terrible power. Cull them when - and if - you can, [class].\n\nI'll keep an eye on it. Take care of yourself, and remember to shore up your resources and keep your gear in tip-top shape.</lineText>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3323</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>A Few Steps Greater.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q16</choiceGoto>
+		</choice>	
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>I'll be careful.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

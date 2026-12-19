@@ -1,0 +1,136 @@
+<xml>
+
+
+<start>
+<startCondition>STAGE_AVAILABLE 2546 2</startCondition>
+<startGoto>CURRENT_WRITING_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2546 0</startCondition>
+<startGoto>CURRENT_WRITING</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2546 1</startCondition>
+<startGoto>NEXT_WRITING</startGoto>
+</start>
+
+
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Leystones are found across the Celtic lands.\n\nMany say they were forged by the king of the gods, Nuada himself, to allow them to quickly pass across the world.\n\nEtched on its surface are ancient runes that instruct you on its use.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Leystone travel.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Leystones are all linked together by powerful magic which allows heroes, like yourself, to instantaneously travel between any Leystones they previously discovered: This kind of travelling is known as [00CCFF]'Fast-travel'[-].\n\nTo fast-travel to another Leystone, first [00CCFF]Tap[-] the [00CCFF]Menu Button[-] and then select the [00CCFF]Maps[-] page. You'll see a map of the area that you're currently in.\n\nThe [00CCFF]Blue Dots[-] on the map represent Leystones that you have discovered and to fast travel between them simply [00CCFF]Tap[-] on one of the Leystone blue dots on the map.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What can I carry?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_3</lineTag>
+<lineText>Leystones have to be discovered before you can fast-travel to them and you can discover a Leystone by just getting close to it, so keep an eye out for them on your travels.\n\nHowever [FFFF33]fast-travel is initially limited to ten items in your Backpack[-].\n\nTo carry any more, you'll need either a [FFFF33]Leystone Fragment[-] or a [FFFF33]Backpack Expansion[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Fragments and Backpacks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_4</lineTag>
+<lineText>A [FFFF33]Leystone Fragment[-] is a single-use item that allows you to make one fast-travel regardless of the amount of items you are carrying.\n\nA [FFFF33]Backpack Expansion[-] permanently [FFFF33]adds five slots[-] to your backpack, so you can fast-travel with more items.\n\nYou can get [FFFF33]Leystone Fragments[-] and [FFFF33]Backpack Expansions[-] from the [00CCFF]Item Shop[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Free Travel.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_5</lineTag>
+<lineText>The Leystone, in Farcrag Castle, is the exception to this rule.\n\nIt is the most ancient and stable in all Dal Riata, meaning [FFFF33]you can fast-travel to the [00CCFF]Farcrag Castle Leystone[-] for free, no matter how many items you are carrying[-].\n\nLuckily [00CC00]Baldwin the Banker[-] is there too, so you can leave some items there to lighten your load.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I take my leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Writings on the Wall -->
+
+<line>
+<lineTag>NEXT_WRITING</lineTag>
+<lineText>As the flames die down you can read some ancient runes upon the stone.\n\n[FFFF33]HARTHAR GORD NE RAFLAN ESTA CHY[-].\n\nWhat can they mean? Perhaps [FFFF33]defeating the [FF3300]Dark Hunter[-] and taking the Epitath of the Dreamer scroll from him and then returning to [00CC00]Oskar[-][-], will teach you more.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Now for the Dark Hunter!</choiceText>
+<choiceAction>STAGE_COMPLETE 2546 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WRITING</lineTag>
+<lineText>The words of Oskar Clawskar ring through your head.\n\n[FFFF33]Use your Divine Flame on the [00CC00]Shrouded Span Leystone[-].[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>That's the thing!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WRITING_2</lineTag>
+<lineText>The words of Oskar Clawscar echo in your mind.\n\n[FFFF33]You must defeat the [FF3300]Dark Hunter[-], take the Epitath of the Dreamer scroll from him, returning to [00CC00]Oskar[-] once you are done.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Now for the Dark Hunter!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+</xml>
+

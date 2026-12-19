@@ -1,0 +1,84 @@
+<!-- Connacht Prisoner -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 72</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 71</startCondition>
+<startGoto>OPEN_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 70</startCondition>
+<startGoto>OPEN_FIRST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>You and your friends won't get any information out of me, [race]!\n\nLet that old mage show me what he's got - thumbscrews? The rack? Ha! I'll never talk!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FIRST</lineTag>
+<lineText>I... I wasn't prepared for this. The mage took my boots off and... I can scarcely stand to recall it... he took a long feather from his robe and he... he tickled me feet!\n\nI still haven't told him anything, but I'm not sure how much longer I can last... please talk to him, [class] - make him stop!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SECOND</lineTag>
+<lineText>The mage, he... he started to tell me about his family... I never knew anyone who had such a large and dull collection of relatives!\n\nI started to lose my mind, [class]. Time ceased to have meaning, and I cried out for him to stop. Fallon... he broke me, [race], and I talked. May Queen Medb forgive me, but... I'm glad it's over.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I'm glad it's over, [race]. I never want to hear Mage Fallon's family history again as long as I live - I'd go mad if I so much as heard another word!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,173 @@
+
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 3341</startCondition>
+<startGoto>POSTCOME</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 3341 3</startCondition>
+<startGoto>HAND_IN_ITEMS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3341</startCondition>
+<startGoto>CURRENT_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 3341</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startCondition>
+</start>
+-->
+
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText> So many nights and days in travel! My fortunes always varied but I think this time I may need to give up...</lineText>
+
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[P]</choiceOptions>
+<choiceText>Who are you? Do you need help?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CONV</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+
+<line>
+<lineTag>OPEN_CONV</lineTag>
+<lineText>I am Deirdre, a travel culinary  chef.  For years, my apprentices and I have journeyed from one corner of the world to the other in pursuit of the perfect dishes that were collected in my most precious possession: my Recipe Notebook.\nOur travels had taken us to a cozy kitchens of a small place near a fishing dock.</lineText>
+<choice>
+<choiceOptions>[P]</choiceOptions>
+<choiceText>The Tavern?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CONVO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CONVO_1</lineTag>
+<lineText>Yes! That place! As I was sipping a dark, rich brew there reading my latest adds, a sudden gust of wind swept through the open window, sending the pages of the notebook fluttering across the table. A panicked feeling gripped my chest as the pages scattered in all directions. The breeze swirling them away. Then I noticed two fluffy white feet passing the window frame. </lineText>
+<choice>
+<choiceOptions>[P]</choiceOptions>
+<choiceText>White fluffy feet?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CONVO_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CONVO_2</lineTag>
+<lineText>A RABBIT! He stole my Ice Cream recipes! Must have the pages smelled nice from all the cooking we did...\n\nPlease bring them back to me! I knew in the castle there will be a strong hero that can help us!  </lineText>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Fluffy Thieves.</choiceText>
+<choiceAction>QUEST_ADD 3341</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Maybe later I can help</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST</lineTag>
+<lineText> Were you able to retrieve my recipes?</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Working on it!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Hand in recipes -->
+
+
+<line>
+<lineTag>HAND_IN_ITEMS</lineTag>
+<lineText>Were you able to retrieve my recipes?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes! Here they are!</choiceText>
+<choiceAction>STAGE_COMPLETE 3341 3</choiceAction> 
+<choiceGoto>POSTCOME</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Working on it!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>POSTCOME</lineTag>
+<lineText>I see you are destined to become an amazing cook! For your hard work I will grant you the knowledge to three of my recipes. My apprentices can each show you a recipe. They are all located near the oven in the castle. Have a talk with them and choose what recipe you want to learn to cook!</lineText>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[P]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+
+
+
+
+
+
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,90 @@
+<!-- Captain Arthur -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1496</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1496 6</startCondition>
+<startGoto>SEARCHED_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1496 5</startCondition>
+<startGoto>SEARCHED_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1496 5</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>This is clearly a captain in the MacLir Guard.\n\nHis body is bitten and scratched and he clearly died from his injuries but what is he doing here?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>You search around Captain Arthur's body and find the tattered remains of his journal.\n\nThey are damaged beyond repair but you study them quickly, remembering strange symbols and odd phrases that look like dark magic and decide to hurry back to Ellen the Guard.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction>STAGE_COMPLETE 1496 5</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SEARCHED_CURRENT</lineTag>
+<lineText>You've searched the body of Captain Arthur the Guard already.\n\nYou need to go and tell Ellen the Guard what you have memorised before you forget.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SEARCHED_AFTER</lineTag>
+<lineText>You've searched the body of Captain Arthur the Guard already.\n\nYou memorised the journal writings so you could report back to Ellen the Guard.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>
+

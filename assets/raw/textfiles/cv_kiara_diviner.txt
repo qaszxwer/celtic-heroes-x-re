@@ -1,0 +1,285 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1480</startCondition>
+<startGoto>POSTCOMP_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1480 1</startCondition>
+<startGoto>TURN_IN_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1480</startCondition>
+<startGoto>CURRENT_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1480</startCondition>
+<startGoto>OPEN_QUEST_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1475</startCondition>
+<startCondition>QUEST_AVAILABLE 1476</startCondition>
+<startGoto>POSTCOMP_FIRST_GOTO_NEXT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1475</startCondition>
+<startCondition>QUEST_CURRENT 1476</startCondition>
+<startGoto>POSTCOMP_FIRST_GOTO_NEXT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1475</startCondition>
+<startGoto>POSTCOMP_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1475 1</startCondition>
+<startGoto>TURN_IN_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1475</startCondition>
+<startGoto>CURRENT_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1475</startCondition>
+<startGoto>OPEN_QUEST_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1474</startCondition>
+<startGoto>OPEN_QUEST_FIRST_LOW_LEVEL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1473</startCondition>
+<startGoto>OPEN_QUEST_FIRST_GOTO_PREVIOUS</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings, [class]. Leave now please and thank you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FIRST_GOTO_PREVIOUS</lineTag>
+<lineText>Greetings, [class]. I need your help, but first you must help Chieftain Diarmuid. Go and talk to him.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Diarmuid.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FIRST_LOW_LEVEL</lineTag>
+<lineText>Greetings, [class]. I need your help, but you lack the experience for what I will ask of you. Please come back when you have reached level 136.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FIRST</lineTag>
+<lineText>Greetings, [class]. I need your help. As a mage, I'm interested in all sources of magical power. I've heard that the Red Boggan's fire magic is powered by consuming the Fire Crystals that grow in their caverns, and I greatly desire to obtain some to study.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Boggan Quest 3</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_FIRST</lineTag>
+<lineText>I need you to go to the lair of the Red Boggan, and gather five Fire Crystals. When you have them, return them to me. Will you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the crystals.</choiceText>
+<choiceAction>QUEST_ADD 1475</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help you now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FIRST</lineTag>
+<lineText>I need you to go to the lair of the Red Boggan, and gather five Fire Crystals. When you have them, return them to me.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I'll get the crystals.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FIRST</lineTag>
+<lineText>Welcome back, [name]. Do you have the Fire Crystals?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, please take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1475 1</choiceAction>
+<choiceGoto>TURN_IN_FIRST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FIRST_2</lineTag>
+<lineText>Excellent work, [name]! These Fire Crystals will give me some insight into the strange magic of the Boggan tribes. You should seek out Chieftain Diarmuid again now, I'm sure he will need your help again ere long.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Diarmuid.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_FIRST_GOTO_NEXT</lineTag>
+<lineText>Thank you for your help, [name]. You should go and speak to Chieftain Diarmuid again now. I'm sure he will need your help ere long.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Diarmuid.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_FIRST</lineTag>
+<lineText>Thank you for your help, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Diarmuid.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SECOND</lineTag>
+<lineText>It's good to see you again, [name]. I'm in need of your help once more. I hear that you've been doing some good work fighting the Boggan and recovering the fragments of Fingal's final Tablet. Well, the Boggan have begun to retaliate. They've used their ancient magic and have summon the spirits of their ancestors to slay any who enter the tunnels!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Boggan Interim Quest 2</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SECOND</lineTag>
+<lineText>The Ancestor Spirits will stop you from recovering the other tablet fragments. I need you to defeat five of these Ancestor Spirits so that you can continue in your quest. Will you help?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>I'll defeat the Spirits.</choiceText>
+<choiceAction>QUEST_ADD 1480</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SECOND</lineTag>
+<lineText>I need you to defeat five Boggan Ancestor Spirits so that you can continue in your quest. I've marked their locations on your map.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat the Spirits.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_SECOND</lineTag>
+<lineText>I'm glad to see you've made it back in one piece, [name]. Did you defeat the Ancestor Spirits?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1480 1</choiceAction>
+<choiceGoto>TURN_IN_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_SECOND_2</lineTag>
+<lineText>Excellent work, [name]! With those Ancestor Spirits defeated, your quest can continue. In time, Chieftian Diarmuid will need your help once more, but in the meantime, Shieldbearer Seara needs your assistance. You should go and talk to her.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Seara.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_SECOND</lineTag>
+<lineText>The Boggan are a vicious and cunning breed, [name]. Be careful when you enter their domain.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

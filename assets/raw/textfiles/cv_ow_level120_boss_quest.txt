@@ -1,0 +1,468 @@
+<xml>
+
+<start>
+<startCondition>LEVEL_LESS_THAN 120</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2448 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2448</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2448</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2447 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2447</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2447</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2446 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2446</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2446</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2445</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2445 1</startCondition>
+<startGoto>MOBS_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2445</startCondition>
+<startGoto>CURRENT_QUEST_NONREP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2445</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 2446</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2447</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2448</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+
+<!-- Open Statements -->
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ah [race], welcome to the outskirts of the great fortress of Rath Parras.\n\nYou need to be more powerful to help me though, [class].\n\nCome back when you are [00CCFF]Level 120[-] and I'm sure we can come to an arrangement.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Non Repeatable Quest! -->
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Greetings [name]. \n\nMy name is Tristana Laidrich.\n\nI seek a hero who can help me stop the evil of the Blackstone Druids, who control the lands accross this mighty bridge. \n\nInterested?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Blocking the Transfer.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>After many months spying we have discovered that the Blackstone Cabal use their lowest ranked Druids as messengers to transfer information between their different leaders around the world. \n\nIf we are to have any chance of succeeding in the fight against them we must disrupt their flow of information. \n\nWill you help us?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My Reward?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REWARD_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get those Druids!</choiceText>
+<choiceAction>QUEST_ADD 2445</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_NONREP</lineTag>
+<lineText>The Blackstone Druids that you seek lie over the bridge beside me. You may need to defeat some of their brethren to force them to show themselves. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MOBS_DEAD</lineTag>
+<lineText>Have you defeated the Blackstone Druids, [name]?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2445 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have indeed!</choiceText>
+<choiceAction>STAGE_COMPLETE 2445 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Repeatable Quests -->
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>Thank you for returning [class]! \n\nWe are standing strong against the increasingly powerful Blackstone Cabal. \n\nWill you help us?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2446</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Daily: Blocking more Transfers</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_DAILY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2446</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2446 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Blocking more Transfers.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_DAILY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2446 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have defeated the Druids!</choiceText>
+<choiceAction>STAGE_COMPLETE 2446 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2447</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Weekly: Time and Again.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_WEEKLY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2447</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2447 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tinneas the Corrupted</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_WEEKLY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2447 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Weekly: Time and Again.</choiceText>
+<choiceAction>STAGE_COMPLETE 2447 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2448</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Herbcraft</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_POTION</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2448</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2448 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Herbcraft.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_POTION</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2448 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have found the Pouches!</choiceText>
+<choiceAction>STAGE_COMPLETE 2448 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_QUEST_DAILY</lineTag>
+<lineText>After many months spying we have discovered that the Blackstone Cabal use their lowest ranked Druids as messengers to transfer information between their different leaders around the world. \n\nIf we are to have any chance of succeeding in the fight against them we must disrupt their flow of information. \n\nWill you help us?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO_DAILY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My Reward?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_REWARD_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get those Druids!</choiceText>
+<choiceAction>QUEST_ADD 2446</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_DAILY</lineTag>
+<lineText>The Blackstone Druids that you seek lie over the bridge beside me. You may need to defeat some of their brethren to force them to show themselves. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_QUEST_WEEKLY</lineTag>
+<lineText>Greetings [name], my name is Tristana Laidrich.\n\n After interrogating a Blackstone Cabal spy we have learnt that their leader, [FF3300]Tinneas the Corrupted[-], has recieved a message from his scouts. They have heard rumours of the location of the Occulus. \n\nYou must defeat him before he can act upon this information!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find him?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BOSS_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My Reward?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BOSS_REWARD_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat him!</choiceText>
+<choiceAction>QUEST_ADD 2447</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_WEEKLY</lineTag>
+<lineText>[FF3300]Tinneas the Corrupted[-] can be found on the other side of this bridge. He will most likely be surrounded by a large group of followers. Defeat him and return to me. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>QUEST_POTION</lineTag>
+<lineText>After long labours I have studied the evil magics that [FF3300]Tinneas the Corrupted[-] weilds and I believe that I can create a potion to counteract its effects! \n\nDefeat any of the Mages within the ranks of the Blackstone Cabal and bring me two of their Herb Pouches so that I can craft you a potion to defend you in combat against Tinneas. </lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My Reward?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POTION_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BLACKSTONE_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get those Pouches!</choiceText>
+<choiceAction>QUEST_ADD 2448</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_POTION</lineTag>
+<lineText>The Blackstone Druids that you seek lie over the bridge beside me. I suspect that all of the Blackstone Cabal carry the Herb Pouches. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Info -->
+<line>
+<lineTag>REWARD_INFO</lineTag>
+<lineText>If you are able to help me defeat the Blackstone Druids then I will reward you with a powerful potion that will aid you in your struggles against the evil in this world.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_REWARD_INFO</lineTag>
+<lineText>If you are able to help me defeat the Blackstone Druids then I will reward you with a powerful potion that will aid you in your struggles against the evil in this world.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_DAILY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BOSS_REWARD_INFO</lineTag>
+<lineText>If you are able to defeat the mighty [FF3300]Tinneas the Corrupted[-] then I will reward you with a very powerful potion, to aid you in your struggles against the evil in this world.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_WEEKLY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO</lineTag>
+<lineText>The Blackstone Druids have surrounded the prison of Rath Parras, accross the large bridge near here. They are highly skilled at masking their presence, so you may need to defeat some of their bretheren to force them to appear. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO_DAILY</lineTag>
+<lineText>The Blackstone Druids have surrounded the prison of Rath Parras, accross the large bridge near here. They are highly skilled at masking their presence, so you may need to defeat some of their bretheren to force them to appear. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_DAILY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BLACKSTONE_INFO</lineTag>
+<lineText>The Mages of the Blackstone Cabal can be found accross the mighty bridge before you, surrounding the prison of Rath Parras. You can identify them by the wands that they are carrying.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_POTION</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BOSS_INFO</lineTag>
+<lineText>[FF3300]Tinneas the Corrupted[-] can be found on the other side of this bridge. He will most likely be surrounded by a large group of followers. Defeat him and return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_WEEKLY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POTION_INFO</lineTag>
+<lineText>If you are able to bring me two Blackstone Herb Pouches I will reward you with a Potion of Otherwordly Protection. \n\nIt will keep you safe against some of the deadliest magic used by [FF3300]Tinneas the Corrupted[-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_POTION</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have done all my quests for today, [name].\n\n[FFFF33]If you return to me tomorrow I will have other tasks that you can do.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

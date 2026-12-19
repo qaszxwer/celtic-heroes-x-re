@@ -1,0 +1,563 @@
+<!-- Ula Thistlethorn -->
+ 
+<xml>
+
+<stringSub originalString="HONEY_1">
+<stringSubLine replacementString="[FFFF33]Heather Honey[-]"/>
+</stringSub>
+
+<stringSub originalString="HONEY_2">
+<stringSubLine replacementString="[FFFF33]Meadow Honey[-]"/>
+</stringSub>
+
+<stringSub originalString="HONEY_3">
+<stringSubLine replacementString="[FFFF33]Royal Honey[-]"/>
+</stringSub>
+
+<stringSub originalString="REWARD_1">
+<stringSubLine replacementString="[FFFF33]Honey Balm[-]"/>
+</stringSub>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2349 0</startCondition>
+<startCondition> </startCondition>
+<startGoto>DONE_ROLLING</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2315</startCondition>
+<startGoto>CURRENT_BEAR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2315</startCondition>
+<startGoto>OPEN_BEAR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2314 1</startCondition>
+<startCondition> </startCondition>
+<startGoto>DONE_BABY</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2314 0</startCondition>
+<startCondition> </startCondition>
+<startGoto>CURRENT_BABY</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2314</startCondition>
+<startGoto>CURRENT_BABY</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2314</startCondition>
+<startGoto>OPEN_BABY</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2313 3</startCondition>
+<startCondition> </startCondition>
+<startGoto>DONE_HONEY</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2313</startCondition>
+<startGoto>CURRENT_HONEY</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2315</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2313</startCondition>
+<startGoto>POSTCOMP_ULA_B</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2315</startCondition>
+<startCondition>QUEST_AVAILABLE 2313</startCondition>
+<startGoto>POSTCOMP_ULA_A</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 2313</startCondition>
+<startCondition>QUEST_COMPLETE 2312</startCondition>
+<startGoto>NO_OPEN_HONEY</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2313</startCondition>
+<startGoto>OPEN_HONEY</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2312 2</startCondition>
+<startCondition> </startCondition>
+<startGoto>DONE_CART</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2312</startCondition>
+<startGoto>CURRENT_CART</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2312</startCondition>
+<startGoto>OPEN_CART</startGoto>
+</start>
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail, [class].\n\nIt appears you have strayed from the path and that there are still adventures to be had in Shalemont Ravine or even Lir's Reach before you could be powerful enough to help me.\n\nI mean no insult but return when you are as strong as the creatures that roam the entry to Stonevale, at [00CCFF]Level 48[-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Rolling Stone -->
+
+<line>
+<lineTag>DONE_ROLLING</lineTag>
+<lineText>Hello, [class], what brings you here?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Private Bruce sent me.</choiceText>
+<choiceGoto>DONE_ROLLING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_ROLLING_2</lineTag>
+<lineText>May the gods smile on him for having time to care.\n\nI am glad he is still well, yet I feel he sent you here to help me too.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Indeed.</choiceText>
+<choiceAction>STAGE_COMPLETE 2349 0</choiceAction>
+<choiceGoto>OPEN_CART</choiceGoto>
+</choice>
+</line>
+
+<!-- Fired Up -->
+
+<line>
+<lineTag>OPEN_CART</lineTag>
+<lineText>You look embattled, [class]?\n\nHave you been fighting the Connacht invaders in Shalemont Ravine?\n\nI just escaped that maelstrom, yet am now trapped near this Leystone as some [FF3300]Inferno Imps[-] overturned the cart we were taking to Stonevale village.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Imps?</choiceText>
+<choiceGoto>OPEN_CART_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CART_2</lineTag>
+<lineText>Yes, [class], an unusual sight in these parts to be sure.\n\nAs a druid of [FF33CC]Cernunnos[-] I am attuned to the very nature of a place but something is amiss here and imps are not natural to this environment, if natural at all.\n\nHowever when they attacked our cart and I lost two items that allow me to practice my art. Would you be willing to go forth and get them for me?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Inferno Imps.</choiceText>
+<choiceGoto>INFO_IMPS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Fired Up</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CART_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CART_3</lineTag>
+<lineText>I was carrying my [FFFF33]Amulet of Cernunnos[-] which gleams a little, so those one of those magpie like imps will have snaffled it for their own.\n\nHowever my [FFFF33]Satchel was placed in a chest[-] and I reckon that will be [FFFF33]sitting there for you to collect[-].\n\nBe warned though, [name], Inferno Imps know basic fire magic, even the stupidist ones, so you should protect yourself.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find your things.</choiceText>
+<choiceAction>QUEST_ADD 2312</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CART</lineTag>
+<lineText>I hope the imps didn't give you too much trouble, [name].\n\nDid you find the amulet and satchel I was looking for?</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 48</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I certainly did.</choiceText>
+<choiceAction>STAGE_COMPLETE 2312 2</choiceAction>
+<choiceGoto>OPEN_HONEY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 49</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I certainly did.</choiceText>
+<choiceAction>STAGE_COMPLETE 2312 2</choiceAction>
+<choiceGoto>NO_OPEN_HONEY</choiceGoto>
+</choice>
+</line>
+
+<!-- Honey Trap -->
+
+<line>
+<lineTag>NO_OPEN_HONEY</lineTag>
+<lineText>You require to get a little more adventuring beneath your belt, [class].\n\nIf you come back to me when you are [00CCFF]Level 49[-] you should be able to help me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HONEY</lineTag>
+<lineText>You have been really helpful to me, [class] and now I can discern more of the nature of this place, the surroundings and the corruption that lies deep at its heart.\n\nWhilst that source is shrouded I see the imps are laying barrels of honey on the path to attract bears from the woods.\n\nWould you be able to help me again just now? I can make it worth your while.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Honey Trap</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HONEY_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HONEY_1</lineTag>
+<lineText>Right, [name], let's do this.\n\nIf you can [FFFF33]destroy the Honey Barrels[-] the imps are leaving on the path you'll be able to [FFFF33]get a sample of Meadow, Heather and Royal honey they use[-].\n\nThese samples can be used to make a [FFFF33]Honey Balm[-] which heals both your health and energy and I can cast the spell daily. Interested?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the honey.</choiceText>
+<choiceAction>QUEST_ADD 2313</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_HONEY</lineTag>
+<lineText>So did you get the three samples of honey I divined were there.\n\nAh I can smell the different flavours from where I stand, this is going to be a glorious Balm I concoct.\n\nI am also providing you with another skill, [00CC00]Natural Divination[-], you should be able to use in Stonevale and on later quests.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 49</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 2314</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I did indeed.</choiceText>
+<choiceAction>STAGE_COMPLETE 2313 3</choiceAction>
+<choiceGoto>OPEN_BABY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2314</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I did indeed.</choiceText>
+<choiceAction>STAGE_COMPLETE 2313 3</choiceAction>
+<choiceGoto>DONE_HONEY_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 50</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I did indeed.</choiceText>
+<choiceAction>STAGE_COMPLETE 2313 3</choiceAction>
+<choiceGoto>NO_OPEN_BABY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_HONEY_2</lineTag>
+<lineText>As I can produce the [FFFF33]Honey Balm[-] from the honey you collected, [name] I sense the corruption here is beginning to wane.\n\nHowever I am happy to make more honey balm for you on a daily basis and would be happy to see you tomorrow!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until the morning.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Cub Scout -->
+
+<line>
+<lineTag>NO_OPEN_BABY</lineTag>
+<lineText>I think you need a little more experience before we carry on, [class].\n\nIf you come back to me when you are [00CCFF]Level 50[-] you should be able to help me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BABY</lineTag>
+<lineText>As I can produce the [FFFF33]Honey Balm[-] from the honey you collected, [name] I sense whoever has corrupted the very nature of Stonevale has only affected larger creatures. Which gives me an an idea!\n\nWould you be willing to carry out a little more research for me?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Cub Scout</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BABY_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BABY_1</lineTag>
+<lineText>I need to know more about the newly born baby bears to check out my theories.\n\nYou now have the [00CC00]Natural Divination[-] skill and I need you to head west from here and [FFFF33]cast the spell upon one of the Baby Bears[-] you find.\n\nOnce you have cast the spell you can return to me and tell me what you observed.\n\nDon't worry, [name], it will not harm them but may call in the mother bears so be wary.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll research the Baby Bears.</choiceText>
+<choiceAction>QUEST_ADD 2314</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BABY</lineTag>
+<lineText>Glad to see you back, [name].\n\nDid the Natural Divination spell work well? Can you described what happened?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Let me explain.</choiceText>
+<choiceAction>STAGE_COMPLETE 2314 1</choiceAction>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEAR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BEAR</lineTag>
+<lineText>Fascinating. Those results you gathered prove that the creatures are not being born with the affliction but being cursed after their birth.\n\nI must ask you to go and find my colleage and master [00CC00]Keeghan Stewart[-]. He will be interested in these results and yet I know, through my powers of nature, that he himself is trapped by a powerful bear.\n\nWill you help him please?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Corruption.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_CORRUPT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Bear in the Woods.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEAR_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BEAR_2</lineTag>
+<lineText>You will find [00CC00]Keeghan Stewart[-] [FFFF33]to the west of here, close to the entrance to the Stonevale Village[-].\n\nPlease help him defeat this terrifying enemy, [name] and may the blessings of Cernunnos go with you.\n\nIf you want some more of my [FFFF33]Honey Balm[-] you should return here tomorrow, once Keeghan is safe.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll aid him.</choiceText>
+<choiceAction>QUEST_ADD 2315</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_ULA_A</lineTag>
+<lineText>Ah, [class]. Well met. I thank you again for all your help.\n\nWith Keeghan free to research further and my druidic amulet returned we can communicate further and learn what fate has befallen the creatures of Stonevale in the name of Cernunnos.\n\nI wish you well in your travels unless you want some more Honey Balm.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>More Honey Balm Please.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HONEY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Can I ask some questions?.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_ULA_B</lineTag>
+<lineText>Ah, [class]. Well met. I thank you again for all your help.\n\nWith Keeghan free to research further and my druidic amulet returned we can communicate further and learn what fate has befallen the creatures of Stonevale in the name of Cernunnos.\n\nI wish you well in your travels and [FFFF33]you can return to me tomorrow for some more Honey Balm[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Can I ask some questions?.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current Quest Info -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[FF33CC]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>CURRENT_CART</lineTag>
+<lineText>You need to find a [FFFF33]chest with my satchel[-] near the remains of the cart to the west of here and then defeat the [FF3300]Inferno Imps[-] in the area to [FFFF33]regain my amulet[-].\n\nOnce you have the two items please return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go there.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HONEY</lineTag>
+<lineText>You need to get a selection of honey while you are destroying the honey barrels which can be found to the west of here, halfway between this leystone and the Stonevale Farm.\n\nI need a sample of [HONEY_1], [HONEY_2] and [HONEY_3] to be able to produce a [REWARD_1].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the honey.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BABY</lineTag>
+<lineText>Head west from here and cast your [00CC00]Natural Divination[-] [FFFF33]upon one of the Baby Bears[-] you find.\n\nOnce you have cast the spell you can return to me and tell me what you observed.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BEAR</lineTag>
+<lineText>The balance of nature is telling me that you should be aiding my colleague [00CC00]Keeghan Stewart[-] and defeating the bear that troubles him.\n\nYou can [FFFF33]find him on the path west of this point[-], close to the entrance to Stonevale Farm.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Keeghan.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_KEEGHAN</lineTag>
+<lineText>I sense from the very essence of nature, drawn to my amulet, that [00CC00]Keeghan Stewart[-] awaits you on the path to the west of here.\n\nClose to the entrance to Stonevale Farm.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Keeghan.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Information -->
+
+<line>
+<lineTag>OPEN_INFO</lineTag>
+<lineText>What would you like to know about?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Inferno Imps.</choiceText>
+<choiceGoto>INFO_IMPS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Corruption.</choiceText>
+<choiceGoto>INFO_CORRUPT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2313</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceGoto>POSTCOMP_ULA_A</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2313</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceGoto>POSTCOMP_ULA_B</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_IMPS</lineTag>
+<lineText>Imps are nasty creatures, said to have evolved from a group of humans who swore allegiance to [FF33CC]Taranis[-], aeons past, and were twisted and deformed by the centuries they slaved underground in his mines.\n\nNow they are pure evil, with skills in the most basic and rudimentary magic that they use to try and maim and inure the enemy.\n\nThey are too stupid to have corrupted Stonevale though, even their leaders.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2312</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CART_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2314</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_INFO</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_CORRUPT</lineTag>
+<lineText>So we now know that there is a powerful force that has corrupted Stonevale, yet my powers are not strong enough to discern any more of the nature of this.\n\nIn fact when I try and find out more I hear chanting in an ancient language, the words painfully searing into my mind and I need to break the connection.\n\nPerhaps Master Keeghan can discern more.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2315</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEAR</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2315</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_INFO</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

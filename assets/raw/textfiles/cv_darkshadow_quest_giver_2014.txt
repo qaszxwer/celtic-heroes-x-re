@@ -1,0 +1,654 @@
+<!-- Shalemont Darkshadow Armour Quest Giver -->
+
+<xml>
+
+<stringSub originalString = "ITEM_HANDS_NUM">
+<stringSubLine replacementString = "five"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_HANDS_NAME">
+<stringSubLine replacementString = "Corrupted Fangs"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_HANDS_LOCATION">
+<stringSubLine replacementString = "in the northeast of Stonevale"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_FEET_NUM">
+<stringSubLine replacementString = "five"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_FEET_NAME">
+<stringSubLine replacementString = "Fae Talismans"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_FEET_LOCATION">
+<stringSubLine replacementString = "in the south of Stonevale"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_HELMET_NUM">
+<stringSubLine replacementString = "five"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_HELMET_NAME">
+<stringSubLine replacementString = "Summoning Stones"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_HELMET_LOCATION">
+<stringSubLine replacementString = "on the paths north of Stonevale Farm"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_LEGS_NUM">
+<stringSubLine replacementString = "five"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_LEGS_NAME">
+<stringSubLine replacementString = "Corrupted Unicorn Horns"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_LEGS_LOCATION">
+<stringSubLine replacementString = "in the north of Stonevale"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_TORSO_NUM">
+<stringSubLine replacementString = "five"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_TORSO_NAME">
+<stringSubLine replacementString = "Bloodgrove Grimoires"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_TORSO_LOCATION">
+<stringSubLine replacementString = "in the northwest of Stonevale"/>
+</stringSub>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 1426</startCondition>
+<startCondition>QUEST_COMPLETE 1427</startCondition>
+<startCondition>QUEST_COMPLETE 1428</startCondition>
+<startCondition>QUEST_COMPLETE 1429</startCondition>
+<startCondition>QUEST_COMPLETE 1430</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Stonevale has always had an affinity with the magical world, but recently we've been plagued by strange and aggressive creatures of all kinds, and I intend to find out why.\n\nI've heard it said that [race]s aren't the studious type, but you could be the exception. If you assist me in my studies, [class], I will offer you some powerful armour in exchange.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 54</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What sort of studies?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LORE_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 54</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Darkshadow Armour</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 54</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 55</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEVEL_TOO_LOW</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LORE_INFO</lineTag>
+<lineText pageNext="Next.">I moved to Stonevale some years ago for a little peace and quiet away from the hustle and bustle of Farcrag Castle.\n\nThis place has always had a connection with the Otherworld, the land of magic that lies beyond our mortal realm, but usually we see little of such things - any magical creatures keep to the quiet, secluded parts of these lands, and we mortals leave them be.</lineText>
+
+<lineText pageNext="Next.">Things have changed of late, though. The magical creatures that inhabit Stonevale have been attacking people, and even ordinary beasts have become aggressive towards any who approach them.\n\nThose who dwell here have been driven out of their homes to the only places that seem safe - those areas surrounding the Leystones. It seems that something about the Ley energy keeps whatever magic is motivating our attackers at bay.</lineText>
+
+<lineText>Now it seems I must draw upon my scholarly past to discover why the balance between the magical and the mundane that has existed peacefully in Stonevale for many years has, now, been upset.\n\nOf course, anywhere outside this farm is too dangerous for me, but I'd wager a [class] like you would be alright. That is why I need your help.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEVEL_TOO_LOW</lineTag>
+<lineText>Alas, I fear that the tasks I would set you would be too difficult. I will wait until you have gained more experience in battle before asking anything of you - return to me when you are level 55 and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>For your assistance, I will reward you with a piece of Darkshadow Armour. Which piece are you interested in?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1426</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Darkshadow Gloves</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_GLOVES</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1426</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1426 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Darkshadow Gloves</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_GLOVES</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1426 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Darkshadow Gloves</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_HANDS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1427</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Darkshadow Boots</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BOOTS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1427</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1427 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Darkshadow Boots</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BOOTS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1427 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Darkshadow Boots</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_FEET</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1428</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Darkshadow Hood</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_HELM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1428</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1428 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Darkshadow Hood</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_HELM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1428 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Darkshadow Hood</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_HELMET</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1429</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Darkshadow Breeches</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_LEGGINGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1429</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1429 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Darkshadow Breeches</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_LEGGINGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1429 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Darkshadow Breeches</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_LEGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1430</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Darkshadow Cuirass</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ROBE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1430</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1430 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Darkshadow Cuirass</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_ROBE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1430 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Darkshadow Cuirass</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_TORSO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_GLOVES</lineTag>
+<!--<lineText>I need you to get [ITEM_HANDS_NUM] [ITEM_HANDS_NAME]. You can get these from boars, which are usually found [ITEM_HANDS_LOCATION]. Will you get the [ITEM_HANDS_NAME], [class]?</lineText>-->
+<lineText>The Boars that roam the wilds of Stonevale are usually shy creatures, but recently they have become enraged and aggressive.\n\nI need you to get [ITEM_HANDS_NUM] [ITEM_HANDS_NAME], so I can study what is affecting the Boars. Will you get the [ITEM_HANDS_NAME], [class]?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where shall I look?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LOCATION_GLOVES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction>QUEST_ADD 1426</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_BOOTS</lineTag>
+<!--<lineText>I need you to get [ITEM_FEET_NUM] [ITEM_FEET_NAME], which I have heard are carried by the Glimmerwing Faeries. I believe the faeries make their home [ITEM_FEET_LOCATION]. Will you get the [ITEM_FEET_NAME], [class]?</lineText>-->
+<lineText>Fae wearing strange talismans have recently emerged from their hiding places and have begun attacking people.\n\nI need you to get [ITEM_FEET_NUM] [ITEM_FEET_NAME] for me so I can study them and perhaps discover the reason for the Fae attacks. Will you get the [ITEM_FEET_NAME], [class]?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where shall I look?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LOCATION_BOOTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction>QUEST_ADD 1427</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_HELM</lineTag>
+<!--<lineText>I need you to get [ITEM_HELMET_NUM] [ITEM_HELMET_NAME], each of which form the core of a blue wisp. I believe blue wisps are usually found in [ITEM_HELMET_LOCATION]. Will you get the [ITEM_HELMET_NAME], [class]?</lineText>-->
+<lineText>Imps have invaded Stonevale from a once hidden cave in the South, destroying the wisps who used to reside here and stealing the magical stone that forms their core.\n\nI believe the [FF3300]Sleatskean Imps[-] that have driven people away from the north of Stonevale have the stones you seek, but to verify this I need you to bring me [ITEM_HELMET_NUM] [ITEM_HELMET_NAME]. Will you help me?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where shall I look?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LOCATION_HELM</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction>QUEST_ADD 1428</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_LEGGINGS</lineTag>
+<!--<lineText>I need you to get [ITEM_LEGS_NUM] [ITEM_LEGS_NAME]. I have heard many stories of unicorns dwelling [ITEM_LEGS_LOCATION], so perhaps you might find one there. Will you get the [ITEM_LEGS_NAME], [class]?</lineText>-->
+<lineText>Unicorns are imbued with pure and natural magic, but now it seems that these noble beasts have driven people out of the woods in the north of Stonevale.\n\nI need you to bring me [ITEM_LEGS_NUM] [ITEM_LEGS_NAME] so that I can study the cause of this change in the Unicorns' nature. Will you aid me, [class]?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where shall I look?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LOCATION_LEGGINGS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction>QUEST_ADD 1429</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ROBE</lineTag>
+<!--<lineText>I need you to get [ITEM_TORSO_NUM] [ITEM_TORSO_NAME]. The Bloodgrove Druids are said to lurk in [ITEM_TORSO_LOCATION], so you would do well to begin your search there. Will you get the [ITEM_TORSO_NAME], [class]?</lineText>-->
+<lineText>Druids guard the balance between nature and humanity that exists here, but recently I have heard of a new sect - the [FF3300]Bloodgrove Druids[-] - who seek to disturb that balance and drive people out of Stonevale.\n\nIf you bring me [ITEM_TORSO_NUM] [ITEM_TORSO_NAME], I can study the reasons for their actions. Can you help?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where shall I look?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LOCATION_ROBE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction>QUEST_ADD 1430</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LOCATION_GLOVES</lineTag>
+<lineText>You can get the [ITEM_HANDS_NAME] from Boars, which are usually found [ITEM_HANDS_LOCATION].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_GLOVES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LOCATION_BOOTS</lineTag>
+<lineText>I believe the Fae make their home [ITEM_FEET_LOCATION]. You will be able to loot [ITEM_HANDS_NAME] from them.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BOOTS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LOCATION_HELM</lineTag>
+<lineText>You can only get [ITEM_HELMET_NAME] from Sleatskean Imps -  these are usually found [ITEM_HELMET_LOCATION].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_HELM</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LOCATION_LEGGINGS</lineTag>
+<lineText>I have heard many stories of Unicorns dwelling [ITEM_LEGS_LOCATION], so perhaps you might find one there.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_LEGGINGS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LOCATION_ROBE</lineTag>
+<lineText>The Bloodgrove Druids are said to lurk in [ITEM_TORSO_LOCATION], so you would do well to begin your search there.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ROBE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GLOVES</lineTag>
+<lineText>I need you to get [ITEM_HANDS_NUM] [ITEM_HANDS_NAME]. You can get these from Boars, which are usually found [ITEM_HANDS_LOCATION].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BOOTS</lineTag>
+<lineText>I need you to get [ITEM_FEET_NUM] [ITEM_FEET_NAME], which I have heard are carried by the Glimmerwing and Shimmerwing Fae. I believe the Fae make their home [ITEM_FEET_LOCATION].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HELM</lineTag>
+<lineText>I need you to get [ITEM_HELMET_NUM] [ITEM_HELMET_NAME], the [FF3300]Sleatskean Imps[-] seem to have gathered them from the core of Wisps of the wood. I believe [FF3300]Sleatskean Imps[-] are usually found [ITEM_HELMET_LOCATION].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LEGGINGS</lineTag>
+<lineText>I need you to get [ITEM_LEGS_NUM] [ITEM_LEGS_NAME]. I have heard many stories of Unicorns dwelling [ITEM_LEGS_LOCATION], so perhaps you might find one there.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ROBE</lineTag>
+<lineText>I need you to get [ITEM_TORSO_NUM] [ITEM_TORSO_NAME]. The [FF3300]Bloodgrove Druids[-] are said to lurk in [ITEM_TORSO_LOCATION], so you would do well to begin your search there.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_HANDS</lineTag>
+<lineText>You have the [ITEM_HANDS_NAME], I see. Excellent work. May I have them?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1426 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Please, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1426 1</choiceAction>
+<choiceGoto>TURN_IN_HANDS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FEET</lineTag>
+<lineText>You have the [ITEM_FEET_NAME], I see. Excellent work. May I have them?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1427 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Please, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1427 1</choiceAction>
+<choiceGoto>TURN_IN_FEET_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_HELMET</lineTag>
+<lineText>You have the [ITEM_HELMET_NAME], I see. Excellent work. May I have them?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1428 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Please, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1428 1</choiceAction>
+<choiceGoto>TURN_IN_HELMET_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_LEGS</lineTag>
+<lineText>You have the [ITEM_LEGS_NAME], I see. Excellent work. May I have them?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1429 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Please, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1429 1</choiceAction>
+<choiceGoto>TURN_IN_LEGS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_TORSO</lineTag>
+<lineText>You have the [ITEM_TORSO_NAME], I see. Excellent work. May I have them?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1430 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Please, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1430 1</choiceAction>
+<choiceGoto>TURN_IN_TORSO_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_HANDS_2</lineTag>
+<!--<lineText>Thank you for the [ITEM_HANDS_NAME]. This will be useful in my research. Here are the Darkshadow Gloves I promised. I acquired them years ago as part of my studies, and though I have never worn them, it is said that powerful enchantments are woven into the metal that grant whoever wears them the power to command the spirits of the dead. I hope they are of some use to you. Farewell, [name].</lineText>-->
+<lineText pageNext="Next.">Thank you for these, [name], you have done well - now, let's have a closer look.\n\nThe Boars and Surly Bears have been digging up toadstools, but these fangs seem withered and corrupted as if the toadstools the Boars and Surly Bears have been eating are affected by some evil magic. Fae are said to grow magical toadstools in the Otherworld... I wonder if the two are, in some way, connected?</lineText>
+
+<lineText>In any case, I will continue my research. You have my thanks [name] - here are the Darkshadow Gloves I promised you as a reward. I gained them years ago during the course of my magical studies.\n\nIt is said that if a [class] wears this armour, they gain the ability to command the spirits of the dead. Fanciful stuff, no doubt, but I hope they be of some use to you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FEET_2</lineTag>
+<lineText pageNext="Next.">Thank you for these, [name], you have done well - now, let's have a closer look.\n\nThese talismans are very detailed... see here in the centre, this symbol looks like the mark of the dark god [FF33CC]Crom[-]. I recall a story I heard once about a tithe the Fae of the Otherworld had to pay to [FF33CC]Crom[-]. Could these talismans mean that the Glimmerwing and Shimmerwing Fae are acting at [FF33CC]Crom's[-] behest?</lineText>
+
+<lineText>In any case, I will continue my research. You have my thanks [name] - here are the Darkshadow Boots I promised you as a reward. I gained them years ago during the course of my magical studies.\n\nIt is said that if a [class] wears this armour, they gain the ability to command the spirits of the dead. Fanciful stuff, no doubt, but I hope they will be of some use to you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_HELMET_2</lineTag>
+<lineText pageNext="Next.">Thank you for these, [name], you have done well - now, let's have a closer look.\n\nImps have broken in through a once hidden cave. They seem to have been drawn to Stonevale by a powerful force, something dark and malevolent which is flowing from the ancient gate to the north.</lineText>
+
+<lineText>In any case, I will continue my research. You have my thanks [name] - here is the Darkshadow Hood I promised you as a reward. I gained it years ago during the course of my magical studies.\n\nIt is said that if a [class] wears this armour, they gain the ability to command the spirits of the dead. Fanciful stuff, no doubt, but I hope it is of some use to you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_LEGS_2</lineTag>
+<lineText pageNext="Next.">Thank you for these, [name], you have done well - now, let's have a closer look.\n\nThese horns are withered and corrupted in some way, but it would take powerful spells indeed to do this to a Unicorn, which is itself a creature of pure and natural magic. Could the proximity of these Unicorns to the Bloodgrove Druids have something to do with this?</lineText>
+
+<lineText>In any case, I will continue my research. You have my thanks [name] - here are the Darkshadow Breeches I promised you as a reward. I gained them years ago during the course of my magical studies.\n\nIt is said that if a [class] wears this armour, they gain the ability to command the spirits of the dead. Fanciful stuff, no doubt, but I hope they will be of some use to you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_TORSO_2</lineTag>
+<lineText pageNext="Next.">Thank you for these, [name], you have done well - now, let's have a closer look.\n\nThere are many different incantations written on these pages, and though I can't understand the text, I recognise the ink - it's dried blood, [name], and above it is drawn the symbol of [FF33CC]Crom[-] himself. How could these druids have learned such spells, I wonder?</lineText>
+
+<lineText>In any case, I will continue my research. You have my thanks [name] - here is the Darkshadow Cuirass I promised you as a reward. I gained it years ago during the course of my magical studies.\n\nIt is said that if a [class] wears this armour, they gain the ability to command the spirits of the dead. Fanciful stuff, no doubt, but I hope it is of some use to you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have done all that I have asked of you, [name], and have aided me in my studies into the strange happenings in Stonevale.\n\nYou have all the parts of the Darkshadow Armour now, and I have only my thanks left to give.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Results of your studies.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RESULTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RESULTS</lineTag>
+<lineText pageNext="Next.">You wish to know how my studies went? Well of course! Here is my hypothesis...\n\nIt's said the the Fae of the Otherworld grow magical toadstools that can bestow strange properties on whoever consumes them. I believe that the Boars that inhabit Stonevale have been fed these toadstools, with the result that they have been driven mad, becoming aggressive and bloodthirsty.</lineText>
+
+<lineText pageNext="Next.">Why would the Fae do this though, you ask? Well, the answer lies in the talismans you gathered.\n\nThese items denote their allegiance to the dark god [FF33CC]Crom[-], who is said to reside somewhere in the Otherworld. The Fae have to pay a tithe to [FF33CC]Crom[-] to prevent the corruption he spreads from affecting them, and I would wager that they have poisoned the Boars as payment of their tithe.</lineText>
+
+<lineText pageNext="Next.">Imps have broken in through a once hidden cave. They seem to have been drawn to Stonevale by a powerful force, something dark and malevolent which is flowing from the ancient gate to the north and has also drawn the corrupted Unicorns.\n\nThe only spellcasters I know of who might possess such power are the [FF3300]Bloodgrove Druids[-]. I know little of this group, but it is said they were once protectors of Stonevale who fell to darkness.</lineText>
+
+<lineText pageNext="Next.">Now the force behind the Druids' corruption is clear.\n\nSomehow, [FF33CC]Crom[-] has gained them as his followers, and through him they have learned new spells that have allowed them to wreak havoc on the balance between nature and civilisation that exists in Stonevale, and that they once worked so hard to maintain.</lineText>
+
+<lineText>The ultimate reason for all of this is still unknown, however, and that troubles me. However, while the name of [FF33CC]Crom[-] has faded from the minds of many, it is clear that his presence is growing once again.\n\nMy skill is in study, in knowledge. When it comes to taking action against these threats, though... well, that is something I will leave to [class]s like you.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

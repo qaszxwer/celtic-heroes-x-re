@@ -1,0 +1,319 @@
+<!-- Morden -->
+
+<xml>
+
+<stringSub originalString="CLASS_WEAPON">
+<stringSubLine className="WARRIOR"  replacementString="[FFFF33]Shoreline Sword[-]"/>
+<stringSubLine className="DRUID" replacementString="[FFFF33]Shoreline Staff[-]"/>
+<stringSubLine className="RANGER" replacementString="[FFFF33]Shoreline Bow[-]"/>
+<stringSubLine className="MAGE" replacementString="[FFFF33]Shoreline Wand[-]"/>
+<stringSubLine className="ROGUE" replacementString="[FFFF33]Shoreline Dagger[-]"/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 179</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 179 3</startCondition>
+<startGoto>GOBLINS_BRIBED</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition>STAGE_AVAILABLE 179 3</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>GOBLINS_BRIBED_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 179 3</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>GOBLINS_BRIBED_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 179 3</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>GOBLINS_BRIBED_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 179 3</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>GOBLINS_BRIBED_ROGUE</startGoto>
+</start>
+-->
+<start>
+<startCondition>QUEST_CURRENT 179</startCondition>
+<startGoto>CURRENT_BRIBE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 179</startCondition>
+<startGoto>GOBLINS_DEAD_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 178 0</startCondition>
+<startGoto>GOBLINS_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 178 0</startCondition>
+<startGoto>CURRENT_GOBLINS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 178</startCondition>
+<startCondition>STAGE_COMPLETE 177 2</startCondition>
+<startGoto>OPEN_QUEST_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 177 2</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I'd leave this land well alone, [race]. The power of my masters will soon bring it to its knees.\n\nNow go! Leave me to scheme in peace...</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Who goes there, stranger?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>A friend!</choiceText>
+<choiceAction>STAGE_COMPLETE 177 2</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>A friend you say? So you serve our masters as well?\n\nI shall need proof!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How can I prove myself?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>I have fed the Crookback's secret plans about Farcrag Castle and they are preparing to act against Clan MacLir.\n\nHowever they have spies watching me, trying to find out further information about our plans.\n\nI need those spies silenced quickly, [class], to prove my true value to our masters!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Silence is Golden</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>I need you to [FFFF33]dispose of the two Crookback Spies directly east of here[-], to gain my trust.\n\nOnce they are defeated I have an even more cunning plan for us... well, you, to complete... so come straight back here once it is done.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get rid of them.</choiceText>
+<choiceAction>QUEST_ADD 178</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD</lineTag>
+<lineText>Have you disposed of the Crookback Spies, [class]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 178 1</choiceAction>
+<choiceGoto>GOBLINS_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_2</lineTag>
+<lineText>Then let's talk further!\n\nThe first stage of our masters plan was the Draken invasion upon the shores. A plan to destroy the accursed lighthouse and ensure that no more [race]'s could arrive to aid Clan MacLir from the sea.\n\nDo you know if that was completed?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The lighthouse has fallen!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_DEAD_3</lineTag>
+<lineText>Then the first stage is complete and now the Crookback's plan to poison the water supply of Farcrag Castle, with the map I provided.\n\nYet, to gain their trust, I needed to bribe three Crookbacks and I know our masters would rather use those funds to aid their future plans.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Bribes</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>GOBLINS_DEAD_4</lineTag>
+<lineText>The three Crookbacks I bribed are called, [FF3300]Lookout Strek[-], [FF3300]Sentry Nort[-] and [FF3300]Commander Kriks[-] and they are due to change shifts shortly.\n\nIf you can [FFFF33]defeat them, get their bribes and return the three of them to me[-] then I will know you have our masters best plans to heart and shall tell you all I know.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find them.</choiceText>
+<choiceAction>QUEST_ADD 179</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_BRIBED</lineTag>
+<lineText>Thank the dark gods it's you, [class].\n\nI half imagined my doom coming for me, with little pointy ears and sharp teeth!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Fear not, you're safe.</choiceText>
+<choiceAction>STAGE_COMPLETE 179 3</choiceAction>
+<choiceGoto>GOBLINS_BRIBED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_BRIBED_2</lineTag>
+<lineText>Good, then I believe you are with us.\n\nTake this [CLASS_WEAPON] I found on a fallen adventurer.\n\nIt is better than the weapon you first landed with.\n\nNow let me fill you in on the next stage of our nefarious plans!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'm listening!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_BRIBED_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_BRIBED_3</lineTag>
+<lineText>The next task is to silence the famed seer of Highshore Village.\n\nA true enemy to our cause! One who can truly harm our plans for Lir's Reach and the rest of Dal Riata and beyond... eh!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>A Seer?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_BRIBED_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_BRIBED_4</lineTag>
+<lineText>Yes! We learned of her presence as soon as we landed.\n\nShe is a thorn in our side with her annoying tendancy to do good and help the weak and needy.\n\nWe have people in the field... specialists, if you know what I mean, [class], but I'm sure your new weapon will help cut down this enemy and secure me... I mean us, a greater place at our masters side.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Is there more?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOBLINS_BRIBED_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOBLINS_BRIBED_5</lineTag>
+<lineText>They think the Draken are the true invasion and yet Lord MacLir and his foolish army are not ready for what will happen next.\n\nOh yes, [class], you may want to avoid the Northern Peninsula soon, before the green grass runs red, with blood!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'd better go.</choiceText>
+<choiceAction>STAGE_COMPLETE 177 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I'm getting out of here, as soon as the coast is clear.\n\nWe shouldn't be seen leaving together though. People could grow suspicious.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_FINAL</lineTag>
+<lineText>The Crookbacks I bribed have discovered I tried to fool them with a load of worthless rubbish!\n\nThey're furious, [name]! Now I'm going to be trapped here forever!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Serves you right, creep!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BRIBE</lineTag>
+<lineText>The three Crookbacks I bribed are called, [FF3300]Lookout Strek[-], [FF3300]Sentry Nort[-] and [FF3300]Commander Kriks[-] and they are due to change shifts shortly.\n\nIf you can [FFFF33]defeat them, get their bribes and return the three of them to me[-] then I will know you have our masters best plans to heart and shall tell you all I know.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the bribes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GOBLINS</lineTag>
+<lineText>I need you to [FFFF33]dispose of the two Crookback Spies directly east of here[-], to gain my trust.\n\nOnce they are defeated I have an even more cunning plan for us... well, you, to complete... so come straight back here once it is done.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get rid of them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

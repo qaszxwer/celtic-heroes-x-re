@@ -1,0 +1,2219 @@
+<!-- Brennan the Mighty -->
+
+<xml>
+
+    <stringSub originalString="class_starting_skill">
+        <stringSubLine className="WARRIOR"  replacementString="Pummel"/>
+        <stringSubLine className="RANGER" replacementString="Sharp Shot"/>
+        <stringSubLine className="DRUID" replacementString="Lightning Strike"/>
+            <stringSubLine className="MAGE" replacementString="Fire Bolt"/>
+        <stringSubLine className="ROGUE" replacementString="Quick Strike"/>
+    </stringSub>    
+
+    <stringSub originalString="class_patron_god">
+        <stringSubLine className="WARRIOR"  replacementString="Nuada"/>
+        <stringSubLine className="RANGER" replacementString="Cernos"/>
+        <stringSubLine className="DRUID" replacementString="Danu"/>
+        <stringSubLine className="MAGE" replacementString="Ogma"/>
+        <stringSubLine className="ROGUE" replacementString="Lugh"/>
+    </stringSub>
+        
+    <stringSub originalString="class_starting_weapon">
+        <stringSubLine className="WARRIOR"  replacementString="sword"/>
+        <stringSubLine className="RANGER" replacementString="bow"/>
+        <stringSubLine className="DRUID" replacementString="staff"/>
+        <stringSubLine className="MAGE" replacementString="wand"/>
+        <stringSubLine className="ROGUE" replacementString="dagger"/>
+    </stringSub>
+    
+    <stringSub originalString="class_starting_weapon_capitalized">
+        <stringSubLine className="WARRIOR"  replacementString="Sword"/>
+        <stringSubLine className="RANGER" replacementString="Bow"/>
+        <stringSubLine className="DRUID" replacementString="Staff"/>
+        <stringSubLine className="MAGE" replacementString="Wand"/>
+        <stringSubLine className="ROGUE" replacementString="Dagger"/>
+    </stringSub>
+        
+    <stringSub originalString="class_skill_2">
+        <stringSubLine className="WARRIOR"  replacementString="Giant Swing"/>
+        <stringSubLine className="RANGER" replacementString="Barbed Shot"/>
+        <stringSubLine className="DRUID" replacementString="Strangling Vines"/>
+        <stringSubLine className="MAGE" replacementString="Cloak of Fire"/>
+        <stringSubLine className="ROGUE" replacementString="Rend"/>
+    </stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 153</startCondition>
+<startGoto>POSTCOMP_AFTER_CURSE</startGoto>
+</start>
+	
+<start>
+<startCondition>QUEST_COMPLETE 156</startCondition>
+<startGoto>POSTCOMP_CURSE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 154</startCondition>
+<startGoto>DONE_SKILL_5</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 154</startCondition>
+<startGoto>DONE_SKILL_5</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 148 2</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 149 2</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 150 2</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 151 2</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 152 2</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 148 1</startCondition>
+<startGoto>PICT_NOT_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 149 1</startCondition>
+<startGoto>PICT_NOT_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 150 1</startCondition>
+<startGoto>PICT_NOT_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 151 1</startCondition>
+<startGoto>PICT_NOT_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 152 1</startCondition>
+<startGoto>PICT_NOT_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 148 0</startCondition>
+<startGoto>GOT_YARROW_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 149 0</startCondition>
+<startGoto>GOT_YARROW_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 150 0</startCondition>
+<startGoto>GOT_YARROW_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 151 0</startCondition>
+<startGoto>GOT_YARROW_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 152 0</startCondition>
+<startGoto>GOT_YARROW_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 148 1</startCondition>
+<startGoto>CURRENT_SKILL_PICT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 149 1</startCondition>
+<startGoto>CURRENT_SKILL_PICT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 150 1</startCondition>
+<startGoto>CURRENT_SKILL_PICT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 151 1</startCondition>
+<startGoto>CURRENT_SKILL_PICT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 152 1</startCondition>
+<startGoto>CURRENT_SKILL_PICT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 148</startCondition>
+<startGoto>GOT_YARROW_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 149</startCondition>
+<startGoto>GOT_YARROW_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 150</startCondition>
+<startGoto>GOT_YARROW_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 151</startCondition>
+<startGoto>GOT_YARROW_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 152</startCondition>
+<startGoto>GOT_YARROW_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 153</startCondition>
+<startGoto>DONE_SKILL_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 154</startCondition>
+<startGoto>DONE_SKILL_4</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 147</startCondition>
+<startGoto>GOT_YARROW_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 147 0</startCondition>
+<startCondition>HAVE_ITEM 17933 1</startCondition>
+<startGoto>GOT_YARROW</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 147 0</startCondition>
+<startGoto>CURRENT_YARROW</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 147</startCondition>
+<startGoto>STORMWING_DEAD_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 146 0</startCondition>
+<startGoto>STORMWING_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 146 0</startCondition>
+<startGoto>CURRENT_STORMWING</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<!--<lineText>Brennan introduces himself as a guardian of Lir's Reach. He says that the land is blighted by a curse, and that he has a secret that can help to end it, but he has been injured and his secret will die with him unless you can help.</lineText>-->
+<lineText>Thank the gods, a [class] - I thought all was lost until your boat landed upon the shore! I am Brennan, guardian of Lir's Reach - the land where we now stand. Our land is blighted by a dark curse, but I have uncovered a secret that could end it. Alas, I have been injured in battle with the savage Stormwings, and now my secret will die with me unless you help!</lineText>
+<choice>
+<choiceOptions>[Q][H]</choiceOptions>
+<choiceText>A Hero Rises</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<!--<lineText>Brennan says he was bitten by a Stormwing and now he is injured the beasts will return to finish him off. He asks you to kill a Stormwing.</lineText>-->
+<lineText>Soon the Stormwings will return to finish me off! Defeat one of them to give me time to recover, and in return I will train you to realise your potential - to become the hero you are destined to be.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About Stormwings.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>STORMWING_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Attacking enemies.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HOW_TO_FIGHT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y][H]</choiceOptions>
+<choiceText>I'll fight the Stormwings!</choiceText>
+<choiceAction>QUEST_ADD 146</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HOW_TO_FIGHT</lineTag>
+<lineText>To attack a Stormwing, select it by tapping on the Stormwing on the screen, then press the action button in the lower-right corner of the screen to begin attacking. Don't forget to use your [class_starting_skill] skill to give you an edge in your battles.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Using skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HOW_TO_SKILL_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 146 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 146 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_STORMWING</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HOW_TO_SKILL_1</lineTag>
+<lineText>You can use your [class_starting_skill] skill when you're in combat by pressing the [class_starting_skill] button in the upper-right corner of the screen. It's a special attack that can do extra damage to your opponent.</lineText>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 146 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 146 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_STORMWING</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>STORMWING_INFO</lineTag>
+<!--<lineText>Brennan says that the Stormwings are minions of the Darkfell Picts.</lineText>-->
+<lineText>Stormwings are the brown-scaled flying beasts hovering nearby. They are a kind of Glashtaig, or water sprite, and are part of the invasion of the Darkfell Picts. To see such creatures fighting alongside the Picts is unheard of - this is no normal Pictish raid, there are other, darker forces at work here that we must uncover.</lineText>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 146 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 146 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_STORMWING</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>STORMWING_DEAD</lineTag>
+<lineText>You've returned, friend, I am relieved. Truly, [class_patron_god], god of [class]s is watching over you! How did you fare against the Stormwings?</lineText>
+<choice>
+<choiceOptions>[C][H]</choiceOptions>
+<choiceText>I defeated a Stormwing.</choiceText>
+<choiceAction>STAGE_COMPLETE 146 1</choiceAction>
+<choiceGoto>STORMWING_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>STORMWING_DEAD_2</lineTag>
+<!--<lineText pageNext="Next.">Well done, [race], and thank you. I am Brennan. Long have I been a defender of the land of Lir's Reach but the years weigh heavily on my shoulders. My time is coming to an end, and it is time for a new hero to rise. A hero like you.</lineText>-->
+<lineText pageNext="Next.">Thank you, friend. I am a swordthane of Lord MacLir, the ruler of Lir's Reach, and I am sworn to defend this land to the last. The curse has weakened many of Clan MacLir's best fighters, so we are fortunate to be able to call upon the aid of our old allies, the [race]s - people like you, [name].</lineText>
+
+<lineText>As I promised I will now train you in the [class_starting_weapon_capitalized] Ability. This will help you whenever you fight with a [class_starting_weapon]. I'm impressed with your prowess so far, but I think there are a few tricks an old soldier like me could still teach you...</lineText>
+    <choice>
+        <choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions></choiceOptions>
+        <choiceText>Learn [class_starting_weapon_capitalized] Ability.</choiceText>
+        <choiceAction>LEARN_ABILITY 0 0</choiceAction>
+        <choiceGoto>STORMWING_DEAD_3</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions></choiceOptions>
+        <choiceText>Learn [class_starting_weapon_capitalized] Ability.</choiceText>
+        <choiceAction>LEARN_ABILITY 3 0</choiceAction>
+        <choiceGoto>STORMWING_DEAD_3</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions></choiceOptions>
+        <choiceText>Learn [class_starting_weapon_capitalized] Ability.</choiceText>
+        <choiceAction>LEARN_ABILITY 6 0</choiceAction>
+        <choiceGoto>STORMWING_DEAD_3</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions></choiceOptions>
+        <choiceText>Learn [class_starting_weapon_capitalized] Ability.</choiceText>
+        <choiceAction>LEARN_ABILITY 5 0</choiceAction>
+        <choiceGoto>STORMWING_DEAD_3</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions></choiceOptions>
+        <choiceText>Learn [class_starting_weapon_capitalized] Ability.</choiceText>
+        <choiceAction>LEARN_ABILITY 4 0</choiceAction>
+        <choiceGoto>STORMWING_DEAD_3</choiceGoto>
+    </choice>  
+</line>
+
+<line>
+<lineTag>STORMWING_DEAD_3</lineTag>
+<lineText>Let's begin your [class_starting_weapon] training... there, now you're getting the hang of it! I'm proud to see how quickly you have mastered the [class_starting_weapon], it gives me hope that Lir's Reach may yet be saved... I... [name], we must stop your training for the moment... I'm gripped by a pain, like my blood has turned to ice...</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[class_starting_weapon_capitalized] Ability.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ABILITY_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Poison</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STORMWING_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ABILITY_INFO</lineTag>
+<lineText>You now have the [class_starting_weapon_capitalized] Ability, and can increase it by using your [class_starting_weapon] to attack your opponents. As your [class_starting_weapon_capitalized] Ability increases, you will be more likely to hit your opponents when using a [class_starting_weapon], and will also gain a small bonus to damage when using weapons of that type. Watch out for other abilities that you can learn on your adventures!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STORMWING_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>STORMWING_DEAD_4</lineTag>
+<lineText>The Stormwing must have wounded me with its poisoned bite. Th... there is a plant growing on the sand nearby called Yarrow... it can help stop the poison's progress. Quickly [name]... hurry and bring me a Yarrow plant so that I may stop the poison before it's too late!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Picking up objects.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OBJECT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Yarrow.</choiceText>
+<choiceAction>QUEST_ADD 147</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OBJECT_INFO</lineTag>
+<lineText>To pick up objects from the environment, like the Yarrow plant, first you must select the object by tapping on it. When the object is selected, pick up the object by tapping the hand-shaped button in the lower-right corner of the screen.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STORMWING_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_YARROW</lineTag>
+<lineText>I feel a darkness coming over me... [name], is that you? Have you found the Yarrow?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes. Here, take it.</choiceText>
+<choiceAction>STAGE_COMPLETE 147 1</choiceAction>
+<choiceGoto>GOT_YARROW_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_YARROW_2</lineTag>
+<lineText>Thank you... ah, that feels better already. My vision clears, and the poison no longer burns through my veins. As a reward for helping me, I will teach you the [class_skill_2] skill, a useful weapon in the arsenal of a [class].</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[class_skill_2]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_YARROW_3</choiceGoto>
+</choice>
+ </line>
+ 
+ <line>
+<lineTag>GOT_YARROW_3</lineTag>
+<!--<lineText>Brennan says that the Darkfell Picts will know that the Stormwings have failed in their task, and will be coming to finish him off themselves. He tells you to use your new skill to kill one of the Picts.</lineText>-->
+<lineText>The Darkfell Picts who are invading this land will know by now that their minions, the Stormwings, have failed to finish me off. They will come for us themselves now. Quickly, [name] - use your [class_skill_2] skill to defeat one of the Darkfell Picts!</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 148</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 149</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 150</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 151</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 152</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>About Darkfell Picts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PICT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceCondition>QUEST_CURRENT 148</choiceCondition>
+<choiceCondition>NOT_HAVE_ITEM 1077 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>I don't have my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DROPPED_BOOK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceCondition>QUEST_CURRENT 148</choiceCondition>
+<choiceCondition>HAVE_ITEM 1077 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Skill books.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILL_BOOK_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceCondition>QUEST_CURRENT 149</choiceCondition>
+<choiceCondition>NOT_HAVE_ITEM 1062 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>I don't have my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DROPPED_BOOK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceCondition>QUEST_CURRENT 149</choiceCondition>
+<choiceCondition>HAVE_ITEM 1062 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Skill books.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILL_BOOK_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceCondition>QUEST_CURRENT 150</choiceCondition>
+<choiceCondition>NOT_HAVE_ITEM 1081 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>I don't have my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DROPPED_BOOK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceCondition>QUEST_CURRENT 150</choiceCondition>
+<choiceCondition>HAVE_ITEM 1081 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Skill books.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILL_BOOK_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceCondition>QUEST_CURRENT 151</choiceCondition>
+<choiceCondition>NOT_HAVE_ITEM 1065 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>I don't have my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DROPPED_BOOK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceCondition>QUEST_CURRENT 151</choiceCondition>
+<choiceCondition>HAVE_ITEM 1065 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Skill books.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILL_BOOK_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceCondition>QUEST_CURRENT 152</choiceCondition>
+<choiceCondition>NOT_HAVE_ITEM 1070 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>I don't have my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DROPPED_BOOK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceCondition>QUEST_CURRENT 152</choiceCondition>
+<choiceCondition>HAVE_ITEM 1070 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Skill books.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILL_BOOK_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[class_skill_2].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HOW_TO_SKILL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 148</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction>QUEST_ADD 148</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 149</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction>QUEST_ADD 149</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 150</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction>QUEST_ADD 150</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 151</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction>QUEST_ADD 151</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 152</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction>QUEST_ADD 152</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceCondition>QUEST_CURRENT 148</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceCondition>QUEST_CURRENT 149</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceCondition>QUEST_CURRENT 150</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceCondition>QUEST_CURRENT 151</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceCondition>QUEST_CURRENT 152</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DROPPED_BOOK</lineTag>
+<lineText>Oh no! Did something go wrong? Don't worry, you can learn skills through skill books as well. For five gold I can sell you a book that you can read to learn the [class_skill_2] skill, if you like.</lineText>
+<choice>
+    <choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+    <choiceText>Yes please.</choiceText>
+    <choiceAction>SHOP 2010</choiceAction>
+    <choiceGoto>GOT_YARROW_3</choiceGoto>
+</choice>
+    <choice>
+        <choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2011</choiceAction>
+        <choiceGoto>GOT_YARROW_3</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2012</choiceAction>
+        <choiceGoto>GOT_YARROW_3</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2013</choiceAction>
+        <choiceGoto>GOT_YARROW_3</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2014</choiceAction>
+        <choiceGoto>GOT_YARROW_3</choiceGoto>
+    </choice>
+</line>
+
+<line>
+<lineTag>SKILL_BOOK_INFO</lineTag>
+<lineText>You can use the [class_skill_2] Training Manual you have to learn the [class_skill_2] skill. Tap the Celtic symbol in the upper-left corner of the screen to bring up the menu, then tap the Inventory button. Select the [class_skill_2] Training Manual from your inventory by tapping on it, then choose the 'Use' option from the window that appears to learn the skill contained within the manual's pages. Don't forget to equip this skill after you've learned it!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Equipping skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILL_EQUIP_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_YARROW_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SKILL_EQUIP_INFO</lineTag>
+<lineText>You have to equip new skills to your hotbar before you can use them. To equip a skill, go to your Skills menu page. Here you'll see the skills you have are displayed on the right, while the skills you have equipped appear in the Hotbar on the left. Drag your [class_skill_2] skill from into an empty space in the Hotbar, and it's ready to use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_YARROW_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HOW_TO_SKILL_2</lineTag>
+<lineText className="WARRIOR">You can use your [class_skill_2] skill when you're in combat by pressing the [class_skill_2] button in the upper-right corner of the screen. [class_skill_2] is a powerful attack that you can use to crush your enemies. Simply select a target, then tap the [class_skill_2] icon in your hotbar to unleash a devastating [class_skill_2].</lineText>
+
+<lineText className="DRUID">You can use your [class_skill_2] skill when you're in combat by pressing the [class_skill_2] button in the upper-right corner of the screen. [class_skill_2] is a 'damage over time' skill - the vines keep on crushing your target and dealing damage even after the spell has been cast. To use it simply select an enemy and tap the [class_skill_2] icon in your hotbar.</lineText>
+
+<lineText className="RANGER">You can use your [class_skill_2] skill when you're in combat by pressing the [class_skill_2] button in the upper-right corner of the screen. [class_skill_2] is a 'damage over time' skill - so you will keep on dealing damage to your target even after your [class_skill_2] has been fired. To use it simply select an enemy and tap the [class_skill_2] icon in your hotbar.</lineText>
+
+<lineText className="MAGE">You can use your [class_skill_2] skill when you're in combat by pressing the [class_skill_2] button in the upper-right corner of the screen. [class_skill_2] is a 'damage shield' skill - when you use it, any enemy attacking you will take damage for the skill's duration. You will want to get into a fight once you cast [class_skill_2] so you can witness its full effects. To cast [class_skill_2], simply tap the [class_skill_2] icon in your hotbar.</lineText>
+
+<lineText className="ROGUE">You can use your [class_skill_2] skill when you're in combat by pressing the [class_skill_2] button in the upper-right corner of the screen. [class_skill_2] is a 'damage over time' skill - so you will keep on dealing damage to your target even after you use your skill. To use it simply select an enemy and tap the [class_skill_2] icon in your hotbar.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_YARROW_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PICT_INFO</lineTag>
+<!--<lineText>Brennan tells the Player a bit about the Darkfell Picts and where they come from, and says that they are trying to burn down the Lighthouse.</lineText>-->
+<lineText>The Picts inhabit the moors to the east of Lir's Reach, as well as the scattered islands to the north. They are undisciplined savages, but fierce and strong. The Darkfell Tribe are the most warlike of them all, and we have always had to be vigilant against their raids. Never before, though, have they launched a full-scale invasion of our lands!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_YARROW_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL</lineTag>
+<lineText>Are we safe [name]? Have defeated a Darkfell Pict with your [class_skill_2] skill?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 148 2</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 149 2</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 150 2</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 151 2</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 152 2</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_2</lineTag>
+<!--<lineText>Good, well done. Now I must ask you for something else.</lineText>-->
+<lineText>You have done well, [name]. With your aid, and the aid of other [race]s, we'll make the Darkfell Picts rue this attack on our lands. You have proven yourself to be an able [class], my friend. I must now ask for your aid in a matter even more important than the Pictish invasion.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Curse</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_3</lineTag>
+<!--<lineText>Brennan asks the player to help lift the curse that lies over Lir's Reach.</lineText>-->
+<lineText>Of late, a dark curse has fallen across Lir's Reach that has laid low many of our best fighters and left our clan vulnerable. Whoever seeks to lift the Curse faces a great journey during which many adventures will befall them. It will not be easy, but I ask you [name] - accept this challenge and save our land!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About the Curse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURSE_INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I accept the challenge.</choiceText>
+<choiceAction>QUEST_ADD 153</choiceAction>
+<choiceGoto>DONE_SKILL_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURSE_INFO_1</lineTag>
+<!--<lineText>Brennan tells the player about how the Curse brings visions that have stopped the soldiers from defending their land. He says that the only warning was the sighting of black-robed men whom many belive were behind the Curse.</lineText>-->
+<lineText>The Curse brings madness and terrifying visions. It has affected a great many of our clan, including a number of our best fighters. Just before the curse struck, several clansmen reported sightings of mysterious black-robed men throughout Lir's Reach. Many of us believe these men to be behind the Curse.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Continue.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURSE_INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 156</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 156</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP_CURSE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURSE_INFO_2</lineTag>
+<!--<lineText>Brennan says that the Pictish invasion began as soon as the Curse struck, and that it was almost as if they knew what was happening in Lir's Reach. He says that he came down to the Lighthouse to help fend off the Picts, and that was when he uncovered the secret.</lineText>-->
+<lineText>The invasion of the Darkfell Picts began as soon as the Curse struck. I myself am unaffected by the Curse, so I came down to this headland to fend off the Picts.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Continue.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURSE_INFO_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 156</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 156</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP_CURSE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURSE_INFO_3</lineTag>
+<!--<lineText>Brennan says that on the body of a dead Pictish leader he found a letter not intended for his eyes, that detailed plans of a secret meeting between the Pict he had slain and man named Morden. He details his belief that Morden is one of the black-robed men behind the Curse, and that this is their chance to end it once and for all.</lineText>-->
+<lineText>I slew a Pictish leader, and on his body I discovered a letter not meant for my eyes. The letter detailed plans of a secret meeting between the Picts and a man named Morden. I believe that this Morden is one of the black-robed men behind the Curse. With our knowledge of this secret meeting we now have a chance to end the Curse once and for all!</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 156</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 156</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP_CURSE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_4</lineTag>
+<!--<lineText>I thank you, [race], you have lifted a great burden from my shoulders by helping me. Do not sheathe your weapon yet though, [class], for there is one last threat you must face before you head to Farcrag Castle.</lineText>-->
+<lineText>I thank you, [race], you have lifted a great burden from my shoulders. The first task in lifting the Curse will be to take this news of the secret meeting to Lord MacLir in Farcrag Castle. He is a wise and just ruler, and will know how we should proceed. Do not sheathe your weapon yet though, [class], for there is one last threat you must face before you depart.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Lighthouse</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_5</lineTag>
+<lineText>The Darkfell Picts are determined to destroy the great Lighthouse that stands on this headland, but we must stop them. Go and speak to Eryn the Lighthouse Keeper, [name]. You'll find her just to the southwest of us.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About the Lighthouse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LIGHTHOUSE_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Quest navigation.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ERYN_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 154</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 154</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll speak to her.</choiceText>
+<choiceAction>QUEST_ADD 154</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 154</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to her.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 154</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to her.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LIGHTHOUSE_INFO</lineTag>
+<!--<lineText>Brennan tells the player about the Lighthouse and how the Darkfell Picts are trying to burn it down to stop more [race]s coming to the aid of Lir's Reach.</lineText>-->
+<lineText>The Lighthouse was built at the same time as Farcrag Castle, and at night its flame can be seen for miles around. Now it serves to bring [race]s like you to our aid across the Sea of Blades. The Darkfell Picts seek to prevent our allies from reaching us, and to do that they must destroy the Lighthouse. We cannot let that happen, or the battle for Lir's Reach will be over before it has even begun.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ERYN_INFO_QUEST</lineTag>
+<lineText>You can tell when someone can advance your quest by looking for the '?' symbol above their heads. Don't forget, any '?' symbols will be displayed on your compass as well - you can find that in the lower-left corner of your screen.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_STORMWING</lineTag>
+<lineText>The Stormwings lurk nearby ready to finish me off. Please, [class]. Defeat one of the Stormwings to give me enough time to recover.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About Stormwings.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>STORMWING_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Attacking enemies.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HOW_TO_FIGHT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll fight the Stormwings!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_YARROW</lineTag>
+<lineText>Alas, I fear that my life may still hang in the balance. The Stormwing has wounded me with its poisoned bite. Even now I feel the pain of the poison doing its work. There is a plant growing on the sand nearby - Yarrow, it is called - that can help stop the poison's progress. Please, [name], hurry and bring me a Yarrow plant so that I may stop the poison before it's too late.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Picking up objects.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_YARROW_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Yarrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_YARROW_2</lineTag>
+<lineText>To pick up objects from the environment - like the Yarrow plant - first you must select the object by tapping on it. When the object is selected, pick up the object by tapping the hand-shaped button in the lower-right corner of the screen.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_YARROW</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PICT_NOT_DEAD</lineTag>
+<lineText>You've used your [class_skill_2] skill, but the Pict is still alive! Go and defeat him, then come back to me. The Darkfell Picts are marked with a 'Crossed Sword' icon over their head. You can find them on the grass near the beach, just west of here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat the Pict!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_CURSE</lineTag>
+<lineText>Help us lift the Curse that blights Lir's Reach. This will be a great challenge, and many adventures will befall you before you see this task to its end. I will remain here until I have recovered, but you should journey onwards. It is now up to you to take your place among the heroes of Dal Riata.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About the Curse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURSE_INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_AFTER_CURSE</lineTag>
+<lineText>You've saved our lands, [class]. That you, a [race] from across the waves, would help the people of Lir's Reach is what truly makes you a Celtic hero. You have my thanks, [name]. May Lir, god of the sea, watch over you on your adventures.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- OLD BRENNAN DIALOGUE
+
+
+<xml>
+    
+    
+    <stringSub originalString="class_starting_skill">
+        <stringSubLine className="WARRIOR"  replacementString="Pummel"/>
+        <stringSubLine className="RANGER" replacementString="Sharp Shot"/>
+        <stringSubLine className="DRUID" replacementString="Lightning Strike"/>
+            <stringSubLine className="MAGE" replacementString="Fire Bolt"/>
+        <stringSubLine className="ROGUE" replacementString="Quick Strike"/>
+    </stringSub>    
+
+    <stringSub originalString="class_patron_god">
+        <stringSubLine className="WARRIOR"  replacementString="Nuada"/>
+        <stringSubLine className="RANGER" replacementString="Cernos"/>
+        <stringSubLine className="DRUID" replacementString="Danu"/>
+        <stringSubLine className="MAGE" replacementString="Ogma"/>
+        <stringSubLine className="ROGUE" replacementString="Lugh"/>
+    </stringSub>
+        
+    <stringSub originalString="class_starting_weapon">
+        <stringSubLine className="WARRIOR"  replacementString="sword"/>
+        <stringSubLine className="RANGER" replacementString="bow"/>
+        <stringSubLine className="DRUID" replacementString="staff"/>
+        <stringSubLine className="MAGE" replacementString="wand"/>
+        <stringSubLine className="ROGUE" replacementString="dagger"/>
+    </stringSub>
+    
+    <stringSub originalString="class_starting_weapon_capitalized">
+        <stringSubLine className="WARRIOR"  replacementString="Sword"/>
+        <stringSubLine className="RANGER" replacementString="Bow"/>
+        <stringSubLine className="DRUID" replacementString="Staff"/>
+        <stringSubLine className="MAGE" replacementString="Wand"/>
+        <stringSubLine className="ROGUE" replacementString="Dagger"/>
+    </stringSub>
+        
+    <stringSub originalString="class_skill_2">
+        <stringSubLine className="WARRIOR"  replacementString="Giant Swing"/>
+        <stringSubLine className="RANGER" replacementString="Barbed Shot"/>
+        <stringSubLine className="DRUID" replacementString="Strangling Vines"/>
+        <stringSubLine className="MAGE" replacementString="Cloak of Fire"/>
+        <stringSubLine className="ROGUE" replacementString="Rend"/>
+    </stringSub>
+
+
+    
+    <start>
+        <startCondition>QUEST_COMPLETE 156</startCondition>
+        <startGoto>POSTCOMP_CURSE</startGoto>
+    </start>
+
+    <start>
+        <startCondition>QUEST_COMPLETE 154</startCondition>
+        <startGoto>CURRENT_LIGHTHOUSE</startGoto>
+    </start>
+
+    <start>
+        <startCondition>QUEST_CURRENT 154</startCondition>
+        <startGoto>CURRENT_LIGHTHOUSE</startGoto>
+    </start>
+    
+<start>
+<startCondition>QUEST_COMPLETE 148</startCondition>
+<startGoto>DONE_SKILL_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 149</startCondition>
+<startGoto>DONE_SKILL_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 150</startCondition>
+<startGoto>DONE_SKILL_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 151</startCondition>
+<startGoto>DONE_SKILL_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 152</startCondition>
+<startGoto>DONE_SKILL_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 148 1</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 149 1</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 150 1</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 151 1</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 152 1</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 148 0</startCondition>
+<startCondition>HAVE_ITEM 1077 1</startCondition>
+<startGoto>CURRENT_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 149 0</startCondition>
+<startCondition>HAVE_ITEM 1062 1</startCondition>
+<startGoto>CURRENT_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 150 0</startCondition>
+<startCondition>HAVE_ITEM 1081 1</startCondition>
+<startGoto>CURRENT_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 151 0</startCondition>
+<startCondition>HAVE_ITEM 1065 1</startCondition>
+<startGoto>CURRENT_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 152 0</startCondition>
+<startCondition>HAVE_ITEM 1070</startCondition>
+<startGoto>CURRENT_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 148 0</startCondition>
+<startGoto>DROPPED_BOOK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 149 0</startCondition>
+<startGoto>DROPPED_BOOK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 150 0</startCondition>
+<startGoto>DROPPED_BOOK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 151 0</startCondition>
+<startGoto>DROPPED_BOOK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 152 0</startCondition>
+<startGoto>DROPPED_BOOK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 148 1</startCondition>
+<startGoto>CURRENT_SKILL_PICT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 149 1</startCondition>
+<startGoto>CURRENT_SKILL_PICT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 150 1</startCondition>
+<startGoto>CURRENT_SKILL_PICT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 151 1</startCondition>
+<startGoto>CURRENT_SKILL_PICT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 152 1</startCondition>
+<startGoto>CURRENT_SKILL_PICT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 147</startCondition>
+<startGoto>GOT_YARROW_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 147 0</startCondition>
+<startCondition>HAVE_ITEM 17933 1</startCondition>
+<startGoto>GOT_YARROW</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 147 0</startCondition>
+<startGoto>CURRENT_YARROW</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 147</startCondition>
+<startGoto>PICT_DEAD_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 146 0</startCondition>
+<startGoto>PICT_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 146 0</startCondition>
+<startGoto>CURRENT_PICT</startGoto>
+</start>
+
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+
+<line>
+<lineTag>OPEN_PICT</lineTag>
+    <lineText>Thank the gods, a [class] - I thought all was lost until I saw your boat land upon the shore! I have uncovered a great secret which must reach the ruler of this land, Lord Maclir. Before I could get to his abode in the great keep of Farcrag Castle, the dreaded Darkfell Picts launched their invasion.</lineText>
+	    <choice>
+<choiceOptions></choiceOptions>
+		<choiceText>Invasion?</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>OPEN_PICT_2</choiceGoto>
+		</choice>
+		</line>
+		
+		<line>
+	<lineTag>OPEN_PICT_2</lineTag>	
+    <lineText>The Picts are trying to destroy the nearby lighthouse to stop more heroes like you from bringing aid to these lands. I have fought long to hold them back, and as I finally grew weary the Picts unleashed these wretched Stormwings upon me. I was injured and now my secret may die with me unless you can help.</lineText>
+	    <choice>
+<choiceOptions></choiceOptions>
+		<choiceText>How can I help?</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>OPEN_PICT_3</choiceGoto>
+		</choice>
+		<choice>
+<choiceOptions></choiceOptions>
+		<choiceText>Stormwings?</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>STORMWINGS</choiceGoto>
+		</choice>
+		</line>
+		
+<line>
+<lineTag>STORMWINGS</lineTag>
+<lineText>Stormwings are the purple-scaled flying beasts hovering nearby. They are a kind of Glashtaig - a water sprite. Their wings are sturdy, and can propel them through the water as easily as they allow them to fly through the air. To see such creatures fighting alongside the Picts is unheard of - this is no normal Pictish raid, there are other, darker forces at work here that we must uncover.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PICT_2</choiceGoto>
+</choice>
+</line>
+		
+	<line>
+<lineTag>OPEN_PICT_3</lineTag>
+    <lineText pageNext="[Q]A Hero Rises">The Stormwings lurk nearby ready to finish me off. Please, [class]. Defeat one of the Stormwings to give me enough time to recover. In return, I will share with you my secret and train you to realise your potential - to become the hero you are destined to be.</lineText>
+	
+    <lineText pageNext="How do I do that?">To attack a Stormwing, select it by tapping on the screen, then press the action button in the lower-right corner of the screen to begin attacking. Don't forget to use your [class_starting_skill] skill to give you an edge in your battles.</lineText>
+	
+    <lineText>You can use your [class_starting_skill] skill when you're in combat by pressing the [class_starting_skill] button in the upper-right corner of the screen. Can you help me, [class]?</lineText>
+    <choice>
+<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I'll fight the Stormwings!</choiceText>
+        <choiceAction>QUEST_ADD 146</choiceAction>
+        <choiceGoto>-1</choiceGoto>
+    </choice>
+	
+<line>
+<lineTag>OPEN_PICT</lineTag>
+<lineText>Thank the gods, a [class] - I thought all was lost until I saw your boat land upon the shore! I have uncovered a great secret which must reach the ruler of this land, Lord Maclir. Before I could get to the great keep of Farcrag Castle, I was set upon by the dreaded Darkfell Picts and their minions, the Stormwings! Now I am injured, and my secret may die with me unless you can help.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>A Hero Rises</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PICT_2</choiceGoto>
+</choice>
+</line>
+		
+<line>
+<lineTag>OPEN_PICT_2</lineTag>	
+<lineText>The Stormwings lurk nearby ready to finish me off. Please, [class]. Defeat one of the Stormwings to give me enough time to recover. In return, I will share with you my secret and train you to realise your potential - to become the hero you are destined to be.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Pictish Invasion.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PICT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>*Attacking Enemies*</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HOW_TO_FIGHT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll fight the Stormwings!</choiceText>
+<choiceAction>QUEST_ADD 146</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>  
+</line>
+		
+<line>
+<lineTag>HOW_TO_FIGHT</lineTag>
+<lineText>To attack a Stormwing, select it by tapping on the Stormwing on the screen, then press the action button in the lower-right corner of the screen to begin attacking. Don't forget to use your [class_starting_skill] skill to give you an edge in your battles.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>*Using Skills*</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HOW_TO_SKILL_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 146</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PICT_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 146</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_PICT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HOW_TO_SKILL_1</lineTag>
+<lineText>You can use your [class_starting_skill] skill when you're in combat by pressing the [class_starting_skill] button in the upper-right corner of the screen. It's a special attack that can do extra damage to your opponent.</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 146</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PICT_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 146</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_PICT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>STORMWING_INFO</lineTag>
+<lineText>Stormwings are the purple-scaled flying beasts hovering nearby. They are a kind of Glashtaig, or water sprite, and are part of the invasion of the Darkfell Picts. To see such creatures fighting alongside the Picts is unheard of - this is no normal Pictish raid, there are other, darker forces at work here that we must uncover.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PICT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PICT_INFO</lineTag>
+<lineText>The Darkfell Picts have long been our foes, and have just launched an invasion of our lands. They are trying to destroy the nearby lighthouse to stop more heroes like you from bringing aid to us. I have fought long to hold them back, and as I finally grew weary the Picts unleashed these wretched Stormwings upon me. I was injured and now my secret may die with me unless you can help.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Stormwings.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STORMWING_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PICT_2</choiceGoto>
+</choice>
+</line>
+        
+<line>
+<lineTag>PICT_DEAD</lineTag>
+<lineText>You've returned, friend, I am relieved. Truly, [class_patron_god], god of [class]s is watching over you! How did you fare against the Stormwings?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated a Stormwing.</choiceText>
+<choiceAction>STAGE_COMPLETE 146 1</choiceAction>
+<choiceGoto>PICT_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PICT_DEAD_2</lineTag>
+    <lineText pageNext="Next.">Well done, [race], and thank you. I am Brennan. Long have I been a defender of the land of Lir's Reach but the years weigh heavily on my shoulders. My time is coming to an end, and it is time for a new hero to rise. A hero like you.</lineText>
+	
+    <lineText>As I promised I will now train you in the [class_starting_weapon_capitalized] Ability. This will help you whenever you fight with [class_starting_weapon]s. I'm impressed with your prowess so far, but I think there are a few tricks an old soldier like me could still teach you...</lineText>
+    <choice>
+        <choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions></choiceOptions>
+        <choiceText>Learn [class_starting_weapon_capitalized] Ability.</choiceText>
+        <choiceAction>LEARN_ABILITY 0 0</choiceAction>
+        <choiceGoto>PICT_DEAD_3</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions></choiceOptions>
+        <choiceText>Learn [class_starting_weapon_capitalized] Ability.</choiceText>
+        <choiceAction>LEARN_ABILITY 3 0</choiceAction>
+        <choiceGoto>PICT_DEAD_3</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions></choiceOptions>
+        <choiceText>Learn [class_starting_weapon_capitalized] Ability.</choiceText>
+        <choiceAction>LEARN_ABILITY 6 0</choiceAction>
+        <choiceGoto>PICT_DEAD_3</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions></choiceOptions>
+        <choiceText>Learn [class_starting_weapon_capitalized] Ability.</choiceText>
+        <choiceAction>LEARN_ABILITY 5 0</choiceAction>
+        <choiceGoto>PICT_DEAD_3</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions></choiceOptions>
+        <choiceText>Learn [class_starting_weapon_capitalized] Ability.</choiceText>
+        <choiceAction>LEARN_ABILITY 4 0</choiceAction>
+        <choiceGoto>PICT_DEAD_3</choiceGoto>
+    </choice>  
+</line>
+
+<line>
+<lineTag>PICT_DEAD_3</lineTag>
+<lineText>Let's begin your [class_starting_weapon] training... there, now you're getting the hang of it! I'm proud to see how quickly you have mastered the [class_starting_weapon], it gives me hope that Lir's Reach may yet be saved... Argh! We must stop your training for the moment, [name]... I'm gripped by a pain, like my blood has turned to ice...</lineText>	
+<lineText>Let's begin your [class_starting_weapon] training... there, now you're getting the hang of it! I'm proud to see how quickly you have mastered the [class_starting_weapon], it gives me hope that Lir's Reach may yet be saved... I... [name], I fear we must stop your training for the moment... I can scarely move my arm, and... and I'm gripped by a pain, like my blood has turned to ice...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>*[class_starting_weapon_capitalized] Ability*</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ABILITY_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Poison</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PICT_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ABILITY_INFO</lineTag>
+<lineText>You now have the [class_starting_weapon_capitalized] Ability, and can increase it by using your [class_starting_weapon] to attack your opponents. As your [class_starting_weapon_capitalized] Ability increases, you will be more likely to hit your opponents when using a [class_starting_weapon], and will also gain a small bonus to damage when using weapons of that type. Watch out for other abilities that you can learn on your adventures!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PICT_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PICT_DEAD_4</lineTag>
+<lineText>The Stormwing must have wounded me with its poisoned bite. Th... there is a plant growing on the sand nearby called Yarrow... it can help stop the poison's progress. Quickly [name]... hurry and bring me a Yarrow plant so that I may stop the poison before it's too late...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>*Picking up objects*</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OBJECT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Yarrow.</choiceText>
+<choiceAction>QUEST_ADD 147</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OBJECT_INFO</lineTag>
+<lineText>To pick up objects from the environment, like the Yarrow plant, first you must select the object by tapping on it. When the object is selected, pick up the object by tapping the hand-shaped button in the lower-right corner of the screen.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PICT_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_YARROW</lineTag>
+<lineText>I feel a darkness coming over me... [name], is that you? Have you found the Yarrow?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes. Here, take it.</choiceText>
+<choiceAction>STAGE_COMPLETE 147 1</choiceAction>
+<choiceGoto>GOT_YARROW_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_YARROW_2</lineTag>
+<lineText>Thank you... ah, that feels better already. My vision clears, and the poison no longer burns through my veins. As a reward for helping me, I will teach you the [class_skill_2] skill, a useful weapon in the arsenal of a [class]. Equip this skill, and use it to defeat one of the Darkfell Picts who assail us.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[class_skill_2]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_YARROW_3</choiceGoto>
+</choice>
+ </line>
+  
+
+<line>
+<lineTag>SKILL_EQUIP_INFO_1</lineTag>
+<lineText>You now know the [class_skill_2] skill. In order to use this skill you must equip it to your hotbar. Would you like to know how to equip skills?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_YARROW_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SKILL_EQUIP_INFO_1</lineTag>
+<lineText>To equip a skill, you'll need to go to your Skills menu page. Press the menu button (Here you'll see the skills you have are displayed on the right, while the skills you have equipped appear in the Hotbar on the left. Drag your new skill from right to left into an empty space in the Hotbar, and it's ready to use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_YARROW_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_YARROW_3</lineTag>
+<lineText className="WARRIOR">Use the [class_skill_2] skill to defeat one of the Darkfell Picts, on the grass near the beach. These Picts will be marked with a 'Crossed Swords' marker over their heads, so you know which ones to attack. Are you ready to practice your skill now?</lineText>
+	
+<lineText className="DRUID">Use the [class_skill_2] skill to defeat one of the Darkfell Picts, on the grass near the beach. These Picts will be marked with a 'Crossed Swords' marker over their heads, so you know which ones to attack. Are you ready to practice your skill now?</lineText>
+	
+<lineText className="RANGER">Use the [class_skill_2] skill to defeat one of the Darkfell Picts, on the grass near the beach. These Picts will be marked with a 'Crossed Swords' marker over their heads, so you know which ones to attack. Are you ready to practice your skill now?</lineText>
+
+<lineText className="MAGE">Use the skill on yourself, then attack and defeat one of the Darkfell Picts, on the grass near the beach. These Picts will be marked with a 'Crossed Swords' marker over their heads, so you know which ones to attack. When you are surrounded by the [class_skill_2], your enemy will take damage when they attack you. Are you ready to practice your skill now?</lineText>
+	
+<lineText className="ROGUE">Use the [class_skill_2] skill to defeat one of the Darkfell Picts, on the grass near the beach. These Picts will be marked with a 'Crossed Swords' marker over their heads, so you know which ones to attack. Are you ready to practice your skill now?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>*[class_skill_2]*</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HOW_TO_SKILL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction>QUEST_ADD 148</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction>QUEST_ADD 149</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction>QUEST_ADD 150</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction>QUEST_ADD 151</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction>QUEST_ADD 152</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HOW_TO_SKILL_2</lineTag>
+<lineText className="WARRIOR">You can use your [class_skill_2] skill when you're in combat by pressing the [class_skill_2] button in the upper-right corner of the screen. [class_skill_2] is a powerful attack that you can use to crush your enemies. Simply select a target, then tap the [class_skill_2] icon in your hotbar to unleash a devastating [class_skill_2]. Don't forget to equip the skill first though!</lineText>
+
+<lineText className="DRUID">You can use your [class_skill_2] skill when you're in combat by pressing the [class_skill_2] button in the upper-right corner of the screen. [class_skill_2] is a 'damage over time' skill - the vines keep on crushing your target and dealing damage even after the spell has been cast. To use it simply select an enemy and tap the [class_skill_2] icon in your hotbar. Don't forget to equip the skill first though!</lineText>
+
+<lineText className="RANGER">You can use your [class_skill_2] skill when you're in combat by pressing the [class_skill_2] button in the upper-right corner of the screen. [class_skill_2] is a 'damage over time' skill - so you will keep on dealing damage to your target even after your [class_skill_2] has been fired. To use it simply select an enemy and tap the [class_skill_2] icon in your hotbar. Don't forget to equip the skill first though!</lineText>
+
+<lineText className="MAGE">You can use your [class_skill_2] skill when you're in combat by pressing the [class_skill_2] button in the upper-right corner of the screen. [class_skill_2] is a 'damage shield' skill - when you use it, any enemy attacking you will take damage for the skill's duration. You will want to get into a fight once you cast [class_skill_2] so you can witness its full effects. To cast [class_skill_2], simply tap the [class_skill_2] icon in your hotbar. Don't forget to equip the skill first though!</lineText>
+
+<lineText className="ROGUE">You can use your [class_skill_2] skill when you're in combat by pressing the [class_skill_2] button in the upper-right corner of the screen. [class_skill_2] is a 'damage over time' skill - so you will keep on dealing damage to your target even after you use your skill. To use it simply select an enemy and tap the [class_skill_2] icon in your hotbar. Don't forget to equip the skill first though!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>*Equipping Skills*</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILL_EQUIP_INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_YARROW_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SKILL_EQUIP_INFO_2</lineTag>
+<lineText>You have to equip new skills to your hotbar before you can use them. To equip a skill, go to your Skills menu page by pressing the menu button in the upper-left corner of the screen (the button with the Celtic symbol on it), then pressing the 'Skills' button. In the Skills page you'll see the skills you have available displayed in a list on the right, while the skills you have equipped will appear in the Hotbar on the left. Drag your new skill from right to left into an empty space in the Hotbar, and it's ready to use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_YARROW_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL</lineTag>
+<lineText>How are you doing with your new [class_skill_2] skill, [name]? Have you practiced the skill and defeated a Darkfell Pict?</lineText>
+<choice>
+    <choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 148 2</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+<choice>
+    <choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 149 2</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+<choice>
+    <choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 150 2</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+<choice>
+    <choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 151 2</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+<choice>
+    <choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 152 2</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_2</lineTag>
+<lineText>Well done [name]. Those Picts are a menace, though with your assistance they'll think twice before launching another attack. Now, I must tell you the secret that I discovered. A mysterious curse lies over our land, which struck down our best fighters shortly before the Picts invaded.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Tell me more.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURSE_INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Curse</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURSE_INFO_1</lineTag>
+<lineText pageNext="Next.">This region is known as Lir's Reach. It is the northernmost province of the land of Dal Riata. Of late, many of our best fighters have been struck down with a mysterious curse that wreathes the mind in dark clouds of fear, and fills their sleep with monstrous apparitions.</lineText>
+	
+<lineText pageNext="Next.">Just before the curse struck, we had reports of sinister black-robed men seen around Lir's Reach, and soon afterwards, the raids from the fearsome Picts began. Now, after defeating one of the Pictish leaders in combat, I found a letter on his body. The letter is signed by someone named Morden, and tells of a planned meeting with the Picts after the lighthouse here is destroyed.</lineText>
+	
+<lineText pageNext="Next.">We need to find out who this Morden is and what his connection is with the attacks by the Picts. Furthermore, who are the black-robed men, and what is their connection to the Curse? Lord MacLir the wise and noble ruler of this region, must be informed of these events. He will know what we should do next.</lineText>
+	
+<lineText>One thing is certain, though. If the Curse is not lifted soon, our soldiers will not be able to defend us from the Pictish attacks, and all of Lir's Reach will crumble. I have done what I can to uncover the truth behind the Curse, but now I must stay here and help hold back the Picts.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 153</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 154</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_LIGHTHOUSE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 154</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 156</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_LIGHTHOUSE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 156</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP_CURSE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_3</lineTag>
+<lineText>This letter, that I took from a vanquished Pict, tells of a secret meeting between the Picts and their employers who I believe are behind the Curse. I ask you, [name], take the letter to Lord Maclir, and help us lift the Curse that blights Lir's Reach. This will be a great challenge, and many adventures will befall you before you see this task to its end. It's time to take your place among the heroes of Dal Riata, [name] - accept this challenge and save our land!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I accept the challenge.</choiceText>
+<choiceAction>QUEST_ADD 153</choiceAction>
+<choiceGoto>DONE_SKILL_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_4</lineTag>
+<lineText>I thank you, [race], you have lifted a great burden from my shoulders by helping me. Do not sheathe your weapon yet though, [class], for there is one last threat you must face before you head to Farcrag Castle.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Lighthouse</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_5</lineTag>
+<lineText>The Darkfell Picts here are determined to destroy the great Lighthouse that guides heroes like you to our aid across the Sea of Blades. If we do not stop them, then our battle may be lost before it has even begun. You need to go and speak to Eryn the Lighthouse Keeper. You'll find her standing at the door of the the lighthouse, just to the southwest of us. </lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>*Quest Navigation*</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ERYN_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll speak to her.</choiceText>
+<choiceAction>QUEST_ADD 154</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ERYN_INFO_QUEST</lineTag>
+<lineText>You can tell when someone can advance your quest by looking for the '?' symbol above their heads. Don't forget, any '?' symbols will be displayed on your compass as well - you can find that in the lower-left corner of your screen.</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 154</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 154</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_5</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 154</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_LIGHTHOUSE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 154</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_LIGHTHOUSE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PICT</lineTag>
+<lineText>The Stormwings lurk nearby ready to finish me off. Please, [class]. Defeat one of the Stormwings to give me enough time to recover.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>*Attacking Enemies*</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HOW_TO_FIGHT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll fight the Stormwings!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_YARROW</lineTag>
+<lineText>Alas, I fear that my life may still hang in the balance. The Stormwing must have wounded me with its poisoned bite. Even now I feel the pain of the poison doing its work. There is a plant growing on the sand nearby - Yarrow, it is called - that can help stop the poison's progress. Please, [name], hurry and bring me a Yarrow plant so that I may stop the poison before it's too late.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>*Picking up objects*</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_YARROW_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Yarrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_YARROW_2</lineTag>
+<lineText>To pick up objects from the environment - like the Yarrow plant - first you must select the object by tapping on it. When the object is selected, pick up the object by tapping the hand-shaped button in the lower-right corner of the screen.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_YARROW</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL</lineTag>
+<lineText className="WARRIOR">It's time to use your new [class_skill_2] skill to defeat a Darkfell Pict. [class_skill_2] is a powerful attack that you can use to crush your enemies. Simply select a target, then tap the [class_skill_2] icon in your hotbar to unleash a devastating [class_skill_2]. Don't forget to learn and equip the skill first though!</lineText>
+	
+<lineText className="DRUID">It's time to use your new [class_skill_2] skill to defeat a Darkfell Pict. [class_skill_2] is a 'damage over time' skill - the vines keep on crushing your target and dealing damage even after the spell has been cast. To use it simply select an enemy and tap the [class_skill_2] icon in your hotbar. Don't forget to learn and equip the skill first though!</lineText>
+	
+<lineText className="RANGER">It's time to use your new [class_skill_2] skill to defeat a Darkfell Pict. [class_skill_2] is a 'damage over time' skill - so you will keep on dealing damage to your target even after your [class_skill_2] has been fired. To use it simply select an enemy and tap the [class_skill_2] icon in your hotbar. Don't forget to learn and equip the skill first though!</lineText>
+	
+<lineText className="MAGE">It's time to use your new [class_skill_2] skill to defeat a Darkfell Pict. Cloak of Fire is a 'damage shield' skill - when you use it, any enemy attacking you will take damage for the skill's duration. You might want to get into a fight once you cast [class_skill_2] so you can witness its full effects. To cast [class_skill_2], simply tap the [class_skill_2] icon in your hotbar. Don't forget to learn and equip the skill first though!</lineText>
+	
+<lineText className="ROGUE">It's time to use your new [class_skill_2] skill to defeat a Darkfell Pict. [class_skill_2] is a 'damage over time' skill - so you will keep on dealing damage to your target even after you use your skill. To use it simply select an enemy and tap the [class_skill_2] icon in your hotbar. Don't forget to learn and equip the skill first though!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Where should I practice?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_2</lineTag>
+<lineText className="WARRIOR">Use the [class_skill_2] on one of the Darkfell Picts on the grass near the beach. These Picts will be marked with a 'Crossed Swords' marker over their heads, so you know which ones to attack. Are you ready to practice your skill now?</lineText>
+	
+<lineText className="DRUID">Use the [class_skill_2] on one of the Darkfell Picts on the grass near the beach. These Picts will be marked with a 'Crossed Swords' marker over their heads, so you know which ones to attack. Are you ready to practice your skill now?</lineText>
+	
+<lineText className="RANGER">Use the [class_skill_2] on one of the Darkfell Picts on the grass near the beach. These Picts will be marked with a 'Crossed Swords' marker over their heads, so you know which ones to attack. Are you ready to practice your skill now?</lineText>
+
+<lineText className="MAGE">Use the skill on yourself, then attack and defeat one of the Darkfell Picts on the grass near the beach. These Picts will be marked with a 'Crossed Swords' marker over their heads, so you know which ones to attack. When you are surrounded by the [class_skill_2], your enemy will take damage when they attack you. Are you ready to practice your skill now?</lineText>
+	
+<lineText className="ROGUE">Use the [class_skill_2] on one of the Darkfell Picts on the grass near the beach. These Picts will be marked with a 'Crossed Swords' marker over their heads, so you know which ones to attack. Are you ready to practice your skill now?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceCondition>NOT_HAVE_ITEM 1077 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>I don't have my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DROPPED_BOOK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceCondition>HAVE_ITEM 1077 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>*Skill Books*</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILL_BOOK_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceCondition>NOT_HAVE_ITEM 1062 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>I don't have my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DROPPED_BOOK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceCondition>HAVE_ITEM 1062 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>*Skill Books*</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILL_BOOK_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceCondition>NOT_HAVE_ITEM 1081 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>I don't have my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DROPPED_BOOK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceCondition>HAVE_ITEM 1081 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>*Skill Books*</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILL_BOOK_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceCondition>NOT_HAVE_ITEM 1065 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>I don't have my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DROPPED_BOOK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceCondition>HAVE_ITEM 1065 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>*Skill Books*</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILL_BOOK_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceCondition>NOT_HAVE_ITEM 1070 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>I don't have my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DROPPED_BOOK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceCondition>HAVE_ITEM 1070 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>*Skill Books*</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILL_BOOK_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice my skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DROPPED_BOOK</lineTag>
+<lineText>Oh no! Did something go wrong? Don't worry, you can learn skills through skill books as well. For five gold I can sell you a book that you can read to learn the [class_skill_2] skill, if you like.</lineText>
+<choice>
+    <choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+    <choiceText>Yes please.</choiceText>
+    <choiceAction>SHOP 2010</choiceAction>
+    <choiceGoto>CURRENT_SKILL_2</choiceGoto>
+</choice>
+    <choice>
+        <choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2011</choiceAction>
+        <choiceGoto>CURRENT_SKILL_2</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2012</choiceAction>
+        <choiceGoto>CURRENT_SKILL_2</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2013</choiceAction>
+        <choiceGoto>CURRENT_SKILL_2</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2014</choiceAction>
+        <choiceGoto>CURRENT_SKILL_2</choiceGoto>
+    </choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_PICT</lineTag>
+<lineText>You've used your [class_skill_2] skill, but the Pict is still alive! Go and defeat him, then come back to me. The Darkfell Picts are marked with a 'Crossed Sword' icon over their head. You can find them on the grass near the beach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat a Darkfell Pict.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LIGHTHOUSE</lineTag>
+<lineText>The Darkfell Picts here are determined to destroy the great Lighthouse that guides heroes like you to our aid across the Sea of Blades. You need to go and speak to Eryn the Lighthouse Keeper. You'll find her standing at the door of the the lighthouse, just to the southwest of us.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About the Curse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURSE_INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>*Quest Navigation*</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ERYN_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to her.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_CURSE</lineTag>
+<lineText>Help us lift the Curse that blights Lir's Reach. This will be a great challenge, and many adventures will befall you before you see this task to its end. I will remain here until I have recovered, but you should journey onwards. It is now up to you to take your place among the heroes of Dal Riata.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About the Curse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURSE_INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_AFTER_CURSE</lineTag>
+<lineText>You've saved our lands, [class]. That you, a [race] from across the sea would help the people of Lir's Reach is what truly makes you a Celtic hero. You have my thanks, [name], and may Lir watch over you on your adventures.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+
+</xml>
+-->

@@ -1,0 +1,121 @@
+<xml>
+
+	<start>	
+		<startCondition>QUEST_COMPLETE 3272</startCondition>
+		<startGoto>POST_QUEST</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3266</startCondition>
+		<startCondition>QUEST_AVAILABLE 3267</startCondition>
+		<startGoto>QUEST_FINISH</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3266</startCondition>
+		<startGoto>POST_QUEST</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_AVAILABLE 3272</startCondition>
+		<startGoto>QUEST_REPEAT</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_CURRENT 3266</startCondition>
+		<startGoto>QUEST_MAIN</startGoto>
+	</start>
+	
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]A strange substance, black, brackish, and tangy-scented, splatter across the shore or flow on with the river.[/i]\n\n[i]Some sort of ichor?[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>That looks poisonous.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_MAIN</lineTag>
+		<lineText>[i]A strange substance, black, brackish, and tangy-scented, splatter across the shore or flow on with the river.[/i]\n\n[i]Some sort of ichor, flowing down from up-river?[/i]</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3266 0</choiceCondition>
+			<choiceOptions></choiceOptions>
+			<choiceText>[i]Take a closer look.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>QUEST_ACCEPT</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3266 2</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Compare the substance.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3266 2</choiceAction>
+			<choiceGoto>QUEST_FINISH</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>That looks poisonous.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+
+	<line>
+		<lineTag>QUEST_ACCEPT</lineTag>
+		<lineText>[i]The splatter looks to have splashed naturally out of the water, like deposited clay.[/i]\n\n[i]You can hear something in the rushing current.[/i]</lineText>
+		<choice>
+			<choiceOptions></choiceOptions>
+			<choiceText>[i]Listen closely.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>QUEST_ACCEPT_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_ACCEPT_2</lineTag>
+		<lineText>[i]Distant whispers fill your mind, louder then softer, but never coherent.[/i]\n\n[i]Your ears pick up a more tangible chittering and humming coming from up river.[/i]</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Proceed with caution.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3266 0</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_FINISH</lineTag>
+		<lineText>[i]The voices fade, and the ichor are thinning out.[/i]\n\n[i]The issue is dealt with. On to the next.[/i]</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>In Deep Delirium.</choiceText>
+			<choiceAction>QUEST_ADD 3267</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>POST_QUEST</lineTag>
+		<lineText>[i]The ichor has disappeared. Nothing to worry about now.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Best be on guard.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_REPEAT</lineTag>
+		<lineText>[i]It's the slosh of strange ichor again, seeping out of the river.[/i]\n\n[i]The monsters that comes with it can't be far.[/i]</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Black Muck Waters.</choiceText>
+			<choiceAction>QUEST_ADD 3272</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

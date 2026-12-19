@@ -1,0 +1,486 @@
+<xml>
+
+	<start>
+		<startCondition>FACTION_GREATER_THAN 6 4</startCondition>
+		<startGoto>UPGRADE_HUB</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3281 1</startCondition>
+		<startGoto>EXPAC_5_QUEST_8_POST</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3281 1</startCondition>
+		<startGoto>EXPAC_5_QUEST_8_PUZZLE</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3280</startCondition>
+		<startGoto>EXPAC_5_QUEST_7_POST</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3280 3</startCondition>
+		<startGoto>EXPAC_5_QUEST_7</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]A strange shrine dominates the village square.[/i]\n\n[i]An eerie yet serene combination of a half-burnt tree, a well, and a statue appears to be the village's object of worship. You can't say which part of this amalgam came first.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave it.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_7</lineTag>
+		<lineText>[i]A strange shrine dominates the village square.[/i]\n\n[i]An eerie yet serene combination of a tree, a well, and a statue appears to be the village's object of worship. You can't say which part of this amalgam came first.[/i]\n\n[i]An altar of sort is set before it, with many instruments of some faithful significance.[/i]</lineText>
+		<choice>
+			<choiceOptions>[I]</choiceOptions>
+			<choiceText>Inspect the two wooden bowls.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q7_3_i1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[I]</choiceOptions>
+			<choiceText>Inspect the wooden bowl.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q7_3_i2</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[I]</choiceOptions>
+			<choiceText>Inspect the herb basket.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q7_3_i3</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Contemplate how to proceed.[i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3280 3</choiceAction>
+			<choiceGoto>EX5_Q7_3_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q7_3_1</lineTag>
+		<lineText>[i]Some people are lining up to use the altar.[/i]\n\n[i]Or at least they would line up, if there wasn't a stranger standing here.[/i]\n\n[i]If you find a vantage point, you can stand back, watch, and copy them, perhaps.[/i]</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Walk the Walk</choiceText>
+			<choiceAction>QUEST_ADD 3281</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q7_3_i1</lineTag>
+		<lineText>[i]Two bowls sit on either ends of the altar. One is filled with murky water, another with clean water, clear as glass.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Move on.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EXPAC_5_QUEST_7</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q7_3_i2</lineTag>
+		<lineText>[i]A dry - but regularly used - ladle lay face up on the stone.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Move on.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EXPAC_5_QUEST_7</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q7_3_i3</lineTag>
+		<lineText>[i]Unfamiliar flowers fill the basket, colourful, but powdered with soot, as if they've been laid near fire.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Move on.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EXPAC_5_QUEST_7</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_7_POST</lineTag>
+		<lineText>[i]Some people are lining up to use the altar.[/i]\n\n[i]If you find a vantage point, you can stand back, watch, and copy them, perhaps.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave the altar.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_8_PUZZLE</lineTag>
+		<lineText>[i]A strange shrine dominates the village square.[/i]\n\n[i]An eerie yet serene combination of a tree, a well, and a statue appears to be the village's object of worship. You can't say which part of this amalgam came first.[/i]\n\n[i]You've had time to observe. Now it's time to emulate.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Dump the murky water into the well.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q8_BAD_1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Splash the murky water into the soil.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q8_GOOD_1</choiceGoto>
+		</choice>
+	</line>
+
+<!--Correct Choices-->
+
+	<line>
+		<lineTag>EX5_Q8_GOOD_1</lineTag>
+		<lineText>[i]Proceed to the second step.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Draw a bowl of murky water from the well.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q8_BAD_2</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Rinse yourself with the clean water.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q8_GOOD_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q8_GOOD_2</lineTag>
+		<lineText>[i]Proceed to the third step.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Filter the murky water through the flowers.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q8_GOOD_3</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Powder the petals into the well.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q8_BAD_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q8_GOOD_3</lineTag>
+		<lineText>[i]Perform to the final step.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Bless the tree with clean water, and leave the altar.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q8_GOOD_4</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q8_GOOD_4</lineTag>
+		<lineText>[i]You feel approval from the villagers and the statue itself. Time to try talking again.[/i]</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Success! Move away.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3281 1</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!--Incorrect Choices-->
+
+	<line>
+		<lineTag>EX5_Q8_BAD_1</lineTag>
+		<lineText>[i]Proceed to the second step.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Draw a bowl of murky water from the well.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q8_BAD_2</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Rinse yourself with the clean water.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q8_BAD_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q8_BAD_2</lineTag>
+		<lineText>[i]Proceed to the third step.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Filter the murky water through the flowers.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q8_BAD_3</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Powder the petals into the well.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q8_BAD_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q8_BAD_3</lineTag>
+		<lineText>[i]Perform to the final step.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Bless the tree with clean water, and leave the altar.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q8_BAD_4</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q8_BAD_4</lineTag>
+		<lineText>[i]That wasn't quite right. You feel confused and judgemental eyes on you. Better try again.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Reset the components.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EXPAC_5_QUEST_8_PUZZLE</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Watch from Vantage Point again.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!--Puzzle End-->
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_8_POST</lineTag>
+		<lineText>[i]You've successfully endeared yourself somewhat, and the sentiment from the village and the statue is raised enough for you to get a conversation or two.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Leave the altar.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!-- Upgrade Hub -->
+
+	<line>
+		<lineTag>UPGRADE_HUB</lineTag>
+		<lineText>[i]The water of the Idol's well holds the power to purify the equipments salvaged from the grotesque manikins of Crom.[/i]\n\n[i]The rite is performed and it stands ready for use.[/i]\n\n[i]Choose the type of equipment you wish to upgrade.[/i]</lineText>
+		<choice>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Manikin Weapons</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>WEAP_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Manikin Bracelets</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>BRAC_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Manikin Charms</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>CHAR_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>WEAP_SHOP</lineTag>
+		<lineText>[i]Choose the type of weapons you wish to upgrade.[/i]</lineText>
+		<choice>
+			<choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Warrior Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 576</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS DRUID</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Druid Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 577</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS MAGE</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Mage Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 578</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Ranger Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 579</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Rogue Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 580</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Manikin Spears</choiceText>
+			<choiceAction>TOKENVENDOR 581</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Manikin Spears</choiceText>
+			<choiceAction>TOKENVENDOR 581</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Manikin Spears</choiceText>
+			<choiceAction>TOKENVENDOR 581</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Return.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>UPGRADE_HUB</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>BRAC_SHOP</lineTag>
+		<lineText>[i]Choose the type of bracelet you wish to upgrade.[/i]</lineText>
+		<choice>
+			<choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Warrior Bracelets</choiceText>
+			<choiceAction>TOKENVENDOR 582</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS DRUID</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Druid Bracelets</choiceText>
+			<choiceAction>TOKENVENDOR 583</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS MAGE</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Mage Bracelets</choiceText>
+			<choiceAction>TOKENVENDOR 584</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Ranger Bracelets</choiceText>
+			<choiceAction>TOKENVENDOR 585</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Rogue Bracelets</choiceText>
+			<choiceAction>TOKENVENDOR 586</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Spear Bracelets</choiceText>
+			<choiceAction>TOKENVENDOR 587</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Spear Bracelets</choiceText>
+			<choiceAction>TOKENVENDOR 587</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Spear Bracelets</choiceText>
+			<choiceAction>TOKENVENDOR 587</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Return.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>UPGRADE_HUB</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>CHAR_SHOP</lineTag>
+		<lineText>[i]Choose the type of charms you wish to upgrade.[/i]</lineText>
+		<choice>
+			<choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Warrior Charms</choiceText>
+			<choiceAction>TOKENVENDOR 588</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS DRUID</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Druid Charms</choiceText>
+			<choiceAction>TOKENVENDOR 589</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS MAGE</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Mage Charms</choiceText>
+			<choiceAction>TOKENVENDOR 590</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Ranger Charms</choiceText>
+			<choiceAction>TOKENVENDOR 591</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Rogue Charms</choiceText>
+			<choiceAction>TOKENVENDOR 592</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Return.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>UPGRADE_HUB</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

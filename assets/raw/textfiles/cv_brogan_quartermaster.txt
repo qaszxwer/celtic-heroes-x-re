@@ -1,0 +1,62 @@
+<!-- Brogan the Quartermaster -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 57 0</startCondition>
+<startGoto>SUPPLIES</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail friend. It's a sad time for us MacCroins - the Connacht army swept us aside as easy as leaves in an autumn breeze. But we're tough. We're survivors, and we'll not yield until we've reclaimed our land.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SUPPLIES</lineTag>
+<lineText>Hello, [class]. Has Doctor Cormac sent you by any chance?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, he has.</choiceText>
+<choiceAction>STAGE_COMPLETE 57 0</choiceAction>
+<choiceGoto>SUPPLIES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SUPPLIES_2</lineTag>
+<lineText>I'm glad of your help, friend, and I'm sure the rest of Clan MacCroin will be too. There are some chests around the back of this tent where I've stored the Medical Supplies you're after. Just go and help yourself.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

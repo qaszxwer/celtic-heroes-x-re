@@ -1,0 +1,363 @@
+<!-- Coyle of Tor Clachair -->
+
+<xml>
+    
+<start>
+<startCondition>STAGE_AVAILABLE 2341 3</startCondition>
+<startGoto>GOT_ITEMS_3A</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2340 2</startCondition>
+<startGoto>GOT_ITEMS_2A</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2339 1</startCondition>
+<startCondition>HAVE_ITEM 57379 1</startCondition>
+<startGoto>GOT_ITEMS_1A</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2341</startCondition>
+<startGoto>CURRENT_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2340</startCondition>
+<startGoto>CURRENT_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2339</startCondition>
+<startGoto>CURRENT_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2340</startCondition>
+<startGoto>OPEN_QUEST_ALT_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2339</startCondition>
+<startGoto>OPEN_QUEST_ALT_2</startGoto>
+</start>
+    
+<start>
+<startCondition>QUEST_AVAILABLE 2339</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hello...Hello there, [class].\n\nAh no, sorry. I was looking for someone a little more powerful.\n\nPlease come back to me, when you have helped Faolan MacLir with his Jotun problem, and I'll have a rip-roaring adventure for you to take part in.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hello there, [race]. My name is Coyle of Tor Clachair, a castle that is far to the south of here. Ah I miss those warmer climes.\n\nAnyway I dabble in thaumaturgy, magic if you will, and am trying to gather a set of items together to learn more about the nature of the world.\n\nYou look like you could help.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Attic Attack</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I have to go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_ALT_1</lineTag>
+<lineText>Have you come back to help me out, [name]?\n\nThere are lots of items I need, but one blind old man isn't much of a match for the fearsome Norse hordes, is he?\n\nI need your help!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Smuggled Goods, Part 1</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_1</lineTag>
+<lineText>So. A lot of this relates to the ghosts that haunt this area, apparently some ships went down on the rocks and wretched spirits of all kinds threaten the people here.\n\nOne boat had a valuable cargo though, well valuable to me, and the spirits seem to have gathered the items I'm looking for.\n\nThe first ghost is in the attic of the tavern behind me, he is called The Shadowy Man. Can you get the Spirit of the Trees from him please?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Tell me more.</choiceText>
+<choiceAction>QUEST_ADD 2339</choiceAction>
+<choiceGoto>QUEST_1_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_1_2</lineTag>
+<lineText>The Shadowy Man is hiding in the attic of the Tavern behind me, The Smugglers Rest.\n\nYou'll find that sometimes Wailing Spirits or Angry Poltergeists are there but if you drive them back The Shadowy Man is sure to appear.\n\nBe wary friend, he is a dangerous enemy so you should be prepared for the fight or drive some of the Skullcrushers back first to ensure you are ready.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks Coyle!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_1A</lineTag>
+<lineText>Did you defeat The Shadowy Man, [class]. Do you have the Spirit of the Trees?\n\nOh, and I apologise for being so rude, what is your name?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Oh, I'm [name].</choiceText>
+<choiceAction>STAGE_COMPLETE 2339 1</choiceAction>
+<choiceGoto>GOT_ITEMS_1B</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_1B</lineTag>
+<lineText>Well met, [name], and wonderful news about the Spirit of the Trees. Really wonderful.\n\nThis is the first of two items I must retrieve and, if you are willing, I have more ghostly endeavours for you to deal with.\n\nWhat do you say?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Creepy Creaking</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm a bit busy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_ALT_2</lineTag>
+<lineText>I'm glad you came back to help me, [name].\n\nYou retrieved the first of two items for me and, if you are willing, I have more ghostly endeavours for you to deal with.\n\nWhat do you say?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Creepy Creaking</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm a bit busy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2</lineTag>
+<lineText>Ever since the shipwreck, the Tavern has been having problems with spirits and ghosts in their back rooms.\n\nI need you to drive them out so that I can move in and safely do some investigations of my own.\n\nWill you do this for me [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Indeed I can.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2_1</lineTag>
+<lineText>So, there are two types of ghost I need driven back. Both kinds can be found within the back rooms of the Tavern behind me.\n\nI need you to defeat five Swabbies Shadows and two Phantom Mariners and then return to me to tell me of your success.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll drive them back.</choiceText>
+<choiceAction>QUEST_ADD 2340</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2A</lineTag>
+<lineText>I heard the wails of the ghosts as they were defeated.\n\nI know you are living up to being the hero I expected you to be.\n\nDid you encounter any difficulties?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>No it was all easy.</choiceText>
+<choiceAction>STAGE_COMPLETE 2340 2</choiceAction>
+<choiceGoto>GOT_ITEMS_2B</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2B</lineTag>
+<lineText>I think that we're almost ready to collect the final item I need to do a thaumaturgic spell and define what happened to my friends aboard the vessel.\n\nAh yes friend, this is what it is all about. I am seeking ones who were lost to find some final messages from the afterlife and to finally banish them from this painful existence as a ghost.\n\nAre you ready to help me?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Releasing the Soul</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_ALT_3</lineTag>
+<lineText>Have you come back to help me out, [name]?\n\nI am seeking ones who were lost to find some final messages from the afterlife and to finally banish them from this painful existence as a ghost.\n\nAre you ready to help me?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Releasing the Soul.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_3</lineTag>
+<lineText>I need to gather some essence from the ghosts in the area, three types of it indeed.\n\nOnce the essences are gathered together and I use them with the Spirit of the Trees I can call upon the fealty of Branwen to summon one spirit to my side and release it free of earthly tethers.\n\nWill you aid me in this honourous task?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2341</choiceAction>
+<choiceGoto>QUEST_3_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_3_1</lineTag>
+<lineText>The essences are all held by Eidolon's of Fear located in the back rooms of the Tavern, behind me. They only come out when Swabbies Shadows or Phantom Mariners have been defeated so you may have to draw them out.\n\nYou need one Essence of Creation, one Essence of Life and One Essence of Passing. Then return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the essence.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>GOT_ITEMS_3A</lineTag>
+<lineText>Did you gather the three essences that we required, [name].\n\nPlease tell me that you did.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They were no match for me.</choiceText>
+<choiceAction>STAGE_COMPLETE 2341 3</choiceAction>
+<choiceGoto>GOT_ITEMS_3B</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_3B</lineTag>
+<lineText>I cannot thank you enough, for each time you bring me three essences I can summon, speak to and release one of my lost comrades.\n\nA whole lost ship of people to free, I may be some time.\n\nMay the gods watch over you, [name] and I hope you can help search for more essences soon.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_1</lineTag>
+<lineText>The Shadowy Man is hiding in the attic of the Tavern behind me, The Smugglers Rest.\n\nYou'll find that sometimes Wailing Spirits or Angry Poltergeists are there but if you drive them back The Shadowy Man is sure to appear.\n\nBe wary friend, he is a dangerous enemy so you should be prepared for the fight or drive some of the Skullcrushers back first to ensure you are ready.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2</lineTag>
+<lineText>So, there are two types of ghost I need driven back, [name]. Both of them upon the abandoned pier you can see just to the east.\n\nI need you to defeat five Swabbies Shadows and two Phantom Mariners and then return to me to tell me of your success.\n\nYou may be able to draw them along the pier so you son't get attacked by other enemies and be careful. They're a tough enemy.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_3</lineTag>
+<lineText>The essences are all held by Eidolon's of Fear located on the abandoned docks just to the east or in the back rooms of the tavern, behind me. They only come out when Distressed Visitors and Apparitions of Despair have been defeated so you may have to draw them out.\n\nYou need one Essence of Creation, one Essence of Life and One Essence of Passing. Then return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thank you for helping me free the spirits of my bretheren to a better place.\n\nI hope that some will even reach the hallowed shores of Tir Nan Og where they will entertain the gods themselves with their stories.\n\nI hope our paths will cross again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

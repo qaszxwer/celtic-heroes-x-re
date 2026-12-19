@@ -1,0 +1,80 @@
+<!-- Niblet the Guard -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 179 2</startCondition>
+<startCondition>HAVE_ITEM 17991 1</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 179 2</startCondition>
+<startGoto>NO_BRIBE</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>You lookin' at this door are you, [class]? I wouldn't go in there. That leads to Dunskeig Sewers, that does. There's some toads in there that make for good eatin', but also lots of 'orrible beasties that'd love a bit o' tasty Crookback for their supper.\n\nYou want to risk it, go right ahead... and when you gets all chewed up and spat out, I'll come along and take that shiny weapon you're carrying. 'Ow does that sound?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NO_BRIBE</lineTag>
+<lineText>Where's my loot, [race]?\n\nGo back and fetch me Morden's Bribe.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Ooo, wossat you got there, [race]? Is it something nice from Morden, is it?\n\nSomething vallable... uh, valubibble... that is, worf a lot o' gold, right? Yeah, give it here!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 179 2</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Lovely, lovely. Are you still 'ere?\n\nBeat it, [race]!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

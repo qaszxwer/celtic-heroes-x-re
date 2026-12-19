@@ -1,0 +1,114 @@
+
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 3338</startCondition>
+<startGoto>POSTCOME</startGoto>
+</start>
+
+
+<start>
+<startCondition>QUEST_CURRENT 3338</startCondition>
+<startGoto>HAND_OVER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 3338</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startCondition>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hello! I am Barrfind, a travel culinary apprentice.I heard you got the approval of the chef! Well you may have passed him but you can't pass me with how unexperienced you are. Get to cooking level 60 and then we can talk more. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hello! I am Barrfind, a travel culinary apprentice. You have come to learn the ways to make Vanilla Ice Cream? The Vanilla Ice Cream has the ability to buff your Ice resistance and damage once you consume it. Are you still interested to learn the recipe? </lineText>
+<choice>
+<choiceOptions>[P]</choiceOptions>
+<choiceText>Let's do it!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CONVO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CONVO_1</lineTag>
+<lineText>Excellent! But first before I show you how it's done I need all ingredients from the list. Gather what's on the list and hand them over once you are done! </lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Making Vanilla Ice Cream</choiceText>
+<choiceAction>QUEST_ADD 3338</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>HAND_OVER</lineTag>
+<lineText>Did you retrieve everything from the list?</lineText>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3338 4</choiceCondition>
+<choiceOptions>[P]</choiceOptions>
+<choiceText>Yes! Here are all the ingredients you asked for.</choiceText>
+<choiceAction>STAGE_COMPLETE 3338 4 </choiceAction>
+<choiceGoto>POSTCOME_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Working on it!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOME_1</lineTag>
+<lineText>Okay, so watch carefully. A little from this and that here, a pinch of salt water, not sure why you have a full bucket but okay. While the cone is cooking in the oven let us do the ice cream. One snowball, make it perfectly round and some extract. Voila! Now you are able to do it by yourself!</lineText>
+
+<choice>
+<choiceOptions>[P]</choiceOptions>
+<choiceText>Not sure how you did it but it looks like a very delicious ice cream!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOME</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOME</lineTag>
+<lineText>Magic and hope. A bit of magic and hope is enough to do amazing things. Blessed Yule!</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>
+    

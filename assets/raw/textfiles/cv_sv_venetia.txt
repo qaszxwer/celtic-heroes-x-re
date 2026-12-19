@@ -1,0 +1,675 @@
+<!-- Venetia Ross -->
+ 
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2338</startCondition>
+<startGoto>POSTCOMP_RITUAL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2338 3</startCondition>
+<startGoto>DONE_RITUAL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2338</startCondition>
+<startGoto>CURRENT_RITUAL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2338</startCondition>
+<startGoto>OPEN_RITUAL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2331</startCondition>
+<startGoto>POSTCOMP_RITUAL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2331 3</startCondition>
+<startGoto>DONE_RITUAL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2331</startCondition>
+<startGoto>CURRENT_RITUAL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2331</startCondition>
+<startGoto>OPEN_RITUAL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2330 6</startCondition>
+<startGoto>NEXT_END_STEEL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2330 5</startCondition>
+<startGoto>CURRENT_STEEL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2330 4</startCondition>
+<startGoto>CURRENT_STEEL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2330 2</startCondition>
+<startGoto>CURRENT_STEEL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2330 1</startCondition>
+<startGoto>NEXT_START_STEEL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2329</startCondition>
+<startGoto>POSTCOMP_CROSS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2328</startCondition>
+<startGoto>POSTCOMP_AGENDA</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2328 1</startCondition>
+<startGoto>DONE_AGENDA</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2328</startCondition>
+<startGoto>CURRENT_AGENDA</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 2328</startCondition>
+<startCondition>QUEST_COMPLETE 2327</startCondition>
+<startGoto>OPEN_AGENDA_NO</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2328</startCondition>
+<startGoto>OPEN_AGENDA</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2328</startCondition>
+<startCondition>LEVEL_LESS_THAN 66</startCondition>
+<startGoto>OPEN_AGENDA_NO</startGoto>
+</start>
+
+<!-- here -->
+
+<start>
+<startCondition>STAGE_COMPLETE 2327 0</startCondition>
+<startCondition>STAGE_AVAILABLE 2327 4</startCondition>
+<startGoto>DONE_HOLLOW</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2327 3</startCondition>
+<startGoto>CURRENT_HOLLOW</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2327 2</startCondition>
+<startGoto>CURRENT_HOLLOW</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2327 1</startCondition>
+<startGoto>CURRENT_HOLLOW</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2325</startCondition>
+<startCondition>STAGE_AVAILABLE 2327 0</startCondition>
+<startGoto>NEXT_HOLLOW_A</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2326</startCondition>
+<startCondition>STAGE_AVAILABLE 2327 0</startCondition>
+<startGoto>NEXT_HOLLOW_B</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2321</startCondition>
+<startGoto>POSTCOMP_PATH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2321 6</startCondition>
+<startGoto>DONE_PATH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2321 5</startCondition>
+<startGoto>CURRENT_PATH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2321 4</startCondition>
+<startGoto>CURRENT_PATH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2321 3</startCondition>
+<startGoto>CURRENT_PATH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2321 2</startCondition>
+<startGoto>CURRENT_PATH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2321 1</startCondition>
+<startGoto>CURRENT_PATH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2321 0</startCondition>
+<startGoto>NEXT_START_PATH</startGoto>
+</start>
+
+<!-- Quest Lines -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I'm Venetia Ross and work for Lord MacLir doing this and that.\n\nYou want to know more. I bet you do, but I'm not one to speak out unless I have a reason to be speaking to you.\n\nYou understand? Good!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Path of Discovery -->
+
+<line>
+<lineTag>NEXT_START_PATH</lineTag>
+<lineText>Right, [name]. I was expecting you!\n\nLeigh warned me of your arrival and I'm set to give you a proper test of your resolve.\n\nStand up straight, [class], you're working for us now.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes sir... I mean ma'am.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_PATH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_PATH_2</lineTag>
+<lineText>Venetia will do, [class]. We don't stand on ceremony here and as long as you do your job efficiently there should be no problems should there. So let's get started then.\n\nHave you got what it takes to aid us or are you simply too wet about the ears to help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I reckon I can help.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_PATH_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll come back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_PATH_3</lineTag>
+<lineText>Good. This Ginessa. Questionable cove with dubious morals wouldn't you agree? No don't answer, I'm right.\n\nThere are five items to retrieve of hers which are held in chests, barrels or by the Sleatskean Imps or Fae in the areas around this Southern Dales leystone, but steer clear of that damned cave for now.\n\nI can give you more information if you'd like?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are they?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_PATH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get them.</choiceText>
+<choiceAction>STAGE_COMPLETE 2321 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_PATH</lineTag>
+<lineText>Not a bad time, [class]. Not a bad time at all.\n\nIf you keep this efficiency up then we may keep using your services. I assume you have everything that we asked for?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes. All items here.</choiceText>
+<choiceAction>STAGE_COMPLETE 2321 6</choiceAction>
+<choiceGoto>DONE_PATH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_PATH_2</lineTag>
+<lineText>Good. Yes. It seems everything is in good order and it will take me some time to crack the secrets to all these things, especially with a broken codex.\n\nI reckon our paths will cross again, [name], so I look forward to that as I'm sure you do.\n\nNow shoulders back and breath deep, that's how a true hero stands. I'd check back with Leigh MacLeod, he probably has something else for you to do.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_PATH</lineTag>
+<lineText>I've got nothing for you to do at the moment, [class].\n\nI'm still trying to crack the codes on these items you found but I'm sure there will be more for you to do later.\n\nI'd check back with Leigh MacLeod, he probably has something else for you to do.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Hollow Victory -->
+
+<line>
+<lineTag>NEXT_HOLLOW_A</lineTag>
+<lineText>So Leigh let me know you tried to double cross him. I'm not particularly happy in working with you but let's see how you do in the next task.\n\nA trip into the imp cave should let us know where your loyalties lie.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Imp Cave?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_HOLLOW_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I have other things to do.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_HOLLOW_B</lineTag>
+<lineText>So Leigh let me know you warned him about Ginessa's plan. Good to see you're on our side, [name]. A pox on her and he kind.\n\nYou've proved your worth and I don't think a trip into the imp cave should cause you too many issues.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Imp Cave?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_HOLLOW_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I have other things to do.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_HOLLOW_2</lineTag>
+<lineText>Yes, there is a concealed entrance to the cave to the west of here, or you can enter from the south.\n\nIt is full of Sleatskean scum who have items that pertain to the Bloodgrove Druids I warrant.\n\nSomething which will give us further clues as to the reasons they are here.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What am I after?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_HOLLOW_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_HOLLOW_3</lineTag>
+<lineText>If there is Bloodgrove involvement I expect that you should be able to find a set of Bloodgrove Deeds, sealing a deal with the imps. Bloodgrove Ink, which is used to mystically bind the imps to the Bloodgrove Druids and a Bloodgrove Codex which should finally allow us to understand Ginessa's plans fully and close down her operations.\n\nTime to start making things better in Stonevale, [name]!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get them all.</choiceText>
+<choiceAction>STAGE_COMPLETE 2327 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_HOLLOW</lineTag>
+<lineText>Good, [name]. You're back!\n\nHope you found all those items because I'm in the mood to get answers and not create more questions.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Do these help?</choiceText>
+<choiceAction>STAGE_COMPLETE 2327 4</choiceAction>
+<choiceGoto>DONE_HOLLOW_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_HOLLOW_2</lineTag>
+<lineText>Let's have a look at these... Yeah, I thought as much.\n\nTime and time again we find these signs. Not the Bloodgrove Druids but something far more evil and incidious, a force behind them all. Pushing the evil out into the lands of Dal Riata, causing the Connacht to rise and the Skullcrushers to invade. We need to know more.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 65</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_AGENDA</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 66</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_AGENDA_NO</choiceGoto>
+</choice>
+</line>
+
+<!-- Blood Agenda -->
+
+<line>
+<lineTag>OPEN_AGENDA_NO</lineTag>
+<lineText>I don't think you're quite ready for the next task, [name].\n\nNo insult intended but I need you to fight in the enclosed cave and the enemy involved will call in all the imps around them to their aid.\n\nCome back to me when you are Level 66 and we can talk.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall come back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_AGENDA</lineTag>
+<lineText>The evidence you have gathered has two uses, leading us closer to Ginessa's capture and uncovering more about the Bloodgrove involvement with these imps.\n\nI'll let Leigh deal with the former problem but you can help me deal with the latter one right now.\n\nAre you ready?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Blood Agenda.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_AGENDA_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Maybe later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_AGENDA_2</lineTag>
+<lineText>The documents tie the Bloodgrove activity within the cave to a single Bloodgrove Druid called Frenell Cruor, a particularly nasty piece of work who may have been evil before the rest of the Bloodgrove Druids were turned from their path.\n\nI expect you will find her in the cave itself but be very careful as she is liable to draw in as many imps as she can muster to aid her.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm ready!</choiceText>
+<choiceAction>QUEST_ADD 2328</choiceAction>
+<choiceGoto>O-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_AGENDA</lineTag>
+<lineText>So, [name], you have returned.\n\nIs Frenell Cruor no more.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>She is one with the cave.</choiceText>
+<choiceAction>STAGE_COMPLETE 2328 1</choiceAction>
+<choiceGoto>DONE_AGENDA_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_AGENDA_2</lineTag>
+<lineText>Excellent, [name].\n\nThat's the first of our targets down and we appear to be making progress. However I expected the imps to be in more disarray following the defeat of the person who controlled them. I wonder is something had wrested that control free.\n\nKeep wary, there could be something else at work here. I'm sure Leigh might have some ideas though.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_AGENDA_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_AGENDA_3</lineTag>
+<lineText>Speaking of Leigh, let's get a second task done. Go and see if you can help him finally catch Ginessa in the act.\n\nWith two problems resolved we'll start to break the back of this thing.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_AGENDA</lineTag>
+<lineText>I have nothing more for you until the situation with Ginessa is resolved. I would speak to Leigh MacLeod or see if there are any others you can aid in Stonevale at this time.\n\nYou have a thirst for adventure and evil must be quelled.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll help others.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Double Cross-->
+
+<line>
+<lineTag>POSTCOMP_CROSS</lineTag>
+<lineText>I'm sad to hear you are implicated in Ginessa's journals. I hope we can clear your name in the future so we can bring her to justice.\n\nFor now I am keeping an eye out in this area and I think Leigh will send you back here when the time is right.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Blood and Steel -->
+
+<line>
+<lineTag>NEXT_START_STEEL</lineTag>
+<lineText>So Leigh has enlisted the help of Master Keeghan Stewart to aid us in driving the corruption from this vale.\n\nHis instructions seem to be clear and we need to follow them closely so he can gather the information required and we can learn what has happened and how the corruption has seeped into the very earth.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What do I do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_START_STEEL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Maybe later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_START_STEEL_2</lineTag>
+<lineText>I need you to use your Natural Divination skill on a Bloodgrove Imposter, Bloodgrove Interloper a Bloodgrove Instigator and then loot the Bloodgrove Ritual from a Bloodgrove Provocateur.\n\nBecause of the way that Keeghan Stewart senses their energies he needs the Natural Divination skill to be cast in that particular order and all of them can be found to the east of the Southern Dales leystone.\n\nYou may have to defeat others to draw them out and should return to me when all is complete.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get it done!</choiceText>
+<choiceAction>STAGE_COMPLETE 2330 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_END_STEEL</lineTag>
+<lineText>Back so soon, [name]. I recognise that satisfied look of success.\n\nYou must have done as Keeghan and I asked.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have indeed.</choiceText>
+<choiceAction>STAGE_COMPLETE 2330 6</choiceAction>
+<choiceGoto>NEXT_END_STEEL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_END_STEEL_2</lineTag>
+<lineText>I shall take the ritual from you now as, whilst you were gone, Keeghan used the powers of nature to commune with me and can read the document through my own eyes.\n\nThis means when you get back to him he will be ready to share his knowledge and suggest the stages of a final plan to break the Bloodgrove and defeat the imps.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Keeghan.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Breaking the Ritual -->
+
+<line>
+<lineTag>OPEN_RITUAL</lineTag>
+<lineText>Keeghan seems clear. Leigh as well. We defeat the Bloodgrove Druids ritual and we suppress the speed with which the evil flows into Stonevale.\n\nThen we can send in our most powerful mages and druids to cleanse the area, backed by a strong group of warriors, rogues and rangers of course.\n\nAre you ready, [name], It's been wonderful to observe you in action.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2331</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Breaking the Ritual.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RITUAL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2338</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>More Rituals to Break.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RITUAL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Some other time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_RITUAL_2</lineTag>
+<lineText>You need to defeat three Bloodgrove Ritebrothers, two Bloodgrove Ritualists and the Master of Rites to finally end the ritual in Stonevale and allow our forces to start cleaning up this mess.\n\nThey can all be found to the east of this place and I will warn you that they are dangerous foes, even just due to the numbers within the area, and you should take care.\n\nReturn to me once it is done.</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 2331</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider it done!</choiceText>
+<choiceAction>QUEST_ADD 2331</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2331</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider it done!</choiceText>
+<choiceAction>QUEST_ADD 2338</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_RITUAL</lineTag>
+<lineText>Yet again you return with that satisfied grin, [name], and yet again I am glad to see it and happy to have you on our side.\n\nI assume our enemies are vanquished.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2331 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Indeed they are!</choiceText>
+<choiceAction>STAGE_COMPLETE 2331 3</choiceAction>
+<choiceGoto>DONE_RITUAL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2338 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Indeed they are!</choiceText>
+<choiceAction>STAGE_COMPLETE 2338 3</choiceAction>
+<choiceGoto>DONE_RITUAL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_RITUAL_2</lineTag>
+<lineText>I have worked with some heroes in my time but none of them has matched your prowess and ability.\n\nI cannot emphasise how much your work in breaking the ritual has aided Stonevale and yet I sense Leigh has one last thing for you to complete.\n\nI would see him as soon as you are able, yet there is still something you can do for me when you wish.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What's that?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP_RITUAL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_RITUAL</lineTag>
+<lineText>The Bloodgrove Druids are corrupted by the evil that infests this vale.\n\nAny time they are defeated others will stand in their place and need to be defeated.\n\nWould you head east again to defeat our enemies?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>More Rituals to Break.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RITUAL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I may return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Current Quests -->
+
+<line>
+<lineTag>CURRENT_PATH</lineTag>
+<lineText>The Ring Casket is held by a Shimmerwing Lootfiend, The Sealed Flask is hidden in an Offal Barrel, The Coded Papers may be found on Sleatskean Horders, who appear as the other Sleatskean in the area are defeated.\n\nThe Maps of Stonevale in a hidden Sleatskean Chest and The Broken Codex held by the Princess Marag of the Fae.\n\nAll of them lie to the south of Stonevale and I would avoid heading into the cave or too far to the east of here.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2321 0</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>That helps.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_PATH_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 2321 0</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_AGENDA</lineTag>
+<lineText>The documents tie the Bloodgrove activity within the cave to a single Bloodgrove Druid called Frenell Cruor, a particularly nasty piece of work who may have been evil before the rest of the Bloodgrove Druids were turned from their path.\n\nI expect you will find her in the cave to the west but be very careful as she is liablke to draw in as many imps as she can muster to aid her.\n\nReturn to me once she is defeated.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_STEEL</lineTag>
+<lineText>I need you to use your Natural Divination skill on a Bloodgrove Imposter, Bloodgrove Interloper a Bloodgrove Instigator and then loot the Bloodgrove Ritual from a Bloodgrove Provocateur.\n\nBecause of the way that Keeghan Stewart senses their energies he needs the Natural Divination skill to be cast in that particular order and all of them can be found to the east of the Southern Dales leystone.\n\nThen return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall do as you ask.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RITUAL</lineTag>
+<lineText>You need to defeat three Bloodgrove Ritebrothers, two Bloodgrove Ritualists and the Master of Rites to finally end the ritual in Stonevale and allow our forces to start cleaning up this mess.\n\nThey can all be found to the east of this place and I will warn you that they are dangerous foes, even just due to the numbers within the area, and you should take care.\n\nReturn to me once it is done.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall do as you ask.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Information -->
+
+<line>
+<lineTag>INFO_PATH</lineTag>
+<lineText>The Ring Casket is held by a Shimmerwing Lootfiend, The Sealed Flask is hidden in an Offal Barrel, The Coded Papers held by Sleatskean Horders, The Maps of Stonevale in a hidden Sleatskean Chest and The Broken Codex held by the Princess Marag of the Fae.\n\nAll of them lie to the south of Stonevale and I would avoid heading into the cave or to the east of here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Helpful information.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_PATH_3</choiceGoto>
+</choice>
+</line>
+
+</xml>

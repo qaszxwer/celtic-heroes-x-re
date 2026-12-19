@@ -1,0 +1,459 @@
+<!-- Captain Ross -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 158</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 158</startCondition>
+<startGoto>CURRENT_HEALER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 156</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startCondition>HAS_ABILITY 7</startCondition>
+<startGoto>OPEN_QUEST_5</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 156</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startCondition>HAS_ABILITY 10</startCondition>
+<startGoto>OPEN_QUEST_5</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 156</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startCondition>HAS_ABILITY 8</startCondition>
+<startGoto>OPEN_QUEST_5</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 156</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>HAS_ABILITY 13</startCondition>
+<startGoto>OPEN_QUEST_5</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 156</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startCondition>HAS_ABILITY 11</startCondition>
+<startGoto>OPEN_QUEST_5</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 156</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>OPEN_QUEST_WARRIOR_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 156</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>OPEN_QUEST_DRUID_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 156</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>OPEN_QUEST_RANGER_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 156</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>OPEN_QUEST_MAGE_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 156</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>OPEN_QUEST_ROGUE_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 156 1</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>OPEN_QUEST_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 156 1</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>OPEN_QUEST_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 156 1</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>OPEN_QUEST_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 156 1</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>OPEN_QUEST_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 156 1</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>OPEN_QUEST_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 148</startCondition>
+<startGoto>OPEN_LIGHTHOUSE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 149</startCondition>
+<startGoto>OPEN_LIGHTHOUSE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 150</startCondition>
+<startGoto>OPEN_LIGHTHOUSE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 151</startCondition>
+<startGoto>OPEN_LIGHTHOUSE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 152</startCondition>
+<startGoto>OPEN_LIGHTHOUSE</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The Darkfell Picts have invaded our shores, and some may have slipped past our lines. We're holding the line here, but something tells me that you have unfinished business back at the Lighthouse. You should go back to the Lighthouse and [FFFF33]talk to[-] [00CC00]Eryn the Lighthouse Keeper[-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_LIGHTHOUSE</lineTag>
+<lineText>The Darkfell Picts have invaded our shores, and some may have slipped past our lines. We're holding the line here, but something tells me that you have unfinished business back at the Lighthouse.\n\n[FFFF33]Have you talked to[-] [00CC00]Eryn the Lighthouse Keeper[-] yet?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_WARRIOR</lineTag>
+<lineText>Halt, go no further!\n\nWait, you're no Pict, you're a [race]. What in the name of Lir are you doing here?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Saving the Lighthouse</choiceText>
+<choiceAction>STAGE_COMPLETE 156 1</choiceAction>
+<choiceGoto>OPEN_QUEST_WARRIOR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_WARRIOR_2</lineTag>
+<lineText>You defeated the Darkfell Picts and saved the lighthouse? Truly I am glad to hear this news - our call for aid must have been answered by the gods themselves.\n\nYou should take this news to Lord Maclir, but first I can help you with some training.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Training</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_WARRIOR_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_WARRIOR_3</lineTag>
+<lineText>I imagine you've been practicing your skills since you arrived here in Lir's Reach, but to make them really effective you'll need to learn the Melee Combat ability. Look lively [class], I'm about to teach you something...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Melee Combat Ability.</choiceText>
+<choiceAction>LEARN_ABILITY 7 0</choiceAction>
+<choiceGoto>OPEN_QUEST_WARRIOR_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_WARRIOR_4</lineTag>
+<lineText>Let's start your Melee Combat training...that's good, [name], you're doing well! It looks like you've learned the basics of Melee Combat. From now on, the more you use your Melee Combat skills, like Pummel and Giant Swing, the more powerful they'll become.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Healer</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_DRUID</lineTag>
+<lineText>Halt, go no further! Wait, you're no Pict, you're a [race]. What in the name of Lir are you doing here?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Saving the Lighthouse</choiceText>
+<choiceAction>STAGE_COMPLETE 156 1</choiceAction>
+<choiceGoto>OPEN_QUEST_DRUID_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_DRUID_2</lineTag>
+<lineText>You defeated the Darkfell Picts and saved the lighthouse? Truly I am glad to hear this news - our call for aid must have been answered by the gods themselves. You should take this news to Lord Maclir, but first I can help you with some training.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Training</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_DRUID_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_DRUID_3</lineTag>
+<lineText>I imagine you've been practicing your skills since you arrived here in Lir's Reach, but to make them really effective you'll need to learn the Nature Magic ability. Look lively [class], I'm about to teach you something...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Nature Magic Ability.</choiceText>
+<choiceAction>LEARN_ABILITY 10 0</choiceAction>
+<choiceGoto>OPEN_QUEST_DRUID_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_DRUID_4</lineTag>
+<lineText>Let's start your Nature Magic training...that's good, [name], you're doing well! It looks like you've learned the basics of Nature Magic. From now on, the more you use your Nature Magic skills, like Lightning Strike and Strangling Vines, the more powerful they'll become.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Healer</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_RANGER</lineTag>
+<lineText>Halt, go no further! Wait, you're no Pict, you're a [race]. What in the name of Lir are you doing here?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Saving the Lighthouse</choiceText>
+<choiceAction>STAGE_COMPLETE 156 1</choiceAction>
+<choiceGoto>OPEN_QUEST_RANGER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_RANGER_2</lineTag>
+<lineText>You defeated the Darkfell Picts and saved the lighthouse? Truly I am glad to hear this news - our call for aid must have been answered by the gods themselves. You should take this news to Lord Maclir, but first I can help you with some training.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Training</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_RANGER_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_RANGER_3</lineTag>
+<lineText>I imagine you've been practicing your skills since you arrived here in Lir's Reach, but to make them really effective you'll need to learn the Ranged Combat ability. Look lively [class], I'm about to teach you something...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Ranged Combat Ability.</choiceText>
+<choiceAction>LEARN_ABILITY 8 0</choiceAction>
+<choiceGoto>OPEN_QUEST_RANGER_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_RANGER_4</lineTag>
+<lineText>Let's start your Ranged Combat training...that's good, [name], you're doing well! It looks like you've learned the basics of Ranged Combat. From now on, the more you use your Ranger Combat skills, like Sharp Shot and Barbed Shot, the more powerful they'll become.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Healer</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_MAGE</lineTag>
+<lineText>Halt, go no further! Wait, you're no Pict, you're a [race]. What in the name of Lir are you doing here?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Saving the Lighthouse</choiceText>
+<choiceAction>STAGE_COMPLETE 156 1</choiceAction>
+<choiceGoto>OPEN_QUEST_MAGE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_MAGE_2</lineTag>
+<lineText>You defeated the Darkfell Picts and saved the lighthouse? Truly I am glad to hear this news - our call for aid must have been answered by the gods themselves. You should take this news to Lord Maclir, but first I can help you with some training.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Training</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_MAGE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_MAGE_3</lineTag>
+<lineText>I imagine you've been practicing your skills since you arrived here in Lir's Reach, but to make them really effective you'll need to learn the Fire Magic ability. Look lively [class], I'm about to teach you something...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Fire Magic Ability.</choiceText>
+<choiceAction>LEARN_ABILITY 13 0</choiceAction>
+<choiceGoto>OPEN_QUEST_MAGE_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_MAGE_4</lineTag>
+<lineText>Let's start your Fire Magic training...that's good, [name], you're doing well! It looks like you've learned the basics of Fire Magic. From now on, the more you use your Fire Magic skills, like Fire Bolt and Cloak of Fire, the more powerful they'll become.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Healer</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_ROGUE</lineTag>
+<lineText>Halt, go no further! Wait, you're no Pict, you're a [race]. What in the name of Lir are you doing here?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Saving the Lighthouse</choiceText>
+<choiceAction>STAGE_COMPLETE 156 1</choiceAction>
+<choiceGoto>OPEN_QUEST_ROGUE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_ROGUE_2</lineTag>
+<lineText>You defeated the Darkfell Picts and saved the lighthouse? Truly I am glad to hear this news - our call for aid must have been answered by the gods themselves. You should take this news to Lord Maclir, but first I can help you with some training.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Training</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ROGUE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_ROGUE_3</lineTag>
+<lineText>I imagine you've been practicing your skills since you arrived here in Lir's Reach, but to make them really effective you'll need to learn the Cunning ability. Look lively [class], I'm about to teach you something...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Cunning Ability.</choiceText>
+<choiceAction>LEARN_ABILITY 11 0</choiceAction>
+<choiceGoto>OPEN_QUEST_ROGUE_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_ROGUE_4</lineTag>
+<lineText>Let's start your Cunning training...that's good, [name], you're doing well! It looks like you've learned the basics of Cunning. From now on, the more you use your Cunning skills, like Quick Strike and Rend, the more powerful they'll become.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Healer</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_5</lineTag>
+<lineText>Time is growing short, but before you travel further you should learn how to tend to your wounds. Lilas is our Healer and she is skilled in her craft. Though she is not used to the heat of battle like you or I, she is a good teacher.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_6</lineTag>
+<lineText>She can teach you how to tend to any wounds you sustain in your future adventures. You will find her standing below the large tree, just west of here. You should go and speak to her.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll speak to her.</choiceText>
+<choiceAction>QUEST_ADD 158</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HEALER</lineTag>
+<lineText>Time is growing short, but before you travel further you should learn how to tend to your wounds. Lilas is our Healer and she is skilled in her craft. Though she is not used to the heat of battle like you or I, her calm mind and gentle temper make her a good teacher.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_HEALER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HEALER_2</lineTag>
+<lineText>She can teach you how to tend to any wounds you sustain in your future adventures. You will find her over by the large oak tree just west of here. You should go and speak to her.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to her.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>With your help, [name], we've been able to keep the Darkfell Picts at bay. Your path leads you elsewhere now, but fear not - we will continue to hold the line.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,361 @@
+<xml>
+<start>
+<startCondition>LEVEL_LESS_THAN 140</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2457 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2457</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2457</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2456 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2456</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2456</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2455</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2455 1</startCondition>
+<startGoto>NONRFEP_GOT_ITEMS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2455</startCondition>
+<startGoto>NONREP_CURRENT_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2455</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 2456</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2457</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+
+<!-- Open Statements -->
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ah [race], welcome to the Tribal Tunnels.\n\nYou need to be more powerful to help me though, [class].\n\nCome back when you are [00CCFF]Level 140[-] and I'm sure we can come to an arrangement.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Non Repeatable Quest! -->
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Greetings [name]. \n\nMy name is [00CC00]Riona Curanta[-].\n\nI seek a hero who can help me learn more about the deadly venom of the Boggans within these tunnels. \n\nInterested?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Poisoned Wounds.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>I led a party of explorers to map these tunnels for the Fianna. \n\nMy party went ahead while I set up camp here, but many have gone missing and those that returned are seriously wounded with an unknown poison! \n\nWill you help me find the Boggans responsible?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My Reward?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NONREP_REWARD_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NONREP_QUEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get those Boggans!</choiceText>
+<choiceAction>QUEST_ADD 2455</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NONREP_CURRENT_QUEST</lineTag>
+<lineText>The Boggans that you seek lie just around the corner in the tunnel ahead. You may need to defeat some of their brethren to force them to show themselves. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NONRFEP_GOT_ITEMS</lineTag>
+<lineText>Have you retrieved the Toxic Fangs, [name]?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2455 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have indeed!</choiceText>
+<choiceAction>STAGE_COMPLETE 2455 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Repeatable Quests -->
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>Thank you for returning [class]! \n\nMore men have returned and are suffering from the venom of those fearsome Boggans. Will you help me find out more about their poison?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2456</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Daily: More Poisoned Wounds</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_DAILY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2456</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2456 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More Poisoned Wounds.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_DAILY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2456 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have defeated the Boggans!</choiceText>
+<choiceAction>STAGE_COMPLETE 2456 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2457</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Weekly: Venomspit</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_WEEKLY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2457</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2457 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Venomspit.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_WEEKLY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2457 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have defeated Venomspit!</choiceText>
+<choiceAction>STAGE_COMPLETE 2457 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_DAILY</lineTag>
+<lineText>Greetings [name]. \n\nMy name is [00CC00]Riona Curanta[-].\n\nI seek a hero who can help me learn more about the deadly venom of the Boggans within these tunnels. \n\nInterested?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My Reward?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_REWARD_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get those Boggans!</choiceText>
+<choiceAction>QUEST_ADD 2456</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_DAILY</lineTag>
+<lineText>The Boggans that you seek lie just around the corner in the tunnel ahead. You may need to defeat some of their brethren to force them to show themselves. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_WEEKLY</lineTag>
+<lineText>Greetings [name]. \n\nMy name is [00CC00]Riona Curanta[-].\n\nI have learned of an extremely strong and powerful Boggan leader called Venomspit in these tunnels that must be beaten before any more of my men fall Victim to the deadly venom of the Boggans. \n\nInterested?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find it?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WEEKLY_QUEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My Reward?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WEEKLY_REWARD_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat Venomspit!</choiceText>
+<choiceAction>QUEST_ADD 2457</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_WEEKLY</lineTag>
+<lineText>Venomspit is rumoured to be hiding deep within a cave further along the tunnel. Those of my men that have travelled so far into the tunnels that survived have been too terrified to speak of what they have seen. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+<line>
+<lineTag>NONREP_REWARD_INFO</lineTag>
+<lineText>If you are able to help me discover more about the deadly poison of the Boggans then I will have a great reward for you when you return.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_REWARD_INFO</lineTag>
+<lineText>If you are able to help me discover more about the deadly poison of the Boggans then I will have a great reward for you when you return.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_DAILY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WEEKLY_REWARD_INFO</lineTag>
+<lineText>If you are able to help me bring Down the leader of the Boggans, Venomspit, then I will have a great reward for you when you return.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_WEEKLY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NONREP_QUEST_INFO</lineTag>
+<lineText>I believe the Boggans responsible for the deaths of my men lie just around the corner in the tunnel ahead.. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_INFO</lineTag>
+<lineText>I believe the Boggans responsible for the deaths of my men lie just around the corner in the tunnel ahead. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_DAILY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WEEKLY_QUEST_INFO</lineTag>
+<lineText>I believe the powerful Boggan leader Venomspit, that is responsible for the deaths of my men lie within a cave further along the tunnels ahead. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_WEEKLY</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have done all my quests for today, [name].\n\n[FFFF33]If you return to me tomorrow I will have other tasks that you can do.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

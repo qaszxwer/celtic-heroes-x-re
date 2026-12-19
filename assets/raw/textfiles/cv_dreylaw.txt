@@ -1,0 +1,52 @@
+<!-- Dreylaw the Arms Merchant -->
+
+<xml>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Well, well. A [class] come to Dreylaw with gold jangling in their pocket. Do you hear the clash of steel on steel in the air? That's the sound of profit, friend. Wherever there's a battle, you'll find me, Dreylaw, offering the best weapons to whoever can afford it. Want to take a look at some of the special items I've acquired?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 0</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>I'm always getting new items in, [name]. As soon as someone buys an item, I bring up something new from my bag of stock to take its place. Check back with me from time to time - you never know when you'll find a bargain!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,236 @@
+<!--Alwyn ap Gwythyr Dialogue
+Occupation: Monk
+Location: Outside Dunstaffnage Castle
+Associated Quests: 9 (The Riddle of Stone)
+Faction: Monks
+-->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 25</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 25 12</startCondition>
+<startGoto>FOUND_STONES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 25</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1827</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1827 13</startCondition>
+<startGoto>FOUND_STONES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1827</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1827</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_EARLY</lineTag>
+<lineText>Ah, a fellow scholar, come to examine the stone? I am in need of an assistant to help me in my studies.\n\nYou would be ideal, but since it will involve journeying to dangerous areas but I will only ask you to help me once you have talked to Lord MacLir and are on the Road to Crookback. In the meantime, perhaps you would you like to know more about Leystones?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More about Leystones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STUDYING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ah, a fellow scholar, come to examine the stone?\n\nPerhaps you would like to help me in my studies? Or would you like to know more about Leystones?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Studying the Stones</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More about Leystones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STUDYING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>I have heard that there are thirteen Leystones here in Lir's Reach, both above and below ground. I've yet to study or even find them all.\n\nIf you can discover all of them for me, I'd reward you well. Not counting this stone at the Western Road, there are twelve more. Can you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes, I'll help.</choiceText>
+<choiceAction>QUEST_ADD 1827</choiceAction>
+<choiceGoto>QUEST_NEXT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_NEXT</lineTag>
+<lineText>I must warn you, friend. This task will likely not be an easy one, but if you can find the location of all those stones, I can give you a powerful charm that will aid you in any battle.\n\nTake care, [class], and good luck.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>STUDYING</lineTag>
+<lineText>See the carvings on this stone? The language is Ogham - the ancient tongue. The great Ogma, the scribe of the gods, placed them around the land to mark the Ley Lines that connect the stones together.\n\nHeroes like you can harness that energy to travel great distances in the blink of an eye. Want to know how?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Yes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>You can travel instantly to any Leystone you have previously discovered.\n\nAll you have to do to 'fast-travel' is look on your map, select the stone you wish to travel to, and away you go!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>One more thing, the magical currents of the Ley Lines are unstable, and cannot transport those who are overburdened with material goods.\n\nMake sure you are not carrying too many items, or you may not be able to fast-travel.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>Hello again [name]. I see the road has brought you to me once again, and I am glad. How are things on your travels, have you found all the Leystones yet?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm still looking.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I fast-travel?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FOUND_STONES</lineTag>
+<lineText>Hello again [name]. I see the road has brought you to me once again, and I am glad. How are things on your travels, have you found all the Leystones yet?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 25 12</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have, look at my map.</choiceText>
+<choiceAction>STAGE_COMPLETE 25 12</choiceAction>
+<choiceGoto>FOUND_STONES_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1827 13</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have, look at my map.</choiceText>
+<choiceAction>STAGE_COMPLETE 1827 13</choiceAction>
+<choiceGoto>FOUND_STONES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FOUND_STONES_2</lineTag>
+<lineText>Superb, [name]! Now I'll be able to make a detailed document of all the Leystones in the whole region.\n\nYour reward first though, eh? Here, this Brightsong Torc confers the blessing of Belenus upon you. It's saved my life many times. My thanks [name], and farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I'm just planning my journey. Back to the Temple of Belenus first, then I'm on my way.\n\nOnce I've studied all the stones here, I may go further afield. Back to Chumrigh, maybe, or even to Kernow! Now, where did I put my notebook?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

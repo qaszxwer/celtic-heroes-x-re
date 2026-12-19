@@ -1,0 +1,443 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1484</startCondition>
+<startGoto>POSTCOMP_FOURTH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1484 1</startCondition>
+<startGoto>TURN_IN_FOURTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1484</startCondition>
+<startGoto>CURRENT_FOURTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1484</startCondition>
+<startGoto>OPEN_QUEST_FOURTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1481</startCondition>
+<startGoto>POSTCOMP_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1481 1</startCondition>
+<startGoto>TURN_IN_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1481</startCondition>
+<startGoto>CURRENT_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1481</startCondition>
+<startGoto>OPEN_QUEST_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1477</startCondition>
+<startGoto>POSTCOMP_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1477 1</startCondition>
+<startGoto>TURN_IN_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1477</startCondition>
+<startGoto>CURRENT_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1477</startCondition>
+<startGoto>OPEN_QUEST_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1473</startCondition>
+<startGoto>POSTCOMP_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1473 1</startCondition>
+<startGoto>TURN_IN_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1473</startCondition>
+<startGoto>CURRENT_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1473</startCondition>
+<startGoto>OPEN_QUEST_FIRST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings, [class]. I am Shieldbearer Seara. Goodbye please thankyou.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About the Fianna.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FIANNA_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FIANNA_INFO</lineTag>
+<lineText>Some information about the Fianna.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FIRST</lineTag>
+<lineText>Greetings, [class]. We are under attack by the Boggan who live in the tunnels west of here. I need your help defeating some of them.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Boggan Quest 1</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_FIRST</lineTag>
+<lineText>I need you to travel west and defeat five Boggan Foragers, the report back to me. Will you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the Foragers.</choiceText>
+<choiceAction>QUEST_ADD 1473</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FIRST</lineTag>
+<lineText>I need you to travel west and defeat five Boggan Foragers, the report back to me. I've marked the Foragers on your map.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat the Foragers.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FIRST</lineTag>
+<lineText>Welcome back, [name]. How did you fare against the Foragers?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1473 1</choiceAction>
+<choiceGoto>TURN_IN_FIRST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FIRST_2</lineTag>
+<lineText>Excellent work. The foragers act as scouts for the rest of the Boggan. With their demise, this cavern should be much safer. I will tell Chieftain Diarmuid of your good work, and in time he may call on you for assistance 'gainst the Boggan threat. Farewell for now, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_FIRST</lineTag>
+<lineText>Greetings once again, [name]. I have told Chieftain Diarmuid of your good work, and in time he may call on you for assistance 'gainst the Boggan threat.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SECOND</lineTag>
+<lineText>It is good to see you again, [name]. I have need of your assistance. Whatever fate holds for us in these tunnels, we must plan for our future. As a travelling band of warriors, we sell what we loot from our enemies, as you do too, no doubt. Boggan scales can make fine clothing and armour, and I am interested in obtaining a sample.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Boggan Quest 3A</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SECOND</lineTag>
+<lineText>I want you to travel into the Boggan tunnels and loot five Sharp Scales from the Brown and Red Boggan. Will you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the scales.</choiceText>
+<choiceAction>QUEST_ADD 1477</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SECOND</lineTag>
+<lineText>I want you to travel into the Boggan tunnels and loot five Sharp Scales from the Brown and Red Boggan.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the scales.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_SECOND</lineTag>
+<lineText>I'm glad you made it out of those tunnels in one piece, [name]. The Boggan don't like being parted from their scales, I've found! Do you have the scales?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, please take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1477 1</choiceAction>
+<choiceGoto>TURN_IN_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_SECOND_2</lineTag>
+<lineText>Thank you, [name]. These scales will no doubt be of interest to traders throughout the Celtic lands. I will let Chieftain Diarmuid know that you have helped us again. I imagine he will soon want to call on your assistance himself. Farewell for now, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_SECOND</lineTag>
+<lineText>Thank you for your assistance once again, [name]. It takes a brave [class] indeed to brave the Boggan tunnels.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_THIRD</lineTag>
+<lineText>Hello once again, friend. I need your help again. The Sharp Scales are good, but I've heard that the Boggan further into the tunnels have scales that are even more attractive and valuable. Perhaps you could help to gather some for me?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Boggan Quest 5A</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_THIRD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_THIRD</lineTag>
+<lineText>I need you to once more head into the Boggan tunnels and loot five Mottled Scales from the Green and Yellow Boggan. Can you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the scales.</choiceText>
+<choiceAction>QUEST_ADD 1481</choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help you now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_THIRD</lineTag>
+<lineText>I need you to once more head into the Boggan tunnels and loot five Mottled Scales from the Green and Yellow Boggan.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the scales.</choiceText>
+<choiceAction>QUEST_ADD 1481</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_THIRD</lineTag>
+<lineText>I'm glad you made it out of those tunnels in one piece, [name]. The Boggan don't like being parted from their scales, I've found! Do you have the scales?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, please take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1481 1</choiceAction>
+<choiceGoto>TURN_IN_THIRD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_THIRD_2</lineTag>
+<lineText>Thank you, [name]. These scales will no doubt be of interest to traders throughout the Celtic lands. Your work with me is done for the time being, though I will make sure that Chieftain Diarmuid knows how you have helped us once again. I am sure that he will be keen to enlist your aid in time.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_THIRD</lineTag>
+<lineText>Thank you for your assistance once again, [name]. It takes a brave [class] indeed to brave the Boggan tunnels.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FOURTH</lineTag>
+<lineText>It is good to see you again, [name]. I've just heard about how you helped Chieftain Diarmuid to recover the Final Tablet of Fingal. Well done! I need your help once more. I've heard that word of your deeds has reached the Boggan High King, Krem-Nor-Borok, and that he plans to unleash the elite Black Boggan upon us!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Boggan Quest 7A</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_FOURTH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_FOURTH</lineTag>
+<lineText>The Black Boggan are given Oath Gems by the King, that show their allegiance to him. If they lose them, they will lose their prestige and the Krem-Nor-Borok will reconsider his plan. I need you to loot five Oath Gems from the Black Boggan to prevent their attack. Will you aid us?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Oath Gems.</choiceText>
+<choiceAction>QUEST_ADD 1484</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FOURTH</lineTag>
+<lineText>I need you to loot five Oath Gems from the Black Boggan to prevent their attack.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Oath Gems.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FOURTH</lineTag>
+<lineText>I'm glad to see you made it back alive, [name]. Do you have the Oath Gems?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here they are.</choiceText>
+<choiceAction>STAGE_COMPLETE 1484 1</choiceAction>
+<choiceGoto>TURN_IN_FOURTH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FOURTH_2</lineTag>
+<lineText>Thank you, [name]. You've done us a great service. With the loss of the Oath Gems, the Black Boggan will lose face with the Boggan High King, and their attack will be called off. Although the Boggan will no doubt mount another attack in future, for the moment, we are safe. Farewell for now, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_FOURTH</lineTag>
+<lineText>With the loss of the Oath Gems, the Black Boggan will lose face with the Boggan High King, and their attack will be called off. Although the Boggan will no doubt mount another attack in future, for the moment, we are safe. Farewell for now, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

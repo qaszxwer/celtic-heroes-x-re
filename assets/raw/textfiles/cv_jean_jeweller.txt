@@ -1,0 +1,47 @@
+<!-- Jean the Jeweller -->
+
+<xml>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome, [race]. My store may be small, but so is my craft - the making of jewellery. From base metal I can fashion wonders, encrusted with gems and glowing with enchantments. Would you like to take a look at what I have to offer?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SHOP_CLOSED</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SHOP_CLOSED</lineTag>
+<lineText>Ah, I'm sorry, [class], I seem to have mislaid my stock. That's the problem with jewellery, see - it's easy to lose. I'm sure I'll find where I left my stock soon, and then you'll be able to shop to your heart's content.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

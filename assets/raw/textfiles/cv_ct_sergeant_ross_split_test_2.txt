@@ -1,0 +1,237 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1810</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1810 3</startCondition>
+<startGoto>REWARD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1810</startCondition>
+<startGoto>QUEST_CURRENT_HEAL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1810</startCondition>
+<startGoto>OPEN_QUEST_HEAL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2151 2</startCondition>
+<startGoto>TURN_IN_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2152 2</startCondition>
+<startGoto>TURN_IN_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2153 2</startCondition>
+<startGoto>TURN_IN_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2154 2</startCondition>
+<startGoto>TURN_IN_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2155 2</startCondition>
+<startGoto>TURN_IN_ROGUE</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The foul Darkfell invaders have taken the beach.\n\nYou should make sure you have helped out my troops before speaking to me, have you talked with [00CC00]Brennan[-], [00CC00]Nolan[-], [00CC00]Eryn[-] and [00CC00]Andra[-]?\n\nIf not I'd ask that you go and help them now!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_WARRIOR</lineTag>
+<lineText>Hail, [FF9900][Class][-].\n\nI could hear the tide of battle turning and then saw you, your sword raised high, as you bested the [FFFF33]Darkfell Raidmaster[-].\n\nYour name will be sung ballads and mentioned over joyous drinks.\n\nWhat is your name so I can tell them all who bested our enemies?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'm [FF9900][Name][-].</choiceText>
+<choiceAction>STAGE_COMPLETE 2151 2</choiceAction>
+<choiceAction>LEARN_ABILITY 14 0</choiceAction>
+<choiceGoto>OPEN_QUEST_HEAL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_DRUID</lineTag>
+<lineText>Hail, [FF9900][Class][-].\n\nI felt the forces of nature move as one under your command as you defeated the [FFFF33]Darkfell Raidmaster[-].\n\nYour name will be sung ballads and mentioned over joyous drinks.\n\nWhat is your name so I can tell them all who bested our enemies?</lineText>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'm [FF9900][Name][-].</choiceText>
+<choiceAction>STAGE_COMPLETE 2152 2</choiceAction>
+<choiceAction>LEARN_ABILITY 14 0</choiceAction>
+<choiceGoto>OPEN_QUEST_HEAL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_MAGE</lineTag>
+<lineText>Hail, [FF9900][Class][-].\n\nI heard the powerful blast of magic come from your wand and then the [FFFF33]Darkfell Raidmaster[-] fell.\n\nYour name will be sung ballads and mentioned over joyous drinks.\n\nWhat is your name so I can tell them all who bested our enemies?</lineText>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'm [FF9900][Name][-].</choiceText>
+<choiceAction>STAGE_COMPLETE 2153 2</choiceAction>
+<choiceAction>LEARN_ABILITY 14 0</choiceAction>
+<choiceGoto>OPEN_QUEST_HEAL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_RANGER</lineTag>
+<lineText>Hail, [FF9900][Class][-].\n\nThe "thwock" of arrows hitting their target was unmistakable and as that great [FFFF33]Darkfell Raidmaster[-] fell I saw you standing, bowstring aquiver.\n\nYour name will be sung ballads and mentioned over joyous drinks.\n\nWhat is your name so I can tell them all who bested our enemies?</lineText>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'm [FF9900][Name][-].</choiceText>
+<choiceAction>STAGE_COMPLETE 2154 2</choiceAction>
+<choiceAction>LEARN_ABILITY 14 0</choiceAction>
+<choiceGoto>OPEN_QUEST_HEAL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_ROGUE</lineTag>
+<lineText>Hail, [FF9900][Class][-].\n\nSuch a silent take-down, I hardly even saw you move before your quick attacks bested the [FFFF33]Darkfell Raidmaster[-].\n\nYour name will be sung ballads and mentioned over joyous drinks.\n\nWhat is your name so I can tell them all who bested our enemies?</lineText>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'm [FF9900][Name][-].</choiceText>
+<choiceAction>STAGE_COMPLETE 2155 2</choiceAction>
+<choiceAction>LEARN_ABILITY 14 0</choiceAction>
+<choiceGoto>OPEN_QUEST_HEAL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_HEAL</lineTag>
+<lineText>Thank you, [FF9900][Name][-].\n\nI have given you a New Weapon you can equip in the [00CCFF]Bandage Wounds Skill[-] to ensure that your heroic exploits continue and taught you the the [00CCFF]Bandage Wounds Skill[-]\n\nA balance of combat and healing is most welcome, I'm sure you'll agree?\n\nNow I'd ask if you can help our healer, [00CC00]Lilas[-], gather some herbs to treat our troops.\n\nYou can find her in the camp and, once you are finished, please return to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to Lilas.</choiceText>
+<choiceAction>QUEST_ADD 1810</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_CURRENT_HEAL</lineTag>
+<lineText>You should go and help [00CC00]Lilas the Healer[-] gather some herbs to help heal our men.\n\nThe battle has been long and hard but now you have eased the assault.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Lilas.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REWARD</lineTag>
+<lineText>Thank you for your help, [FF9900][Name][-].\n\nThose herbs will definitely help to treat our troops wounds and I can pay you for your services with a Potion and 100 Gold Coins.\n\nYou should now go and talk to [00CC00]Aislin the Merchant[-] on the bridge behind me and use that money to buy yourself some better armour.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gold</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>You're welcome.</choiceText>
+<choiceAction>STAGE_COMPLETE 1810 3</choiceAction>
+<choiceAction>QUEST_ADD 2156</choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>We'll take care of the remaining Darkfell now, [FF9900][Name][-]. Thank you for all your help.\n\n If you haven't spoken to [00CC00]Aislin the Merchant[-] on the bridge yet she can sell you some better armour for the gold I've given you.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gold</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>Gold is Celtic Heroes in-game currency and is granted for completing quests, killing enemies and selling items.\n\nAll the Traders and Vendors in the game buy and sell with gold, some give better value for certain items so it's always worth checking how much gold a Trader or Vendor will buy items for.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1810 3</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REWARD</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 1810 3</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REWARD</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1810</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

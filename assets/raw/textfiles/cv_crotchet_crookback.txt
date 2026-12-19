@@ -1,0 +1,80 @@
+<!-- Crotchet the Guard -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 179 1</startCondition>
+<startCondition>HAVE_ITEM 17991 1</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 179 1</startCondition>
+<startGoto>NO_BRIBE</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I'll pretend I didn't see ya, [race], but only 'cos I'm not on duty yet. Better get out of here before I sink my blade in ya.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NO_BRIBE</lineTag>
+<lineText>Where's my loot, [race]?\n\nGo back and fetch me Morden's Bribe.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>You dat [race] wot Morden said woz coming ta see me?\n\nRight, gimme my payment, I've been waitin' ages fer this.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 179 1</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Nice lotta loot 'ere, [race].\n\nNow get outta here while you still 'ave the chance.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

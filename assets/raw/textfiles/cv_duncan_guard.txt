@@ -1,0 +1,784 @@
+<!-- Duncan the Guard -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 162</startCondition>
+<startGoto>CHAT_TYPE_C_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 162</startCondition>
+<startGoto>CHAT_TYPE_B_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 161 0</startCondition>
+<startGoto>WOLVES_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 161 0</startCondition>
+<startGoto>CHAT_TYPE_A_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 160 0</startCondition>
+<startGoto>OPEN_QUEST_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 160 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_QUEST_QUEST</lineTag>
+<lineText>Hail, [class]. My duty is to guard this Crossroads and sound the alarm if any enemies are sighted. You are a [race], aren't you?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I am.</choiceText>
+<choiceAction>STAGE_COMPLETE 160 0</choiceAction>
+<choiceGoto>OPEN_QUEST_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>It's a treat for a guard like me to see a [race]. I've never been away from Lir's Reach, though I've heard many tales of your people and their exploits. Have you just arrived here? Perhaps you'd like a guide to the area?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_15</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>To the south, up the slope behind me, is the main gate of the mighty Farcrag Castle. This is the abode of our noble leader, Lord MacLir.  Clan MacLir are descendants of Lir, the god of the sea, who raised the mighty cliff on which the castle stands from the ocean floor.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>Our legends tell of the MacLirs ruling here since ancient times, when the gods themselves walked among mortals, and they still rule with a just and fair hand. There are many merchants within the walls of Farcrag Castle, and you will also find the entrance to the ancient tunnels of Cadros there.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_5</lineTag>
+<lineText>These tunnels lead under the western mountains to the great Arena where heroes have fought each other for supremacy throughout the ages. I asked Segorax the Gladiator if I could fight in the arena, and he turned me down- I think a [race] with [class] training like you might have more luck!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_6</lineTag>
+<lineText>Beyond the south walls of Farcrag Castle is Farcrag Plateau, where you will find the entrance to the abandoned mine known as Crookback Hollow. There used to be rich seams of gemstones there before they were mined out.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_7</lineTag>
+<lineText>After the seams dried up, the mine was abandoned, leaving it empty for the wicked Crookback Hobgoblins to take residence there. I've heard that some prospectors still try their luck in the tunnels, but you won't catch me going in there!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Why not?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_8</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_8</lineTag>
+<lineText>Well, they say that in the deepest, darkest cavern, the vile King Grotspew holds his Crookback Court. Every full moon, the Crookback Court holds a great feast... and do you know what the most prized delicacy is on their table? Roast [class]! I'm sure it's just a rumour, of course, but you can't be too careful...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_9</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_9</lineTag>
+<lineText>To the east of here lies the small village of Highshore. We have quite a few visitors there from other lands. Why, not two days ago a Seer from Albion arrived there. Often people come to Highshore who don't like staying at the Smuggler's Rest.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Smuggler's Rest?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_10</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_10</lineTag>
+<lineText>The Smuggler's Rest is the tavern far to the east, down by the docks where ships leave for the other lands.  It's a rough and ready place, a haven for sailors, adventurers and travellers. I heard that the bandit leader Harry Flint was a regular there, before he turned traitor.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_11</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_11</lineTag>
+<lineText>On the way there, you pass the Temple of Belenus, the sun god. The Druids of Belenus who reside there organise the Beltane Fesitval every year, but ever since this Curse struck they've been staying behind the doors of their temple.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_12</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_12</lineTag>
+<lineText>Ever since the Curse fell upon us, people have heard muffled howls and screams coming from the graveyard next to the Temple. Perhaps that's why the Druids are holding their own counsel, though whether they're investigating the noises or cowering in fear I don't know.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_13</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_13</lineTag>
+<lineText>If you're looking to go further afield, you can travel to Shalemont Ravine by heading through the pass at the south of Lir's Reach. I've never been there myself, but occasionally visitors from Clan MacCroin used to come to Lir's Reach. I haven't seen anyone come from there recently though, I wonder what has happened to them - maybe the rumors of war in the south are true?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_14</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_14</lineTag>
+<lineText>The last I heard was that some of the MacCroin patrols had been going missing near the border with Stonevale. I remember one of their soldiers saying that some sort of evil presence had come into the glades, and had transformed the creatures of Stonevale. The MacCroins have long been our allies, but they are often full of tall tales.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_15</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_15</lineTag>
+<lineText>I'd appreciate your help before you leave, [race]. Now that you're talking to me, the Coast Wolves around here are keeping their distance. They won't attack an armed [class] like you, but they prey on civilians without mercy... and some of them have been eyeing me up like I'm their next meal!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Wolf Trouble</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_16</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_16</lineTag>
+<lineText>Of course, I'm not scared of wolves, I just have orders to guard this crossroads and not think of sharp teeth, and claws, and cold, calculating eyes...  ah... so if a [class] like you could dispatch some of these Coast wolves, I'd be very grateful. Will you help me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 161</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WOLVES_DEAD</lineTag>
+<lineText>Hello again, [name]. Have you defeated the wolves? I've been trying to stand still and hope the Coast Wolves don't notice me...</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I took care of them.</choiceText>
+<choiceAction>STAGE_COMPLETE 161 1</choiceAction>
+<choiceGoto>WOLVES_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WOLVES_DEAD_2</lineTag>
+<lineText>Oh, thank you, [class]. It's not fighting a wolf that's the problem, you see... it's just that my sword arm is a little stiff, so you... you won't tell Captain Ross that I'm scared of Coast Wolves, will you?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Don't worry.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WOLVES_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WOLVES_DEAD_3</lineTag>
+<lineText>Well, the sooner I'm back in Farcrag Castle, the better. You're on your way there yourself, aren't you? Just follow the path up the slope towards the castle. When you get close to the door, you'll be asked if you want to enter. Answer 'Yes', and you'll find yourself in Farcrag Castle.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WOLVES_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WOLVES_DEAD_4</lineTag>
+<lineText>Since you carry an important message you'll have the honour of talking to Lord Maclir yourself. He resides in the huge keep inside Farcrag Castle, close to the southern wall. You should be able to find it easily as it towers above the main castle courtyard, near the fountain and the statue of the great hero, Brom MacLir, founder of our clan.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Farcrag Castle</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WOLVES_DEAD_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WOLVES_DEAD_5</lineTag>
+<lineText>Lord MacLir stays in the keep, but when his court is in session he comes into the courtyard to receive messages. You should first go and talk to Gate Captain Grun in Farcrag Castle.  He will tell you where to find Lord MacLir.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction>QUEST_ADD 162</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_A_2</lineTag>
+<lineText>Hello again, [race]. Would you like to hear my guide to the area now? Or would you like to talk about something else?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Guide to the area.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_A_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About my quest.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_WOLVES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Nothing right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_A_3</lineTag>
+<lineText>To the south, up the slope behind me, is the main gate of the mighty Farcrag Castle. This is the abode of our noble leader, Lord MacLir.  Clan MacLir are descendants of Lir, the god of the sea, who raised the mighty cliff on which the castle stands from the ocean floor.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_A_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_A_4</lineTag>
+<lineText>Our legends tell of the MacLirs ruling here since ancient times, when the gods themselves walked among mortals, and they still rule with a just and fair hand. There are many merchants within the walls of Farcrag Castle, and you will also find the entrance to the ancient tunnels of Cadros there.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_A_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_A_5</lineTag>
+<lineText>These tunnels lead under the western mountains to the great Arena where heroes have fought each other for supremacy throughout the ages. I asked Segorax the Gladiator if I could fight in the arena, and he turned me down- I think a [race] with [class] training like you might have more luck!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_A_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_A_6</lineTag>
+<lineText>Beyond the south walls of Farcrag Castle is Farcrag Plateau, where you will find the entrance to the abandoned mine known as Crookback Hollow. There used to be rich seams of gemstones there before they were mined out.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_A_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_A_7</lineTag>
+<lineText>After the seams dried up, the mine was abandoned, leaving it empty for the wicked Crookback Hobgoblins to take residence there. I've heard that some prospectors still try their luck in the tunnels, but you won't catch me going in there!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Why not?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_A_8</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_A_8</lineTag>
+<lineText>Well, they say that in the deepest, darkest cavern, the vile King Grotspew holds his Crookback Court. Every full moon, the Crookback Court holds a great feast... and do you know what the most prized delicacy is on their table? Roast [class]! I'm sure it's just a rumour, of course, but you can't be too careful...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_A_9</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_A_9</lineTag>
+<lineText>To the east of here lies the small village of Highshore. We have quite a few visitors there from other lands. Why, not two days ago a Seer from Albion arrived there. Often people come to Highshore who don't like staying at the Smuggler's Rest.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Smuggler's Rest?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_A_10</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_A_10</lineTag>
+<lineText>The Smuggler's Rest is the tavern far to the east, down by the docks where ships leave for the other lands.  It's a rough and ready place, a haven for sailors, adventurers and travellers. I heard that the bandit leader Harry Flint was a regular there, before he turned traitor.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_A_11</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_A_11</lineTag>
+<lineText>On the way there, you pass the Temple of Belenus, the sun god. The Druids of Belenus who reside there organise the Beltane Fesitval every year, but ever since this Curse struck they've been staying behind the doors of their temple.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_A_12</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_A_12</lineTag>
+<lineText>Ever since the Curse fell upon us, people have heard muffled howls and screams coming from the graveyard next to the Temple. Perhaps that's why the Druids are holding their own counsel, though whether they're investigating the noises or cowering in fear I don't know.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_A_13</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_A_13</lineTag>
+<lineText>If you're looking to go further afield, you can travel to Shalemont Ravine by heading through the pass at the south of Lir's Reach. I've never been there myself, but occasionally visitors from Clan MacCroin used to come to Lir's Reach. I haven't seen anyone come from there recently though, I wonder what has happened to them - maybe the rumors of war in the south are true?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_A_14</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_A_14</lineTag>
+<lineText>The last I heard was that some of the MacCroin patrols had been going missing near the border with Stonevale. I remember one of their soldiers saying that some sort of evil presence had come into the glades, and had transformed the creatures of Stonevale. The MacCroins have long been our allies, but they are often full of tall tales. Well, that's all I can tell you for the moment, [class]. Good luck on your adventures.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_B_2</lineTag>
+<lineText>Hello again, [race]. Would you like to hear my guide to the area now? Or would you like to talk about something else?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Guide to the area.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_B_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About my quest.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_CASTLE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Nothing right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_B_3</lineTag>
+<lineText>To the south, up the slope behind me, is the main gate of the mighty Farcrag Castle. This is the abode of our noble leader, Lord MacLir.  Clan MacLir are descendants of Lir, the god of the sea, who raised the mighty cliff on which the castle stands from the ocean floor.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_B_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_B_4</lineTag>
+<lineText>Our legends tell of the MacLirs ruling here since ancient times, when the gods themselves walked among mortals, and they still rule with a just and fair hand. There are many merchants within the walls of Farcrag Castle, and you will also find the entrance to the ancient tunnels of Cadros there.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_B_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_B_5</lineTag>
+<lineText>These tunnels lead under the western mountains to the great Arena where heroes have fought each other for supremacy throughout the ages. I asked Segorax the Gladiator if I could fight in the arena, and he turned me down- I think a [race] with [class] training like you might have more luck!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_B_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_B_6</lineTag>
+<lineText>Beyond the south walls of Farcrag Castle is Farcrag Plateau, where you will find the entrance to the abandoned mine known as Crookback Hollow. There used to be rich seams of gemstones there before they were mined out.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_B_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_B_7</lineTag>
+<lineText>After the seams dried up, the mine was abandoned, leaving it empty for the wicked Crookback Hobgoblins to take residence there. I've heard that some prospectors still try their luck in the tunnels, but you won't catch me going in there!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Why not?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_B_8</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_B_8</lineTag>
+<lineText>Well, they say that in the deepest, darkest cavern, the vile King Grotspew holds his Crookback Court. Every full moon, the Crookback Court holds a great feast... and do you know what the most prized delicacy is on their table? Roast [class]! I'm sure it's just a rumour, of course, but you can't be too careful...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_B_9</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_B_9</lineTag>
+<lineText>To the east of here lies the small village of Highshore. We have quite a few visitors there from other lands. Why, not two days ago a Seer from Albion arrived there. Often people come to Highshore who don't like staying at the Smuggler's Rest.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Smuggler's Rest?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_B_10</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_B_10</lineTag>
+<lineText>The Smuggler's Rest is the tavern far to the east, down by the docks where ships leave for the other lands.  It's a rough and ready place, a haven for sailors, adventurers and travellers. I heard that the bandit leader Harry Flint was a regular there, before he turned traitor.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_B_11</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_B_11</lineTag>
+<lineText>On the way there, you pass the Temple of Belenus, the sun god. The Druids of Belenus who reside there organise the Beltane Fesitval every year, but ever since this Curse struck they've been staying behind the doors of their temple.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_B_12</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_B_12</lineTag>
+<lineText>Ever since the Curse fell upon us, people have heard muffled howls and screams coming from the graveyard next to the Temple. Perhaps that's why the Druids are holding their own counsel, though whether they're investigating the noises or cowering in fear I don't know.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_B_13</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_B_13</lineTag>
+<lineText>If you're looking to go further afield, you can travel to Shalemont Ravine by heading through the pass at the south of Lir's Reach. I've never been there myself, but occasionally visitors from Clan MacCroin used to come to Lir's Reach. I haven't seen anyone come from there recently though, I wonder what has happened to them - maybe the rumors of war in the south are true?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_B_14</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_B_14</lineTag>
+<lineText>The last I heard was that some of the MacCroin patrols had been going missing near the border with Stonevale. I remember one of their soldiers saying that some sort of evil presence had come into the glades, and had transformed the creatures of Stonevale. The MacCroins have long been our allies, but they are often full of tall tales. Well, that's all I can tell you for the moment, [class]. Good luck on your adventures.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WOLVES</lineTag>
+<lineText>The Coast Wolves around here have been eyeing me up like I'm their next meal! If you could dispatch some of these Coast wolves for me, I'd be very grateful. Not that I'm scared of wolves, of course.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the wolves.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CASTLE</lineTag>
+<lineText>Since you carry an important message you'll have the honour of talking to Lord Maclir yourself. He resides in the huge keep inside Farcrag Castle, close to the southern wall, but when his court is in session he comes into the courtyard to receive messages.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I get inside?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_CASTLE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CASTLE_2</lineTag>
+<lineText>Just follow the path up the slope towards the castle. When you get close to the door, you'll be asked if you want to enter. Answer 'Yes', and you'll find yourself in Farcrag Castle. When you enter Farcrag Castle, talk to Gate Captain Grun - he should be just inside the main gate. He will tell you where to find Lord MacLir.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find Lord MacLir</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_C_2</lineTag>
+<lineText>Hello again, [race]. Would you like to hear my guide to the area now?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Guide to the area.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_C_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_C_3</lineTag>
+<lineText>To the south, up the slope behind me, is the main gate of the mighty Farcrag Castle. This is the abode of our noble leader, Lord MacLir.  Clan MacLir are descendants of Lir, the god of the sea, who raised the mighty cliff on which the castle stands from the ocean floor.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_C_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_C_4</lineTag>
+<lineText>Our legends tell of the MacLirs ruling here since ancient times, when the gods themselves walked among mortals, and they still rule with a just and fair hand. There are many merchants within the walls of Farcrag Castle, and you will also find the entrance to the ancient tunnels of Cadros there.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_C_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_C_5</lineTag>
+<lineText>These tunnels lead under the western mountains to the great Arena where heroes have fought each other for supremacy throughout the ages. I asked Segorax the Gladiator if I could fight in the arena, and he turned me down- I think a [race] with [class] training like you might have more luck!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_C_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_C_6</lineTag>
+<lineText>Beyond the south walls of Farcrag Castle is Farcrag Plateau, where you will find the entrance to the abandoned mine known as Crookback Hollow. There used to be rich seams of gemstones there before they were mined out.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_C_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_C_7</lineTag>
+<lineText>After the seams dried up, the mine was abandoned, leaving it empty for the wicked Crookback Hobgoblins to take residence there. I've heard that some prospectors still try their luck in the tunnels, but you won't catch me going in there!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Why not?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_C_8</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_C_8</lineTag>
+<lineText>Well, they say that in the deepest, darkest cavern, the vile King Grotspew holds his Crookback Court. Every full moon, the Crookback Court holds a great feast... and do you know what the most prized delicacy is on their table? Roast [class]! I'm sure it's just a rumour, of course, but you can't be too careful...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_C_9</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_C_9</lineTag>
+<lineText>To the east of here lies the small village of Highshore. We have quite a few visitors there from other lands. Why, not two days ago a Seer from Albion arrived there. Often people come to Highshore who don't like staying at the Smuggler's Rest.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Smuggler's Rest?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_C_10</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_C_10</lineTag>
+<lineText>The Smuggler's Rest is the tavern far to the east, down by the docks where ships leave for the other lands.  It's a rough and ready place, a haven for sailors, adventurers and travellers. I heard that the bandit leader Harry Flint was a regular there, before he turned traitor.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_C_11</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_C_11</lineTag>
+<lineText>On the way there, you pass the Temple of Belenus, the sun god. The Druids of Belenus who reside there organise the Beltane Fesitval every year, but ever since this Curse struck they've been staying behind the doors of their temple.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_C_12</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_C_12</lineTag>
+<lineText>Ever since the Curse fell upon us, people have heard muffled howls and screams coming from the graveyard next to the Temple. Perhaps that's why the Druids are holding their own counsel, though whether they're investigating the noises or cowering in fear I don't know.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_C_13</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_C_13</lineTag>
+<lineText>If you're looking to go further afield, you can travel to Shalemont Ravine by heading through the pass at the south of Lir's Reach. I've never been there myself, but occasionally visitors from Clan MacCroin used to come to Lir's Reach. I haven't seen anyone come from there recently though, I wonder what has happened to them - maybe the rumors of war in the south are true?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAT_TYPE_C_14</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAT_TYPE_C_14</lineTag>
+<lineText>The last I heard was that some of the MacCroin patrols had been going missing near the border with Stonevale. I remember one of their soldiers saying that some sort of evil presence had come into the glades, and had transformed the creatures of Stonevale. The MacCroins have long been our allies, but they are often full of tall tales. Well, that's all I can tell you for the moment, [class]. Good luck on your adventures.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

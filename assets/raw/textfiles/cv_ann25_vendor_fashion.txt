@@ -1,0 +1,61 @@
+<xml>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome [name]. I sell a range of items for Nightmare Sigils which can be retrieved by defeating special Dream Echo enemies across Lir's Reach, Shalemont Ravine, Stonevale and Otherworld. Collect [FFFF33][-]Nightmare Sigils to get one step closer to a rare piece of fashion or valuable item.</lineText>
+
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Blooddust Beoite Fall Dark Rider Fashion.</choiceText>
+    <choiceAction>TOKENVENDOR 595</choiceAction>
+    <choiceGoto>AFTER</choiceGoto>
+    </choice>
+        
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Charms</choiceText>
+    <choiceAction>TOKENVENDOR 596</choiceAction>
+    <choiceGoto>AFTER</choiceGoto>
+    </choice>
+        
+	<choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Novelty Weapons</choiceText>
+    <choiceAction>TOKENVENDOR 597</choiceAction>
+    <choiceGoto>AFTER</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Anniversary Specials</choiceText>
+    <choiceAction>TOKENVENDOR 598</choiceAction>
+    <choiceGoto>AFTER</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Goodbye</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>-1</choiceGoto>
+    </choice>
+</line>
+
+
+
+</xml>

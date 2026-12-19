@@ -1,0 +1,183 @@
+<xml>
+
+<!--Comment -->
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Well met, wanderer. Here you'll find Warden armour refashioned into splendid attire. Protection? Nay - but elegance aplenty. </lineText>
+	
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Warden Cosmetic Set</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>WARDEN_SIMPLE_CLASS_SHOPS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Warden Particle Cosmetic Set</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>WARDEN_PARTICLE_CLASS_SHOPS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Samhain Warden Particle Cosmetic Set</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>WARDEN_SAMHAIN_CLASS_SHOPS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave</choiceText> 
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+</line>
+
+<line>
+	<lineTag>WARDEN_SIMPLE_CLASS_SHOPS</lineTag>
+	<lineText>Here is what I can offer you for your class!</lineText>
+	<choice>
+			<choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Warden Warrior Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 654</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+	</choice>
+		<choice>
+			<choiceCondition>CLASS DRUID</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Warden Druid Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 650</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	<choice>
+			<choiceCondition>CLASS MAGE</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Warden Mage Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 651</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Warden Ranger Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 652</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Warden Rogue Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 653</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+
+		<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Return</choiceText> 
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN</choiceGoto>
+		</choice>
+</line>
+
+    <line>
+	<lineTag>WARDEN_PARTICLE_CLASS_SHOPS</lineTag>
+	<lineText>Here is what I can offer you for your class!</lineText>
+	<choice>
+			<choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Luaith Warden Warrior Particle Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 679</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+	</choice>
+		<choice>
+			<choiceCondition>CLASS DRUID</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Beatha Warden Druid Particle Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 675</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	<choice>
+			<choiceCondition>CLASS MAGE</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Draiocht Warden Mage Particle Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 676</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Gaoth Warden Ranger Particle Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 677</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Ceo Warden Rogue Particle Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 678</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+
+		<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Return</choiceText> 
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN</choiceGoto>
+		</choice>
+
+    </line>
+
+	<line>
+	<lineTag>WARDEN_SAMHAIN_CLASS_SHOPS</lineTag>
+	<lineText>Here is what I can offer you for your class in these spooky times!</lineText>
+	<choice>
+			<choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Batwing Warden Warrior Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 764</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+	</choice>
+		<choice>
+			<choiceCondition>CLASS DRUID</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Batwing Warden Druid Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 760</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	<choice>
+			<choiceCondition>CLASS MAGE</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Batwing Warden Mage Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 761</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Batwing Warden Ranger Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 762</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Batwing Warden Rogue Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 763</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+
+		<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Return</choiceText> 
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN</choiceGoto>
+		</choice>
+
+    </line>
+
+
+</xml>

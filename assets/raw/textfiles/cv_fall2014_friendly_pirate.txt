@@ -1,0 +1,50 @@
+<xml>
+
+<start>
+<startCondition>QUEST_CURRENT 1625</startCondition>
+<startGoto>FALL2014_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Stay away from Cap'n Blackstorm young 'un. When e's drunk from the rum he's got a foul temper, and when he's hung over, he's worse still!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be careful.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FALL2014_QUEST</lineTag>
+<lineText>Ooh, I... I don't know what came over me there, young [class]. I just had this feeling like I wasn't myself, you know?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm glad you're better.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto> </choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,1352 @@
+<!-- Faolan MacLir -->
+
+<xml>
+
+<stringSub originalString="class_skill">
+<stringSubLine className="WARRIOR"  replacementString="Frenzy"/>
+<stringSubLine className="DRUID" replacementString="Shield of Bark"/>
+<stringSubLine className="RANGER" replacementString="Bolas"/>
+<stringSubLine className="MAGE" replacementString="Energy Boost"/>
+<stringSubLine className="ROGUE" replacementString="Fast Reflexes"/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 1852</startCondition>
+<startGoto>POSTCOMP_SEER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1852</startCondition>
+<startGoto>CURRENT_SEER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1852</startCondition>
+<startGoto>HAGVAR_DEAD_7</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1851 0</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>HAGVAR_DEAD_HEALTH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1851 0</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>HAGVAR_DEAD_ENERGY</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1851 0</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>HAGVAR_DEAD_HEALTH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1851 0</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>HAGVAR_DEAD_ENERGY</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1851 0</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>HAGVAR_DEAD_HEALTH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1851 0</startCondition>
+<startGoto>CURRENT_HAGVAR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1851</startCondition>
+<startGoto>SCRYERS_DEAD_5</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1845 0</startCondition>
+<startGoto>DONE_SKILL_SECOND_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1845 0</startCondition>
+<startCondition>HAVE_ITEM 1076 1</startCondition>
+<startGoto>CURRENT_SKILL_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1846 0</startCondition>
+<startGoto>DONE_SKILL_SECOND_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1846 0</startCondition>
+<startCondition>HAVE_ITEM 1072 1</startCondition>
+<startGoto>CURRENT_SKILL_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1847 0</startCondition>
+<startGoto>DONE_SKILL_SECOND_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1847 0</startCondition>
+<startCondition>HAVE_ITEM 1067 1</startCondition>
+<startGoto>CURRENT_SKILL_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1848 0</startCondition>
+<startGoto>DONE_SKILL_SECOND_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1848 0</startCondition>
+<startCondition>HAVE_ITEM 1085 1</startCondition>
+<startGoto>CURRENT_SKILL_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1849 0</startCondition>
+<startGoto>DONE_SKILL_SECOND_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1849 0</startCondition>
+<startCondition>HAVE_ITEM 1078 1</startCondition>
+<startGoto>CURRENT_SKILL_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1845 0</startCondition>
+<startGoto>DROPPED_BOOK_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1846 0</startCondition>
+<startGoto>DROPPED_BOOK_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1847 0</startCondition>
+<startGoto>DROPPED_BOOK_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1848 0</startCondition>
+<startGoto>DROPPED_BOOK_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1849 0</startCondition>
+<startGoto>DROPPED_BOOK_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1845</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>JOTUNS_DEAD_WARRIOR_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1844 0</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>JOTUNS_DEAD_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1846</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>JOTUNS_DEAD_DRUID_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1844 0</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>JOTUNS_DEAD_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1847</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>JOTUNS_DEAD_RANGER_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1844 0</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>JOTUNS_DEAD_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1848</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>JOTUNS_DEAD_MAGE_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1844 0</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>JOTUNS_DEAD_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1849</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>JOTUNS_DEAD_ROGUE_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1844 0</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>JOTUNS_DEAD_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1850 3</startCondition>
+<startCondition>HAVE_ITEM 17988 1</startCondition>
+<startCondition>HAVE_ITEM 17989 1</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>SCRYERS_DEAD_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1850 3</startCondition>
+<startCondition>HAVE_ITEM 17988 1</startCondition>
+<startCondition>HAVE_ITEM 17989 1</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>SCRYERS_DEAD_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1850 4</startCondition>
+<startCondition>HAVE_ITEM 17989 1</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>SCRYERS_DEAD_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1850 5</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>SCRYERS_DEAD_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1850 3</startCondition>
+<startCondition>HAVE_ITEM 17988 1</startCondition>
+<startCondition>HAVE_ITEM 17989 1</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>SCRYERS_DEAD_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1850 3</startCondition>
+<startCondition>HAVE_ITEM 17988 1</startCondition>
+<startCondition>HAVE_ITEM 17989 1</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>SCRYERS_DEAD_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1850 4</startCondition>
+<startCondition>HAVE_ITEM 17989 1</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>SCRYERS_DEAD_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1850 5</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>SCRYERS_DEAD_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1850 3</startCondition>
+<startCondition>HAVE_ITEM 17988 1</startCondition>
+<startCondition>HAVE_ITEM 17989 1</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>SCRYERS_DEAD_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1850 3</startCondition>
+<startCondition>HAVE_ITEM 17988 1</startCondition>
+<startCondition>HAVE_ITEM 17989 1</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>SCRYERS_DEAD_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1850 4</startCondition>
+<startCondition>HAVE_ITEM 17989 1</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>SCRYERS_DEAD_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1850 5</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>SCRYERS_DEAD_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1850 3</startCondition>
+<startCondition>HAVE_ITEM 17988 1</startCondition>
+<startCondition>HAVE_ITEM 17989 1</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>SCRYERS_DEAD_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1850 3</startCondition>
+<startCondition>HAVE_ITEM 17988 1</startCondition>
+<startCondition>HAVE_ITEM 17989 1</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>SCRYERS_DEAD_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1850 4</startCondition>
+<startCondition>HAVE_ITEM 17989 1</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>SCRYERS_DEAD_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1850 5</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>SCRYERS_DEAD_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1850 3</startCondition>
+<startCondition>HAVE_ITEM 17988 1</startCondition>
+<startCondition>HAVE_ITEM 17989 1</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>SCRYERS_DEAD_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1850 3</startCondition>
+<startCondition>HAVE_ITEM 17988 1</startCondition>
+<startCondition>HAVE_ITEM 17989 1</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>SCRYERS_DEAD_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1850 4</startCondition>
+<startCondition>HAVE_ITEM 17989 1</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>SCRYERS_DEAD_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1850 5</startCondition>
+<startCondition>HAVE_ITEM 17990 1</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>SCRYERS_DEAD_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1850</startCondition>
+<startGoto>CURRENT_SCRYERS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1850</startCondition>
+<startGoto>DONE_SKILL_SECOND_4</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1844 0</startCondition>
+<startGoto>CURRENT_JOTUNS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1844</startCondition>
+<startGoto>SKULLCRUSHERS_DEAD_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1843 0</startCondition>
+<startGoto>SKULLCRUSHERS_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1843 0</startCondition>
+<startGoto>CURRENT_SKULLCRUSHERS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1843</startCondition>
+<startGoto>DONE_SKILL_FIRST_4</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1842 0</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1842 0</startCondition>
+<startCondition>HAVE_ITEM 1059 1</startCondition>
+<startGoto>CURRENT_RECUPERATE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1842 0</startCondition>
+<startGoto>DROPPED_BOOK_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1842</startCondition>
+<startGoto>OPEN_QUEST_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1839 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I wouldn't linger here, [race]. There are Skullcrusher Raiders to the north - powerful Norse warriors from across the sea. They could launch their assault against us at any moment. My men and I will hold this inn for as long as we can, but if you're able to, I would go to Highshore Village or Farcrag Castle, where it's safe. At least, as safe as anywhere is these days.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Halt! You're no Skullcrusher... you look like a [race]!\n\nAre you here to assist us?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I am.</choiceText>
+<choiceAction>STAGE_COMPLETE 1839 1</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Then you are welcome here. You must be weary from your travels, friend. Here, take this Training Manual. I've been teaching the 'Recuperate' skill to my men here so we'll be able to survive the coming battle.\n\nRecuperating restores your health while you rest, so if you're injured, use this skill. In fact, why don't you try it out now?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Recuperate</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>Try using the Recuperate skill now to restore some of your health. The Recuperate skill restores your health over time in a similar way that Meditate restores energy. Remember that if you enter combat the effect will be cancelled, so always recuperate in a safe place where you won't be interrupted.\n\nTry recuperating now, then come back and talk to me again.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll try it.</choiceText>
+<choiceAction>QUEST_ADD 1842</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL</lineTag>
+<lineText>Did you use your Recuperate skill, [name]?\n\nDo you feel restored?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I do.</choiceText>
+<choiceAction>STAGE_COMPLETE 1842 1</choiceAction>
+<choiceGoto>DONE_SKILL_FIRST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_FIRST_2</lineTag>
+<lineText>Good. You may have heard that the Skullcrushers - a fierce band of Norse raiders - have landed on our shores.\n\nMy men and I have come here to defend this inn, The Smuggler's Rest. There are innocent people here who have become trapped, yet have no part in this conflict.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Why protect the inn?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_FIRST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_FIRST_3</lineTag>
+<lineText>The Skullcrushers must take this inn as the next step of their invasion. They've had to land on beaches so far, but if they can capture the Eastern Dock, they'll be able to land here with their Longships, and bring additional reinforcements to bear upon us.\n\nControlling this inn is the key to controlling the dock, so we have to hold it!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Skullcrushers</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_FIRST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_FIRST_4</lineTag>
+<lineText>We are pinned down here by Skullcrushers Scouts - the advanced scouts of the Skullcrusher war party. They are lightly-armoured, mobile fighters who wield savage axes.\n\nDefeating some of these Scouts would create a gap in their forces big enough for us to punch through their lines. Can you help us defeat the Scouts?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the Scouts.</choiceText>
+<choiceAction>QUEST_ADD 1843</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SKULLCRUSHERS_DEAD</lineTag>
+<lineText>How goes the battle, [name]?\n\nDo you bring news of victory over the Skullcrusher Scouts?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1843 1</choiceAction>
+<choiceGoto>SKULLCRUSHERS_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SKULLCRUSHERS_DEAD_2</lineTag>
+<lineText>This is good, though I fear the worst is still to come. The Skullcrushers have sent in their elite Jotun Hammerers.\n\nThese mighty Norse giants from the frozen wastes serve as giant living siege engines, and right now they're here to break down the walls of the inn. </lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKULLCRUSHERS_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SKULLCRUSHERS_DEAD_3</lineTag>
+<lineText>The Jotuns are truly a terrifying sight - towering, ferocious giants standing the height of two men or more, with arms as thick as the trunk of a mighty oak!\n\nThe Skullcrushers play on our fears - they know that no-one from Clan MacLir has ever faced a Jotun before and lived... but they've never met a [class] before. Will you help us to slay the Jotuns, [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll slay the Jotuns.</choiceText>
+<choiceAction>QUEST_ADD 1844</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JOTUNS_DEAD_WARRIOR</lineTag>
+<lineText>Have you done it, [name]?\n\nHave you slain the Jotuns?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1844 1</choiceAction>
+<choiceGoto>JOTUNS_DEAD_WARRIOR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JOTUNS_DEAD_WARRIOR_2</lineTag>
+<lineText>Thank the gods for sending you to us. We are safe for the time being, but our struggle against the Skullcrushers is far from over.\n\nHere, take this skill book, it will allow you to learn the Frenzy skill, that will aid you in the battle ahead.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Frenzy</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>JOTUNS_DEAD_WARRIOR_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JOTUNS_DEAD_WARRIOR_3</lineTag>
+<lineText>By using the Frenzy skill, you can enter a powerful battle-rage, making your attacks do additional damage. Be careful though, [name] - when in this state you will also be more vulnerable to your enemies attacks.\n\nLearn the Frenzy skill, equip it to your hotbar, and practice it by using the skill on yourself at least once.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction>QUEST_ADD 1845</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JOTUNS_DEAD_DRUID</lineTag>
+<lineText>Have you done it, [name]?\n\nHave you slain the Jotuns?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1844 1</choiceAction>
+<choiceGoto>JOTUNS_DEAD_DRUID_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JOTUNS_DEAD_DRUID_2</lineTag>
+<lineText>Thank the gods for sending you to us. We are safe for the time being, but our struggle against the Skullcrushers is far from over.\n\nHere, take this skill book, it will allow you to learn the Shield of Bark skill, that will aid you in the battle ahead.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Shield of Bark</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>JOTUNS_DEAD_DRUID_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JOTUNS_DEAD_DRUID_3</lineTag>
+<lineText>Shield of Bark causes your skin to be clad in thick layers of armour like bark, which protect you from all types of physical damage. You aren't limited to casting on yourself either - any ally can also benefit from this skill.\n\nLearn the Shield of Bark skill, equip it to your hotbar, and practice it by using the skill on yourself or an ally at least once.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction>QUEST_ADD 1846</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JOTUNS_DEAD_RANGER</lineTag>
+<lineText>Have you done it, [name]?\n\nHave you slain the Jotuns?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1844 1</choiceAction>
+<choiceGoto>JOTUNS_DEAD_RANGER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JOTUNS_DEAD_RANGER_2</lineTag>
+<lineText>Thank the gods for sending you to us. We are safe for the time being, but our struggle against the Skullcrushers is far from over.\n\nHere, take this skill book, it will allow you to learn the Bolas skill, that will aid you in the battle ahead.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Bolas</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>JOTUNS_DEAD_RANGER_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JOTUNS_DEAD_RANGER_3</lineTag>
+<lineText>When you use your Bolas on a foe, their movement speed is slowed, giving you time to put some distance between you before you pepper them with arrows.\n\nLearn the Bolas skill, equip it to your hotbar, and practice it by using the skill at least once.</lineText>
+<!--<lineText>When you use your Bolas on a foe, their movement speed is slowed, giving you time to put some distance between you before you pepper them with arrows.\n\nLearn the Bolas skill, equip it to your hotbar, and practice it by using the skill at least once. Why not try using your Bolas on one of the tame dogs in the grounds of this inn? Don't worry, Bolas doesn't do any damage on its own, so you won't hurt them!</lineText>-->
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction>QUEST_ADD 1847</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JOTUNS_DEAD_MAGE</lineTag>
+<lineText>Have you done it, [name]?\n\nHave you slain the Jotuns?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1844 1</choiceAction>
+<choiceGoto>JOTUNS_DEAD_MAGE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JOTUNS_DEAD_MAGE_2</lineTag>
+<lineText>Thank the gods for sending you to us. We are safe for the time being, but our struggle against the Skullcrushers is far from over.\n\nHere, take this skill book, it will allow you to learn the Energy Boost skill, that will aid you in the battle ahead.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Energy Boost</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>JOTUNS_DEAD_MAGE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JOTUNS_DEAD_MAGE_3</lineTag>
+<lineText>Energy Boost increases the rate at which your energy regenerates, allowing you to cast more spells on your adventures. You aren't limited to casting on yourself either - any ally can also benefit from this skill.\n\nLearn the Energy Boost skill, equip it to your hotbar, and practice it by using the skill on yourself or an ally at least once.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction>QUEST_ADD 1848</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JOTUNS_DEAD_ROGUE</lineTag>
+<lineText>Have you done it, [name]?\n\nHave you slain the Jotuns?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1844 1</choiceAction>
+<choiceGoto>JOTUNS_DEAD_ROGUE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JOTUNS_DEAD_ROGUE_2</lineTag>
+<lineText>Thank the gods for sending you to us. We are safe for the time being, but our struggle against the Skullcrushers is far from over.\n\nHere, take this skill book, it will allow you to learn the Fast Reflexes skill, that will aid you in the battle ahead.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Fast Reflexes</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>JOTUNS_DEAD_ROGUE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JOTUNS_DEAD_ROGUE_3</lineTag>
+<lineText>By using your Fast Reflexes you can increase your defence, allowing you to dodge and parry attacks more easily.\n\nLearn the Fast Reflexes skill, equip it to your hotbar, and practice it by using the skill on yourself at least once.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction>QUEST_ADD 1849</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_SECOND_WARRIOR</lineTag>
+<lineText>Welcome back, [name].\n\nHave you been practicing your Frenzy skill?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1845 1</choiceAction>
+<choiceGoto>DONE_SKILL_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_SECOND_DRUID</lineTag>
+<lineText>Welcome back, [name].\n\nHave you been practicing your Shield of Bark skill?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1846 1</choiceAction>
+<choiceGoto>DONE_SKILL_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_SECOND_RANGER</lineTag>
+<lineText>Welcome back, [name].\n\nHave you been practicing your Bolas skill?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1847 1</choiceAction>
+<choiceGoto>DONE_SKILL_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_SECOND_MAGE</lineTag>
+<lineText>Welcome back, [name].\n\nHave you been practicing your Energy Boost skill?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1848 1</choiceAction>
+<choiceGoto>DONE_SKILL_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_SECOND_ROGUE</lineTag>
+<lineText>Welcome back, [name].\n\nHave you been practicing your Fast Reflexes skill?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1849 1</choiceAction>
+<choiceGoto>DONE_SKILL_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_SECOND_2</lineTag>
+<lineText>I am glad, for you may need to draw on all your skills if we are to have any hope of surviving the Skullcrushers' advance.\n\nYour victory against the Jotuns has halted the Skullcrushers, but they are not easily deterred, and it is only a matter of time before they launch a fresh assault.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Scryers.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_SECOND_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_SECOND_3</lineTag>
+<lineText>For every move we have made, the Skullcrushers have always been one step ahead of us, and we've just found out why.\n\nThere are three masked figures to the north of here - they are helping the Skullcrushers by using Scrying Skulls to see our every movement. These are the same black-robed men we have seen amongst the Skullcrushers before - the Blackstone Cabal that you mentioned.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How can I help?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_SECOND_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_SECOND_4</lineTag>
+<lineText>These masked Scryers use magical Scrying Skulls to foretell our movements.\n\nIf you can get the Scrying Skulls from these Blackstone Scryers, perhaps we can take away their advantage and begin to take the fight to them.\n\nWill you aid us in this, [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Skulls.</choiceText>
+<choiceAction>QUEST_ADD 1850</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_WARRIOR</lineTag>
+<lineText>Have you defeated the Blackstone Scryers and recovered the Scrying Skulls, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here are the Skulls.</choiceText>
+<choiceAction>STAGE_COMPLETE 1850 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 1850 4</choiceAction>
+<choiceAction>STAGE_COMPLETE 1850 5</choiceAction>
+<choiceAction>STAGE_COMPLETE 1850 6</choiceAction>
+<choiceGoto>SCRYERS_DEAD_WARRIOR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_WARRIOR_2</lineTag>
+<lineText>Ha! Well done, [name] - we've taken away their biggest advantage.\n\nNot only can we now get our people to safety, but we can strike back at the Skullcrushers without them expecting it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SCRYERS_DEAD_WARRIOR_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_WARRIOR_3</lineTag>
+<lineText>I'd like you to take this Dauntless Breastplate. It's a fine piece from our armoury, and was once worn by one of the most respected [class]s among my clan.\n\nYou'll need the protection it offers for what you must now face.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SCRYERS_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_DRUID</lineTag>
+<lineText>Have you defeated the Blackstone Scryers and recovered the Scrying Skulls, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here are the Skulls.</choiceText>
+<choiceAction>STAGE_COMPLETE 1850 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 1850 4</choiceAction>
+<choiceAction>STAGE_COMPLETE 1850 5</choiceAction>
+<choiceAction>STAGE_COMPLETE 1850 6</choiceAction>
+<choiceGoto>SCRYERS_DEAD_DRUID_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_DRUID_2</lineTag>
+<lineText>Ha! Well done, [name] - we've taken away their biggest advantage.\n\nNot only can we now get our people to safety, but we can strike back at the Skullcrushers without them expecting it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SCRYERS_DEAD_DRUID_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_DRUID_3</lineTag>
+<lineText>I'd like you to take this Meadowsong Robe. It's a fine piece from our armoury, and was once worn by one of the most respected [class]s among my clan.\n\nYou'll need the protection it offers for what you must now face.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SCRYERS_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_RANGER</lineTag>
+<lineText>Have you defeated the Blackstone Scryers and recovered the Scrying Skulls, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here are the Skulls.</choiceText>
+<choiceAction>STAGE_COMPLETE 1850 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 1850 4</choiceAction>
+<choiceAction>STAGE_COMPLETE 1850 5</choiceAction>
+<choiceAction>STAGE_COMPLETE 1850 6</choiceAction>
+<choiceGoto>SCRYERS_DEAD_RANGER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_RANGER_2</lineTag>
+<lineText>Ha! Well done, [name] - we've taken away their biggest advantage.\n\nNot only can we now get our people to safety, but we can strike back at the Skullcrushers without them expecting it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SCRYERS_DEAD_RANGER_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_RANGER_3</lineTag>
+<lineText>I'd like you to take this Crestseeker Cuirass. It's a fine piece from our armoury, and was once worn by one of the most respected [class]s among my clan.\n\nYou'll need the protection it offers for what you must now face.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SCRYERS_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_MAGE</lineTag>
+<lineText>Have you defeated the Blackstone Scryers and recovered the Scrying Skulls, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here are the Skulls.</choiceText>
+<choiceAction>STAGE_COMPLETE 1850 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 1850 4</choiceAction>
+<choiceAction>STAGE_COMPLETE 1850 5</choiceAction>
+<choiceAction>STAGE_COMPLETE 1850 6</choiceAction>
+<choiceGoto>SCRYERS_DEAD_MAGE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_MAGE_2</lineTag>
+<lineText>Ha! Well done, [name] - we've taken away their biggest advantage.\n\nNot only can we now get our people to safety, but we can strike back at the Skullcrushers without them expecting it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SCRYERS_DEAD_MAGE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_MAGE_3</lineTag>
+<lineText>I'd like you to take this Spellbound Gown. It's a fine piece from our armoury, and was once worn by one of the most respected [class]s among my clan.\n\nYou'll need the protection it offers for what you must now face.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SCRYERS_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_ROGUE</lineTag>
+<lineText>Have you defeated the Blackstone Scryers and recovered the Scrying Skulls, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here are the Skulls.</choiceText>
+<choiceAction>STAGE_COMPLETE 1850 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 1850 4</choiceAction>
+<choiceAction>STAGE_COMPLETE 1850 5</choiceAction>
+<choiceAction>STAGE_COMPLETE 1850 6</choiceAction>
+<choiceGoto>SCRYERS_DEAD_ROGUE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_ROGUE_2</lineTag>
+<lineText>Ha! Well done, [name] - we've taken away their biggest advantage.\n\nNot only can we now get our people to safety, but we can strike back at the Skullcrushers without them expecting it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SCRYERS_DEAD_ROGUE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_ROGUE_3</lineTag>
+<lineText>I'd like you to take this Dusklight Jerkin. It's a fine piece from our armoury, and was once worn by one of the most respected [class]s among my clan.\n\nYou'll need the protection it offers for what you must now face.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SCRYERS_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_4</lineTag>
+<lineText>Now that the Scryers are no more, we can finally get to the Skullcrushers' infamous and bloodthirsty leader, Hagvar the Hairy.\n\nIf he were defeated, the Skullcrushers would have to return to their homeland to choose a new leader and their invasion would collapse!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Hagvar?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SCRYERS_DEAD_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_5</lineTag>
+<lineText>Hagvar is one of the meanest, most villainous raiders who ever sailed the Sea of Blades, and he especially hates our Clan. Long ago, he was wounded in battle by Lord MacLir himself, who spared his life.\n\nSince then, Hagvar has been living with the shame of his defeat, looking to restore his honour with the blood of my Clan.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SCRYERS_DEAD_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_6</lineTag>
+<lineText>Quite what his relationship with the masked sorcerers of the Blackstone Cabal is, I am not certain.\n\nHowever, if it involves both gold and the chance to avenge himself against my Clan, it is no surprise to me to see him leading this assault.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Hagvar the Hairy</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SCRYERS_DEAD_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SCRYERS_DEAD_7</lineTag>
+<lineText>Now you've disposed of the Blackstone Scryers, it's time to cut off the head of this Norse serpent.\n\nIt is not an easy task I ask of you, [class], but you are the only one who can travel to the Skullcrusher's camp and defeat Hagvar. Will you defeat Hagvar the Hairy, [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat Hagvar.</choiceText>
+<choiceAction>QUEST_ADD 1851</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_HEALTH</lineTag>
+<lineText>Have you done it, [name]?\n\nHave you defeated Hagvar?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1851 1</choiceAction>
+<choiceGoto>HAGVAR_DEAD_HEALTH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_HEALTH_2</lineTag>
+<lineText>Then you've saved Lir's Reach from the Skullcrushers, [name]. Truly, you are a mighty [class], and we owe you a great debt. Indeed, I'd be honoured if you'd accept this bag of gold as payment for defeating this old enemy of our clan.\n\nWait, though, you look injured - you'd better take this health potion.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I use it?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_ENERGY</lineTag>
+<lineText>Have you done it, [name]? Have you defeated Hagvar?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1851 1</choiceAction>
+<choiceGoto>HAGVAR_DEAD_ENERGY_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_ENERGY_2</lineTag>
+<lineText>Then you've saved Lir's Reach from the Skullcrushers, [name]. Truly, you are a mighty [class], and we owe you a great debt. Indeed, I'd be honoured if you'd accept this bag of gold as payment for defeating this old enemy of our clan.\n\nWait, though, you look exhausted - you'd better take this energy potion.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I use it?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_3</lineTag>
+<lineText>Potions are kept in your inventory, but you can also equip them to your Hotbar like you would a skill.\n\nGo to your skill page and drag the potion icon across to your hotbar - you'll now be able to use a potion at any time just by tapping on it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_4</lineTag>
+<lineText>Potions of the same type can be stacked on top of one another, but will only take up one slot. One potion from the stack will be consumed with each use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Getting more potions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_5</lineTag>
+<lineText>Sometimes you'll find people who will give you potions if you help them, like I just did. However, you can get more potions at any time by visiting the Item Shop.\n\nYou can access the Item Shop by tapping the Menu button in the upper-left corner of the screen, and selecting the Item Shop page.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Tell me again.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_6</lineTag>
+<lineText>We'll be alright here at the Inn now the Skullcrushers have been defeated , [name].\n\nAlas, the Curse still hangs over us, and the black-robed men of the Blackstone Cabal still lurk out there in the shadows.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_7</lineTag>
+<lineText>While you were fighting Hagvar, a messenger came from Highshore Village. It seems that your friend, Mirain the Seer urgently wants you to meet her back in the village\n\nWhy don't you get back to Highshore Village? I'm sure you have important work to do.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll go and meet her.</choiceText>
+<choiceAction>QUEST_ADD 1852</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SEER</lineTag>
+<lineText>While you were fighting Hagvar, a messenger came from Highshore Village. It seems that your friend, Mirain the Seer urgently wants you to meet her back in the village.\n\nWhy don't you get back to Highshore Village? I'm sure you have important work to do.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go and meet her.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HAGVAR</lineTag>
+<lineText>Now you've disposed of the Blackstone Scryers, it's time to cut off the head of this Norse serpent.\n\nIt is not an easy task I ask of you, [class], but you are the only one who can travel to the Skullcrusher's camp and defeat Hagvar.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat Hagvar.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SCRYERS</lineTag>
+<lineText>For every move we have made, the Skullcrushers have always been one step ahead of us, and we've just found out why.\n\nThere are three masked figures to the north of here - they are helping the Skullcrushers by using Scrying Skulls to see our every movement. These are the same black-robed men we have seen amongst the Skullcrushers before - the Blackstone Cabal that you mentioned.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SCRYERS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SCRYERS_2</lineTag>
+<lineText>These masked Scryers use magical Scrying Skulls to foretell our movements. If you can get the Scrying Skulls from these Blackstone Scryers, perhaps we can take away their advantage and begin to take the fight to them.\n\nWill you aid us in this, [class]?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_WARRIOR</lineTag>
+<lineText>By using the Frenzy skill, you can enter a powerful battle-rage, making your attacks do additional damage. Be careful though, [name] - when in this state you will also be more vulnerable to your enemies attacks.\n\nLearn the Frenzy skill, equip it to your hotbar, and practice it by using the skill on yourself at least once.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_DRUID</lineTag>
+<lineText>Shield of Bark causes your skin to be clad in thick layers of armour like bark, which protect you from all types of physical damage. You aren't limited to casting on yourself either - any ally can also benefit from this skill.\n\nLearn the Shield of Bark skill, equip it to your hotbar, and practice it by using the skill on yourself or an ally at least once.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_RANGER</lineTag>
+<lineText>When you use your Bolas on a foe, their movement speed is slowed, giving you time to put some distance between you before you pepper them with arrows.\n\nLearn the Bolas skill, equip it to your hotbar, and practice it by using the skill at least once.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_MAGE</lineTag>
+<lineText>Energy Boost increases the rate at which your energy regenerates, allowing you to cast more spells on your adventures. You aren't limited to casting on yourself either - any ally can also benefit from this skill.\n\nLearn the Energy Boost skill, equip it to your hotbar, and practice it by using the skill on yourself or an ally at least once.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_ROGUE</lineTag>
+<lineText>By using your Fast Reflexes you can increase your defence, allowing you to dodge and parry attacks more easily.\n\nLearn the Fast Reflexes skill, equip it to your hotbar, and practice it by using the skill on yourself at least once.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_JOTUNS</lineTag>
+<lineText>The Skullcrushers have sent in their elite Jotun Hammerers.\n\nThe Jotuns are truly a terrifying sight - towering, ferocious giants standing the height of two men or more, with arms as thick as the trunk of a mighty oak! I need you to help us to slay the Jotuns, [name]!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll slay the Jotuns.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKULLCRUSHERS</lineTag>
+<lineText>We are pinned down here by Skullcrushers Scouts - the advanced scouts of the Skullcrusher war party. They are lightly-armoured, mobile fighters who wield savage axes.\n\nDefeating some of these Scouts would create a gap in their forces big enough for us to punch through their lines. Can you help us defeat the Scouts?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RECUPERATE</lineTag>
+<lineText>Try using the Recuperate skill now to restore some of your health. The Recuperate skill restores your health over time in a similar way that Meditate restores energy.\n\nRemember that if you enter combat the effect will be cancelled, so always recuperate in a safe place where you won't be interrupted. Try recuperating now, then come back and talk to me again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll try it.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DROPPED_BOOK</lineTag>
+<lineText>You've dropped your Recuperate skill book, [name]? How did that happen?\n\nNever mind, I can give you a replacement for five gold, if you like.</lineText>
+    <choice>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2021</choiceAction>
+        <choiceGoto>CURRENT_RECUPERATE</choiceGoto>
+    </choice>
+</line>
+
+<line>
+<lineTag>DROPPED_BOOK_SECOND</lineTag>
+<lineText>You've dropped your [class_skill] skill book, [name]? How did that happen?\n\nNever mind, I can give you a replacement for five gold, if you like.</lineText>
+<choice>
+    <choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+    <choiceText>Yes please.</choiceText>
+    <choiceAction>SHOP 2022</choiceAction>
+    <choiceGoto>CURRENT_SKILL_WARRIOR</choiceGoto>
+</choice>
+    <choice>
+        <choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2023</choiceAction>
+        <choiceGoto>CURRENT_SKILL_DRUID</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2024</choiceAction>
+        <choiceGoto>CURRENT_SKILL_RANGER</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2025</choiceAction>
+        <choiceGoto>CURRENT_SKILL_MAGE</choiceGoto>
+    </choice>
+    <choice>
+        <choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2026</choiceAction>
+        <choiceGoto>CURRENT_SKILL_ROGUE</choiceGoto>
+    </choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_SEER</lineTag>
+<lineText>Since you vanquished Hagvar, the Skullcrushers' invasion has collapsed.\n\nAll that is left for us to do now is mop up the stragglers.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

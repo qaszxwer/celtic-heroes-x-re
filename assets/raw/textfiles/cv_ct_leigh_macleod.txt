@@ -1,0 +1,1175 @@
+<!-- Leigh MacLeod -->
+ 
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2350 1</startCondition>
+<startGoto>DONE_GRAK_REP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2350</startCondition>
+<startGoto>CURRENT_GRAK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2350</startCondition>
+<startGoto>OPEN_GRAK_REP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2333 1</startCondition>
+<startGoto>DONE_GRAK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2333</startCondition>
+<startGoto>CURRENT_GRAK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2333</startCondition>
+<startGoto>OPEN_GRAK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2331</startCondition>
+<startCondition>LEVEL_LESS_THAN 75</startCondition>
+<startGoto>OPEN_GRAK_NO</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2426</startCondition>
+<startGoto>CURRENT_STEEL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2426</startCondition>
+<startGoto>OPEN_STEEL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2426</startCondition>
+<startGoto>POSTCOMP_STEEL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2329</startCondition>
+<startCondition>LEVEL_LESS_THAN 72</startCondition>
+<startGoto>OPEN_STEEL_NO</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2329 3</startCondition>
+<startGoto>DONE_CROSS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2329</startCondition>
+<startGoto>CURRENT_CROSS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2329</startCondition>
+<startGoto>OPEN_CROSS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2328</startCondition>
+<startCondition>LEVEL_LESS_THAN 68</startCondition>
+<startGoto>OPEN_CROSS_NO</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2327</startCondition>
+<startGoto>CURRENT_HOLLOW</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2327</startCondition>
+<startGoto>OPEN_BLOOD_NO</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 2327</startCondition>
+<startCondition>QUEST_COMPLETE 2326</startCondition>
+<startGoto>OPEN_HOLLOW_NO</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 2327</startCondition>
+<startCondition>QUEST_COMPLETE 2325</startCondition>
+<startGoto>OPEN_HOLLOW_NO</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2326</startCondition>
+<startCondition>QUEST_AVAILABLE 2327</startCondition>
+<startGoto>OPEN_HOLLOW</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2325</startCondition>
+<startCondition>QUEST_AVAILABLE 2327</startCondition>
+<startGoto>OPEN_HOLLOW</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2326</startCondition>
+<startGoto>CURRENT_HUNT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2325</startCondition>
+<startGoto>CURRENT_HUNT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2326</startCondition>
+<startGoto>DONE_TRAPS_3A</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2325</startCondition>
+<startGoto>DONE_TRAPS_3B</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2336</startCondition>
+<startGoto>CURRENT_SPIES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2335</startCondition>
+<startGoto>CURRENT_LIES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2336</startCondition>
+<startGoto>OPEN_SPIES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2335</startCondition>
+<startGoto>OPEN_LIES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2324 1</startCondition>
+<startGoto>DONE_TRAPS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2324</startCondition>
+<startGoto>CURRENT_TRAPS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2323 2</startCondition>
+<startGoto>DONE_MOVING</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2323</startCondition>
+<startGoto>CURRENT_MOVING</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 2323</startCondition>
+<startCondition>QUEST_COMPLETE 2322</startCondition>
+<startGoto>NO_OPEN_MOVING</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2323</startCondition>
+<startGoto>OPEN_MOVING</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2322 7</startCondition>
+<startGoto>DONE_TRUTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2322</startCondition>
+<startGoto>CURRENT_TRUTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 74</startCondition>
+<startCondition>QUEST_AVAILABLE 2322</startCondition>
+<startGoto>OPEN_TRUTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 74</startCondition>
+<startCondition>QUEST_AVAILABLE 2322</startCondition>
+<startGoto>OPEN_TRUTH_NO</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2322</startCondition>
+<startGoto>OPEN_TRUTH_NO</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2321</startCondition>
+<startGoto>CURRENT_PATH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2321</startCondition>
+<startCondition>LEVEL_GREATER_THAN 57</startCondition>
+<startGoto>OPEN_PATH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2321</startCondition>
+<startCondition>LEVEL_LESS_THAN 58</startCondition>
+<startGoto>OPEN_PATH_NO</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2320 6</startCondition>
+<startGoto>NEXT_DISAPPEARED</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 57</startCondition>
+<startCondition>STAGE_AVAILABLE 2320 7</startCondition>
+<startGoto>CURRENT_DISAPPEARED_B</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_LESS_THAN 58</startCondition>
+<startCondition>STAGE_AVAILABLE 2320 7</startCondition>
+<startGoto>CURRENT_DISAPPEARED_A</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 57</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2321</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_LESS_THAN 58</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2321</startCondition>
+<startGoto>OPEN_LOW_LEVEL</startGoto>
+</start>
+
+<!-- Quest Lines -->
+
+<line>
+<lineTag>OPEN_LOW_LEVEL</lineTag>
+<lineText>I'm busy here. What do you want, [race]?\n\nIn fact, although you might be useful to me later at the moment you seem a mere whelp.\n\nCome back to me when you are Level 58 and we shall see if there isn't some way you can help.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I'm busy here. What do you want, [race]?\n\nIn fact, although you might be useful to me later.\n\nCome back to me when others speak my name and we shall see if there isn't some way you can help.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- The Disappeared -->
+
+<line>
+<lineTag>NEXT_DISAPPEARED</lineTag>
+<lineText>I'm busy here, [race]?\n\nWhat do you want?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Ginessa's Serf said...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_DISAPPEARED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_DISAPPEARED_2</lineTag>
+<lineText>Wha..! You found Randolf the Serf! Ginessa of the Tor's Serf!\n\nWhat did he say. Let me know what he said!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>He said "Traitor".</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_DISAPPEARED_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_DISAPPEARED_3</lineTag>
+<lineText>Finally! Finally I have something tangible. Ah, [class], you have done me a service.\n\nI see you are carrying items of her jewelry. Are you in the employ of Ginessa at this time?</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 58</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes I am.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_DISAPPEARED_4A</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 57</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes I am.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_DISAPPEARED_4B</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_DISAPPEARED_4A</lineTag>
+<lineText>Right, [name], she might be a Connacht spy.\n\nSeriously, [class], I think she hides her true nature behind her distinguished exterior.\n\nReturn her ring, brooch and pendant to her and do not tell her my suspicions.\n\nCome back when you are Level 58 and you can help me uncover both her and the secret of the imps in Stonevale.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>We shall see.</choiceText>
+<choiceAction>STAGE_COMPLETE 2320 6</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_DISAPPEARED_4B</lineTag>
+<lineText>Right, [name], she might be a Connacht spy.\n\nSeriously, [class], I think she hides her true nature behind her distinguished exterior.\n\nReturn her ring, brooch and pendant to her and do not tell her my suspicions.\n\nCome straight back here once you have finished with her you can help me uncover both her and the secret of the imps in Stonevale.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm interested.</choiceText>
+<choiceAction>STAGE_COMPLETE 2320 6</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Path of Discovery -->
+
+<line>
+<lineTag>OPEN_PATH_NO</lineTag>
+<lineText>Ah, [class]. I am delighted to see you return and be so eager to help but I do not feel you are ready to enter the world of high intrigue and spying yet.\n\nCome back and speak to me when you are Level 58 and we can unlock your potential then.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PATH</lineTag>
+<lineText>So you returned, [name]. I thought you might. You look like one who is interested in the action and adventure of the spy world.\n\nI was sent here to discover the reasons for the corruption of this fine vale but Ginessa's questionable activities are also my concern.\n\nThe fae may have provided us with a chance to entrap her though. you up for the hunt?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Path of Discovery?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PATH_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm a little busy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PATH_2</lineTag>
+<lineText>Glad to hear it: Very glad. We need more heroes of your ilk around these parts.\n\nI'm sure Ginessa said she was attacked by the fae, possibly the only true thing she has said. They stole more than her poisons and quills though, much more, and that jewelry you retrieved for her has given me some clues as to what was lost.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Quills and Poisons!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_POISON</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What do you mean?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PATH_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PATH_3</lineTag>
+<lineText>Each piece of her jewelry has a secondary function. Something only a spy would know.\n\nMy agent, Venetia Ross, down at the Southern Dales Leystone has been keeping an eye out on the imp and fae activity in that region and may know more.\n\nHead down there and speak to her, [name].</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm off.</choiceText>
+<choiceAction>QUEST_ADD 2321</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- The Truth Will Out -->
+
+<line>
+<lineTag>OPEN_TRUTH_NO</lineTag>
+<lineText>[Name]. I think it is time you resolved the issues in Shalemont Ravine before returning to me.\n\nIndeed I feel you are strong enough to defeat Luther now and drive the Connacht invaders from the Clan MacCroin homelands.\n\nCome back to me once Luther is defeated and the clan is happy.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Luther shall be defeated.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TRUTH</lineTag>
+<lineText>Much as I want to discover more about these damn imps you're investigations have uncovered more about Ginessa. I think it is time to talk to a few of the more nefarious people in the lands of Dal Riata and find out what they know.\n\nThey will most likely want something in return for your actions. These people often do.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Doesn't everyone?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TRUTH_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I have other things to do.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TRUTH_2</lineTag>
+<lineText>Ha ha ha! Amusing, [name]. But seriously I don't know what you mean.\n\nRight, anyway, Katherine Dunmore, outside the Tavern in Lir's Reach, is definitely the first you should talk to. Then Kelvan the Warlock in Dustwither Catacombs and finally that traitor Commander Cullen.\n\nDo what they ask and see if you can uncover anything about Ginessa.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Truth Will Out.</choiceText>
+<choiceAction>QUEST_ADD 2322</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TRUTH</lineTag>
+<lineText>So you are back, [name]. Did any of them reveal anything that may be of use to us.\n\nLet me know what they said.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Right. Here we go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_TRUTH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TRUTH_2</lineTag>
+<lineText>All that information appears useful. In fact I'll need to collate all the information with other things I hold to ensure I'm making the correct conclusions about Ginessa.\n\nThat will take me a while to resolve so you should keep busy helping others around Stonevale and making sure she doesn't suspect we are investigating her too.\n\nThanks again for your help, [name]. You can go or help me inverstigate the imps.</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 62</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Let's talk imps.</choiceText>
+<choiceAction>STAGE_COMPLETE 2322 7</choiceAction>
+<choiceGoto>NO_OPEN_MOVING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 61</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Let's talk imps.</choiceText>
+<choiceAction>STAGE_COMPLETE 2322 7</choiceAction>
+<choiceGoto>OPEN_MOVING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>You are welcome.</choiceText>
+<choiceAction>STAGE_COMPLETE 2322 7</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Moving In -->
+
+
+<line>
+<lineTag>NO_OPEN_MOVING</lineTag>
+<lineText>There is more information I need to gather on the imps of Stonevale but you appear to be unprepared at the moment, [class].\n\nThis is something that suits someone of Level 62 or higher. Feel free to return to me then.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return then.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MOVING</lineTag>
+<lineText>So through your travels you've now fought both the Inferno and Sleatskean imps, nasty creatures and the minions of Taranis, the evil god of the maelstrom.\n\nThey're certainly not natural to Stonevale though, oft found wandering the mountains or deep in forests full of monsters which men avoid, for fear of their very lives.\n\nI need to know why they are here.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'm listening.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MOVING_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm a bit busy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MOVING_2</lineTag>
+<lineText>I know the imp lords bestow their minions with omens, a bane that enforces them into servitude of their cursed tribe and which they desperately cling to as if their lives depended on it.\n\nThe scratches upon the omens tell the story of their path through life and they may reveal some secret to the imps arrival in Stonevale.\n\nBeing a spy I can understand the imp tongue.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Imp Tongue?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_IMPS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Moving In.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MOVING_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MOVING_3</lineTag>
+<lineText>If these omens reveal how they got here, or even give us a hint, then we will be able to uncover much more about them and hopefully stop them in their tracks.\n\nI doubt even the cleverest of them would think to come here, whatever the corruption, and so I must assume they have been brought in as part of a bigger plan.\n\nPlease collect two Pyre Omens from the Inferno Imps and Two Ice Omens from the Sleatskean Imps.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the omens.</choiceText>
+<choiceAction>QUEST_ADD 2323</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MOVING</lineTag>
+<lineText>So, [name], you have returned safely.\n\nDo you have the omens I was looking for?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes. Right here.</choiceText>
+<choiceAction>STAGE_COMPLETE 2323 2</choiceAction>
+<choiceGoto>DONE_MOVING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MOVING_2</lineTag>
+<lineText>Right. Let me look...Hmmm. This is fascinating.\n\nThere appear to me more than the two groups of imps here, some infighting between them and then... Grak. What is Grak?\n\nIt seems some imps have broken from their original masters and are following this Grak, a new type of imp lord I have not encountered.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_MOVING_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MOVING_3</lineTag>
+<lineText>Between Ginessa, the imps, this new leader Grak, the corruption throughout Stonevale seems rife and this place seems to be a hive of misfortune and evil.\n\nWe must put a stop to it as soon as possible but first I must consolidate my plans. Keep working to defeat evil, [name]. Together we can win.\n\nBest see what Ginessa is up to as soon as possible, [class].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Tricks and Traps -->
+
+<line>
+<lineTag>DONE_TRAPS</lineTag>
+<lineText>What is this? A letter in Ginessa's own writing and covered in bear blood.\n\nWhere did you get this letter?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>It's a trap!</choiceText>
+<choiceAction>STAGE_COMPLETE 2324 1</choiceAction>
+<choiceAction>QUEST_ADD 2336</choiceAction>
+<choiceGoto>DONE_TRAPS_2A</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>It's genuine!</choiceText>
+<choiceAction>STAGE_COMPLETE 2324 1</choiceAction>
+<choiceAction>QUEST_ADD 2335</choiceAction>
+<choiceGoto>DONE_TRAPS_2B</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TRAPS_2A</lineTag>
+<lineText>A trap you say. My thanks, [name], now I really trust you with my life and honour you in tales.\n\nLet us turn the tables on this spy Ginessa. Go back to her and speak as if I have been fooled by this plan.\n\nWe shall call her out and end this once and for all.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Hidden Spies!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_TRAPS_3A</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TRAPS_2B</lineTag>
+<lineText>You have provided me with valuable information my friend.\n\nThe letter tells of a secret meeting between Ginessa and one other and if I sneak upon them, overhear what they say and take notes she will be caught in her own web of intrigue.\n\nGo back to her as if nothing has happened and we will root her out.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>True Lies!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_TRAPS_3A</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TRAPS_3A</lineTag>
+<lineText>Just be careful, [name]. These are the final stages of our plans and she is a wiley character, and not one to leave herself so open to attack.\n\nI shall leave for a while to fool her as you undertake her next mission.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Stay safe!</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TRAPS_3B</lineTag>
+<lineText>Just be careful, [name]. These are the final stages of our plans and she is a wiley cove, and not one to leave herself so open to attack.\n\nI shall leave for a while to fool her as you undertake her next mission.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Travel Safely</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Hollow Victory -->
+
+<line>
+<lineTag>OPEN_BLOOD_NO</lineTag>
+<lineText>Didn't I send you down south to help Venetia Ross [Name]?\n\nYou should head there to see her at the Southern Dales Leystone as soon as possible.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Hollow Victory -->
+
+<line>
+<lineTag>OPEN_HOLLOW_NO</lineTag>
+<lineText>[Name]. You don't appear ready to take part in my next challenge yet, [class].\n\nI shall be here awaiting your return when you reach Level 64.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HOLLOW</lineTag>
+<lineText>Ah, [name]. I see you have returned.</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2325</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>You're alive!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HOLLOW_2A</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2326</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Glad you are safe!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HOLLOW_2B</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I have other things to do.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HOLLOW_2A</lineTag>
+<lineText>Yes, [name]. Even though you fed me some false information the Connacht were not powerful enough to overcome me.\n\nI bested them all and learned more about Ginessa's operation. Let us be clear here, [class], she is the spy not me.\n\nNow I think you owe me a favour.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Hollow Victory.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HOLLOW_3A</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HOLLOW_2B</lineTag>
+<lineText>Indeed, [name]. You saved me from a chance defeat at the hands of our enemies. I cannot thank you enough for that.\n\nHer forces are bested and we shall pin her down soon... very soon.\n\nYet there is something else more urgent to do first.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Hollow Victory.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HOLLOW_3B</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HOLLOW_3A</lineTag>
+<lineText>I need you to seek out Venetia at the Southern Dales Leystone.\n\nShe thinks she has found some substantial sources of information concerning the reasons the imps have arrived in Stonevale and needs someone to investigate the cave which opened up in the area.\n\nI hope you prove useful, [class].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do right by you.</choiceText>
+<choiceAction>QUEST_ADD 2327</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HOLLOW_3B</lineTag>
+<lineText>This task should be right up your lane, [name].\n\nVenetia at the Southern Dales Leystone thinks she has found some substantial sources of information concerning the reasons the imps have arrived in Stonevale and needs someone to investigate the cave which opened up in the area.\n\nI have every faith in you. Do the best for the people of Stonevale.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction>QUEST_ADD 2327</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Double Cross -->
+
+<line>
+<lineTag>OPEN_CROSS_NO</lineTag>
+<lineText>Your last job went well, by all reports, I now feel we are closing on the capture of Ginessa.\n\nHowever I need you to have a little more experience, [name]. Come back to me when you are Level 68.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I hear you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CROSS</lineTag>
+<lineText>Ah, [name]. I feel we are closing in on the capture of Ginessa of the Tor.\n\nAs much as she attempts to struggle from our grasp I know the net is closing in and we should be able to capture her.\n\nAre you ready to aid me in this final quest?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Double Cross</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CROSS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I've a few things to complete.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CROSS_2</lineTag>
+<lineText>So, [name]. From the valuable information you have gathered I have managed to glean the spot where Ginessa conceals her notes and plan, possibly even her codex.\n\nAre you ready to travel to the north of Stonevale and find the secret grove located to the south east of the great expanse up there.\n\nThe journey will be fraught with danger but we should have victory over our enemy once and for all.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What do you need?</choiceText>
+<choiceAction>QUEST_ADD 2329</choiceAction>
+<choiceGoto>OPEN_CROSS_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CROSS_3</lineTag>
+<lineText>I am aware that Connacht spies hide three things within their secret cache. A codex, diary and plans.\n\nThey usually hide them at the base of reinforced wine barrels and so you need to smash them to gather the evidence.\n\nI need one of each item to finally prove she is a spy. Be wary of other denizens she may have hired to protect the barrels.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Consider them yours.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CROSS</lineTag>
+<lineText>Good to see you return, [name].\n\nDid you find the codex, diary and plans?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Right here!</choiceText>
+<choiceAction>STAGE_COMPLETE 2329 3</choiceAction>
+<choiceGoto>DONE_CROSS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CROSS_2</lineTag>
+<lineText>Right. Let us consider what you have found and... no, it cannot be. Damn and blast it all.\n\nShe is as cunning as she is like a resilient cockroach. Hard to keep down.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What's wrong?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_CROSS_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CROSS_3</lineTag>
+<lineText>Using the codex I have decoded her plans. You are implicated in them, [name]. Taking the letters to the druids, bloodying the letter, all of it.\n\nNow, although we can stop her carrying out any further activities, capturing her will also involve you being seized and at the very least jailed. I cannot allow that to happen.\n\nPlease return to me later, I will have more work.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Damn it! Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Blood and Steel -->
+
+<line>
+<lineTag>OPEN_STEEL_NO</lineTag>
+<lineText>Glad to see you back. Time to place our concentration on the imps.\n\nHowever I do not feel you are ready yet and there are many other things to do here to aid Stonevale.\n\nCome back to me when you reach Level 72 and you can help me again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_STEEL</lineTag>
+<lineText>Right, [name]. With your help we have gathered a lot of information about the imps and, putting the failings with Ginessa to one side, you have done some excellent work for me.\n\nI need someone to speak to Keeghan Stewart, the druid who is researching the corruption on the northern path, just as you leave the village.\n\nWill you speak with him?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Blood and Steel</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_STEEL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_STEEL_2</lineTag>
+<lineText>I need you to take our findings to Keeghan Stewart, the druid who is researching the corruption on the edge of Stonevale Village, on the northern path as you leave the farm passing the Leystone.\n\nHe should be able to tell you more and direct you on.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'll speak to Keeghan.</choiceText>
+<choiceAction>QUEST_ADD 2426</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_STEEL</lineTag>
+<lineText>Time to finish things off, once and for all.\n\nVenetia Ross is awaiting you at the Southern Dales Leystone. Best get going, [name]!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Venetia.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Grak Vileshank -->
+
+<line>
+<lineTag>OPEN_GRAK_NO</lineTag>
+<lineText>I can tell you are eager to aid me further, [name], you are a true hero.\n\nYet heroes know when to wait as well as when to attack and I feel you will be better placed to fight this enemy when you reach Level 75.\n\nReturn to me then.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GRAK</lineTag>
+<lineText>Now we know, [name]. Now we know!\n\nThe incidious Blackstone Cabal are trying to draw the evil out of The Otherworld and into the lands of Dal Riata, using the Bloodgrove Druids and imps as the tools of their trade.\n\nSeeding the lands with Crom's evil and trying to create a beachhead where their evil can take full form and then can invade.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GRAK_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm a bit busy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GRAK_2</lineTag>
+<lineText>There are others here who will have you quest against the Bloodgrove Druids and the Cabal themselves. For me I ask you to drive out the imp lord Grak Vileshank.\n\nDefeat him in his grove to the north of Stonevale and let us be merry on your return, as the evil has been defeated.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Grak Vileshank.</choiceText>
+<choiceAction>QUEST_ADD 2333</choiceAction>
+<choiceGoto>OPEN_GRAK_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GRAK_3</lineTag>
+<lineText>Grak is not easy to defeat. A solid mountain of muscle, riding his corrupted razorback boar into battle and using his poison powers against you.\n\nIndeed all his Mephetic Imps use poison skills and spells and you may seek some protection from them.\n\nIf you talk to Keeghan Stewart he may have a way of creating a Nostrum which will protect you from some of their affects. The choice is yours.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GRAK</lineTag>
+<lineText>Is Grak defeated, [name]. Has he been lain to rest?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>He's gone.</choiceText>
+<choiceAction>STAGE_COMPLETE 2333 1</choiceAction>
+<choiceGoto>DONE_GRAK_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GRAK_2</lineTag>
+<lineText>That's absolutely brilliant, [name]. What a true hero you are, what a legend you will become.\n\nI bid you farewell for now but, as other imps will take the mantle of Grak Vileshank, you can return here at any time to fight those monsters to gain more experience.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Grak Vileshank Repeatable -->
+
+<line>
+<lineTag>OPEN_GRAK_REP</lineTag>
+<lineText>Ah, [NAME], I'm glad you have returned as another imp has taken Grak Vileshank's mantle and fights under his name.\n\nWill you defeat this new enemy?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Grak Vileshank.</choiceText>
+<choiceAction>QUEST_ADD 2350</choiceAction>
+<choiceGoto>OPEN_GRAK_REP_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm a bit busy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GRAK_REP_2</lineTag>
+<lineText>Grak is not easy to defeat. A solid mountain of muscle, riding his corrupted razorback boar into battle and using his poison powers against you.\n\nIndeed all his Mephetic Imps use poison skills and spells and you may seek some protection from them.\n\nIf you talk to Keeghan Stewart he may have a way of creating a Nostrum which will protect you from some of their affects. The choice is yours.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GRAK_REP</lineTag>
+<lineText>Is Grak defeated, [name]. Has he been lain to rest?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>He's gone.</choiceText>
+<choiceAction>STAGE_COMPLETE 2350 1</choiceAction>
+<choiceGoto>DONE_GRAK_REP_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GRAK_REP_2</lineTag>
+<lineText>Again you have proven what a true hero you are and what a legend you will become.\n\nI bid you farewell for now but, as other imps will take the mantle of Grak Vileshank, you can return here at any time to fight those monsters to gain more experience.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'll fight another!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GRAK_REP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Current Quests -->
+
+<line>
+<lineTag>CURRENT_DISAPPEARED_A</lineTag>
+<lineText>You should go and talk to Ginessa now as if nothing has happened.\n\nDo not alert her to my suspicions but please, [name], return to me when you are Level 58 and you can help me uncover both her own secrets and those locked in Stonevale.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to her.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DISAPPEARED_B</lineTag>
+<lineText>You should go and talk to Ginessa now as if nothing has happened.\n\nDo not alert her to my suspicions but please, [name], return to me as soon as you have finished with her and you can help me uncover both her own secrets and those locked in Stonevale.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do so.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PATH</lineTag>
+<lineText>I need you to go to the Southern Dales Leystone and speak to Venetia Ross, my agent down there.\n\nShe will tell you what to do next and how to proceed.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TRUTH</lineTag>
+<lineText>Right! I need you to speak to Katherine Dunmore, outside the Tavern in Lir's Reach, then Kelvan the Warlock in Dustwither Catacombs and finally that traitor Commander Cullen.\n\nDo what they ask and see if you can uncover anything about Ginessa.\n\nThen return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MOVING</lineTag>
+<lineText>I need you to collect Two Pyre Omens from the Inferno Imps and Two Ice Omens from the Sleatskean Imps.\n\nThey can be found in Stonevale.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Omens.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TRAPS</lineTag>
+<lineText>I saw you discussing things with Ginessa and you look busy, [name].\n\nI'm sure you'll speak to me when you have some more news.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Indeed.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>CURRENT_SPIES</lineTag>
+<lineText>My thanks for telling me of the trap, [name], now I really trust you with my life and honour you in tales.\n\nLet us turn the tables on this spy Ginessa. Go back to her and speak as if I have been fooled by this plan.\n\nWe shall call her out and end this once and for all.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to Ginessa.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LIES</lineTag>
+<lineText>You have provided me with valuable information my friend.\n\nThe letter tells of a secret meeting between Ginessa and one other and if I sneak upon them, overhear what they say and take nbotes she will be caught in her own web of intrigue.\n\nGo back to her as if nothing has happened and we will root her out.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to Ginessa.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HUNT</lineTag>
+<lineText>I'm sure you're busy distracting Ginessa for me.\n\nI'll be off to trap her in her secret meeting soon.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HOLLOW</lineTag>
+<lineText>You need to speak to Venetia Ross at the Southern Dales Leystone.\n\nShe thinks she has found some substantial sources of information concerning the reasons the imps have arrived in Stonevale and needs someone to investigate the cave which opened up in the area.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to Venetia.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CROSS</lineTag>
+<lineText>Ginessa has hidden her codex, diary and plans at the base of reinforced wine barrels, so you need to smash them to gather the evidence against her.\n\nHer cache is in a hidden grove to the east of the great expanse to the north of Stonevale. I need you to bring me one of each item to finally prove she is a spy, but be wary of other denizens she may have hired to protect the barrels.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_STEEL</lineTag>
+<lineText>I need you to talk to Keeghan Stewart and then Venetia Ross.\n\nThey will explain what you need to do to proceed.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GRAK</lineTag>
+<lineText>Grak Vileshank resides in a grove which lies between the two paths to the northern expanse in Stonevale. You should be able to spot it on your map.\n\nYou may want to see Keeghan Stewart before you tackle him though as he can make potions that offer some protection against his poison powers and that of the Mephetic Imps.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Information -->
+
+<line>
+<lineTag>INFO_POISON</lineTag>
+<lineText>Did she call the bottles scent, [name]. Did you not smell them? They are a vile set of poisons which are cleverly constructed to be used together.\n\nEach one is harmless on their own but, when they are combined, they are lethal.\n\nShe passes doses to people through her letters and then usese this as leverage to get what she wants.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Doesn't sound good!</choiceText>
+<choiceAction>QUEST_AVAILABLE 2321</choiceAction>
+<choiceGoto>OPEN_PATH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_IMPS</lineTag>
+<lineText>Years past I was stationed in the Eastern Mountains, close to where Taranis was said to reside, the place awash with imps.\n\nIt became essential to learn their tongue, a basic language which we forced one of their captured leaders to tell us.\n\nLearning the very way it was written and spoken so we could understand their plans. It was at this time I learned of the omen stones and their curse upon the imp thralls.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>That explains it!</choiceText>
+<choiceAction>QUEST_AVAILABLE 2323</choiceAction>
+<choiceGoto>OPEN_MOVING_2</choiceGoto>
+</choice>
+</line>
+
+</xml>

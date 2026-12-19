@@ -1,0 +1,257 @@
+<!-- Knox the Mage -->
+
+<xml>
+
+<start>
+<startCondition>HAS_ABILITY 12</startCondition>
+<startCondition>STAGE_COMPLETE 1911 2</startCondition>
+<startGoto>ALREADY_HAS_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>STAGE_COMPLETE 1911 2</startCondition>
+<startGoto>CAN_TRAIN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>HAS_ABILITY 12</startCondition>
+<startGoto>ALREADY_HAS</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>HAS_COINS 50</startCondition>
+<startGoto>OPEN_CAN</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>OPEN_MONEY</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN_CANNOT</lineTag>
+<lineText>Ice mages have to remain cool and composed if we are to use our powerful magic in the heat of battle. We can use our powers to aid ourselves and our allies, as well as to destroy our foes. Of course, when we're not fighting, we're great at chilling a mug of ale on a hot summer's day.</lineText>
+<choice>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Ice Magic training.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CANNOT_TRAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CAN</lineTag>
+<lineText>Ice mages have to remain cool and composed if we are to use our powerful magic in the heat of battle. We can use our powers to aid ourselves and our allies, as well as to destroy our foes. Of course, when we're not fighting, we're great at chilling a mug of ale on a hot summer's day.</lineText>
+<choice>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Ice Magic training.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MONEY</lineTag>
+<lineText>Ice mages have to remain cool and composed if we are to use our powerful magic in the heat of battle. We can use our powers to aid ourselves and our allies, as well as to destroy our foes. Of course, when we're not fighting, we're great at chilling a mug of ale on a hot summer's day.</lineText>
+<choice>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Ice Magic training.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ALREADY_HAS</lineTag>
+<lineText>I see your ability in Ice Magic has improved since last we met, [name]. Now your foes will be frozen with fear when they see you coming!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ALREADY_HAS_QUEST</lineTag>
+<lineText>You already know everything I can teach you, [race]. Go forth with my blessing, and show your foes the fury of the ice!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction>STAGE_COMPLETE 1911 3</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CAN_TRAIN</lineTag>
+<lineText>You have a cold and calculating look about you, [class]. A perfect mind for me to carve into the shape of an ice mage. My fees may be expensive, but if you can afford it, I can train you in Ice Magic.</lineText>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 1911 3</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Ice Magic (50 Gold)</choiceText>
+<choiceAction>LEARN_ABILITY 12 50</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What is the Ice Magic ability?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I don't want to train.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CAN_TRAIN_QUEST</lineTag>
+<lineText>You have a cold and calculating look about you, [class]. A perfect mind for me to carve into the shape of an ice mage.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1911 3</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Ice Magic</choiceText>
+<choiceAction>LEARN_ABILITY 12 0</choiceAction>
+<choiceAction>STAGE_COMPLETE 1911 3</choiceAction>
+<choiceGoto>AFTER_TRAINING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What is the Ice Magic ability?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN_QUEST_INFO</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CAN_TRAIN_2</lineTag>
+<lineText>You have a cold and calculating look about you, [class]. A perfect mind for me to carve into the shape of an ice mage. My fees are may be expensive, but if you can afford it, I can train you in Ice Magic.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Ice Magic (50 Gold)</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NO_MONEY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What is the Ice Magic ability?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I don't want to train.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CANNOT_TRAIN</lineTag>
+<lineText>The Ice Magic ability makes your Ice Magic spells more effective. Sadly though, it is not an ability that a [class] can become accomplished in.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NO_MONEY</lineTag>
+<lineText>I'm sorry, my friend, you don't seem to have the gold I asked for in order to train you. Come back with 50 gold and I will gladly teach you about Ice Magic.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>The Ice Magic ability makes your Ice Magic spells more effective.  The more you use your Ice Magic spells in combat, the more powerful you'll become with them in future as your ability increases.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CAN_TRAIN_QUEST_INFO</lineTag>
+<lineText>The Ice Magic ability makes your Ice Magic spells more effective.  The more you use your Ice Magic spells in combat, the more powerful you'll become with them in future as your ability increases.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>The Ice Magic ability makes your Ice Magic spells more effective.  The more you use your Ice Magic spells in combat, the more powerful you'll become with them in future as your ability increases.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_TRAINING</lineTag>
+<lineText>You are now trained in Ice Magic, [name], an ability which will improve the more you use your Ice Magic skills, like Ice Shards.\n\nYou should go back and talk to Lord MacLir now. He'll guide you on to the next step in your adventure.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

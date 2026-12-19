@@ -1,0 +1,63 @@
+<xml>
+
+<!-- Injured MacCroin 1 -->
+
+<start>
+<startCondition>QUEST_COMPLETE 1461</startCondition>
+<startGoto>STAGE_COMPLETE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1461 0</startCondition>
+<startGoto>STAGE_COMPLETE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1461 0</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<!--<lineText>Curse these faeries! We were on our way from Stonevale when our party was attacked on the road, and in the panic I fled, pursued by the faeries. Their weapon may be small, but they still hurt. I hope that someone can help me...</lineText>-->
+<lineText>When the [FF3300]Fae[-] attacked, I ran. What was I supposed to do? I'd never seen anything like them before. Now I'm lost, I'm hurt, and I miss my friends. I only hope I'll be able to see them again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN</lineTag>
+<!--<lineText>Have you been sent by MacCroin leader? I would return, but my injuries are too severe. If you use your Bandage Wounds skill on me, I should be good to go in no time.</lineText>-->
+<lineText>You're no Fae, you're... a [class]! Has [00CC00]Innes[-] sent you? I was in such a hurry to get away from the Fae that I lost my footing and tripped.\n\nI don't know if I've broken a bone, but it hurts me to move. I'm sure that if you used your Bandage Wounds skill on me, it would set me back on the road to recovery.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll bandage your wounds.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>STAGE_COMPLETE</lineTag>
+<lineText>Thank you for bandaging my wounds, [name]. I think the Fae will leave me alone now, so as soon as I'm feeling well enough to walk I'll make my way back to [00CC00]Innes MacCroin[-]. With luck, we'll be in Stonevale farm before too long.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

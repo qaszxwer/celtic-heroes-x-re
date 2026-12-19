@@ -1,0 +1,251 @@
+<!-- Tower Level 6 XP Hunt -->
+
+<xml>
+
+<stringSub originalString="BOSS_1">
+<stringSubLine replacementString="the Lord of Agony "/>
+</stringSub>
+
+<stringSub originalString="BOSS_1_DIRECTION">
+<stringSubLine replacementString="in the west of this floor"/>
+</stringSub>
+
+<stringSub originalString="BOSS_2">
+<stringSubLine replacementString="The Glaring Horror "/>
+</stringSub>
+
+<stringSub originalString="BOSS_2_DIRECTION">
+<stringSubLine replacementString="roams the large chamber to the south of this floor"/>
+</stringSub>
+
+<stringSub originalString="BOSS_3">
+<stringSubLine replacementString="Sigma Deathsbane "/>
+</stringSub>
+
+<stringSub originalString="BOSS_3_DIRECTION">
+<stringSubLine replacementString="can be found in an alcove towards the centre of this floor"/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 1778</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1778 3</startCondition>
+<startGoto>HAND_IN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1778</startCondition>
+<startGoto>CURRENT_LEVEL6</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1778</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Well met, [class]. I am Sentinel Zeta, originally tasked with commanding the patrols on this floor.\n\nOther vile creatures have taken my place but I fear you are not powerful enough to address the problem. Return to me when you are Level 216 and we shall talk.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>I am Sentinel Zeta, [class]. I once commanded the patrols on this floor until others, twisted by the evil root Dradriel, took my place.\n\nCan you assist me in defeating all of them to help suppress Gelebron's forces within the tower.</lineText>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Lord of Agony.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_AGONY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Glaring Horror.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HORROR</choiceGoto>
+</choice>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Sigma Deathsbane.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SIGMA</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1778</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>In the Name of the Woes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_LEVEL6</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_LEVEL6</lineTag>
+<lineText>You must defeat Gelebron's three generals to send his forces into disarray. Then return to me.\n\nYou can find [BOSS_1][BOSS_1_DIRECTION], [BOSS_2][BOSS_2_DIRECTION] and [BOSS_3][BOSS_3_DIRECTION].</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the generals.</choiceText>
+<choiceAction>QUEST_ADD 1778</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LEVEL6</lineTag>
+<lineText>You don't seem to have defeated all the generals yet, [class].\n\nYou can find [BOSS_1][BOSS_1_DIRECTION], [BOSS_2][BOSS_2_DIRECTION] and [BOSS_3][BOSS_3_DIRECTION]. Then return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAND_IN_QUEST</lineTag>
+<lineText>Ah [class], you have returned.\n\nHave you defeated Gelebron's vile generals, [name]?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1778 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1778 3</choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>By defeating those three generals you have delayed Gelebron's plans and set back his agenda. However others will rise in their place, taking their titles and leading Gelebron's forces.\n\nIf you return to me tomorrow you can help drive them back once more.</lineText>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Lord of Agony.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_AGONY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Glaring Horror.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HORROR</choiceGoto>
+</choice>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Sigma Deathsbane.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SIGMA</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow, then.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_AGONY</lineTag>
+<lineText pageNext="Continue.">The Lord of Agony was once the champion to the king of a proud mountain kingdom, yet he plotted to overthrow his master and become ruler of those lands.\n\nWhen his king sought Gelebron's counsel The Lord of Agony saw the opportunity to slay his master, ensuring the king fell, mortally wounded, in the lower levels of this tower.</lineText>
+<lineText>Before he could take up the dead kings trappings, Dradriel whispered to him, twisting his mind by promising him incomparable rewards if it could simply touch his very soul, twisting him into the Lord of Agony.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1778</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1778</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_HORROR</lineTag>
+<lineText>The Glaring Horror and all of its kind were not summoned to the tower by Gelebron. Indeed the vile root Dradriel called to them from the ether.\n\nI have heard tales that eyes of this kind not only serve the dark gods but Crom himself, seeking his escape from the prison of Rath Parras and looking for ways to weaken or break the remaining seals on his cell.\n\nAlas, I fear that Dradriel has plans for Gelebron too and my former master has become a puppet to its lies.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1778</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1778</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_SIGMA</lineTag>
+<lineText pageNext="Continue.">Whilst Magnum Opus was the first of Gelebron's sentinels, he became sickened by the death his master wrought.\n\nGelebron called his sentinels before him, sullying Magnum Opus' name out, casting him out and selecting another to be his champion.</lineText>
+<lineText>As Sentinel Sigma was the most ruthless of us Gelebron chose him, renaming him Sigma Deathsbane and placing a part of the vile root Dradriel within his heart.\n\nThere it sits to ensure his loyalty to their cause and watch over each bloody defeat at Sigma's hands with glee.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1778</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1778</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

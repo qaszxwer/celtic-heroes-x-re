@@ -1,0 +1,97 @@
+<!-- John Baldwin -->
+
+<xml>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>Welcome to Baldwin's Bank, [class].\n\nThe only place in all the lands where you can safely store items, helping cut down those Leystone travel limits, and as Farcrag Castle is always [00CCFF]free travel[-] you can always come back to drop things off.\n\nPerhaps you'd like to see what we're holding for you?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>BANK</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Run out of bank space?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Thank you for your custom, [name].\n\nWould you like to make another deposit?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>BANK</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Run out of bank space?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>Hit your bank limit? Want to store more items in the bank, [name]?\n\nWell you can either buy some [FFFF33]Bank Expansions[-] from the [00CCFF]Item Shop[-], by tapping [00CCFF]Buy Slots[-] on the bank page.\n\nOr, you can try your luck at getting some from the [FFFF33]Mystery Chests[-], which contain a cornucopia of other special items and are also found in the Item Shop.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks for the advice.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

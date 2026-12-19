@@ -1,0 +1,427 @@
+<xml>
+
+<start>
+<startCondition>LEVEL_LESS_THAN 30</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 3301 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3301</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 3301</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 3300 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3300</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 3300</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 3299</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 3299 1</startCondition>
+<startGoto>MOBS_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3299</startCondition>
+<startGoto>CURRENT_QUEST_NONREP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 3299</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 3299</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 3301</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+
+<!-- Open Statements -->
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings [race], we are travelers from dangerous lands.\n\nYou need to be more powerful to help us though, [class].\n\nCome back when you are [00CCFF]Level 30[-] and I'm sure we can come to an arrangement.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Non Repeatable Quest! -->
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Greetings [name]. \n\nAs Ghian the Explorer I was in charge of hunting these deserters.\n\nNow I seek a hero who can help us recover their remains, so that we can return them to our commander!\n\nInterested?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Cleanse the lands.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>From the very begining of the war across our lands, we discovered that a group of deserters  from our armies have fled! Uncontrolled and dangerous they are spreading fear across you noble lands Champion! \n\nIf we are to have any chance of succeeding in the hunt against them, we must be cotious and act at once. \n\nWill you help us?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My Reward?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REWARD_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get those deserters!</choiceText>
+<choiceAction>QUEST_ADD 3299</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_NONREP</lineTag>
+<lineText>I fear, Champion, that the Deserters you seek lurk throughout the lands of Dal Riata. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MOBS_DEAD</lineTag>
+<lineText>Have you defeated the deserters, [name]?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3299 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have indeed!</choiceText>
+<choiceAction>STAGE_COMPLETE 3299 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Repeatable Quests -->
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>Thank you for returning [class]! \n\nWe are standing strong against these powerful forces. \n\nWill you help us?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3300</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Daily: More Skeletal remains!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_DAILY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3300</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3300 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More Skeletal remains!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_DAILY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3300 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have defeated the monsters!</choiceText>
+<choiceAction>STAGE_COMPLETE 3300 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3301</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Weekly: Hunt down, the Lost Berserkers!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_WEEKLY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3301</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3301 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Hunt down, the Lost Berserkers</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_WEEKLY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3301 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Weekly: Hunt down, the Lost Berserkers.</choiceText>
+<choiceAction>STAGE_COMPLETE 3301 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_QUEST_DAILY</lineTag>
+<lineText>From the very begining of the war across our lands, we discovered that a group of deserters  from our armies have fled! Uncontrolled and dangerous they are spreading fear across you noble lands Champion! \n\nIf we are to have any chance of succeeding in the hunt against them, we must be cotious and act at once. \n\nWill you help us?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO_DAILY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My Reward?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_REWARD_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get those deserters!</choiceText>
+<choiceAction>QUEST_ADD 3300</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_DAILY</lineTag>
+<lineText>I fear, Champion, that the Deserters you seek lurk throughout the lands of Dal Riata. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_QUEST_WEEKLY</lineTag>
+<lineText>Greetings [name], I am Ghian the Explorer.\n\n After calming my mind, after this terrible nightmares of the ongoing war, my commander have given me a task, to reclaim the remains of those bloodthursty[FF3300]foes[ -]. Rumor had it that these deserters had followed the Berserkers into peacefull lands disrupting the peace and bringing sorrow to their people. \n\nYou must defeat him before he dissapears in the shadows!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find him?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BOSS_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My Reward?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BOSS_REWARD_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat him!</choiceText>
+<choiceAction>QUEST_ADD 3301</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_WEEKLY</lineTag>
+<lineText>[FF3300]Berserkers[-] can be anywhere, they hide between their followers and is likely to be hidden anywhere across these lands. Defeat them and return to me. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>QUEST_POTION</lineTag>
+<lineText>After long labours I have studied the evil magics that [FF3300]Tinneas the Corrupted[-] weilds and I believe that I can create a potion to counteract its effects! \n\nDefeat any of the Mages within the ranks of the Blackstone Cabal and bring me two of their Herb Pouches so that I can craft you a potion to defend you in combat against Tinneas. </lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My Reward?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POTION_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BLACKSTONE_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+<line>
+<lineTag>CURRENT_QUEST_POTION</lineTag>
+<lineText>The Blackstone Druids that you seek lie over the bridge beside me. I suspect that all of the Blackstone Cabal carry the Herb Pouches. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+
+<!-- Info -->
+<line>
+<lineTag>REWARD_INFO</lineTag>
+<lineText>If you are able to help me defeat the deserters then I will reward you with priceless wreaths that you can exchange at my General for powerful goods or magical costumes.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_REWARD_INFO</lineTag>
+<lineText>If you are able to help me defeat the deserters then I will reward you with priceless remains of the fallen once! These remains you can exchange at my fellow General for powerful goods or magical costumes.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_DAILY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BOSS_REWARD_INFO</lineTag>
+<lineText>If you are able to defeat the once responsible for disrupting the peace across your lands [FF3300]the Berserkers[-] then I will reward you with even greater remains, that you can exchange at my fellow General for powerful goods or magical costumes.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_WEEKLY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO</lineTag>
+<lineText>Berserkers have threatened these lands. They are highly skilled warriors, so you may have to defeat some of their brothers to have a chance to challenge them. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO_DAILY</lineTag>
+<lineText>The deserters are highly skilled fighters, so you may need to defeat some of their bretheren to force them to appear. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_DAILY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RASCALS_INFO</lineTag>
+<lineText>These scary foes can be found across the lands you grew up, Champion! You can identify them by their scattered flesh.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_POTION</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BOSS_INFO</lineTag>
+<lineText>[FF3300]The Berserkers[-] can be anywhere, they are highly skilled warriors, defeating them will bring peace to these lands once again. Defeat them and return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_WEEKLY</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>POTION_INFO</lineTag>
+<lineText>If you are able to bring me two Blackstone Herb Pouches I will reward you with a Potion of Otherwordly Protection. \n\nIt will keep you safe against some of the deadliest magic used by [FF3300]Tinneas the Corrupted[-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_POTION</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have done all my quests for today, [name].\n\n[FFFF33]If you return to me tomorrow I will have other tasks that you can do.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>
+
+

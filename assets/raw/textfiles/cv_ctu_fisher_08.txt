@@ -1,0 +1,827 @@
+<!-- Fishing NPC for Carrowmore -->
+
+<xml>
+
+<!--===================== DECLARATION SECTION ======================-->
+
+<stringSub originalString="RPT_QUEST_1">
+<stringSubLine replacementString="Lantern in the Dark"/>
+</stringSub>
+
+<stringSub originalString="RPT_QUEST_FISH_1">
+<stringSubLine replacementString="Lanternfish"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_1">
+<stringSubLine replacementString="New Angles"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_FISH_1">
+<stringSubLine replacementString="Angler Fish"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_2">
+<stringSubLine replacementString="Paddling Pool"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_FISH_2">
+<stringSubLine replacementString="VARIOUS"/>
+</stringSub>
+
+<stringSub originalString="ELITE_QUEST_1">
+<stringSubLine replacementString="The Ancient Rod"/>
+</stringSub>
+
+<stringSub originalString="ELITE_QUEST_2">
+<stringSubLine replacementString="Auroral Attunement"/>
+</stringSub>
+
+<stringSub originalString="ELITE_QUEST_3">
+<stringSubLine replacementString="Aetheric Attunement"/>
+</stringSub>
+
+<stringSub originalString="ELITE_QUEST_4">
+<stringSubLine replacementString="Astral Attunement"/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 2594</startCondition>
+<startGoto>START_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2594 0</startCondition>
+<startGoto>START_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2641</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2641 0</startCondition>
+<startGoto>OPEN_ZONE_QUEST</startGoto>
+</start>
+
+<!--===================== OPENING SECTION ======================-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I retired to Carrowmore to fish in peace, but recently the tunnels have grown quite vicious, and traveling to my fishing spot hasn't been quite so easy.\n\nI'd be more than happy to teach you what I know, as well as cook some native fish for you.</lineText>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Fishing Quests.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FISHING</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Cooking Fish.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_COOKING</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Fishing Equipment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ZONE_QUEST</lineTag>
+<lineText>Ah, [name], welcome to the Carrowmore Tunnels! \n\nI retired here when I grew old, and fished regularly at the Pool of Bolg, before the tunnels became much more dangerous to traverse. The fish I found there are like nothing you've ever seen!\n\nLet this grizzled veteran teach you a thing or two about fishing.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes please!</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN_ZONE_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ZONE_QUEST_2</lineTag>
+<lineText>Well I'm glad to see another adventurer learning the ancient art of Fishing and willing to take on a dangerous journey to become the best.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank You!</choiceText>
+<choiceAction>STAGE_COMPLETE 2641 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--===================== REPEATABLE QUEST SECTION ======================-->
+
+<line>
+<lineTag>OPEN_FISHING</lineTag>
+<lineText>There are few places in Carrowmore to fish, but in those spots are species that aren't found anywhere else in all of Dal Riata. Unfortunately, the tunnels have grown increasingly dangerous.\n\nIf you fancy helping an old fisherman gather some Lanternfish, I'd be happy to share some words of wisdom with you, angler.\n\n[00CCFF]As your fishing level increases, I'll challenge you with more difficult quests![-]</lineText>
+
+<!-- Rpt Quest 1 Opts -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2579</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[RPT_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEATABLE_QUEST_ADD_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2579</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2579 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[RPT_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEATABLE_QUEST_CURRENT_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2579 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[RPT_QUEST_1]</choiceText>
+<choiceAction>STAGE_COMPLETE 2579 1</choiceAction>
+<choiceGoto>REPEATABLE_QUEST_COMPLETE_1</choiceGoto>
+</choice>
+
+<!--===================== DAILY QUEST SECTION ======================-->
+
+<!-- Daily Quest 1 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2642</choiceCondition>
+<choiceCondition>LEVEL_FISH_LESS_THAN 185</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2642</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2642 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2642 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_1]</choiceText>
+<choiceAction>STAGE_COMPLETE 2642 1</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_1</choiceGoto>
+</choice>
+
+<!-- Daily Quest 2 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2643</choiceCondition>
+<choiceCondition>LEVEL_FISH_LESS_THAN 220</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_2]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2643</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2643 3</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_2]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2643 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_2]</choiceText>
+<choiceAction>STAGE_COMPLETE 2643 3</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Repeatable Quest 1 -->
+
+<line>
+<lineTag>REPEATABLE_QUEST_ADD_1</lineTag>
+<lineText>When I could still travel through the tunnels, I would catch [RPT_QUEST_FISH_1] and offer them to [CC00FF]Nodens, the God of Fishing.[-]\n\n[FFFF33]It's been a while, so I'd like you to bring me ten [RPT_QUEST_FISH_1], so that he may guide you onward in your journey.[-]\n\nThey can be found at fishing spots deep within the tunnels.</lineText>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2579</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2579</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Another time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>REPEATABLE_QUEST_CURRENT_1</lineTag>
+<lineText>Have you found those ten [RPT_QUEST_FISH_1] yet, angler? [FFFF33]They can be caught at fishing spots deep within the tunnels, around the Pool of Bolg.[-]\n\nThe sooner you catch them, the sooner we can offer them to [CC00FF]Nodens.[-]</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>REPEATABLE_QUEST_COMPLETE_1</lineTag>
+<lineText>Wonderful! Pass those [RPT_QUEST_FISH_1] over, I shall prepare them to be offered up to [CC00FF]Nodens.[-]\n\nLet me share a few nuggets of fishing wisdom with you in return, seeing these [RPT_QUEST_FISH_1] again after so long makes me feel young again!</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>You're welcome.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Daily Quest 1 -->
+
+<line>
+<lineTag>DAILY_QUEST_ADD_1</lineTag>
+<lineText>Good to see you, angler. I've got a task for you, if you don't mind.\n\nI have a few friends in Lir's Reach that I would love to show an [DAILY_QUEST_FISH_1], to show them that there are still amazing species of fish to be found.\n\n[FFFF33]Bring me one [DAILY_QUEST_FISH_1] from the Pool of Bolg, and I'll give you a bit of fishing advice in return![-]</lineText>
+
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2642</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Another time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_1</lineTag>
+<lineText>Have you found that [DAILY_QUEST_FISH_1] yet? [FFFF33]They can be caught at fishing spots deep within the tunnels, at the Pool of Bolg.[-]\n\nTake your time, I'm not going anywhere.</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_1</lineTag>
+<lineText>Ah, lovely. It's been a while since I've seen an [DAILY_QUEST_FISH_1].\n\nI'll get it sent off to my friend in the castle, he loves collecting unusual things.\n\nLet me share a dash of fishing wisdom with you in return, angler.\n\nI'll have another task for you tomorrow, if you're interested.</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Daily Quest 2 -->
+
+<line>
+<lineTag>DAILY_QUEST_ADD_2</lineTag>
+<lineText>Aha, good to see you! I have another task for you, if you're up to the challenge?\n\n[FFFF33]Could you bring me three Lantern Fish, two Gulper Eels, and one King Angler so that I can study them thoroughly? They're such fascinating fish after all.[-]\n\nThey can be found at fishing spots deep within the tunnels, at the Pool of Bolg.</lineText>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2643</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2643</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Another time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_2</lineTag>
+<lineText>Have you found those fish yet, angler? [FFFF33]I need three Lantern Fish, two Gulper Eels and one King Angler so I can study them.[-]\n\nThey can be found at fishing spots deep within the tunnels, at the Pool of Bolg, so keep that in mind!</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_2</lineTag>
+<lineText>What a fantastic variety of fish! Your efforts are very much appreciated [name].\n\nLet me share a few nuggets of fishing wisdom with you in return, it's the least you deserve for satisfying the whims of an old angler.\n\nI'll have another task for you tomorrow, should you be interested.</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+</line>
+
+
+<!--===================== COOKING SECTION ======================-->
+
+<line>
+<lineTag>OPEN_COOKING</lineTag>
+<lineText>I'm more than happy to prepare and cook any fish you catch provided you can provide some spices for the recipe.\n\nAll the food I prepare boosts one of your stats and either health or energy regeneration rates for fifteen minutes, making them a fine meal while adventuring.\n\nSo what'll it be?</lineText>
+
+<choice>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>Cooking.</choiceText>
+<choiceAction>TOKENVENDOR 47</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy recipe books.</choiceText>
+<choiceAction>SHOP 15071</choiceAction>
+<choiceGoto>OPEN_COOKING</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>I need some spices.</choiceText>
+<choiceAction>SHOP 15051</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!--===================== ROD SECTION ======================-->
+
+<line>
+<lineTag>OPEN_RODS</lineTag>
+<lineText>I make some specialised fishing rods to be sold far and wide, but they aren't cheap!\n\nYou look like you have the skills to handle one, so why not have a browse and see if they're to your liking?</lineText>
+
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Equipment Shop</choiceText>
+<choiceAction>SHOP 15047</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>When's my next rod quest?</choiceText>
+<choiceCondition>LEVEL_FISH_LESS_THAN 180</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>ROD_QUEST_INFO_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>When's my next rod quest?</choiceText>
+<choiceCondition>QUEST_AVAILABLE 2640</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2640</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>ROD_QUEST_INFO_2</choiceGoto>
+</choice>
+
+
+<!--Elite Quest 1 Opts-->
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2636</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[ELITE_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ELITE_QUEST_ADD_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2636</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2636 2</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[ELITE_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ELITE_QUEST_CURRENT_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2636 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[ELITE_QUEST_1]</choiceText>
+<choiceAction>STAGE_COMPLETE 2636 2</choiceAction>
+<choiceGoto>ELITE_QUEST_COMPLETE_1</choiceGoto>
+</choice>
+
+
+<!--Elite Quest 2 Opts-->
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2637</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[ELITE_QUEST_2]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ELITE_QUEST_ADD_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2637</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2637 3</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[ELITE_QUEST_2]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ELITE_QUEST_CURRENT_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2637 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[ELITE_QUEST_2]</choiceText>
+<choiceAction>STAGE_COMPLETE 2637 3</choiceAction>
+<choiceGoto>ELITE_QUEST_COMPLETE_2</choiceGoto>
+</choice>
+
+
+<!--Elite Quest 3 Opts-->
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2638</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[ELITE_QUEST_3]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ELITE_QUEST_ADD_3</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2638</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2638 3</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[ELITE_QUEST_3]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ELITE_QUEST_CURRENT_3</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2638 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[ELITE_QUEST_3]</choiceText>
+<choiceAction>STAGE_COMPLETE 2638 3</choiceAction>
+<choiceGoto>ELITE_QUEST_COMPLETE_3</choiceGoto>
+</choice>
+
+
+<!--Elite Quest 4 Opts-->
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2639</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[ELITE_QUEST_4]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ELITE_QUEST_ADD_4</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2639</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2639 3</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[ELITE_QUEST_4]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ELITE_QUEST_CURRENT_4</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2639 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[ELITE_QUEST_4]</choiceText>
+<choiceAction>STAGE_COMPLETE 2639 3</choiceAction>
+<choiceGoto>ELITE_QUEST_COMPLETE_4</choiceGoto>
+</choice>
+
+
+<!--Back-->
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Rod Quest Info -->
+
+<line>
+<lineTag>ROD_QUEST_INFO_1</lineTag>
+<lineText>Ah, your current rod not good enough for you, [class]? Looking for something a bit more special?\n\n[FFFF33]When you reach [00CCFF]fishing level 180[-] return to me and I'll give you the challenge you seek.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ROD_QUEST_INFO_2</lineTag>
+<lineText>The Ancient Rod calls out for something more, for someone who can unlock it's final potential. I think it's saying...\n\n[FFFF33]The Otherworld?[-]\n\n[name], I believe the answer to this little riddle lies in the Otherworld. Travel there, and see if you can track down whomever the rod is seeking.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+</line>
+
+<!--Elite Quest 1-->
+<line>
+<lineTag>ELITE_QUEST_ADD_1</lineTag>
+<lineText>It's been quite some time since I've met an angler with your talents. You've made quite a name for yourself, [name].\n\nAnd yet here you are, still aspiring to greater and greater things, never stopping, always pushing on. It's an admirable quality, one that reminds me of my youth.\n\nI fell at the final hurdle, but perhaps you may have the skill I lacked...</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Final hurdle?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ELITE_QUEST_ADD_1_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ELITE_QUEST_ADD_1_2</lineTag>
+<lineText>Long ago, in my youth, I traveled to a far off land, one so fantastical that you wouldn't believe me if I told you.\n\nThere I met a [00CC00]fisherman in his prime[-] who helped me hone my skills and inspired me to continue honing my skills. He gave me a gift before I left, an Ancient Rod of great power, and told me to "forge a path upwards", t'wards the peak of the craft.\n\nI never reached that peak, [name].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What happened?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ELITE_QUEST_ADD_1_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ELITE_QUEST_ADD_1_3</lineTag>
+<lineText>Hah! Age, mostly. I took my time, perhaps rested on my laurels a bit too often.\n\nAnd now I'm here, speaking with you, someone I believe has the drive to succeed where I failed. But I need you to prove it to me.\n\n[FFFF33]I need you to prove that you're skilled enough for me to pass this Ancient Rod to you.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ELITE_QUEST_ADD_1_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ELITE_QUEST_ADD_1_4</lineTag>
+<lineText>The fisherman spoke of ancient, magical fish that had been created by the God of Fishing, [CC00FF]Nodens[-] himself.\n\nIn all my years of searching I never found any that he spoke of, but perhaps you will have more luck than I did.\n\n[FFFF33]Find and bring me six Auroral Trout, and three Aether Pike, so that the Ancient Rod will recognise you as a rightful wielder, and I will gladly bestow it upon you.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction>QUEST_ADD 2636</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Another time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ELITE_QUEST_CURRENT_1</lineTag>
+<lineText>I see you're still hunting for those ancient fish, [name].\n\n[FFFF33]Find and bring me six Auroral Trout, and three Aether Pike, so that the Ancient Rod will recognise you as a rightful wielder, and I will gladly bestow it upon you.[-]\n\nThe fisherman mentioned that they were spawned from [FFFF33]Vortexes[-] that brimmed with mystical power, but I was never lucky enough to encounter one in my search.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ELITE_QUEST_COMPLETE_1</lineTag>
+<lineText>By the gods, you've actually done it! What a beautiful sheen and colour to them too, astounding...\n\nI think you've more than proven your right to wield this Ancient Rod, [name].\n\nI shall use the magic of these legendary fish to attune you to the rod, marking it as yours.\n\nBut your challenge is not yet over, it has only just begun...</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>There's more?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ELITE_QUEST_ADD_2</choiceGoto>
+</choice>
+</line>
+
+<!--Elite Quest 2-->
+<line>
+<lineTag>ELITE_QUEST_ADD_2</lineTag>
+<lineText>Now that the rod has chosen you, you have the ability to unlock it's true potential, to empower it and forge it into the relic it was destined to be.\n\n[FFFF33]Find and bring me seven Auroral Trout, four Aether Pike, and one Astral Ray, and I shall imbue the rod with the power of an Auroral Attunement, increasing it's potency.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction>QUEST_ADD 2637</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Another time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ELITE_QUEST_CURRENT_2</lineTag>
+<lineText>Remember, [name], merely using the Ancient Rod in it's current form is not enough to unlock it's full potential.\n\n[FFFF33]Find and bring me seven Auroral Trout, four Aether Pike, and one Astral Ray, and I shall imbue the rod with the power of an Auroral Attunement, increasing it's potency.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ELITE_QUEST_COMPLETE_2</lineTag>
+<lineText>I can feel the power coursing through the air around you, [name]. All this excitement is making me feel young again!\n\nWith these legendary fish, I shall imbue the rod with the power of Auroral Attunement!\n\nAh, but you didn't think we were finished quite yet, did you [name]? Onwards and upwards!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ELITE_QUEST_ADD_3</choiceGoto>
+</choice>
+</line>
+
+
+<!--Elite Quest 3-->
+<line>
+<lineTag>ELITE_QUEST_ADD_3</lineTag>
+<lineText>The rod still cries out for more, one who would unlock it's true potential, and you must heed that call!\n\n[FFFF33]Find and bring me eight Auroral Trout, four Aether Pike, and three Astral Rays, and I shall imbue the rod with the power of an Aetheric Attunement, increasing it's potency even further.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall!</choiceText>
+<choiceAction>QUEST_ADD 2638</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ELITE_QUEST_CURRENT_3</lineTag>
+<lineText>Remember, [name], while the Ancient Rod is stronger, it is still not fully living up to it's potential.\n\n[FFFF33]Find and bring me eight Auroral Trout, four Aether Pike, and three Astral Rays, and I shall imbue the rod with the power of an Aetheric Attunement, increasing it's potency even further.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ELITE_QUEST_COMPLETE_3</lineTag>
+<lineText>Once again you amaze me [name]. It's truly a pleasure to be a part of this.\n\nWith these legendary fish, I shall imbue the rod with the power of an Aetheric Attunement!\n\nWe're almost there [name], one more attunement to go!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Onward!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ELITE_QUEST_ADD_4</choiceGoto>
+</choice>
+</line>
+
+
+<!--Elite Quest 4-->
+<line>
+<lineTag>ELITE_QUEST_ADD_4</lineTag>
+<lineText>The final attunement that I can bestow on the rod is up next, [name].\n\n[FFFF33]Find and bring me nine Auroral Trout, five Aether Pike, and four Astral Rays, and I shall imbue the rod with the power of an Astral Attunement, greatly increasing it's potency towards the peak of our craft![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Gladly!</choiceText>
+<choiceAction>QUEST_ADD 2639</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ELITE_QUEST_CURRENT_4</lineTag>
+<lineText>[name], while the Ancient Rod is brimming with power, it still hasn't reached it's full potential.\n\n[FFFF33]Find and bring me nine Auroral Trout, five Aether Pike, and four Astral Rays, and I shall imbue the rod with the power of an Astral Attunement, greatly increasing it's potency towards the peak of our craft![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ELITE_QUEST_COMPLETE_4</lineTag>
+<lineText>With these legendary fish, I can finally imbue the Ancient Rod with it's Astral Attunement, bringing it to the peak of it's power with you as it's wielder.\n\nOdd...\n\n[FFFF33][name], the rod is stronger now, much stronger than when you brought it to me, but it still has something extra, something hidden away, a power straining just below the surface...[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How is this possible?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ELITE_QUEST_COMPLETE_4_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ELITE_QUEST_COMPLETE_4_2</lineTag>
+<lineText>It calls out for something more, for someone who can unlock it's final potential. I think it's saying...\n\n[FFFF33]The Otherworld?[-]\n\n[name], I believe the answer to this little riddle lies in the Otherworld. Travel there, and see if you can track down whomever the rod is seeking.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--===================== END SECTION ======================-->
+
+<line>
+<lineTag>START_QUEST</lineTag>
+<lineText>So, you're interested in Fishing are you? \n\nWell why dont you speak with my friend the [00CC00]Old Seafarer.[-] I heard that he has started to teach Fishing novices such as yourself. \n\n[FFFF33]You can find him in Lir's Reach near to the Smuggler's Rest Tavern, welcoming new visitors to the area.[-]</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Goodbye, [class]!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

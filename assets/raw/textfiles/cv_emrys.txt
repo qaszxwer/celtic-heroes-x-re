@@ -1,0 +1,132 @@
+<!-- Emrys
+Occupation: Healer, Skill Book Merchant
+Location: Farcrag Castle
+Associated Quests: Doctor's Orders (6)
+-->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 6 0</startCondition>
+<startGoto>OPEN_LORD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 7</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 7</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 6</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ah, hello there [class]. I am Emrys, a healer, herbalist, and personal physician to Lord MacLir. Most healing is done in two ways: either through skills and magic, or through items like health potions.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_LORD</lineTag>
+<lineText>Lord MacLir told you to come and see me did he? Well I can see why -  you look like you've been in the wars, my young friend. I'm going to give you this 'Bandage Wounds Training Manual'. If you read it, then you'll learn the Bandage Wounds skill, and can use it to heal yourself whenever you like.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction>REWARD 1004 1</choiceAction>
+<choiceAction>STAGE_COMPLETE 6 0</choiceAction>
+<choiceGoto>HELP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HELP</lineTag>
+<lineText>You learn new skills through reading books. Look in your inventory and you'll find a 'Bandage Wounds Training Manual'. Tap on it, and tap 'use', and the Bandage Wounds skill will be added to your skill page. If you then visit your skill page, you can drag the skill into your hotbar, and it's ready to use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Anything else?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HELP_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HELP_2</lineTag>
+<lineText>There is one more thing. Skills start out being easy to use, but then get harder as you put more skill points into them. You'll need training if you want to cast skills at higher levels. If I remember correctly, there's a man down in Highshore Village who trains people in First Aid. You may want to pay him a visit.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Many dangers await those who stray far from safety. Always keep a health potion or a healing spell to hand.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>You should go back and talk to Lord MacLir if you're feeling sufficiently rested. Don't forget to learn your new Bind Wounds skill first though!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I learn the skill?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HELP_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HELP_3</lineTag>
+<lineText>You learn skills through reading books. Look in your inventory when you're done talking to me and you'll find a skill book in there called 'Manual of Bind Wounds'. Tap on it, and then tap the 'use' option, and you'll have learned the Bind Wounds skill.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

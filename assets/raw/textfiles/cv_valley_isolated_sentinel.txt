@@ -1,0 +1,101 @@
+<xml>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3278</startCondition>
+		<startGoto>EXPAC_5_QUEST_5_POST</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3278 1</startCondition>
+		<startGoto>EXPAC_5_QUEST_5_TURNIN</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]The sentinel regards you with a look of appraisal.[/i]Get back, stranger. I don't know who you are, but you've no business up there.\n\nTurn back. It's for your own good.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave him.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_5_TURNIN</lineTag>
+		<lineText>[i]Like the third Dweller you met, the Sentinel regards you with readiness in his eyes.[/i]\n\nWho are you? Where did you come from?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>A dweller directed me this way.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q5_2_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q5_2_1</lineTag>
+		<lineText>A Dweller sent you? I know which one you speak of. Even exiled, he exercises an authority he no longer has.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>What do you mean?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q5_2_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q5_2_2</lineTag>
+		<lineText>He once stood here, at my station, where he decided who goes in or out. Man was stuck out for too long. That goes for any of us.\n\n[i]His words are far from entirely hostile. More like caution and fear. And the knowledge that one day he might be exiled the same way.[/i]\n\nI cannot let you through. For one, there are dangers on the path.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I can handle myself. I need to find the Seer.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q5_2_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q5_2_3</lineTag>
+		<lineText>The Seer? The Seer won't see just about anyone who walks in, damn it!\n\nA stranger you may be, but I don't want to usher you towards certain death.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Meaning you won't stop me if I try?</choiceText>
+			<choiceAction>STAGE_COMPLETE 3278 1</choiceAction>
+			<choiceGoto>EX5_Q5_2_4</choiceGoto>
+		</choice>
+	</line>
+	
+	<line>
+		<lineTag>EX5_Q5_2_4</lineTag>
+		<lineText>The dweller you met...He wouldn't just send anyone this way. That's not like him. So if your mind is made up, don't say I didn't warn you.\n\nThe path is barred by warlocks and their cheif. If you somehow clear them out, present a trophy to the gate-guardian.\n\nTry not to ruin the grounds too much on the way up.\n\nAnd don't get yourself killed.</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Harrying the Few</choiceText>
+			<choiceAction>QUEST_ADD 3279</choiceAction>
+			<choiceGoto>EX5_Q5_2_5</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q5_2_5</lineTag>
+		<lineText>Proofs of strength, we sentinels recognise. But don't expect the same of the rest, nor from the Seer. Watch how you behave up there.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Don't worry about me.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_5_POST</lineTag>
+		<lineText>The dweller you met...He wouldn't just send anyone this way. If your mind is made up, don't say I didn't warn you.\n\nStrength is something we sentinels recognise. But don't expect the same of the rest, nor from the Seer.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Don't get yourself exiled now.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

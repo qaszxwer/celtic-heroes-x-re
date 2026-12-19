@@ -1,0 +1,189 @@
+<!-- Ashlin the Lorekeeper -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 73</startCondition>
+<startCondition>QUEST_COMPLETE 1420</startCondition>
+<startGoto>OPEN_SHOP_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1420</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1420 1</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1420</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1420</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I'm a keeper of the artifacts of Clan MacCroin - ancient relics from the time of our ancestors.\n\nI can sell some of these weapons to anyone committed to helping us drive the invaders off our lands.\n\nYou look like a worthy [class], but you need to gain more experience before I can risk sending you to fight the forces of Connacht. Come back to me when you are level 28, and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>I'm a keeper of the artifacts of Clan MacCroin - ancient relics of our ancestors that I rescued before the Connacht forces began despoiling their tombs.\n\nI have permission to sell some of these treasures to aid in our battle against the Connacht, but only to those who have proven themselves to be committed to our cause.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Ancestors' Honour</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>The Connacht Vanguards were the ones responsible for despoiling our ancestors' tombs, but our forces are stretched too thin to hunt them down.\n\nI need you to defeat four Connacht Vanguards, who can be found to the east of here, then return to me with news of the deed. Will you assist me, [class]?</lineText>
+
+<lineText>The Connacht Vanguards were the ones responsible for despoiling our ancestors' tombs, but our forces are stretched too thin to hunt them down.\n\nI need you to defeat four Connacht Vanguards, who can be found to the east of here, then return to me with news of the deed. Will you assist me, [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the Vanguards.</choiceText>
+<choiceAction>QUEST_ADD 1420</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN</lineTag>
+<lineText>I'm glad to see you have returned safely, [race]. Have you defeated the Connacht Vanguards?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1420 1</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_2</lineTag>
+<lineText>Thank you, [name]. With the defeat of the Connacht Vanguards, our ancestors' honour is restored, and though we lament the desecration of the tombs of our forbears, what matters now is that we strive to retake Bromhold Keep and to cast the Connacht out of our rightful lands for good!\n\nIn appreciation of your aid, I will now let you buy some of our ancient weapons and armour, if you wish.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Let me see what you have.</choiceText>
+<choiceAction>SHOP 1</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I need you to defeat four Connacht Vanguards. You can find them to the east of here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat the Vanguards.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>I'm the keeper of the artifacts of Clan MacCroin - relics from the times of our ancestors. The blacksmiths of that age forged unparalleled weapons and armour but, alas, much of their skill has been forgotten.\n\nI couldn't let these precious items fall into the hands of the Connacht, but I'm willing to trade some of these items with our allies to help defend our home.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Let me see what you have.</choiceText>
+<choiceAction>SHOP 1</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP_2</lineTag>
+<lineText>You're a hero, [name]. You uncovered the conspiracy in Clan MacCroin and unmasked the traitor Cullen.\n\nAs holder of the ancient clan relics of our blacksmiths and leatherworkers I am delighted to trade with you.\n\nNow I know these precious items will not fall into the hands of the Connacht and will be used to defeat evil, thanks to your help.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Let me see what you have.</choiceText>
+<choiceAction>SHOP 1</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>With these items, you are buying a piece of history!\n\nIt's nice to see a [class] like you carrying on the traditions of old - I believe it's what my ancestors would want.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

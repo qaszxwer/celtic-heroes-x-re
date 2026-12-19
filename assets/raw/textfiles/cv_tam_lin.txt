@@ -1,0 +1,379 @@
+<!-- Tam Lin -->
+
+<xml>
+
+<!-- On 'Tam Lin's Sword', has sword -->
+<start>
+<startCondition>STAGE_AVAILABLE 84 4</startCondition>
+<startCondition>HAVE_ITEM 17441 1</startCondition>
+<startGoto>GOT_SWORD</startGoto>
+</start>
+
+<!-- On 'Tam Lin's Brooch', has brooch -->
+<start>
+<startCondition>STAGE_AVAILABLE 85 4</startCondition>
+<startCondition>HAVE_ITEM 17442 1</startCondition>
+<startGoto>GOT_BROOCH</startGoto>
+</start>
+
+<!-- On 'The Engagement Ring', has ring -->
+<start>
+<startCondition>STAGE_AVAILABLE 86 4</startCondition>
+<startCondition>HAVE_ITEM 17443 1</startCondition>
+<startGoto>GOT_RING</startGoto>
+</start>
+
+<!-- On 'Tam Lin's Sword', no sword -->
+<start>
+<startCondition>QUEST_CURRENT 84</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!-- On 'Tam Lin's Brooch', no brooch -->
+<start>
+<startCondition>QUEST_CURRENT 85</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!-- On 'The Engagement Ring', no ring -->
+<start>
+<startCondition>QUEST_CURRENT 86</startCondition>
+<startGoto>CURRENT_RING</startGoto>
+</start>
+
+<!-- On 'Dammit, Janet', haven't talked to Janet -->
+<start>
+<startCondition>QUEST_CURRENT 87</startCondition>
+<startGoto>CURRENT_JANET</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 85</startCondition>
+<startGoto>JANET_BROOCH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 87</startCondition>
+<startGoto>GOT_RING_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 87</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'Storybook Love' -->
+<start>
+<startCondition>QUEST_AVAILABLE 87</startCondition>
+<startGoto>GOT_RING_2</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'Tam Lin's Brooch' -->
+<start>
+<startCondition>QUEST_AVAILABLE 86</startCondition>
+<startGoto>GOT_BROOCH_5</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'Tam Lin's Sword' -->
+<start>
+<startCondition>QUEST_AVAILABLE 85</startCondition>
+<startGoto>GOT_SWORD_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 85</startCondition>
+<startGoto>GOT_BROOCH_5</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Oh. Hello.\n\nAre you a [class]? You certainly look like one... but... I'm so confused and lost...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About what?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CONFUSED</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CONFUSED</lineTag>
+<lineText>My memory seems to have melted away, like... like ice after the first thaw.\n\nI know my name, I'm Tam Lin. Apart from that... fragments, scattered shards of dream. The moon seen through the trees in a forest at night... fires in the darkness... the beating of a thousand tiny wings.\n\nI'm sorry, [class]. I must be rambling. It's just... it's like my memories are there, but just out of my reach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SWORD</lineTag>
+<lineText>Hello, [class]. What's that you have there? It looks strangely familiar!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Your sword.</choiceText>
+<choiceAction>STAGE_COMPLETE 84 4</choiceAction>
+<choiceGoto>GOT_SWORD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SWORD_2</lineTag>
+<lineText>My sword? I don't know that I ever owned a... wait a minute... yes, now I remember. This is indeed my sword.\n\nIt was taken from me when I was imprisoned by... by the Fae, the Glimmerwings! A group of faeries who had been corrupted and have now come to this world in order to wreak havock.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Imprisoned?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_SWORD_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Let's move on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_SWORD_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SWORD_3</lineTag>
+<lineText>Aye. There is a realm that lies alongside our own, and it has many names. The Otherworld. A Land of where faeries roam that was once the home of the gods themselves.\n\nIt is a realm of magic, where the natural laws of our world are distorted. The Glimmerwings used to be a group of friendly helpful Faeries but they changed and became Fae, nasty malificent creatures bent on ruin and destruction. Yet I now know their domain in the Otherworld is corrupted.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Crom?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_SWORD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SWORD_4</lineTag>
+<lineText>[CC00FF]Crom[-] is the dark and bloody god of sacrifice.\n\nHe is ancient, said to come from the time when our own gods came into existence, yet seeking their downfall and poisoning them, causing them to fall into a deep slumber.\n\nWhen they were awakened from their slumber by the six heroes of legend they helped mankind defeat [FF33CC]The Morrigan[-] and imprisoned [FF33CC]Crom[-] in their old palace of Rath Parras in the Otherworld.\n\nYet somehow, even from his prison, [FF33CC]Crom[-] could still exert his power over the land.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How did Crom do this?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_SWORD_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SWORD_5</lineTag>
+<lineText>I am not sure, but signs of his malignance are clear across that place.\n\nHe split the wardens and corrupted the Glimmerwing Faeries, turning them to Fae and making them demand the sacrifice of a mortal with noble blood.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>So that was you?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_SWORD_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SWORD_6</lineTag>
+<lineText>That's right. But as the time drew near for them to take me to the Otherworld, I was able to make my escape.\n\nI remember little after that, but I am glad to be alive. I imagine that this is also why the Fae are here in Stonevale.\n\nThey wish to recapture me before [FF33CC]Crom[-] grows too hungry and decides that their own sacrifice is an ample substitute for my own.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_SWORD_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SWORD_7</lineTag>
+<lineText>The Fae cast a spell on me to cloud my memories. An attempt to break my will, perhaps.\n\nThe sword has bought back memories of my imprisonment and escape, but I still recall little of my life before, and I don't remember this girl [00CC00]Janet Kelso[-] who speaks of our shared past.\n\nI would very much like to remember though, and I would ask you to help us. Please, speak to Janet about what to do next.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to her.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JANET_BROOCH</lineTag>
+<lineText>Thank you for returning my sword to me, [class].\n\nPlease, speak to [00CC00]Janet Kelso[-] about what to do next.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to her.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_BROOCH</lineTag>
+<lineText>Ah, I am glad to see you again [name].\n\nIn fact since you gave me back my sword, I have been awaiting your return with some excitement. Dare I presume that you have something else for me?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, your brooch.</choiceText>
+<choiceAction>STAGE_COMPLETE 85 4</choiceAction>
+<choiceGoto>GOT_BROOCH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_BROOCH_2</lineTag>
+<lineText>My brooch... hmm... yes, this is a fine thing is it not? The detail is beautiful, the craftsmanship exquisite.\n\nThis was a memento for me, a final keepsake of my old life when I renounced my lands and title, and parted with my family to... to be with Janet!\n\nBy the gods, how could I forget - it's all coming back to me now!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About time!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_BROOCH_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Let's move on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_BROOCH_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_BROOCH_3</lineTag>
+<lineText>Everything, [name]. Especially how I was kidnapped by the Glimmerwings.\n\nI was standing on the bridge, with the ring in my hand. I kissed Janet and told her to open her eyes, thinking she would look upon the ring. As she did... something happened. Time seemed to stop. The world grew dark and I was surrounded by small glowing beings.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Fae?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_BROOCH_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_BROOCH_4</lineTag>
+<lineText>Aye, the same. They bound me in ropes as light as a spider's silk, but as strong as iron chains. Then I was carried to their home.\n\nAcross plains where the wind whispered through tall grass, through dark forests where unnatural creatures flew overhead on leathery wings... and all the time there was the voice in my head, telling me I could never escape.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>But you did.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_BROOCH_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_BROOCH_5</lineTag>
+<lineText>I escaped from the Fae, those Glimmerwings.\n\nHowever, there is still one thing left to do. The completion of a vow I made five years ago. I'm going to ask Janet to marry me, and this time, I'm going to have my answer.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 61</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Storybook Love</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_BROOCH_6</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 62</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_BROOCH_LOW_LEVEL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_BROOCH_6</lineTag>
+<lineText>I made sure that I had the ring in my possession throughout my whole imprisonment.\n\nSome Fae must have stolen it from me when I collapsed in the stream after my escape. I can't ask Janet to marry me without that ring, but I'm in no condition to look for it myself.\n\nWould you help me find it? I don't know where to look, but perhaps someone around here has seen something that would give you a clue.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the ring.</choiceText>
+<choiceAction>QUEST_ADD 86</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_BROOCH_LOW_LEVEL</lineTag>
+<lineText>I'd ask you to help [name], but I may have to send you into areas of Stonevale that are too threatening even for a seasoned [class] like you.\n\nReturn to me when you reach level 62 and we shall talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll come back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_RING</lineTag>
+<lineText>You're back, [name]. Do you have the [FFFF33]Janet's Engagement Ring[-]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I do, here it is.</choiceText>
+<choiceAction>STAGE_COMPLETE 86 4</choiceAction>
+<choiceGoto>GOT_RING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_RING_2</lineTag>
+<lineText>Ah, just as I remember it. Well, just one thing to do now isn't there?\n\nYet I am shy, it has been so long. Would you go to [00CC00]Janet Kelso[-] and ask her the question for me.\n\nYou've been such a help to us throughout that it somehow feels right you ask and draw us together.\n\nWhat do you think?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I'll ask her!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_RING_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_RING_3</lineTag>
+<lineText>Let me scribe something for you first.\n\n"Ahem... Janet? I know you have waited five long, cold years, yet even in the depths of my imprisonment I never doubted that I would see you again. You were the light that guided me out of that darkness. You brought me back, even though you did not know it. I don't know whether you still feel as you once did, but I asked a question of you five years ago, and now I ask again... Janet... will you marry me?"\n\nHow does that sound?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Postal Proposal!</choiceText>
+<choiceAction>QUEST_ADD 87</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Both Janet and I are most grateful for your assistance. I'm sure I'll have no problem remembering your name, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I'm afraid I still don't remember very much about what happened.\n\nIt seems like my memories are there, but... tantalisingly beyond my reach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RING</lineTag>
+<lineText>You should be looking for [FFFF33]Janet's Engagement Ring[-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_JANET</lineTag>
+<lineText>You need to pass my note to [00CC00]Janet Kelso[-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I wonder what she'll say?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

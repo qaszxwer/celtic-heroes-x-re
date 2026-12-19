@@ -1,0 +1,73 @@
+<!-- Nevin the Armourer -->
+
+<xml>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings [class], are you looking for some new armour? I don't have the finest selection right at the moment, but you won't find a better price on armour in Lir's Reach. Care to take a look?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy armour.</choiceText>
+<choiceAction>SHOP 2</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Lir's Reach</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LIR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Good doing business with you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>What would you like to know?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Clan MacLir.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CLAN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Lir's Reach.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OBAN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LIR</lineTag>
+<lineText>Lir's Reach is getting more dangerous every day, but it's still one of the safer parts of Dal Riata. We're too close to the Norse and the Picts for anyone to rest easy, but at least we don't have to deal with the Connachta like those people in West Dal Riata.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>What are you selling?</choiceText>
+<choiceAction>SHOP 2</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

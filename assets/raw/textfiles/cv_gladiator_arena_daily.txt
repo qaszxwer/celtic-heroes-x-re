@@ -1,0 +1,468 @@
+<!--
+
+Strog the Gladiator
+Balmon the Gladiator
+Crammok the Gladiator
+Ragnor the Gladiator
+Killain the Gladiator
+
+-->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 506</startCondition>
+<startGoto>KILLED_ALL_EXTREME</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 357</startCondition>
+<startGoto>KILLED_ALL_HARD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 356</startCondition>
+<startGoto>KILLED_ALL_MEDIUM</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 355</startCondition>
+<startGoto>KILLED_ALL_SMALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 354</startCondition>
+<startGoto>KILLED_ALL_NOVICE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 354 2</startCondition>
+<startGoto>KILLED_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 355 2</startCondition>
+<startGoto>KILLED_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 356 2</startCondition>
+<startGoto>KILLED_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 357 2</startCondition>
+<startGoto>KILLED_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 506 2</startCondition>
+<startGoto>KILLED_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 506</startCondition>
+<startGoto>CURRENT_EXTREME</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 357</startCondition>
+<startGoto>CURRENT_HARD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 356</startCondition>
+<startGoto>CURRENT_MEDIUM</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 355</startCondition>
+<startGoto>CURRENT_SMALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 354</startCondition>
+<startGoto>CURRENT_NOVICE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 506</startCondition>
+<startGoto>OPEN_EXTREME</startGoto>
+</start>
+<start>
+<startCondition>QUEST_AVAILABLE 357</startCondition>
+<startGoto>OPEN_HARD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 356</startCondition>
+<startGoto>OPEN_MEDIUM</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 355</startCondition>
+<startGoto>OPEN_SMALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 354</startCondition>
+<startGoto>OPEN_NOVICE</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>You may call yourself a [class], [race], but your inexperience stands out from a mile away. Even now, I think the kind of training I offer would be too rough for you. Come back to me when you're level 20, and maybe I'll be able to help you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_NOVICE</lineTag>
+<lineText>What excuse for a [class] is this? Listen, [race], I've scraped worthier fighters than you from the heel of my boot. You don't become a hero overnight, it takes dedication and practice. Don't worry though, I have a training programme to whip recruits like you into shape in double-quick time - sparring practice with Strog the Gladiator!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Daily: Spar with Strog</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_NOVICE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_NOVICE_2</lineTag>
+<!--<lineText>Go to the Arena for some sparring practice with Strog the Gladiator. Strog will reward the sparring partner that impresses him the most with a medal. I want you to defeat Strog the Gladiator, and bring me one of his medals. Watch out for other players though! The Arena is a PvP area, so other players may try to fight you once you step onto the sand. Are you up to the challenge, [class]?</lineText>-->
+<lineText>Strog will reward the sparring partner that impresses him the most with a medal. I want you to go and defeat Strog the Gladiator, and bring me one of his medals. He is wandering around here in Farcrag Castle. Find him, defeat him, and once you're done, report back to me. Are you up to the challenge?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat Strog.</choiceText>
+<choiceAction>QUEST_ADD 354</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SMALL</lineTag>
+<lineText>How fare you on your adventures, [race]? You have grown in power as a [class], but there are still many who could crush you with a single blow. With proper training and guidance though, you could become a force among the Celtic peoples. It's time for some sparring practice with Balmon the Gladiator!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Daily: Spar with Balmon</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SMALL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SMALL_2</lineTag>
+<!--<lineText>Go to the Arena for some sparring practice with Balmon the Gladiator. Balmon will reward the sparring partner that impresses him the most with a medal. I want you to defeat Balmon the Gladiator, and bring me one of his medals. Watch out for other players though! The Arena is a PvP area, so other players may try to fight you once you step onto the sand. Are you up to the challenge, [class]?</lineText>-->
+<lineText>Balmon will reward the sparring partner that impresses him the most with a medal. I want you to go and defeat Balmon the Gladiator, and bring me one of his medals. He is wandering around here in Farcrag Castle. Find him, defeat him, and once you're done, report back to me. Are you up to the challenge?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat Balmon.</choiceText>
+<choiceAction>QUEST_ADD 355</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MEDIUM</lineTag>
+<lineText>Welcome, [class]. I can see from your bearing alone that you are a seasoned adventurer. Experienced as you are, there is still much that you do not know, and in the heat of battle that can make the difference between victory and defeat. Here you can learn to become a [class] worthy of fear and respect. It's time for some sparring practice with Crammok the Gladiator!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Daily: Spar with Crammok</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MEDIUM_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MEDIUM_2</lineTag>
+<!--<lineText>Go to the Arena for some sparring practice with Crammok the Gladiator. Crammok will reward the sparring partner that impresses him the most with a medal. I want you to defeat Crammok the Gladiator, and bring me one of his medals. Watch out for other players though! The Arena is a PvP area, so other players may try to fight you once you step onto the sand. Are you up to the challenge, [class]?</lineText>-->
+<lineText>Crammok will reward the sparring partner that impresses him the most with a medal. I want you to defeat Crammok the Gladiator, and bring me one of his medals.  He is wandering around here in Farcrag Castle. Find him, defeat him, and once you're done, report back to me. Are you up to the challenge?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat Crammok.</choiceText>
+<choiceAction>QUEST_ADD 356</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HARD</lineTag>
+<lineText>Noble [class], you honour me with your presence. Clearly you command fear and respect in all who stand before you. Mighty as you are, perhaps there are still some scraps of knowledge you may benefit from. It's time for some sparring practice with Ragnor the Gladiator!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Daily: Spar with Ragnor</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HARD_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HARD_2</lineTag>
+<!--<lineText>Go to the Arena for some sparring practice with Ragnor the Gladiator. Ragnor will reward the sparring partner that impresses him the most with a medal. I want you to defeat Ragnor the Gladiator, and bring me one of his medals. Watch out for other players though! The Arena is a PvP area, so other players may try to fight you once you step onto the sand. Are you up to the challenge, [class]?</lineText>-->
+<lineText>Ragnor will reward the sparring partner that impresses him the most with a medal. I want you to defeat Ragnor the Gladiator, and bring me one of his medals. He is wandering around here in Farcrag Castle. Find him, defeat him, and once you're done, report back to me. Are you up to the challenge?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat Ragnor.</choiceText>
+<choiceAction>QUEST_ADD 357</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_EXTREME</lineTag>
+<lineText>Great [class], I have heard tales of your battles and you honour me with your presence. Perhaps there are still some scraps of knowledge a mighty [class] may benefit from. It's time for some sparring practice with Killain the Gladiator!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Daily: Spar with Killain</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_EXTREME_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_EXTREME_2</lineTag>
+<!--<lineText>Go to the Arena for some sparring practice with Killain the Gladiator. Ragnor will reward the sparring partner that impresses him the most with a medal. I want you to defeat Killain the Gladiator, and bring me one of his medals. Watch out for other players though! The Arena is a PvP area, so other players may try to fight you once you step onto the sand. Are you up to the challenge, [class]?</lineText>-->
+<lineText>Killain will reward the sparring partner that impresses him the most with a medal. I want you to defeat Killain the Gladiator, and bring me one of his medals. He is wandering around here in Farcrag Castle. Find him, defeat him, and once you're done, report back to me. Are you up to the challenge?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat Killain.</choiceText>
+<choiceAction>QUEST_ADD 506</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>KILLED_ALL</lineTag>
+<lineText>You've returned, [class]. Have you defeated your oppenent?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 354 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here is his medal.</choiceText>
+<choiceAction>STAGE_COMPLETE 354 2</choiceAction>
+<choiceGoto>KILLED_ALL_NOVICE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 355 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here is his medal.</choiceText>
+<choiceAction>STAGE_COMPLETE 355 2</choiceAction>
+<choiceGoto>KILLED_ALL_SMALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 356 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here is his medal.</choiceText>
+<choiceAction>STAGE_COMPLETE 356 2</choiceAction>
+<choiceGoto>KILLED_ALL_MEDIUM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 357 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here is his medal.</choiceText>
+<choiceAction>STAGE_COMPLETE 357 2</choiceAction>
+<choiceGoto>KILLED_ALL_HARD</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 506 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here is his medal.</choiceText>
+<choiceAction>STAGE_COMPLETE 506 2</choiceAction>
+<choiceGoto>KILLED_ALL_EXTREME</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>KILLED_ALL_NOVICE</lineTag>
+<lineText>Hmph. You're not so bad after all. In fact, you're pretty handy for a [race]. Well, you've gained some valuable experience today, [class]. Go and patch yourself up. I'll send the apothecary out now to resuscitate Strog the Gladiator. With any luck, he'll be ready for another bout of training tomorrow. See you then, [name]?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>KILLED_ALL_SMALL</lineTag>
+<lineText>Not bad, [race], not bad at all. There's still room for improvement, but you're well on the way to becoming a truly powerful [class]. Now, get out of here and relax for a while. I'll send the apothecary out now to resuscitate Balmon the Gladiator. With any luck, he'll be ready for another bout of training tomorrow. See you then, [name]?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>KILLED_ALL_MEDIUM</lineTag>
+<lineText>Good work, [name]. You'll become famous if you keep performing like that! Now, get out of here and relax for a while. I'll send the apothecary out now to resuscitate Crammok the Gladiator. With any luck, he'll be ready for another bout of training tomorrow. See you then, [name]?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>KILLED_ALL_HARD</lineTag>
+<lineText>I'm in awe, [name]. You're becoming a legendary [class] - perhaps one of the greatest I've has ever seen. Now, get out of here and relax for a while. I'll send the apothecary out now to resuscitate Ragnor the Gladiator. With any luck, he'll be ready for another bout of training tomorrow. See you then, [name]?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>KILLED_ALL_EXTREME</lineTag>
+<lineText>I'm in awe, [name]. Are you the [class] the legends speak of? Time will tell but, until that day, you should leave here and relax for a while. I'll send the apothecary out now to resuscitate Killain the Gladiator. With any luck, he'll be ready for another bout of training tomorrow. See you then, [name]?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_NOVICE</lineTag>
+<lineText>Strog will reward the sparring partner that impresses him the most with a medal. I want you to go and defeat Strog the Gladiator, and bring me one of his medals. He is wandering around here in Farcrag Castle. Find him, defeat him, and once you're done, report back to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SMALL</lineTag>
+<lineText>Balmon will reward the sparring partner that impresses him the most with a medal. I want you to go and defeat Balmon the Gladiator, and bring me one of his medals. He is wandering around here in Farcrag Castle. Find him, defeat him, and once you're done, report back to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MEDIUM</lineTag>
+<lineText>Crammok will reward the sparring partner that impresses him the most with a medal. I want you to defeat Crammok the Gladiator, and bring me one of his medals.  He is wandering around here in Farcrag Castle. Find him, defeat him, and once you're done, report back to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HARD</lineTag>
+<lineText>Ragnor will reward the sparring partner that impresses him the most with a medal. I want you to defeat Ragnor the Gladiator, and bring me one of his medals. He is wandering around here in Farcrag Castle. Find him, defeat him, and once you're done, report back to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_EXTREME</lineTag>
+<lineText>Killain will reward the sparring partner that impresses him the most with a medal. I want you to defeat Killain the Gladiator, and bring me one of his medals. He is wandering around here in Farcrag Castle. Find him, defeat him, and once you're done, report back to me. Are you up to the challenge?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

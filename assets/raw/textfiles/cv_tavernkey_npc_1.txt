@@ -1,0 +1,90 @@
+<!-- Logpile -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 455</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 455 1</startCondition>
+<startGoto>SEARCHED_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 455 0</startCondition>
+<startGoto>SEARCHED_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 455 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>It's a pile of logs, chopped into pieces and stored by the fire to dry.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>You look through the logs, but can see nothing of interest. The next place to look on Hogan's list is amongst the grain sacks in the storage room, in the east of the tavern. You should go there now.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction>STAGE_COMPLETE 455 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SEARCHED_CURRENT</lineTag>
+<lineText>You've searched the logpile already. You should go and search the grain sacks in the storage room now.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SEARCHED_AFTER</lineTag>
+<lineText>You've searched the logpile already. The cellar key wasn't there.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>
+

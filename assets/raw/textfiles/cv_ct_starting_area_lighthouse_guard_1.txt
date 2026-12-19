@@ -1,0 +1,43 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1305</startCondition>
+<startGoto>TURN_IN_PREVIOUS</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Brennan the Mighty struggles against the Picts on the pier, where you landed. He needs your aid, [class]!\n\nGo back to the pier, to the east, and talk to Brennan the Mighty.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_PREVIOUS</lineTag>
+<lineText>Hail, [race]. I was prepared to make my last stand here and find myself walking in the forests of Annwyn afore the day was out.\n\nNow you are here, I think it will be the Picts who will be seeing the land of the dead before I do!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

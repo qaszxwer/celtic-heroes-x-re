@@ -1,0 +1,294 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1907</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1907 8</startCondition>
+<startGoto>DONE_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1907 4</startCondition>
+<startGoto>CURRENT_NPC_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1907 1</startCondition>
+<startGoto>CURRENT_NPC_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1907 1</startCondition>
+<startGoto>RATS_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1907 0</startCondition>
+<startGoto>CURRENT_RATS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1907</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-- Not completed quest 'A Hero Rises'
+<start>
+<startCondition>QUEST_NOT_COMPLETE 146</startCondition> 
+<startGoto>NOT_DONE_HERO_RISES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 154</startCondition> - Not completed quest 'The Lighthouse'-
+<startGoto>NOT_DONE_LIGHTHOUSE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 158</startCondition> - Not completed quest 'The Healer'-
+<startGoto>NOT_DONE_HEALER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 160</startCondition> - Not completed quest 'The Crossroads Guard'-
+<startGoto>NOT_DONE_CROSSROADS_GUARD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 162</startCondition> - Not completed quest 'Farcrag Castle'-
+<startGoto>NOT_DONE_FARCRAG_CASTLE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 164</startCondition> - Not completed quest 'Lord MacLir'-
+<startGoto>NOT_DONE_LORD_MACLIR</startGoto>
+</start>
+-->
+
+<!--
+<start>
+<startCondition> </startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Curse these mice! There's an outbreak of the foul beasts here in Farcrag Castle, and I hear that they're in the village and the tavern as well. You look like you might make a good mouse-catcher yourself, [class], but you're still too inexperienced. Come back to me when you're level 10 and maybe we can help one another.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<!--<lineText>I am Drummond, quartermaster of Clan MacLir. My job is to ensure that the people of Lir's Reach are well supplied with food and drink. Bread, made from the good grain that grows around highshore village, is one of the cornerstones of our diet. Alas, mice are ever the quartermaster's bane. They exist in Lir's Reach in untold numbers, and unless those numbers are kept down, our supplies will be destroyed! We need a mouse-catcher!</lineText>-->
+<lineText>Curse these mice! There's an outbreak of the foul beasts here in Farcrag Castle, and I hear that they're in the village and the tavern as well. We need a mouse-catcher, and quickly, or our supplies will be utterly destroyed!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Daily: A Plague of Mice</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>You're interested in dealing with our mouse problem? Wonderful! If you drive off the mice in Lir's Reach, I will reward you with a random potion from the storerooms of Clan MacLir. Your first job is to get rid of the Street Mice nearby. Just a single whack with your weapon will be enough to drive them off. Bash three Street Mice, then return to me.</lineText>
+
+<lineText></lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll bash the mice.</choiceText>
+<choiceAction>QUEST_ADD 1907</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RATS_DEAD</lineTag>
+<lineText>You're back. Have you driven off the Street Mice?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1907 1</choiceAction>
+<choiceGoto>RATS_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RATS_DEAD_2</lineTag>
+<lineText>Good work, [name]! There are still the mice in the rest of Lir's Reach to deal with, though. My two sons, Hamish and Baird, have told me about infestations of mice in Highshore Village and in the Tavern. Seek out my eldest son, Hamish, first. He's a miller in Highshore Village and can direct you to where the mice are. Good luck, my friend.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to Hamish</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_ALL</lineTag>
+<lineText>Ah, our mouse-catcher has returned. Have you driven off the mice in Highshore Village and the Tavern?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1907 8</choiceAction>
+<choiceGoto>DONE_ALL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_ALL_2</lineTag>
+<lineText pageNext="Thank you.">Good job, [name]! With the mice driven off, our supplies will be safe for the time being. Please accept this potion as payment. It's a bottle I picked from the potion shelves of the Clan MacLir storeroom. I don't know what's in it exactly, but it's sure to be a powerful draught. I hope it comes in useful in your adventures.</lineText>
+
+<lineText>Do not let your mouse-catching talents wane, my friend. The mice are a constant menace, and their numbers will be replenished soon enough. I will have some more mouse-catching work for you tomorrow, so if you are interested in earning another potion come back and talk to me then. I hope to see you tomorrow, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RATS</lineTag>
+<lineText>The Street mice are in the street behind me. Just a single whack with your weapon will stun the beasts. I need you to bash three Street Mice and return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll bash the mice.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_NPC_2</lineTag>
+<lineText>You were going to help my eldest son, Hamish, with his mouse problem. You can find Hamish in Highshore Village, in the middle of Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Hamish.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_NPC_3</lineTag>
+<lineText>My faith in you as a mouse-catcher is well-placed, it seems, for already I have heard of your actions in Highshore Village. My youngest son, Baird, is still in need of your help. You can find him in the Tavern in the east of Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Baird.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I will have some more mouse-catching work for you tomorrow, so if you are interested in earning another potion come back and talk to me then. I hope to see you tomorrow, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_HERO_RISES</lineTag>
+<lineText>You have strayed from your path, brave [class]. You should head back to the beach where you first landed and talk to Brennan the Mighty.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_LIGHTHOUSE</lineTag>
+<lineText>You have strayed from your path, brave [class]. You should head back to the lighthouse by the beach where you first landed and talk to Eryn the Lighthouse Keeper.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_HEALER</lineTag>
+<lineText>You have come far, noble [class], but I sense that you have unfinished work behind you. You should go and talk to Lilas the Healer, who you can find north of the Crossroads in Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_CROSSROADS_GUARD</lineTag>
+<lineText>You have come far, noble [class], but I sense that you have unfinished work behind you. You should go and talk to Sergeant Arnhuin, who you can find at the Crossroads in Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_FARCRAG_CASTLE</lineTag>
+<lineText>You have come far, noble [class], but I sense that you have unfinished work behind you. You should go and talk to Gate Captain Grun, who you can find near the castle gates in Farcrag Castle.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_LORD_MACLIR</lineTag>
+<lineText>You have come far, noble [class], but I sense that you have unfinished work behind you. You should go and talk to Lord MacLir, who you can find in the courtyard of Farcrag Castle.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

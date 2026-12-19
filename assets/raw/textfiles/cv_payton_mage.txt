@@ -1,0 +1,156 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1497</startCondition>
+<startGoto>LIT_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1497 3</startCondition>
+<startGoto>LIT_RETURN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_NOT_COMPLETE 1497 2</startCondition>
+<startGoto>LIT_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1497</startCondition>
+<startGoto>LIT_OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1497</startCondition>
+<startGoto>LIT_CURRENT</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>My name is Payton and I have been a mage, in the service of Lord MacLir, since he was born. I have been sent here to protect the valuable resources of this cavern and I admit how eager I was to visit.\n\nYou can feel the magical power from the very walls and floors about us, yet there is something darker at work here too.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LIT_OPEN</lineTag>
+<lineText>Ah [class], I expect you are here to learn what I uncovered from your descriptions of Captain Arthur's journal.\n\nThe symbols you described to Foreman Boyd certainly trouble me and seem to relate to a dark art but there is one far more learned who could tell us more.\n\nI need someone to travel and ask him what these symbols mean as I need to stay and protect our assets here.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Lost in Translation.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LIT_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LIT_QUEST</lineTag>
+<lineText>I need you to find Crian the Sage. The last time I heard he was with the Clan MacCroin forces in Shalemont Ravine.\n\nSome of those forces have become separated from the main force and are located just outside Fingal's Cave.\n\nOnly Crian's excellent tactical knowledge could have kept those forces alive for so long.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll go right now!</choiceText>
+<choiceAction>QUEST_ADD 1497</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LIT_CURRENT</lineTag>
+<lineText>Crian the Sage should be located in the small group of MacCroin troops just North of the exit from Fingal's Cave to Shalemont Ravine.\n\nHe will be able to explain what the ancient runes you saw were.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LIT_RETURN</lineTag>
+<lineText>Have you spoken to Crian?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes. Its bad!</choiceText>
+<choiceAction>STAGE_COMPLETE 1497 3</choiceAction>
+<choiceGoto>LIT_COMPLETE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LIT_COMPLETE</lineTag>
+<lineText>A Skullcrusher Warlock you say. I simply need more evidence as they are a thing of legend and it would be worrying if they had come assure in the land of Dal Riata.\n\nI need to check my books and divine a way of getting more proof. I'm sure that I'll need you again, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be ready!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LIT_AFTER</lineTag>
+<lineText>Yet another task completed. Thank you [name], this operation would be in dire straights if you hadn't arrived to help.\n\nHopefully we will get to the bottom of things soon and be able to drive this infestation back once and for all.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Quest and Story Info -->
+
+<line>
+<lineTag>QUEST_INFO</lineTag>
+<lineText>Crian the Sage should be located in the small group of MacCroin troops just North of the exit from Fingal's Cave to Shalemont Ravine.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LIT_QUEST</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

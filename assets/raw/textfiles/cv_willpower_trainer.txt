@@ -1,0 +1,168 @@
+<!-- Warding Statue -->
+
+<xml>
+
+<start>
+<startCondition>HAS_ABILITY 23</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 297</startCondition>
+<startGoto>DONE_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 297</startCondition>
+<startGoto>GOT_CROWNS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 297</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>This statue is dedicated to Lir, god of the sea. There is an inscription at the base of the statue, but you cannot make it out. Perhaps with more experience you will be able to read it. Return here when you are level 20, and the inscription will become clear.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>This statue is dedicated to Lir, god of the sea. The statue is well-maintained, but ancient.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 297</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Favour of Lir</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>An inscription at the base of the statue reads: "Who seeks my grace heed my words, find one of all these three. A Crown of Wood, of Stone and Bone, and I'll grant my gift to thee." You wonder whether you should seek out the crowns.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I want to do it.</choiceText>
+<choiceAction>QUEST_ADD 297</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CROWNS</lineTag>
+<lineText>This statue is dedicated to Lir, god of the sea. The statue is well-maintained, but ancient. An inscription at the base of the statue reads: "Who seeks my grace heed my words, find one of all these three. A Crown of Wood, of Stone and Bone, and I'll grant my gift to thee."</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 297 3</choiceCondition>
+<choiceCondition>HAVE_ITEM 19576 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 19577 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 19578 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Make an offering.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_CROWNS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CROWNS_2</lineTag>
+<lineText>Are you sure you want to offer the idol ruins to Lir?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 297 3</choiceCondition>
+<choiceCondition>HAVE_ITEM 19576 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 19577 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 19578 1</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes, make the offering.</choiceText>
+<choiceAction>STAGE_COMPLETE 297 3</choiceAction>
+<choiceAction>LEARN_ABILITY 23 0</choiceAction>
+<choiceGoto>GOT_CROWNS_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>No, not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CROWNS_3</lineTag>
+<lineText>As you leave the offering at the statue, you hear the crash of waves, and smell the scent of the ocean. You close your eyes, and imagine yourself sailing across the waves with Lir at your side. When you open your eyes again, you feel stronger and more resilient, able to shrug off the worst your foes can throw at you. You walk away, your head held high.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_QUEST</lineTag>
+<lineText>You place your offering at the statue's feet. As you look upon the statue, you feel the favour of the goddess begin to manifest itself.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction>LEARN_ABILITY 23 0</choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have already gained the favour of Lir.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

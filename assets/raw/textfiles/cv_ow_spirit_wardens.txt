@@ -1,0 +1,1366 @@
+<xml>
+
+<!-- Spirit of the Wardens -->
+
+<!--
+
+<stringSub originalString="this_thing">
+<stringSubLine className="WARRIOR"  replacementString="AA"/>
+<stringSubLine className="DRUID" replacementString="BB"/>
+<stringSubLine className="RANGER" replacementString="CC"/>
+<stringSubLine className="MAGE" replacementString="DD"/>
+<stringSubLine className="ROGUE" replacementString="EE"/>
+</stringSub>
+
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 2679</startCondition>
+<startGoto>OPEN_QUEST_ALL_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2679</startCondition>
+<startGoto>DONE_SECRETS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2659</startCondition>
+<startGoto>POSTCOMP_STIFLED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2659</startCondition>
+<startGoto>CURRENT_STIFLED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2557</startCondition>
+<startGoto>POSTCOMP_GATE_RATH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2557 3</startCondition>
+<startGoto>DONE_GATE_RATH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2556 1</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2555 1</startCondition>
+<startGoto>DONE_PROTECT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2554 1</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2553 1</startCondition>
+<startGoto>DONE_FALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2552 2</startCondition>
+<startGoto>DONE_GAP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2551 4</startCondition>
+<startGoto>DONE_TWISTED</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2551 2</startCondition>
+<startGoto>NEXT_TWISTED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2557</startCondition>
+<startGoto>CURRENT_GATE_RATH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2556</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2555</startCondition>
+<startGoto>CURRENT_PROTECT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2554</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2553</startCondition>
+<startGoto>CURRENT_FALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2552</startCondition>
+<startGoto>CURRENT_GAP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2551 3</startCondition>
+<startGoto>CURRENT_TWISTED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2551</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2551 1</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2557</startCondition>
+<startGoto>OPEN_GATE_RATH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2556</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2555</startCondition>
+<startGoto>OPEN_PROTECT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2554</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2553</startCondition>
+<startGoto>OPEN_FALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2552</startCondition>
+<startCondition>LEVEL_LESS_THAN 116</startCondition>
+<startGoto>OPEN_FALL_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2552</startCondition>
+<startGoto>OPEN_GAP</startGoto>
+</start>
+
+<!-- Quests -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>As you try to gain the attention of the Spirit of the Wardens, however you realise that there must be something more you must do before he will speak.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I leave!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Twisted Chaos -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>NEXT_TWISTED</lineTag>
+<lineText>The Spirit of the Wardens stands there impassively as you relay the words you read from the leystone.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>VARDEN SETH, VARDEN TOR...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_TWISTED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_TWISTED_2</lineTag>
+<lineText>Those words... the [CC00FF]Call of the Wardens[-]. Those words!\n\nYou, [class], did you utter those words to me and awaken me from the curse that [CC00FF]Connell Teare[-] placed upon my soul.\n\nSpeak up!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes. Are you Armel?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_TWISTED_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_TWISTED_3</lineTag>
+<lineText>That I am, [class], and my story is a long one but I sense our enemy knows I am awake.\n\n[FFFF33]I need you to defeat four of the vile [FF3300]Blackstone Bridge Guards[-][-] before they can summon a Bridge Sentinel to come and destroy me. They are on the bridge behind me.\n\nDo this and I will have regained my strength and power enough to be safe.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider it done.</choiceText>
+<choiceAction>STAGE_COMPLETE 2551 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TWISTED</lineTag>
+<lineText>Ah, [class], I could see you driving back those Blackstone Bridge Guards from where I stand and I thank you for aiding me.\n\nI am the spirit of [CC00FF]Armel Eceni[-] who used to be [CC00FF]Scathach's[-] right hand man before she was called to the [CC00FF]Unseen Congress[-] on a matter of true urgency.\n\nYet, almost as if the fates had decried it, within the week of her leaving the darkness of the eclipse encroached The Otherworld and the evil started to seep from Crom's Prison.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How did it manifest itself?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_TWISTED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TWISTED_2</lineTag>
+<lineText>Slowly, insidiously, creeping amongst our number like a thief in the night. It started with people bickering, as if tired and then the whispering started, the odd looks and the uncomfortable silences, the scuffles that developed into a longer lasting anger.\n\nThen, before I really expected it was effecting us I felt the cold steel pierce my back and with a shiver I was departing to [CC00FF]Annwyn[-].\n\nYet they were more ruthless, stopping my escape and chance to warn the gods.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>That's hateful!</choiceText>
+<choiceAction>STAGE_COMPLETE 2551 4</choiceAction>
+<choiceGoto>OPEN_GAP</choiceGoto>
+</choice>
+</line>
+
+<!-- Bridging the Gap -->
+
+<line>
+<lineTag>OPEN_GAP</lineTag>
+<lineText>Revenge is not the way of the Warden, yet all I could do was wait, bide my time and hope that at some time one, such as yourself, would come along and aid me.\n\nNow that I have been released we can start to resolve the horrific things that have been done here, retrieve hope and start to rebuild the faith in what we were doing here.\n\nCan you help me further? What is your name?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'm [name].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GAP_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm off just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GAP_2</lineTag>
+<lineText>A good name, a heroes name. Well met.\n\nWe need to get across the bridge you can see yet it is guarded by powerful Sentinels who must be felled and whilst other Blackstone are mere flesh and blood there is something more deeply mystical about these ones.\n\nYet I know a thing or two about the mystical nature of things, so I feel I can create some protection from their power if you find me some Ironrock!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Bridging the Gap.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GAP_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GAP_3</lineTag>
+<lineText>[FFFF33]Ironrock is found upon the [FF3300]Ironrock Golems[-] who reside beyond the swamp[-] but I need two types to form this bracelet of protection.\n\n[FFFF33]I need five samples of Ironrock, which tends to drop from any [FF3300]Ironrock Golem[-], and one sample of Obsidian Ironrock, which usually drops from the more powerful [FF3300]Ironrock Golems.[-][-]\n\nDo you feel you can gather me those items.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Of course.</choiceText>
+<choiceAction>QUEST_ADD 2552</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Let me do something else first!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GAP</lineTag>
+<lineText>Interesting, [name], I see a cascade of energies around you caused by the mystical nature of the ironrock about you.\n\nI assume you have gathered the items we needed?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Indeed I have.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_GAP_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GAP_2</lineTag>
+<lineText>Then let me merge them together to form some protection for you, so you can defend yourself against the sentinels and we can finally start taking this bitter war to the Blackstone Cabal themselves, driving them from our lands and back into the darkness from whence they came.\n\nHere is your [FFFF33]Ironrock Bracelet[-], [name], are you ready?</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 115</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I was born ready!</choiceText>
+<choiceAction>STAGE_COMPLETE 2552 2</choiceAction>
+<choiceGoto>OPEN_FALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 116</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I hope so!</choiceText>
+<choiceAction>STAGE_COMPLETE 2552 2</choiceAction>
+<choiceGoto>OPEN_FALL_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now!</choiceText>
+<choiceAction>STAGE_COMPLETE 2552 2</choiceAction>
+<choiceGoto>OPEN_FALL_NOT</choiceGoto>
+</choice>
+</line>
+
+<!-- Falling Down -->
+
+<line>
+<lineTag>OPEN_FALL_NOT</lineTag>
+<lineText>You're not ready quite yet, [name]. Not ready quite yet.\n\nWhilst you have gained the bracelet the Sentinels are violent and aggressive foes and I do not feel you could defend yourself from the damage they do.\n\n[FFFF33]Come back to me when you have reached [00CCFF]Level 116[-] and then you will be ready.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FALL</lineTag>
+<lineText>Each Bridge Sentinel is a fearsome opponent, [name]. Said to have been influenced by Blackstone Magus and tempted out of the tower that sits to the east of here and insidiously controlled by the very powers of evil.\n\nYou will need your wits about you to defeat one, so you feel up to the task?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Falling Down.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FALL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not quite yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FALL_2</lineTag>
+<lineText>[FFFF33]You need to fell one of the [FF3300]Bridge Sentinels[-].[-]\n\nMake sure that you wear your [FFFF33]Ironrock Bracelet[-] as it will help protect you against the powerful might of their blows.\n\n[FFFF33]Once you have defeated one of their number then return to me.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>It will be done.</choiceText>
+<choiceAction>QUEST_ADD 2553</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FALL</lineTag>
+<lineText>I saw your strike and heard the crash as you felled the giant.\n\nWell done, [name], you have done a great service to the cause and this allows you to extend your fight across the bridge to the heart of the Blackstone Cabal.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>To defeat them?</choiceText>
+<choiceAction>STAGE_COMPLETE 2553 1</choiceAction>
+<choiceGoto>DONE_FALL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FALL_2</lineTag>
+<lineText>To certainly stop them in their tracks before we go for the final prize.\n\nThose things that were lost to the Wardens, the symbols of our order.\n\nWe are so close now, [name], are you willing and prepared to take these further steps?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I hope so!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PROTECT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need some time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Pursuing Protection -->
+
+<line>
+<lineTag>OPEN_PROTECT</lineTag>
+<lineText>The Sentinels have been blocking the bridge to allow the Blackstone Magus to try and wrench open the gates to [CC00FF]Rath Parras[-] and get one step closer to Crom, the vile evil god who we were bound to guard.\n\nThis cannot be allowed to happen as if the gates fall by the wrong hand all types of unknown horrors could be unleashed upon the world and evil could gain a stronger foothold here, ripping into the very heart of the lands.\n\nWe need to stop them.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Pursuing Protection.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PROTECT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PROTECT_2</lineTag>
+<lineText>There needs to be a confluence of [FF3300]Blackstone Magus'[-] to complete the ritual and so you should [FFFF33]defeat four of them, to ensure their numbers are thinned.[-]\n\nThey are over the bridge and may call in other Blackstone to aid them but if you are careful you should be able to draw them out and defeat them.\n\n[FFFF33]Once you are done stopping their nefarious magicks, return to me.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction>QUEST_ADD 2555</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_PROTECT</lineTag>
+<lineText>The thick pall of the dark magick seems to have cleared the air for a while but I would not be surprised if they didn't try to undertake the ritual again.\n\nThe Blackstone forces are strong in number and this is the true centre of their power, where Crom's evil seeps from the ancient palace of Rath Parras.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What next then?</choiceText>
+<choiceAction>STAGE_COMPLETE 2555 1</choiceAction>
+<choiceGoto>DONE_PROTECT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_PROTECT_2</lineTag>
+<lineText>As I have said the massing forces are all too powerful for us to control and we must keep driving them back so the gates cannot be opened.\n\nYet there is one more task to complete if you are ready?</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 117</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm always ready!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GATE_RATH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 118</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I hope I'm ready!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GATE_RATH_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Sentinel Fall and Lockdown -->
+
+<line>
+<lineTag>OPEN_QUEST_ALL</lineTag>
+<lineText>Each time you come back I hope you will aid me in driving more Blackstone back, scuppering their plans and help regain the Wardens honour.\n\nWhat can I aid you with?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2557</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Gates of Rath Parras.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GATE_RATH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2554</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Sentinel Fall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SENTINEL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2554</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2554 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Bridge Sentinels?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_FALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2554 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've defeated the Sentinels!</choiceText>
+<choiceAction>STAGE_COMPLETE 2554 1</choiceAction>
+<choiceGoto>DONE_SENTINEL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2556</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Lockdown.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_LOCKDOWN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2556</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2556 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Blackstone Magus?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_PROTECT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2556 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've beaten the Blackstone Magus.</choiceText>
+<choiceAction>STAGE_COMPLETE 2556 1</choiceAction>
+<choiceGoto>DONE_LOCKDOWN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll leave it.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Sentinel Fall -->
+
+<line>
+<lineTag>OPEN_SENTINEL</lineTag>
+<lineText>To stop the encroaching Blackstone Cabal gaining more power you need to [FFFF33]fell one of the [FF3300]Bridge Sentinels[-].[-]\n\nMake sure that you wear your [FFFF33]Ironrock Bracelet[-], if you still have it, as it will help protect you against the powerful might of their blows.\n\nOnce you have defeated one of their number then return to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>It will be done.</choiceText>
+<choiceAction>QUEST_ADD 2554</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SENTINEL</lineTag>
+<lineText>Another one has been felled and the Blackstone forces have seen your power. Your final attack was mighty, all about us seeing the giant fall.\n\nWell done, [name], you have done a great service to the cause and this allows you to extend your fight across the bridge to the heart of the Blackstone Cabal.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>My pleasure.</choiceText>
+<choiceAction>STAGE_COMPLETE 2554 1</choiceAction>
+<choiceGoto>DONE_SENTINEL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SENTINEL_2</lineTag>
+<lineText>I understand, [name], and I am glad that you have tasked yourself to this battle against the evils of this world.\n\nCrom must be stopped, his power suppressed and his evil must be quelled.\n\nWould you wish to help me further?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2557</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Gates of Rath Parras.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GATE_RATH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's drive more Blackstone back!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Lockdown -->
+
+<line>
+<lineTag>OPEN_LOCKDOWN</lineTag>
+<lineText>As you are aware, [name], there needs to be a confluence of [FF3300]Blackstone Magus'[-] to complete the ritual and so [FFFF33]you should defeat four of them[-], to ensure we lockdown their activities and suppress their power.\n\nThey are over the bridge and may call in other Blackstone to aid them but if you are careful you should be able to draw them out and defeat them.\n\nOnce you are done stopping their nefarious magicks, return to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction>QUEST_ADD 2556</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_LOCKDOWN</lineTag>
+<lineText>Each time you drive them back a little further and I can feel they get more worried each time you arrive, ready for battle.\n\nYou are becoming a symbol of our victory against the forces of darkness, [name], and I am proud of your help and assistance.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What next then?</choiceText>
+<choiceAction>STAGE_COMPLETE 2556 1</choiceAction>
+<choiceGoto>DONE_LOCKDOWN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_LOCKDOWN_2</lineTag>
+<lineText>Anything we can do to keep the Blackstone Cabal from massing at the doors of Rath Parras is to our advantage.\n\nCrom must be stopped, his power suppressed and his evil must be quelled.\n\nAre you ready to challenge those forces again?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2557</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Gates of Rath Parras.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GATE_RATH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready for more!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall return again.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- The Gates of Rath Parras -->
+
+<line>
+<lineTag>OPEN_GATE_RATH_NOT</lineTag>
+<lineText>The final task I require you to do is to gather three items of value to the Wardens from three haunted spirits.\n\nHowever I feel you would be unable to handle the challenge at this time, [name], and should [FFFF33]come back when you are [00CCFF]Level 118[-].[-]\n\n[FFFF33]However you can still challenge the Blackstone Cabal and help quell their numbers from about the gate of Rath Parras.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll challenge the Blackstone!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GATE_RATH</lineTag>
+<lineText>Ah, [name], I have not told you what task I was undertaking when I died at the hands of Connell Teare. This task now falls upon you.\n\nWhen Scathach was called away from us the [CC00FF]symbols of her status as First Warden[-] were lain in state, protected by three powerful spirits who ensured their safety. Each the soul of a great chieftain from the past who had aided us in battle and who had not taken the path to Annwyn so they could serve the gods.\n\nYet if you feel you are not ready you can challenge more Blackstone Cabal.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>A brave decision.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GATE_RATH_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Blackstone first!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GATE_RATH_2</lineTag>
+<lineText>Indeed it was. And it was also an honour to serve with these spirits, each with so much to teach to our number and yet humble in their duties to serve and protect us.\n\nYet, curse Crom's name, as the darkness seeped from where that evil god was incarcerated it also gnawed at the souls of these great men and they became something else... something hideous and twisted by terror, horror and dread.\n\nThat sad day, when all vestige of the heroes they were was gone they took the three symbols of Scathach, of the First Warden from their resting place.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What did you do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GATE_RATH_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GATE_RATH_3</lineTag>
+<lineText>What could I do, [name]? I took my weapon, prepared myself and told Connell to watch my back - still convinced he was a true Warden and our differences were not that great. Heading out to the Gates of Rath Parras to stop the spirits taking the items beyond the threshold.\n\nThen as I challenged them, then, Connell plunged his dagger into my unprotected back, finding a chink in my armour and I died, his laughter in my ears.\n\nIt is time we got these relics back. Now!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Gates of Rath Parras.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GATE_RATH_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GATE_RATH_4</lineTag>
+<lineText>[FFFF33]You need to defeat the [FF3300]Haunted Terror[-] to retrieve the Tome of the Wardens, the [FF3300]Haunted Horror[-] to retrieve the Rod of the Wardens and the [FF3300]Haunted Dread[-] to retrieve the Livery of the Wardens.[-] They all appear outside the main gate to Rath Parras, which you can see across the bridge from here.\n\nEach of these Haunted spirits will involve you in a tough battle but I think you have the means and powers to defeat them.\n\n[FFFF33]Once you have all three you should bring them back to me so I can sanctify them.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will, Armel.</choiceText>
+<choiceAction>QUEST_ADD 2557</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GATE_RATH</lineTag>
+<lineText>There is a glow of victory about you, [name].\n\nPlease tell me that you have regained the Tome, Rod and Livery of the First Warden? If you have I will be overjoyed.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>You mean these?</choiceText>
+<choiceAction>STAGE_COMPLETE 2557 3</choiceAction>
+<choiceGoto>DONE_GATE_RATH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GATE_RATH_2</lineTag>
+<lineText>You have? Oh, [name], you have! It is so good to see them all again and know they have not been damaged or corrupted by Crom's influence in all this time. Yet, as each has been imbued with the power of the divine I had hoped they would resist Crom's chaotic evil.\n\nEach sings out too and now I can see that the tune is part of the [CC00FF]Oran Mor[-] itself, part of the very stuff that made all that surrounds us and yet, there is something else I can feel, something that makes Scathach so much greater!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What is that!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_GATE_RATH_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GATE_RATH_3</lineTag>
+<lineText>That she was blind!\n\nHow much more incredible are all her tales when you know that, her senses so heightened that they overcame her own disability and allowed her to fight and train the very best. To challenge the greatest of monsters and return unscathed. To lead as she did.\n\nIf only I could speak to her once more. Ah well, even though time is indeed distorted here that chance is lost.\n\nWhy do you stare so intently, [name]?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Scathach... Mirain...?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_GATE_RATH_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GATE_RATH_4</lineTag>
+<lineText>Who is, Mirain? ...Ah well, I think that is a mystery for you to resolve, not I.\n\nI need to protect these three items until the next person takes the mantle of First Warden or perhaps the Wardens are truly dead and it is time for a new order to rise.\n\nSo many questions to resolve, so much more to be done. I wish your journey forward much success, [name], as you have saved the very heart of the Wardens but I feel that next you need to save the worlds soul.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye, Armel!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_GATE_RATH</lineTag>
+<lineText>You have returned, [name], and I am glad of that. I sense a change, and have information for you regarding your next steps.\n\n[FFFF33]That said, if you are still on any quests dealing with the Blackstone Cabal here, I ask that you finish those before I give you guidance on how you should proceed further.[-]\n\nWhat would you like to do?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceCondition>LEVEL_GREATER_THAN 117</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2554</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2556</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2659</choiceCondition>
+<choiceText>What's next, Armel?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_STIFLED</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll drive more back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not now, Armel!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Stifled Light -->
+
+<line>
+<lineTag>OPEN_STIFLED_NOT</lineTag>
+<lineText>I too feel we have done enough work here at the gates for the time being.\n\nI have peered through the timeless veil that surrounds the Otherworld, and have seen that your path forward lies in the ruins of the Citadel of Dunskeig.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Stifled Light</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_STIFLED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_STIFLED</lineTag>
+<lineText>I too feel we have done enough work here at the gates for the time being.\n\nI have peered through the timeless veil that surrounds the Otherworld, and have seen that your path forward lies in the ruins of the Citadel of Dunskeig.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Stifled Light</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_STIFLED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_STIFLED_2</lineTag>
+<lineText>Indeed, the place you know as [FFFF33]Dunskeig Sewers[-], that is where you must go.\n\nSeek out the leader of those who flout the law of the land, but help those in great need.\n\nI will stand guard here at the bridge until you return for my aid once again.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall seek them out.</choiceText>
+<choiceAction>QUEST_ADD 2659</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need more time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_STIFLED</lineTag>
+<lineText>Armel doesn't respond as you approach.\n\nYou get the feeling that he is engaged in a fierce mental battle with the dregs of the Blackstone forces around the gates of Rath Parras, and decide it best not to interrupt.\n\n[FFFF33]From somewhere deep within, you experience instinctively that you will speak with Armel again, soon...[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Darkmind Secrets -->
+
+<line>
+<lineTag>DONE_SECRETS</lineTag>
+<lineText>And so you return to me, [name], as I have foreseen. You seek the secrets of the Blackstone?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I do.</choiceText>
+<choiceAction>STAGE_COMPLETE 2679 0</choiceAction>
+<choiceGoto>DONE_SECRETS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SECRETS_2</lineTag>
+<lineText>Now that you have returned to me, we have work to do.\n\nLet's get started, [name].</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Okay.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_2</choiceGoto>
+</choice>
+</line>
+
+<!-- Quest Master After Darkmind -->
+
+<line>
+<lineTag>OPEN_QUEST_ALL_2</lineTag>
+<lineText>The plotting of the Blackstone stretches far and wide, [name], as you have now seen.\n\nYou must make haste, there is much work to do this day.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2680</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Blackened Stone</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BLACKENED</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2680</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2680 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Grimwall Golems?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BLACKENED</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2680 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Darkrune Chunks!</choiceText>
+<choiceAction>STAGE_COMPLETE 2680 1</choiceAction>
+<choiceGoto>DONE_BLACKENED</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_COMPLETE 2680</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 125</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'm ready to proceed!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DISCIPLES_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2681</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Maligath's Disciples</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DISCIPLES</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2681</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2681 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are Maligath's disciples?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DISCIPLES</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2681 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The disciples have been defeated.</choiceText>
+<choiceAction>STAGE_COMPLETE 2681 1</choiceAction>
+<choiceGoto>DONE_DISCIPLES</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2682</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Maligath's Manuscript</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MANUSCRIPT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2682</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2682 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Who holds Maligath's Manuscript?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_MANUSCRIPT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2682 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got the manuscript!</choiceText>
+<choiceAction>STAGE_COMPLETE 2682 1</choiceAction>
+<choiceGoto>DONE_MANUSCRIPT</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_COMPLETE 2682</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 126</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'm ready for another task!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPUS_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2683</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Maligath's Opus</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_OPUS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2683</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2683 2</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2683 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Maligath's Opus?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_OPUS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2683 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the golem's Heartstone.</choiceText>
+<choiceAction>STAGE_COMPLETE 2683 2</choiceAction>
+<choiceGoto>CURRENT_OPUS_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2683 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What should I do now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_OPUS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Blackened Stone -->
+
+<line>
+<lineTag>OPEN_BLACKENED</lineTag>
+<lineText>The Blackstone use a curious kind of controlling magic, etching prophecies and plans unto stone and giving them life.\n\nThey believe that these prophecies have a greater chance of coming true if they are "alive", so to speek.\n\nDefeat any of the Grimwall Golems in the Otherworld until you've gathered five Darkrune Chunks, then return them to me so I can attempt a translation.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on it!</choiceText>
+<choiceAction>QUEST_ADD 2680</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BLACKENED</lineTag>
+<lineText>Remember [name], [FFFF33]you need to defeat any of the Grimwall Golems in the Otherworld until you've gathered five Darkrune Chunks, then return them to me so I can attempt a translation.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BLACKENED</lineTag>
+<lineText>Chunks of rock pulsing with eldritch magic and potential. Terrible things these runes...\n\nHand them over so I can begin translating the runes.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Of course.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_BLACKENED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BLACKENED_2</lineTag>
+<lineText>These lines and etchings...what they represent is most troubling indeed.\n\nSomething dark is brewing, a heavy storm on the horizon thick with pain and suffering. We must do something about this [name], before it is too late!</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2681</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>I'm ready to rumble!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DISCIPLES</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2681</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'm ready to rumble!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DISCIPLES_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to prepare.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Maligath's Disciples -->
+
+<line>
+<lineTag>DISCIPLES_NOT</lineTag>
+<lineText>Although we don't have much time to spare, I have no intention of letting you throw away your life unprepared.\n\nReturn to me when you have gathered strength, when you are [00CCFF]Level 125[-], and we can continue our work.\n\nIf you seek a focused task to hone your skills, [00CC00]Denwal[-] in [FFFF33]Dunskeig Sewers[-] should have more tasks for you to help him with.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DISCIPLES</lineTag>
+<lineText>The runes on the stones are crude, but their intention is clear. A Blackstone leader by the name of Maligath the Corruptor is behind this plot, and his disciples are here, in the Otherworld itself!\n\nSeek them out in the Magma Fields and defeat five of them.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>At once!</choiceText>
+<choiceAction>QUEST_ADD 2681</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DISCIPLES</lineTag>
+<lineText>You're still here?\n\n[FFFF33]You need to be seeking out and defeating five [FF3300]Disciples of Maligath[-] in the Magma Fields as soon as possible before they can continue their fiendish work damaging these golems![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_DISCIPLES</lineTag>
+<lineText>I can sense the Otherworld is a little more at peace, but something dark still lurks within those fields...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>What would that be?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_DISCIPLES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_DISCIPLES_2</lineTag>
+<lineText>A creation of Maligath's own, a dark and foreboding presence. You need to be prepared to tackle the darkness, head on if need be.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2683</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to attack the darkness!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_OPUS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2682</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Maligath's Manuscript</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MANUSCRIPT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to rest.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Maligath's Manuscript -->
+
+<line>
+<lineTag>OPEN_MANUSCRIPT</lineTag>
+<lineText>Maligath has busied himself with a "great work" within the magma fields to the north, a titanic golem, his "opus".\n\nOne of his Scions should hold a manuscript that could contain knowledge crucial to destroying this golem. I want you to bring me a copy Maligath's Manuscript [name], so that we may stand a chance.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall!</choiceText>
+<choiceAction>QUEST_ADD 2682</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MANUSCRIPT</lineTag>
+<lineText>You're still here?\n\n[FFFF33]You need to hunt down one of [FF3300]Maligath's Scions[-] and recover Maligath's Manuscript from them.[-]\n\nTime is of the essence!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MANUSCRIPT</lineTag>
+<lineText>That page, I assume that is the manuscript I asked you to retrieve?\n\nPass it this way, [name], it could contain a clue as to the weakness of Maligath's Opus.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the manuscript.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_MANUSCRIPT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MANUSCRIPT_2</lineTag>
+<lineText>This manuscript contains some frightful things, pieces of the dark magic and powers that bind this tortured creature together.\n\nWhen you are ready, you must strike it down, assault the darkness head on!</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2683</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to attack the darkness!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_OPUS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2683</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to attack the darkness!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPUS_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2681</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Maligath's Disciples</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DISCIPLES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to prepare.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Maligath's Opus -->
+
+<line>
+<lineTag>OPUS_NOT</lineTag>
+<lineText>You are not yet ready [name]. This creation of Maligath's is too powerful.\n\n[FFFF33]Return when you are [00CCFF]Level 126[-], after you've finished defeating any more disciples, and then I will be satisfied that you are adequately prepared.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat more disciples.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Understood.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_OPUS</lineTag>
+<lineText>Go and defeat Maligath's Opus and bring me the Runebound Heartstone at it's core.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is it?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_OPUS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_OPUS_2</lineTag>
+<lineText>Maligath's Opus is located in the field before Gelebron's Tower. Seek it out and defeat it, then bring me the Runebound Heartstone at it's core so that I may translate the prophecies Maligath has etched onto it.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>At once.</choiceText>
+<choiceAction>QUEST_ADD 2683</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not ready.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_OPUS</lineTag>
+<lineText>[FFFF33]Maligath's Opus is located in the field before Gelebron's Tower. Seek it out and defeat it, then bring me the Runebound Heartstone at it's core so that I may translate the prophecies Maligath has etched onto it.[-]\n\nGood luck, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_OPUS_2</lineTag>
+<lineText>[FFFF33]Return to Dunskeig Sewers and speak with Denwal, tell him what you have learnt here this day, [name].[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+<!--
+
+OR
+
+-->
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceCondition></choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_TWISTED</lineTag>
+<lineText>I need you to [FFFF33]defeat four of the vile [FF3300]Blackstone Bridge Guards[-][-] before they can summon a Bridge Sentinel to come and destroy me. They are on the bridge behind me.\n\nDo this and I will have regained my strength and power enough to be safe.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do that for you!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GAP</lineTag>
+<lineText>Ironrock is found upon the Ironrock Golems who reside beyond the swamp but I need two types to form this bracelet of protection.\n\n[FFFF33]I need five samples of Ironrock, which tends to drop from any [FF3300]Ironrock Golem[-], and one sample of Obsidian Ironrock, which usually drops from the more powerful [FF3300]Ironrock Golems[-].[-]\n\nDo you feel you can gather me those items.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Of course.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FALL</lineTag>
+<lineText>[FFFF33]You need to fell one of the [FF3300]Bridge Sentinels[-].[-]\n\nMake sure that you wear your [FFFF33]Ironrock Bracelet[-] as it will help protect you against the powerful might of their blows.\n\nOnce you have defeated one of their number then return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>It will be done.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PROTECT</lineTag>
+<lineText>There needs to be a confluence of [FF3300]Blackstone Magus'[-] to complete the ritual and so [FFFF33]you should defeat four of them[-], to ensure their numbers are thinned.\n\nThey are over the bridge and may call in other Blackstone to aid them but if you are careful you should be able to draw them out and defeat them.\n\nOnce you are done stopping their nefarious magicks, return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GATE_RATH</lineTag>
+<lineText>[FFFF33]You need to defeat the [FF3300]Haunted Terror[-] to retrieve the Tome of the Wardens, the [FF3300]Haunted Horror[-] to retrieve the Rod of the Wardens and the [FF3300]Haunted Dread[-] to retrieve the Livery of the Wardens.[-] They all appear outside the main gate to Rath Parras, which you can see across the bridge from here.\n\nEach of these Haunted spirits will involve you in a tough battle but I think you have the means and powers to defeat them.\n\n[FFFF33]Once you have all three you should bring them back to me so I can sanctify them.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will, Armel.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_STIFLED</lineTag>
+<lineText>[name], you must head to [FFFF33]Dunskeig Sewers[-] and seek out the leader of those who flout the law of the land, but aid those in great need.\n\nWhile time may stand still here, it flows elsewhere. Make haste!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall, Armel.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+<!--
+
+<line>
+<lineTag>POSTCOMP_GATE_INFO</lineTag>
+<lineText>I am unsure as to what your next steps should be, [name].\n\n[FFFF33]Perhaps in time the path you must walk to renew your fight against the forces of chaos will become clear to me.[-]\n\nUntil then, we must stand vigilant at the gates and ensure the Blackstone Cabal don't try to rally again!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Then I shall wait.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+-->
+
+</xml>

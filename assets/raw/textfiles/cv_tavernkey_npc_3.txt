@@ -1,0 +1,90 @@
+<!-- Cellar Crate -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 455</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 455 3</startCondition>
+<startGoto>SEARCHED_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 455 2</startCondition>
+<startGoto>SEARCHED_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 455 2</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>This old box has a small hole in the corner. You see a rat's nose poking out.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>You look in the box and find a rat looking back at you. There is no sign of Hogan's key. The next place mentioned on Hogans list is the attic, where a number of dusty boxes are stored. You should go there now.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction>STAGE_COMPLETE 455 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SEARCHED_CURRENT</lineTag>
+<lineText>You've searched this crate. You should go and look for the boxes in the attic now.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SEARCHED_AFTER</lineTag>
+<lineText>You've searched this crate. The cellar key wasn't there.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>
+

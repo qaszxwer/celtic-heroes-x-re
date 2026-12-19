@@ -1,0 +1,279 @@
+<!-- Halloween Armourer NPC Template -->
+
+<xml>
+
+<stringSub originalString="MY_ARMOUR">
+<stringSubLine replacementString="Darkshadow Gloves"/>
+</stringSub>
+	
+<stringSub originalString="YOUR_LEVEL">
+<stringSubLine replacementString="60"/>
+</stringSub>
+
+<stringSub originalString="M_TOKEN">
+<stringSubLine replacementString="Seal of Revoltor"/>
+</stringSub>   
+	
+<stringSub originalString="M_TOKEN_MULT">
+<stringSubLine replacementString="Seals of Revoltor"/>
+</stringSub> 
+	
+<stringSub originalString="M_SHARD">
+<stringSubLine replacementString="Shard of Revoltor"/>
+</stringSub>
+
+<stringSub originalString="M_SHARD_MULT">
+<stringSubLine replacementString="Shards of Revoltor"/>
+</stringSub>
+
+<stringSub originalString="NUM_TOKENS">
+<stringSubLine replacementString="2"/>
+</stringSub>
+
+<stringSub originalString="NUM_SHARDS">
+<stringSubLine replacementString="1"/>
+</stringSub>
+
+<stringSub originalString="MONSTER">
+<stringSubLine replacementString="Revoltor the Cruel"/>
+</stringSub>
+
+<stringSub originalString="DIRECTION">
+<stringSubLine replacementString="in Dunskeig Sewers"/>
+</stringSub>
+
+<stringSub originalString="MY_BOSS">
+<stringSubLine replacementString="Deschan the Learned"/>
+</stringSub>
+
+<stringSub originalString="MY_BOSS_DIRECTION">
+<stringSubLine replacementString="at Stonevale Farm"/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 392</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 392 2</startCondition>
+<startGoto>GOT_ITEMS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 392</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 392</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Unfortunately, you're not powerful enough to wear the [MY_ARMOUR] that I carry. Don't look so upset, [name]. Come back to me when you're [YOUR_LEVEL], and I'll let you know how you can get it.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText pageNext="How do I get some?">I'm Iser, and I am the custodian of the powerful [MY_ARMOUR], blessed by Dis Pater, lord of the underworld. Each piece of Shadow armour contains a spirit from the realm of the dead bound within it. These bound spirits can be called upon to lash out at any enemies who attack you. Also, the more pieces of Shadow armour you have, the more spirits you can call to your defence, dealing greater damage to your foes.</lineText>
+
+<lineText>My master, Deschan the Sage, has instructed me to give the [MY_ARMOUR] only to the worthiest [class]s who assist us in banishing the errant spirit known as [MONSTER] back to the realm of the dead. Do you believe that you could be worthy, [name]?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[MY_ARMOUR]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not quite yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>To give you the [MY_ARMOUR], I will require [NUM_TOKENS] [M_TOKEN_MULT] and [NUM_SHARDS] [M_SHARD]. Bring these things to me, and the [MY_ARMOUR] will be yours.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>[M_TOKEN_MULT]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TOKEN_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>[M_SHARD_MULT]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SHARD_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll obtain the items.</choiceText>
+<choiceAction>QUEST_ADD 392</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TOKEN_INFO_QUEST</lineTag>
+<lineText>To obtain the [M_TOKEN_MULT] you must assist my master, [MY_BOSS], who can be found [MY_BOSS_DIRECTION]. Tell her that you wish to own the [MY_ARMOUR], and he will give you a quest to gain a [M_TOKEN]. You can do this quest once per day. When you have [NUM_TOKENS] [M_TOKEN_MULT], bring them to me.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SHARD_INFO_QUEST</lineTag>
+<lineText>The [M_SHARD_MULT] can be looted from the undead creature known as [MONSTER], who can be found [DIRECTION]. Each time [MONSTER] is defeated, he will drop a single [M_SHARD]. Beware, for [MONSTER] is a fearsome opponent. Make sure you bring a group of friends to help you in this battle.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS</lineTag>
+<lineText>You've returned, [name]. Do you have the [M_TOKEN_MULT] and the [M_SHARD] that I asked for?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, please take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 392 2</choiceAction>
+<choiceGoto>GOT_ITEMS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2</lineTag>
+<lineText>You've done well, [class]. You should be proud, but pride is little without material reward. Here is the [MY_ARMOUR] that I promised. Fare thee well on your travels, [race]. Who knows? One day we may meet again, in Dis Pater's realm.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>To give you the [MY_ARMOUR], I will require [NUM_TOKENS] [M_TOKEN_MULT] and [NUM_SHARDS] [M_SHARD]. Bring these things to me, and the [MY_ARMOUR] will be yours.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>[M_TOKEN_MULT]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TOKEN_INFO_CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>[M_SHARD_MULT]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SHARD_INFO_CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About Shadow armour.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SHADOW_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll obtain the items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TOKEN_INFO_CURRENT</lineTag>
+<lineText>To obtain the [M_TOKEN_MULT] you must assist my master, [MY_BOSS], who can be found [MY_BOSS_DIRECTION]. Tell her that you wish to own the [MY_ARMOUR], and he will give you a quest to gain a [M_TOKEN]. You can do this quest once per day. When you have [NUM_TOKENS] [M_TOKEN_MULT], bring them to me.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SHARD_INFO_CURRENT</lineTag>
+<lineText>The [M_SHARD_MULT] can be looted from the undead creature known as [MONSTER], who can be found [DIRECTION]. Each time [MONSTER] is defeated, he will drop a single [M_SHARD]. Beware, for [MONSTER] is a fearsome opponent. Make sure you bring a group of friends to help you in this battle.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SHADOW_INFO</lineTag>
+<lineText pageNext="Next.">I am the custodian of the powerful [MY_ARMOUR], blessed by Dis Pater, lord of the underworld. Each piece of Shadow armour contains a spirit from the realm of the dead bound within it. These bound spirits can be called upon to lash out at any enemies who attack you. Also, the more pieces of Shadow armour you have, the more spirits you can call to your defence, dealing greater damage to your foes.</lineText>
+
+<lineText pageNext="Next.">I am of the Order of Dis Pater, under the command of my master Deschan the Sage. We serve the lord of the underworld by watching our own realm for evil spirits, and banishing those we find back to the realm of the dead. Before a spirit can be banished, the corporeal form which it inhabits must be destroyed. That is why we need the help of adventurers like you.</lineText>
+
+<lineText>I am entitled to give you the [MY_ARMOUR], but only if you both prove that you have assisted us in defeating the spirit known as [MONSTER], and bring me the shards associated with that spirit - crystalised fragments of power that will enable me to summon spirits from the realm of the dead and bind them to your new armour. Would you like me to tell you what you need to do to obtain this prize?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Fare thee well on your travels, [race]. Who knows? One day we may meet again, in Dis Pater's realm.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,366 @@
+<!-- Isla MacCroin
+
+Starts: 62,74
+Completes: 61,73,74
+-->
+
+<xml>
+
+<!-- In 'Luther's Judgement', returning Luther's Head to Isla -->
+<start>
+<startCondition>STAGE_AVAILABLE 74 3</startCondition>
+<startGoto>PROWLER_DEAD</startGoto>
+</start>
+
+<!-- If 'Luther's Judgement' is current -->
+<start>
+<startCondition>QUEST_CURRENT 74</startCondition>
+<startGoto>CURRENT_2</startGoto>
+</start>
+
+<!-- In 'Traitors Unmasked', returning Gannon's Letter to Isla -->
+<start>
+<startCondition>STAGE_AVAILABLE 73 0</startCondition>
+<startCondition>HAVE_ITEM 17007 1</startCondition>
+<startGoto>WOLVES_DEAD</startGoto>
+</start>
+
+<!-- 'Ranger Camryn' is current -->
+<start>
+<startCondition>QUEST_CURRENT 62</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!-- 'Invasion!' is current -->
+<start>
+<startCondition>STAGE_AVAILABLE 61 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'Luther's Judgement' -->
+<start>
+<startCondition>QUEST_COMPLETE 74</startCondition>
+<startGoto>OPEN_C</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'Traitors Unmasked' -->
+<start>
+<startCondition>QUEST_COMPLETE 73</startCondition>
+<startGoto>WOLVES_DEAD_2</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'Ranger Camryn' -->
+<start>
+<startCondition>QUEST_COMPLETE 62</startCondition>
+<startGoto>OPEN_B</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'Invasion!' -->
+<start>
+<startCondition>QUEST_COMPLETE 61</startCondition>
+<startGoto>QUEST_2</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Good day, [class]. I saw you coming through the pass from Lir's Reach.\n\nYou must be looking for Commander Chase?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_B</lineTag>
+<lineText>Greetings, [name]. Have you discovered who is behind the plot against our clan?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm working on it.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_C</lineTag>
+<lineText>Hello again, [name]. Your help defeating Luther was invaluable to Clan MacCroin.\n\nI've heard that there are adventures to be had in Stonevale, but some may require you to band together with other heroes to resolve them. Good luck.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Good day, [class]. Has Commander Chase sent you?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>She has.</choiceText>
+<choiceAction>STAGE_COMPLETE 61 0</choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>Good. She's has proven to be a stalwart warrior even though I had not heard her name before meeting her.\n\nIf you turn out to be as tough as the MacLirs, you'll be a powerful ally indeed - though I can already tell that you are a capable [class].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2</lineTag>
+<lineText>Your coming here is well-timed, [name]. I need someone who is impartial - an outsider - for an important task.\n\nAs you can see, our land is under attack by the forces of Connacht and Lord MacRoth, and now the head of my scouts, Ranger Camryn, has gone missing.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Connacht Forces</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Ranger Camryn</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_9</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_3</lineTag>
+<lineText>The Celtic Lands are comprised of many different realms - some are ruled with justice and wisdom, others with oppression and malice.\n\nOver the sea to the west lies the land of Connacht, whose ruler, Queen Medb, ascribes to the second type of leadership. She is possessed of a desire for land and power the like of which we've never seen, and the bloodlust and cruelty of her armies surpasses that of all but their dark queen herself.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Tell me more.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_4</lineTag>
+<lineText>A little while ago, we were celebrating the festival of Edrinnos - it was a time of peace, and merriment.\n\nThe Connacht army struck at night, and without warning. We had just sat down at the great feasting table at Bromhold Keep - that's the castle you can see on the promontory here in Shalemont Ravine - when we heard the horns blowing to alert us to an attack. But it was already too late.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Please continue.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_5</lineTag>
+<lineText>When I got down to the courtyard I found the castle gates were wide open, and the forces of Connacht had already streamed in.\n\nWe had neither weapons nor armour to hand, and our forces were scattered like leaves in the wind. Some were able to find places to hide within the keep while others, like myself, fought our way past the army as best we could and escaped outside.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_6</lineTag>
+<lineText>Many were not so lucky, and were captured or killed where they stood. Two of the men they took prisoner were my husband Hamish, the chieftain of Clan MacCroin, and his brother Luther - our head mage.\n\nMaybe they thought our forces would crumble without leaders, but they made a mistake.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_7</lineTag>
+<lineText>Hamish doesn't know a thing about military tactics - he may be the chieftain, but I'm the war leader, and our troops can rally and fight back under me.\n\nSo, slowly, the survivors managed to make our way here. We set up the encampment that you see around you, tended to our injuries, and planned our next move.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Please continue.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_8</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_8</lineTag>
+<lineText>But something was still not right - how had we had no warning? How had the army of Connacht managed to slip past so many of our guards? How was the castle gate, constantly guarded and locked, flung wide open?\n\nThen it struck me - someone must be working on the inside, betraying us to the army of Connacht!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_8A</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_8A</lineTag>
+<lineText>This is where you come in, [name]. You're an outsider, you've never been here before, and you've had no allegiance to either side. I know then, that you're not the one who has been betraying us.\n\nWhat's more... I get a good feeling about you. I think I can trust you, and I want you to find out who it is that has been betraying us to the forces of Connacht.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Ranger Camryn</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_9</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_9</lineTag>
+<lineText>Your first task should be to head out into the woods to the east of our camp - we sent a scouting party out that way yesterday, but they haven't returned. I need you to head out there, find the leader of the scout party, Ranger Camryn, and hear what he has to say. Perhaps he has learned something that can shed some light on our situation.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find Camryn.</choiceText>
+<choiceAction>QUEST_ADD 62</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WOLVES_DEAD</lineTag>
+<lineText>Hello, [name]. I am glad to see you alive and well, of course, but... why have you come to see me?\n\nDo you have some information about how the Bromhold Keep fell?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Read this letter.</choiceText>
+<choiceAction>STAGE_COMPLETE 73 0</choiceAction>
+<choiceGoto>WOLVES_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WOLVES_DEAD_2</lineTag>
+<lineText>A letter, you say? Let's have a look... "My brothers - Cullen, Gannon and Luther. Soon we shall be reunited, and the long years of hurt and loyalty will be repaid in full. MacRoth."\n\nLuther, and Cullen? Of our clan? They were the traitors all along? How could they... Guards! Seize Captain Cullen!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I saved the day.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SECOND</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SECOND</lineTag>
+<lineText>You did indeed! I am still in shock that those whom I thought I knew so well could betray us so utterly... Oh, I think not of myself, [name], but of those who have been sent needlessly to their deaths by these treacherous serpents.\n\nYou can rest assured that I will make Cullen pay the price for his actions, but Luther is a different beast. I'm leaving him to you.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Luther's Judgement</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SECOND_2</lineTag>
+<lineText>Luther is the most senior member of our clan, aside from Hamish. I never dreamed he could stoop to this.\n\nHe'll be here in Shalemont, somewhere, and I need you to bring me news of his defeat so this conspiracy of traitors will finally be finished!\n\nYou may want to group with some others to defeat him.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat Luther.</choiceText>
+<choiceAction>QUEST_ADD 74</choiceAction>
+<choiceGoto>QUEST_SECOND_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SECOND_3</lineTag>
+<lineText>I don't know where Luther might be hiding, but I think you should start by talking to Captain Garret. He's out at the Forward Base, a bulwark we've set up to halt the invading forces.\n\nYou can get there by going around the lake, to the east. Since he's closer to the main enemy force than we are here, he may have seen something. Good luck.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm on my way..</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PROWLER_DEAD</lineTag>
+<lineText>You're back! [name], tell me... have you prevailed?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Luther is no more.</choiceText>
+<choiceAction>STAGE_COMPLETE 74 3</choiceAction>
+<choiceGoto>PROWLER_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PROWLER_DEAD_2</lineTag>
+<lineText>Ha! This is the turning point - now we can strike back against the forces of Mac Roth, rescue Hamish, retake Bromhold Keep and finally send these mouldering crows of Connacht back whence they came!\n\nWe must bide our time... I will formulate a strategy, then I may call on you once again. Thank you for all that you've done, [name].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PROWLER_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PROWLER_DEAD_3</lineTag>
+<lineText>Now? Why don't you go to Stonevale, through Grey Gorge to the South?\n\nI've heard tales that something's changed there of late: The creatures that live there have become hostile towards travellers, but I'm sure it's just talk.\n\nTake it easy, [name]. We'll hold the fort here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2</lineTag>
+<lineText>It's time to finish this, [name]. Do not tarry here, head east around the lake to the Forward Base and talk to Captain Garret.\n\nHe may be have some information about Luther's location.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I need you to find Ranger Camryn. He was leading the scout patrol that disappeared yesterday.\n\nThey were heading out Northeast, around the edge of the lake. I'd look for them there.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

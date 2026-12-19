@@ -1,0 +1,613 @@
+<!-- Fishing NPC for Murky Vaults -->
+
+<xml>
+
+<!--===================== DECLARATION SECTION ======================-->
+
+<stringSub originalString="ZONE_QUEST">
+<stringSubLine replacementString="Carrow no More"/>
+</stringSub>
+
+<stringSub originalString="RPT_QUEST_1">
+<stringSubLine replacementString="Fangs for all the Fish!"/>
+</stringSub>
+
+<stringSub originalString="RPT_QUEST_FISH_1">
+<stringSubLine replacementString="Fangtooth"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_1">
+<stringSubLine replacementString="Reservoir Dogs"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_FISH_1">
+<stringSubLine replacementString="Dogfish"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_2">
+<stringSubLine replacementString="Starlight, Starbright?"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_FISH_2">
+<stringSubLine replacementString="Stary Dogfish"/>
+</stringSub>
+
+
+
+<stringSub originalString="ROD_QUEST_1">
+<stringSubLine replacementString="Diamonds in the Rough"/>
+</stringSub>
+
+<stringSub originalString="ROD_QUEST_1_FISH">
+<stringSubLine replacementString="Starry Dogfish"/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 2594</startCondition>
+<startGoto>START_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2594 0</startCondition>
+<startGoto>START_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2635</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2635 0</startCondition>
+<startGoto>OPEN_ZONE_QUEST</startGoto>
+</start>
+
+
+<!--===================== OPENING SECTION ======================-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Well well, I certainly wasn't expecting to meet another talented angler this deep in the vaults. A pleasure to meet you!\n\nI've been fishing for most of my life in many unusual places, some that you wouldn't believe!\n\nI've taken to fishing in the vaults to study the unique fish found here, and would be more than happy to share my knowledge with you in exchange for a little assistance.</lineText>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Fishing Quests.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FISHING</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Cooking Fish.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_COOKING</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Fishing Equipment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ZONE_QUEST</lineTag>
+<lineText>Ah, [name], welcome to the Murky Vaults. Everybody thought that I was crazy to come here to fish, but I have found some amazing new species that nobody has ever seen before! \n\nWas is it my friend [00CC00]Irven Varney[-] that sent you to speak with me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes it was</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN_ZONE_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ZONE_QUEST_2</lineTag>
+<lineText>Excellent, well I'm glad to see another adventurer learning the ancient art of Fishing. \n\nMake sure to visit with me regularly to check for new quests and challenges.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank You!</choiceText>
+<choiceAction>STAGE_COMPLETE 2635 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--===================== REPEATABLE QUEST SECTION ======================-->
+
+<line>
+<lineTag>OPEN_FISHING</lineTag>
+<lineText>If you wouldn't mind giving an aging angler a hand, I'd be more than happy to share some of my knowledge with you.\n\nYou certainly seem like you're up to the task, and if you're looking to become an even more accomplished angler, catching the unique species of fish down here will certainly help!\n\n[00CCFF] As your fishing level increases, I'll challenge you with more difficult quests![-]</lineText>
+
+<!-- New Zone Quest -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2641</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[ZONE_QUEST]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ZONE_QUEST_ADD</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2641</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2641 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[ZONE_QUEST]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ZONE_QUEST_CURRENT</choiceGoto>
+</choice>
+
+<!-- Rpt Quest 1 Opts -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2578</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[RPT_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEATABLE_QUEST_ADD_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2578</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2578 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[RPT_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEATABLE_QUEST_CURRENT_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2578 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[RPT_QUEST_1]</choiceText>
+<choiceAction>STAGE_COMPLETE 2578 1</choiceAction>
+<choiceGoto>REPEATABLE_QUEST_COMPLETE_1</choiceGoto>
+</choice>
+
+<!--===================== DAILY QUEST SECTION ======================-->
+<!-- Daily Quest 1 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2628</choiceCondition>
+<choiceCondition>LEVEL_FISH_LESS_THAN 175</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2628</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2628 2</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2628 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_1]</choiceText>
+<choiceAction>STAGE_COMPLETE 2628 2</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_1</choiceGoto>
+</choice>
+
+<!-- Daily Quest 2 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2629</choiceCondition>
+<choiceCondition>LEVEL_FISH_LESS_THAN 180</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_2]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2629</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2629 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_2]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2629 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_2]</choiceText>
+<choiceAction>STAGE_COMPLETE 2629 1</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_2</choiceGoto>
+</choice>
+
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- ZONE QUEST -->
+<line>
+<lineTag>ZONE_QUEST_ADD</lineTag>
+<lineText>Welcome back [name]!\n\nYour fishing skill is quickly becoming some of the best that I've ever seen.\n\nIf you like mixing danger with your Fishing then I have a task for you. My friend [00CC00]Emrys Morvrn[-] has been helping the Fianna with their explorations in Carrowmore Tunnels. [FFFF33]Go and speak with him and see what new challenges await you there.[-]</lineText>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2641</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will, thank you!</choiceText>
+<choiceAction>QUEST_ADD 2641</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ZONE_QUEST_CURRENT</lineTag>
+<lineText>[FFFF33]You should speak with Emrys Morvrn in Carrowmore Tunnels to learn more about fishing, [class].[-]</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Repeatable Quest 1 -->
+
+<line>
+<lineTag>REPEATABLE_QUEST_ADD_1</lineTag>
+<lineText>There's one kind of fish in particular down here that I've been studying, though they're becoming increasingly harder to catch in my old age.\n\n[FFFF33]If you could, I'd like you to catch me ten [RPT_QUEST_FISH_1] so that I can continue my work studying their unique physiology.[-]\n\nThey can be found at fishing spots here in the Lower Cistern.</lineText>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2578</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2578</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Another time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>REPEATABLE_QUEST_CURRENT_1</lineTag>
+<lineText>Have you managed to catch ten [RPT_QUEST_FISH_1] yet friend? [FFFF33]They can be caught at fishing spots just here in the Lower Cistern.[-]\n\nThe more of them I have, the better my research will be.</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>REPEATABLE_QUEST_COMPLETE_1</lineTag>
+<lineText>Fantastic, ten freshly caught [RPT_QUEST_FISH_1]!\n\nI truly appreciate the aid you've provided, friend. Let me share a few tips from an old wanderer, knowledge I'm more than happy to impart to you...</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Daily Quest 1 -->
+<line>
+<lineTag>DAILY_QUEST_ADD_1</lineTag>
+<lineText>Ever since I discovered certain fish in these waters they have become a great delicacy in certain places and my orders have been flooding in, can you help me?\n\n[FFFF33]I'd like you to fish from ten Rippling Waters that are level 170 and bring me five [DAILY_QUEST_FISH_1] so that I can keep my customers well supplied![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2628</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_1</lineTag>
+<lineText>[FFFF33]Have you fished from the Rippling Waters and found those five [DAILY_QUEST_FISH_1] for me yet [class]?.[-]\n\nThe sooner we get them the better!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_1</lineTag>
+<lineText>Ah, marvelous. I'll get these [DAILY_QUEST_FISH_1] crated up and have someone haul them through to the market as soon as possible!\n\nFine work gathering these, [class]. Let me share a few bits of wisdom with you as thanks.\n\nI'll have another task for you tomorrow if you're interested.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>You're welcome.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Daily Quest 2 -->
+<line>
+<lineTag>DAILY_QUEST_ADD_2</lineTag>
+<lineText>[class], perhaps you can help me out?\n\n[FFFF33]I'd like you to bring me a [DAILY_QUEST_FISH_2] so that I can prepare it and deliver it to Lord MacLir as a delicious gift![-]\n\nThey can be found in Shimmering Waters around the Lower Cistern.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2629</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_2</lineTag>
+<lineText>Have you found the [DAILY_QUEST_FISH_2] for me yet [class]?. [FFFF33]Remember, they can only be found in Shimmering Waters around the Lower Cistern.[-]\n\nThe sooner we get it the better!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_2</lineTag>
+<lineText>Such a beautiful sheen! I'll get it properly prepared and have someone deliver it to Lord MacLir as soon as possible.\n\nFine work there, [class]. Let me share a few bits of fishing wisdom with you as thanks.\n\nI'll have another task for you tomorrow if you're interested!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>You're welcome.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--===================== COOKING SECTION ======================-->
+
+<line>
+<lineTag>OPEN_COOKING</lineTag>
+<lineText>I'm more than happy to prepare and cook any fish you catch provided you can provide some spices for the recipe.\n\nAll the food I prepare boosts one of your stats and either health or energy regeneration rates for fifteen minutes, making them a fine meal while adventuring.\n\nSo what'll it be?</lineText>
+
+<choice>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>Cooking.</choiceText>
+<choiceAction>TOKENVENDOR 46</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy recipe books.</choiceText>
+<choiceAction>SHOP 15070</choiceAction>
+<choiceGoto>OPEN_COOKING</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>I need some spices.</choiceText>
+<choiceAction>SHOP 15039</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!--===================== ROD SECTION ======================-->
+
+<line>
+<lineTag>OPEN_RODS</lineTag>
+<lineText>It warms my heart that you are so keen to improve not only your skills, but the tools you work with as well.\n\nI may have a little something I can do to help you...</lineText>
+
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Equipment Shop</choiceText>
+<choiceAction>SHOP 15046</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>When's my next rod quest?</choiceText>
+<choiceCondition>QUEST_NOT_COMPLETE 2590</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2590</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>ROD_QUEST_INFO_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>When's my next rod quest?</choiceText>
+<choiceCondition>QUEST_COMPLETE 2590</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>ROD_QUEST_INFO_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[ROD_QUEST_1]</choiceText>
+<choiceCondition>QUEST_AVAILABLE 2590</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>ROD_QUEST_ADD_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2590</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2590 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[ROD_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ROD_QUEST_CURRENT_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2590 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[ROD_QUEST_1]</choiceText>
+<choiceAction>STAGE_COMPLETE 2590 1</choiceAction>
+<choiceGoto>ROD_QUEST_COMPLETE_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Rod Quest 1 -->
+
+<line>
+<lineTag>ROD_QUEST_ADD_1</lineTag>
+<lineText>I was gifted this rod, the Rod of the Leviathan, by a [00CC00]wise angler[-] that I met many years ago in...\n\nAnyway, that's not important! What is important is that he told me to pass the rod on when I felt I had found someone worthy. [FFFF33]I want you to catch six [ROD_QUEST_1_FISH], to prove to me that you're worthy of this rod.[-]\n\nThey can only be caught at fishing spots here in the Lower Cistern.</lineText>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2590</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it!</choiceText>
+<choiceAction>QUEST_ADD 2590</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>A bit later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>ROD_QUEST_CURRENT_1</lineTag>
+<lineText>Have you managed to catch any of those [ROD_QUEST_1_FISH] yet?\n\n[FFFF33]Remember, they can only be caught at fishing spots here in the Lower Cistern.[-]</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>ROD_QUEST_COMPLETE_1</lineTag>
+<lineText>Astounding...I've never seen so many in one place before, but I knew you could manage it!\n\nIt is a great honour for me to pass this rod along to you, angler. There are few stronger than it in all of Dal Riata, I'd wager.\n\nMake good use of it, [class].</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Rod Quest Info -->
+
+<line>
+<lineTag>ROD_QUEST_INFO_1</lineTag>
+<lineText>I have a powerful fishing rod I could part with, but I don't think you're quite ready yet.\n\n[FFFF33]When you reach [00CCFF]fishing level 170[-] return to me and I'll have a task for you to complete.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ROD_QUEST_INFO_2</lineTag>
+<lineText>I have no more rod quests to offer you angler, and am unsure if a more powerful rod even exists in the lands of Dal Riata.\n\n[FFFF33]I did hear of a particularly accomplished Master Angler who retired to the tunnels of Carrowmore...[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+</line>
+
+<!--===================== END SECTION ======================-->
+
+<line>
+<lineTag>START_QUEST</lineTag>
+<lineText>So, you're interested in Fishing are you? \n\nWell why dont you speak with my friend the [00CC00]Old Seafarer.[-] I heard that he has started to teach Fishing novices such as yourself. \n\n[FFFF33]You can find him in Lir's Reach near to the Smuggler's Rest Tavern, welcoming new visitors to the area.[-]</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Goodbye [name]. I look forward to your next visit.\n\nGood luck with your Fishing!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

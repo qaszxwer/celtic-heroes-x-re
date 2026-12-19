@@ -1,0 +1,126 @@
+<xml>
+	<!-- Condition 3-->
+	
+	<start>
+		<startCondition>QUEST_COMPLETE 3286</startCondition>
+		<startGoto>GOT_MISSINGREINDEERS</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3286 4</startCondition>
+		<startGoto>GET_MISSINGREINDEERS</startGoto>
+	</start>
+	
+	<!-- Condition 2-->
+
+	<start>
+		<startCondition>QUEST_CURRENT 3286</startCondition>
+		<startGoto>GET_MISSINGREINDEERS</startGoto>
+	</start>
+
+	<!-- Condition 1-->
+	
+	<start>
+		<startCondition>LEVEL_GREATER_THAN 9</startCondition>
+		<startCondition>QUEST_AVAILABLE 3286</startCondition> 
+		<startGoto>OPEN_QUEST_MISSINGREINDEERS</startGoto>
+	</start>
+	
+	<!--
+	<start>
+	<startCondition> </startCondition>
+	<startGoto></startGoto>
+	</start>
+	-->
+
+	<!-- Show when player is below Level 10-->
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>Merry Yuletide, friend! I have started my journey to deliver presents to all the good boys and girls. But I have a slight problem. Sadly, it seems you are a bit too inexperienced to help me fix the situation.\n\nCome back when you're level 10 and we'll talk further.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Merry Yuletide!</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+	
+	<!-- First Conversation if player is level 10 or higher. -->
+
+	<!-- Condition 1 -->
+
+	<line>
+		<lineTag>OPEN_QUEST_MISSINGREINDEERS</lineTag>
+		<lineText>Merry Yuletide, friend! I have started my journey to deliver presents to all the good boys and girls on these lands but while I was traveling on my magic sled pulled by the flying reindeers you see before you, I was blown off course by a strong wind that spilled some of my presents over these lands! I landed here to gather what I could but when I came back some of my reindeers were missing!\n\nAs the Yulefather, I can't reward you for anything except the good deeds you've done all year, but talk to the Yule Vendor Faye first! Negotiate a reward with her, then come back to help me.</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3288 0</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>My Reindeers, Where are My Reindeers?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>QUEST_MISSINGREINDEERS</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Goodbye.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<!-- Add to Condition 1, Got quest, Go and fight -->
+	
+	<line>
+		<lineTag>QUEST_MISSINGREINDEERS</lineTag>
+		<lineText>The reindeers that were able to escape have informed me that they were captured by some cruel Snowmen and Olc Imps. I need my Avalon, Blaine, Sloane and Keegan back! Without them I can't complete my duty! Please go get them!</lineText>
+		<choice>
+			<choiceOptions>[Y]</choiceOptions>
+			<choiceText>I will!</choiceText>
+			<choiceAction>QUEST_ADD 3286</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[N]</choiceOptions>
+			<choiceText>I can't help right now.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<!-- Condition 2, Still fighting -->
+
+	<line>
+		<lineTag>GET_MISSINGREINDEERS</lineTag>
+		<lineText>Have you managed to find my reindeer friends, [name]?</lineText>
+		<choice>
+			<!-- Stage 4 , will show only if all reindeers are gathered -->
+			<choiceCondition>STAGE_AVAILABLE 3286 4</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Yes, here they are.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3286 4</choiceAction>
+			<choiceGoto>GOT_MISSINGREINDEERS</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>I'm working on it.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<!-- Condition 3, Turned in Reindeers -->
+	
+	<line>
+		<lineTag>GOT_MISSINGREINDEERS</lineTag>
+		<lineText>Good work, [name]! I must leave now before the Snowmen and Olc Imps come again. There are still presents left on these lands but as a reward I am leaving them for you to find and open.\n\nKeep in mind while searching I stumbled upon some creatures pulling the presents to some caves and other areas. This means the presents can be anywhere!\n\nHave fun finding them and Merry Yuletide!</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Merry Yuletide!</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		</line>
+	
+
+
+</xml>

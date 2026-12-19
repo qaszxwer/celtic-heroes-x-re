@@ -1,0 +1,494 @@
+<xml>
+
+<!-- -->
+<start>
+<startCondition>QUEST_AVAILABLE 2986</startCondition>
+<startGoto>PLANTS_REP_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2986</startCondition>
+<startGoto>PLANTS_REP_ALL</startGoto>
+</start>
+
+
+<!-- -->
+<start>
+<startCondition>QUEST_AVAILABLE 2983</startCondition>
+<startGoto>PLANTS_REP_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2983</startCondition>
+<startGoto>PLANTS_REP_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2982 2</startCondition>
+<startGoto>PLANTS_REP_ALL</startGoto>
+</start>
+
+<!-- -->
+<start>
+<startCondition>QUEST_AVAILABLE 2982</startCondition>
+<startGoto>PLANTS_REP_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2982</startCondition>
+<startGoto>PLANTS_REP_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2982 2</startCondition>
+<startGoto>PLANTS_REP_ALL</startGoto>
+</start>
+<!-- -->
+
+<start>
+<startCondition>STAGE_AVAILABLE 2981 1</startCondition>
+<startGoto>PLANTS_REP_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2981</startCondition>
+<startGoto>PLANTS_REP_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2981</startCondition>
+<startGoto>CURRENT_REP_PLANTS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2981 0</startCondition>
+<startGoto>PLANTS_REP_ALL</startGoto>
+</start>
+<!-- -->
+
+<start>
+<startCondition>STAGE_AVAILABLE 2980 2</startCondition>
+<startGoto>PLANTS_FINISH_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2980 0</startCondition>
+<startGoto>OPEN_PLANTS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2980</startCondition>
+<startGoto>CURRENT_QUEST_PLANTS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2980</startCondition>
+<startGoto>OPEN_PLANTS</startGoto>
+</start>
+
+<!-- OPEN NO QUESTS -->
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hello [name], it's good to see more strong [class]s in this troubling time. We're going to need all the help we can muster if we are to breach the walls of Rath Parras and strike at Crom himself!\n\n[FFFF33]You should speak with [00CC00]Warden Aisling[-] and complete your task before I give you any odd jobs to do![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- PRICKLY PLANTS NON REP -->
+<line>
+<lineTag>OPEN_PLANTS</lineTag>
+<lineText>Hello [name], thank you for coming to help me, there is so much that needs to be put right in this desolate land.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How can I help?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>QUEST_PLANTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_PLANTS</lineTag>
+<lineText>Most of this land has been claimed by the harsh sands of the desert, draining the life from the plant life. However I have noticed a few samples that have miraculously survived and are still growing! \n\nBring me 5 [FFFF33]Corrupted Blossoms[-] so that I might study what caused this devastation and with hope I may be able to reverse it.  </lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_PLANTS_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get those Corrupted Blossoms!</choiceText>
+<choiceAction>STAGE_COMPLETE 2980 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_PLANTS_INFO</lineTag>
+<lineText>The [FFFF33]Corrupted Blossoms[-] seem to be able to grow in the strangest of places and I've noticed several around the ruined temple to the North.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_PLANTS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_PLANTS</lineTag>
+<lineText>Can you please bring me 5 [FFFF33]Corrupted Blossoms[-]. \n\nThe [FFFF33]Corrupted Blossoms[-] seem to be able to grow in the strangest of places and I've noticed several around the ruined temple to the North.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank You.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PLANTS_FINISH_1</lineTag>
+<lineText>Did you manage to find the [FFFF33]Corrupted Blossoms[-]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I Have!</choiceText>
+<choiceAction>STAGE_COMPLETE 2980 2</choiceAction>
+<choiceGoto>PLANTS_FINISH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PLANTS_FINISH_2</lineTag>
+<lineText>Many thanks [name], I sure that these Blossoms will prove invaluable. If you happen to find any more then please bring them back and I will will reward you for your efforts.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLANTS_REP_ALL</choiceGoto>
+</choice>
+</line>
+
+<!-- ALL QUESTS -->
+
+<line>
+<lineTag>PLANTS_REP_ALL</lineTag>
+<lineText>Thank you for returning [name]! \n\nThe [FFFF33]Corrupted Blossoms[-] that you brought me were amazing, we have learnt so much about what is affecting the plant life in this land. If you find any more please return them to me! </lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2981</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>More Prickly Plants</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLANTS_REP_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2981</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2981 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More Prickly Plants.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_REP_PLANTS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2981 1</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I found the Blossoms!</choiceText>
+<choiceAction>STAGE_COMPLETE 2981 1</choiceAction>
+<choiceGoto>REP_PLANTS_FINISH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2982</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Creeping Vines</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>VINES_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2982</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2982 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Creeping Vines.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>VINES_CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2982 2</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I defeated the Creepers!</choiceText>
+<choiceAction>STAGE_COMPLETE 2982 2</choiceAction>
+<choiceGoto>VINES_FINISH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2983</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>More Creeping Vines</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>VINES_REP_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2983</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2983 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More Creeping Vines.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>VINES_CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2983 2</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I defeated the Creepers!</choiceText>
+<choiceAction>STAGE_COMPLETE 2983 2</choiceAction>
+<choiceGoto>VINES_FINISH</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2986</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Fighting Corruption</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CORRUPTION_OPEN</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- MORE PRICKY PLANTS -->
+<line>
+<lineTag>PLANTS_REP_OPEN</lineTag>
+<lineText>Most of this land has been claimed by the harsh sands of the desert, draining the life from the plant life. However I have noticed a few samples that have miraculously survived and are still growing! \n\nBring me 5 [FFFF33]Corrupted Blossoms[-] so that I might study what caused this devastation and with hope I may be able to reverse it.  </lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REP_QUEST_PLANTS_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get those [plants]</choiceText>
+<choiceAction>QUEST_ADD 2981</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REP_QUEST_PLANTS_INFO</lineTag>
+<lineText>The [FFFF33]Corrupted Blossoms[-] seem to be able to grow in the strangest of places and I've noticed several around the ruined temple to the North East.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLANTS_REP_OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_REP_PLANTS</lineTag>
+<lineText>Can you pleanse bring me 5 [FFFF33]Corrupted Blossoms[-]. \n\nThe [FFFF33]Corrupted Blossoms[-] seem to be able to grow in the strangest of places and I've noticed several around the ruined temple to the south.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank You.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REP_PLANTS_FINISH</lineTag>
+<lineText>Many thanks [name], I sure that these Blossoms will prove invaluable. If you happen to find any more then please bring them back and I will will reward you for your efforts.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- CREEPING VINES -->
+<line>
+<lineTag>VINES_OPEN</lineTag>
+<lineText>Thank you for all your help so far [name], but I have heard some strange and troubling stories from our scouts sent into the gardens from our base camp that I need you to confirm.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What do I need to do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>VINES_OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>VINES_OPEN_2</lineTag>
+<lineText>Travel deeper into the Corrupted Gardens and find what has happened to the plants there. The scouts reported that the plants have turned highly aggressive to intruders, so prepare for a less than warm welcome.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What do I need to do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>VINES_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Plants don't scare me!</choiceText>
+<choiceAction>QUEST_ADD 2982 </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No, thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>VINES_INFO</lineTag>
+<lineText>You must defeat five of the Creepers and bring back five of their Posioned Thorns so that I may learn more about them.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>VINES_OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>VINES_CURRENT</lineTag>
+<lineText>You must defeat five of the Creepers and bring back five of their Posioned Thorns so that I may learn more about them.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>VINES_FINISH</lineTag>
+<lineText>You defeated the Creepers? Excellent! \n\nAmazing, I have never seen anything like this before. These samples are tainted with the most deadly poison I have ever seen, I imagine that it could kill by just touching your skin, we are going to have to be very careful!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>VINES_FINISH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>VINES_FINISH_2</lineTag>
+<lineText>Now? So eager for more already?\n\nWell you're certainly no stranger to a bit of hard work so I guess we'll plow on with things!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Fighting Corruption.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CORRUPTION_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>On second thoughts, just one minute...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- MORE CREEPING VINES -->
+<line>
+<lineTag>VINES_REP_OPEN</lineTag>
+<lineText>Thank you for all your help so far [name], but I have heard some strange and troubling stories from our scouts sent deeper into the Corrupted Gardens that I need you to confirm.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What do I need to do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>VINES_REP_OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>VINES_REP_OPEN_2</lineTag>
+<lineText>Travel deeper into the Corrupted Gardens and find what has happened to the plants there. The scouts reported that the plants have turned highly aggressive to intruders, so prepare for a less than warm welcome.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What do I need to do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>VINES_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Plants don't scare me!</choiceText>
+<choiceAction>QUEST_ADD 2983 </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No, thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- FIGHTING CORRUPTION -->
+<line>
+<lineTag>CORRUPTION_OPEN</lineTag>
+<lineText>Thank you for all your help investigating the Corruption within the plantlife of the Gardens [name], but we have further need of your skills. Are you still interested in helping us?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Of course I am!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CORRUPTION_OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CORRUPTION_OPEN_2</lineTag>
+<lineText>Excellent! \n\nSeek out Warden Arlen who is nearby. He has been scouting out the vast armies of the dead that are inhabiting this land and he has made some startling discoveries, go to him and find out what he has learnt.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction>QUEST_ADD 2986</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

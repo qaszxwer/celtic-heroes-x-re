@@ -1,0 +1,1211 @@
+<xml>
+
+<stringSub originalString="ONYX_HANDS">
+<stringSubLine className = "WARRIOR" replacementString="Onyx Gauntlets"/>
+<stringSubLine className = "DRUID" replacementString="Onyx Wristguards"/>
+<stringSubLine className = "RANGER" replacementString="Onyx Vambraces"/>
+<stringSubLine className = "MAGE" replacementString="Onyx Gloves"/>
+<stringSubLine className = "ROGUE" replacementString="Onyx Handwraps"/>
+</stringSub>
+
+<stringSub originalString="ONYX_FEET">
+<stringSubLine className = "WARRIOR" replacementString="Onyx Boots"/>
+<stringSubLine className = "DRUID" replacementString="Onyx Sandals"/>
+<stringSubLine className = "RANGER" replacementString="Onyx Treads"/>
+<stringSubLine className = "MAGE" replacementString="Onyx Shoes"/>
+<stringSubLine className = "ROGUE" replacementString="Onyx Footguards"/>
+</stringSub>
+
+<stringSub originalString="ONYX_HELM">
+<stringSubLine className = "WARRIOR" replacementString="Onyx Helm"/>
+<stringSubLine className = "DRUID" replacementString="Onyx Circlet"/>
+<stringSubLine className = "RANGER" replacementString="Onyx Hood"/>
+<stringSubLine className = "MAGE" replacementString="Onyx Hat"/>
+<stringSubLine className = "ROGUE" replacementString="Onyx Cowl"/>
+</stringSub>
+
+<stringSub originalString="ONYX_LEGS">
+<stringSubLine className = "WARRIOR" replacementString="Onyx Greaves"/>
+<stringSubLine className = "DRUID" replacementString="Onyx Leggings"/>
+<stringSubLine className = "RANGER" replacementString="Onyx Legguards"/>
+<stringSubLine className = "MAGE" replacementString="Onyx Skirt"/>
+<stringSubLine className = "ROGUE" replacementString="Onyx Breeches"/>
+</stringSub>
+
+<stringSub originalString="ONYX_TORSO">
+<stringSubLine className = "WARRIOR" replacementString="Onyx Breastplate"/>
+<stringSubLine className = "DRUID" replacementString="Onyx Robe"/>
+<stringSubLine className = "RANGER" replacementString="Onyx Cuirass"/>
+<stringSubLine className = "MAGE" replacementString="Onyx Gown"/>
+<stringSubLine className = "ROGUE" replacementString="Onyx Jerkin"/>
+</stringSub>
+
+<stringSub originalString="OBSIDIAN_HANDS">
+<stringSubLine className = "WARRIOR" replacementString="Obsidian Gauntlets"/>
+<stringSubLine className = "DRUID" replacementString="Obsidian Wristguards"/>
+<stringSubLine className = "RANGER" replacementString="Obsidian Vambraces"/>
+<stringSubLine className = "MAGE" replacementString="Obsidian Gloves"/>
+<stringSubLine className = "ROGUE" replacementString="Obsidian Handwraps"/>
+</stringSub>
+
+<stringSub originalString="OBSIDIAN_FEET">
+<stringSubLine className = "WARRIOR" replacementString="Obsidian Boots"/>
+<stringSubLine className = "DRUID" replacementString="Obsidian Sandals"/>
+<stringSubLine className = "RANGER" replacementString="Obsidian Treads"/>
+<stringSubLine className = "MAGE" replacementString="Obsidian Shoes"/>
+<stringSubLine className = "ROGUE" replacementString="Obsidian Footguards"/>
+</stringSub>
+
+<stringSub originalString="OBSIDIAN_HELM">
+<stringSubLine className = "WARRIOR" replacementString="Obsidian Helm"/>
+<stringSubLine className = "DRUID" replacementString="Obsidian Circlet"/>
+<stringSubLine className = "RANGER" replacementString="Obsidian Hood"/>
+<stringSubLine className = "MAGE" replacementString="Obsidian Hat"/>
+<stringSubLine className = "ROGUE" replacementString="Obsidian Cowl"/>
+</stringSub>
+
+<stringSub originalString="OBSIDIAN_LEGS">
+<stringSubLine className = "WARRIOR" replacementString="Obsidian Greaves"/>
+<stringSubLine className = "DRUID" replacementString="Obsidian Leggings"/>
+<stringSubLine className = "RANGER" replacementString="Obsidian Legguards"/>
+<stringSubLine className = "MAGE" replacementString="Obsidian Skirt"/>
+<stringSubLine className = "ROGUE" replacementString="Obsidian Breeches"/>
+</stringSub>
+
+<stringSub originalString="OBSIDIAN_TORSO">
+<stringSubLine className = "WARRIOR" replacementString="Obsidian Breastplate"/>
+<stringSubLine className = "DRUID" replacementString="Obsidian Robe"/>
+<stringSubLine className = "RANGER" replacementString="Obsidian Cuirass"/>
+<stringSubLine className = "MAGE" replacementString="Obsidian Gown"/>
+<stringSubLine className = "ROGUE" replacementString="Obsidian Jerkin"/>
+</stringSub>
+
+<!--
+<stringSub originalString="">
+<stringSubLine replacementString=""/>
+</stringSub>
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 482</startCondition>
+<startCondition>QUEST_COMPLETE 483</startCondition>
+<startCondition>QUEST_COMPLETE 484</startCondition>
+<startCondition>QUEST_COMPLETE 485</startCondition>
+<startCondition>QUEST_COMPLETE 486</startCondition>
+<startCondition>QUEST_COMPLETE 487</startCondition>
+<startCondition>QUEST_COMPLETE 488</startCondition>
+<startCondition>QUEST_COMPLETE 489</startCondition>
+<startCondition>QUEST_COMPLETE 490</startCondition>
+<startCondition>QUEST_COMPLETE 491</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 119</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<!--<lineText>Hello, [class]. I have some quests for you but you are too inexperienced. Please come back when you have reached level 120. (Placeholder Text, please do not report).</lineText>-->
+<lineText>The Blackstone Cabal have summoned the spirits of my dead comrades to do their bidding. I must stop them, and lay my fallen friends to rest once more. When you reach level 120, I will ask for your help, and will reward you with a piece of ancient armour if you assist me - a relic from the days of the Wardens. So, [class], how can I serve you?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I need some information.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_POSTCOMP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<!--<lineText>Please choose an option below. (Placeholder Text, please do not report).</lineText>-->
+<lineText>I am Jowan Steelhand, once a Warden of Dal Riata. The Blackstone Cabal have summoned the spirits of my dead comrades to do their bidding, and I must stop them and lay my fallen friends to rest once more. If you help me, I will reward you with a piece of powerful armour I have taken from our enemies. So, [class], how can I serve you?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I need some information.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Armour Quests</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<!--<lineText>Which piece are you intereted in? (Placeholder Text, please do not report).</lineText>-->
+<lineText>For your assistance, I will reward you with a piece of armour. Which piece are you interested in?</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 120</choiceCondition>
+<!--
+<choiceCondition>QUEST_NOT_AVAILABLE 482</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 482</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 482</choiceCondition>
+-->
+<choiceOptions></choiceOptions>
+<choiceText>Onyx Hands</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NOT_AVAILABLE_ON_HANDS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 482</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Onyx Hands</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ON_HANDS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 482</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 482 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Onyx Hands</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_ON_HANDS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 482 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Onyx Hands</choiceText>
+<choiceAction>STAGE_COMPLETE 482 1</choiceAction>
+<choiceGoto>GOT_ON_HANDS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 487</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Obsidian Hands</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_OB_HANDS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 487</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 487 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Obsidian Hands</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_OB_HANDS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 487 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Obsidian Hands</choiceText>
+<choiceAction>STAGE_COMPLETE 487 1</choiceAction>
+<choiceGoto>GOT_OB_HANDS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 123</choiceCondition>
+<!--
+<choiceCondition>QUEST_NOT_AVAILABLE 483</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 483</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 483</choiceCondition>
+-->
+<choiceOptions></choiceOptions>
+<choiceText>Onyx Feet</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NOT_AVAILABLE_ON_FEET</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 483</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Onyx Feet</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ON_FEET</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 483</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 483 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Onyx Feet</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_ON_FEET</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 483 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Onyx Feet</choiceText>
+<choiceAction>STAGE_COMPLETE 483 1</choiceAction>
+<choiceGoto>GOT_ON_FEET</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 488</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Obsidian Feet</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_OB_FEET</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 488</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 488 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Obsidian Feet</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_OB_FEET</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 488 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Obsidian Feet</choiceText>
+<choiceAction>STAGE_COMPLETE 488 1</choiceAction>
+<choiceGoto>GOT_OB_FEET</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 126</choiceCondition>
+<!--
+<choiceCondition>QUEST_NOT_AVAILABLE 484</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 484</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 484</choiceCondition>
+-->
+<choiceOptions></choiceOptions>
+<choiceText>Onyx Helm</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NOT_AVAILABLE_ON_HELM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 484</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Onyx Helm</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ON_HELM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 484</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 484 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Onyx Helm</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_ON_HELM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 484 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Onyx Helm</choiceText>
+<choiceAction>STAGE_COMPLETE 484 1</choiceAction>
+<choiceGoto>GOT_ON_HELM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 489</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Obsidian Helm</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_OB_HELM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 489</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 489 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Obsidian Helm</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_OB_HELM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 489 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Obsidian Helm</choiceText>
+<choiceAction>STAGE_COMPLETE 489 1</choiceAction>
+<choiceGoto>GOT_OB_HELM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 129</choiceCondition>
+<!--
+<choiceCondition>QUEST_NOT_AVAILABLE 485</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 485</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 485</choiceCondition>
+-->
+<choiceOptions></choiceOptions>
+<choiceText>Onyx Legs</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NOT_AVAILABLE_ON_LEGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 485</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Onyx Legs</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ON_LEGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 485</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 485 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Onyx Legs</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_ON_LEGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 485 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Onyx Legs</choiceText>
+<choiceAction>STAGE_COMPLETE 485 1</choiceAction>
+<choiceGoto>GOT_ON_LEGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 490</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Obsidian Legs</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_OB_LEGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 490</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 490 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Obsidian Legs</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_OB_LEGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 490 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Obsidian Legs</choiceText>
+<choiceAction>STAGE_COMPLETE 490 1</choiceAction>
+<choiceGoto>GOT_OB_LEGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 132</choiceCondition>
+<!--
+<choiceCondition>QUEST_NOT_AVAILABLE 486</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 486</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 486</choiceCondition>
+-->
+<choiceOptions></choiceOptions>
+<choiceText>Onyx Torso</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NOT_AVAILABLE_ON_TORSO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 486</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Onyx Torso</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ON_TORSO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 486</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 486 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Onyx Torso</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_ON_TORSO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 486 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Onyx Torso</choiceText>
+<choiceAction>STAGE_COMPLETE 486 1</choiceAction>
+<choiceGoto>GOT_ON_TORSO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 491</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Obsidian Torso</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_OB_TORSO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 491</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 491 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Obsidian Torso</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_OB_TORSO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 491 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Obsidian Torso</choiceText>
+<choiceAction>STAGE_COMPLETE 491 1</choiceAction>
+<choiceGoto>GOT_OB_TORSO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_AVAILABLE_ON_HANDS</lineTag>
+<lineText>I have some powerful armour in my possession that I am willing to give to you - the [ONYX_HANDS]. However, the task I need you to do for me in return is much too dangerous for you right now. When you reach level 120, you will be powerful enough, and I will tell you how you might earn the [ONYX_HANDS].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_AVAILABLE_ON_FEET</lineTag>
+<lineText>I have some powerful armour in my possession that I am willing to give to you - the [ONYX_FEET]. However, the task I need you to do for me in return is much too dangerous for you right now. When you reach level 123, you will be powerful enough, and I will tell you how you might earn the [ONYX_FEET].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_AVAILABLE_ON_HELM</lineTag>
+<lineText>I have some powerful armour in my possession that I am willing to give to you - the [ONYX_HELM]. However, the task I need you to do for me in return is much too dangerous for you right now. When you reach level 126, you will be powerful enough, and I will tell you how you might earn the [ONYX_HELM].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+<line>
+<lineTag>NOT_AVAILABLE_ON_LEGS</lineTag>
+<lineText>I have some powerful armour in my possession that I am willing to give to you - the [ONYX_LEGS]. However, the task I need you to do for me in return is much too dangerous for you right now. When you reach level 129, you will be powerful enough, and I will tell you how you might earn the [ONYX_LEGS].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_AVAILABLE_ON_TORSO</lineTag>
+<lineText>I have some powerful armour in my possession that I am willing to give to you - the [ONYX_TORSO]. However, the task I need you to do for me in return is much too dangerous for you right now. When you reach level 132, you will be powerful enough, and I will tell you how you might earn the [ONYX_TORSO].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ON_HANDS</lineTag>
+<!--<lineText>I can make you some [ONYX_HANDS] if you bring me five Onyx Scraps. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<lineText>The Blackstone Cabal are using their Runes of Summoning to bring fallen Wardens back from the dead, resurrecting them as Wraiths under the Cabal's control. If you bring me five Minor Runes of Summoning, which can be looted from many of the Blackstone Cabal's forces around this area, I will be able to lay some of my fallen comrades to rest once again. In return, I will reward you with the [ONYX_HANDS]. Will you help me?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the runes.</choiceText>
+<choiceAction>QUEST_ADD 482</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ON_FEET</lineTag>
+<!--<lineText>I can make you some [ONYX_FEET] if you bring me five Onyx Shards. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<lineText>The Blackstone Cabal are using their Runes of Summoning to bring fallen Wardens back from the dead, resurrecting them as Wraiths under the Cabal's control. If you bring me five Lesser Runes of Summoning, which can be looted from many of the Blackstone Cabal's forces around this area, I will be able to lay some of my fallen comrades to rest once again. In return, I will reward you with the [ONYX_FEET]. Will you help me?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the runes.</choiceText>
+<choiceAction>QUEST_ADD 483</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ON_HELM</lineTag>
+<!--<lineText>I can make you an [ONYX_HELM] if you bring me five Onyx Chunks. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<lineText>The Blackstone Cabal are using their Runes of Summoning to bring fallen Wardens back from the dead, resurrecting them as Wraiths under the Cabal's control. If you bring me five Common Runes of Summoning, which can be looted from many of the Blackstone Cabal's forces around this area, I will be able to lay some of my fallen comrades to rest once again. In return, I will reward you with the [ONYX_HELM]. Will you help me?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the runes.</choiceText>
+<choiceAction>QUEST_ADD 484</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ON_LEGS</lineTag>
+<!--<lineText>I can make you some [ONYX_LEGS] if you bring me five Onyx Slabs. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<lineText>The Blackstone Cabal are using their Runes of Summoning to bring fallen Wardens back from the dead, resurrecting them as Wraiths under the Cabal's control. If you bring me five Greater Runes of Summoning, which can be looted from many of the Blackstone Cabal's forces around this area, I will be able to lay some of my fallen comrades to rest once again. In return, I will reward you with the [ONYX_LEGS]. Will you help me?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the runes.</choiceText>
+<choiceAction>QUEST_ADD 485</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ON_TORSO</lineTag>
+<!--<lineText>I can make you some [ONYX_TORSO] if you bring me five Onyx Ingots. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<lineText>The Blackstone Cabal are using their Runes of Summoning to bring fallen Wardens back from the dead, resurrecting them as Wraiths under the Cabal's control. If you bring me five Grand Runes of Summoning, which can be looted from many of the Blackstone Cabal's forces around this area, I will be able to lay some of my fallen comrades to rest once again. In return, I will reward you with the [ONYX_TORSO]. Will you help me?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the runes.</choiceText>
+<choiceAction>QUEST_ADD 486</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_OB_HANDS</lineTag>
+<!--<lineText>I can make you some [OBSIDIAN_HANDS] if you bring me ten Onyx Scraps. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<lineText>You have done well aiding me so far, [name], but there are still many more Runes of Summoning in the Cabal's possession.  If you bring me ten Minor Runes of Summoning, I will be able to lay yet more of my fallen comrades to rest. In return, I will reward you with the [OBSIDIAN_HANDS], armour more powerful that the [ONYX_HANDS] you already own. Will you help me?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the runes.</choiceText>
+<choiceAction>QUEST_ADD 487</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_OB_FEET</lineTag>
+<!--<lineText>I can make you some [OBSIDIAN_FEET] if you bring me ten Onyx Scraps. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<lineText>You have done well aiding me so far, [name], but there are still many more Runes of Summoning in the Cabal's possession.  If you bring me ten Lesser Runes of Summoning, I will be able to lay yet more of my fallen comrades to rest. In return, I will reward you with the [OBSIDIAN_FEET], armour more powerful that the [ONYX_FEET] you already own. Will you help me?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the runes.</choiceText>
+<choiceAction>QUEST_ADD 488</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_OB_HELM</lineTag>
+<!--<lineText>I can make you some [OBSIDIAN_HELM] if you bring me ten Onyx Scraps. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<lineText>You have done well aiding me so far, [name], but there are still many more Runes of Summoning in the Cabal's possession.  If you bring me ten Common Runes of Summoning, I will be able to lay yet more of my fallen comrades to rest. In return, I will reward you with the [OBSIDIAN_HELM], armour more powerful that the [ONYX_HELM] you already own. Will you help me?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the runes.</choiceText>
+<choiceAction>QUEST_ADD 489</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_OB_LEGS</lineTag>
+<!--<lineText>I can make you some [OBSIDIAN_LEGS] if you bring me ten Onyx Scraps. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<lineText>You have done well aiding me so far, [name], but there are still many more Runes of Summoning in the Cabal's possession.  If you bring me ten Greater Runes of Summoning, I will be able to lay yet more of my fallen comrades to rest. In return, I will reward you with the [OBSIDIAN_LEGS], armour more powerful that the [ONYX_LEGS] you already own. Will you help me?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the runes.</choiceText>
+<choiceAction>QUEST_ADD 490</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_OB_TORSO</lineTag>
+<!--<lineText>I can make you some [OBSIDIAN_TORSO] if you bring me ten Onyx Scraps. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<lineText>You have done well aiding me so far, [name], but there are still many more Runes of Summoning in the Cabal's possession.  If you bring me ten Grand Runes of Summoning, I will be able to lay yet more of my fallen comrades to rest. In return, I will reward you with the [OBSIDIAN_TORSO], armour more powerful that the [ONYX_TORSO] you already own. Will you help me?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the runes.</choiceText>
+<choiceAction>QUEST_ADD 491</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ON_HANDS</lineTag>
+<!--<lineText>I can make you some [ONYX_HANDS] if you bring me five Onyx Scraps. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<!--<lineText>The Blackstone Cabal are using their Runes of Summoning to bring fallen Wardens back from the dead, ressurecting them as Wraiths under the Cabal's control. If you bring me five Minor Runes of Summoning, I will be able to lay some of my fallen comrades to rest once again. In return, I will reward you with the [ONYX_HANDS]. Will you help me?</lineText>-->
+<lineText>To earn the [ONYX_HANDS], you must bring me five Minor Runes of Summoning, which can be looted from many of the Blackstone Cabal's forces around this area. Do you have the runes yet, or are you still searching for them?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm still searching.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ON_FEET</lineTag>
+<!--<lineText>I can make you some [ONYX_FEET] if you bring me five Onyx Shards. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<!--<lineText>The Blackstone Cabal are using their Runes of Summoning to bring fallen Wardens back from the dead, ressurecting them as Wraiths under the Cabal's control. If you bring me five Lesser Runes of Summoning, I will be able to lay some of my fallen comrades to rest once again. In return, I will reward you with the [ONYX_FEET]. Will you help me?</lineText>-->
+<lineText>To earn the [ONYX_FEET], you must bring me five Lesser Runes of Summoning, which can be looted from many of the Blackstone Cabal's forces around this area. Do you have the runes yet, or are you still searching for them?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm still searching.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ON_HELM</lineTag>
+<!--<lineText>I can make you an [ONYX_HELM] if you bring me five Onyx Chunks. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<!--<lineText>The Blackstone Cabal are using their Runes of Summoning to bring fallen Wardens back from the dead, ressurecting them as Wraiths under the Cabal's control. If you bring me five Common Runes of Summoning, I will be able to lay some of my fallen comrades to rest once again. In return, I will reward you with the [ONYX_HELM]. Will you help me?</lineText>-->
+<lineText>To earn the [ONYX_HELM], you must bring me five Common Runes of Summoning, which can be looted from many of the Blackstone Cabal's forces around this area. Do you have the runes yet, or are you still searching for them?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm still searching.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ON_LEGS</lineTag>
+<!--<lineText>I can make you some [ONYX_LEGS] if you bring me five Onyx Slabs. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<!--<lineText>The Blackstone Cabal are using their Runes of Summoning to bring fallen Wardens back from the dead, ressurecting them as Wraiths under the Cabal's control. If you bring me five Greater Runes of Summoning, I will be able to lay some of my fallen comrades to rest once again. In return, I will reward you with the [ONYX_LEGS]. Will you help me?</lineText>-->
+<lineText>To earn the [ONYX_LEGS], you must bring me five Greater Runes of Summoning, which can be looted from many of the Blackstone Cabal's forces around this area. Do you have the runes yet, or are you still searching for them?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm still searching.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ON_TORSO</lineTag>
+<!--<lineText>I can make you some [ONYX_TORSO] if you bring me five Onyx Ingots. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<!--<lineText>The Blackstone Cabal are using their Runes of Summoning to bring fallen Wardens back from the dead, ressurecting them as Wraiths under the Cabal's control. If you bring me five Grand Runes of Summoning, I will be able to lay some of my fallen comrades to rest once again. In return, I will reward you with the [ONYX_TORSO]. Will you help me?</lineText>-->
+<lineText>To earn the [ONYX_TORSO], you must bring me five Grand Runes of Summoning, which can be looted from many of the Blackstone Cabal's forces around this area. Do you have the runes yet, or are you still searching for them?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm still searching.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_OB_HANDS</lineTag>
+<!--<lineText>I can make you some [OBSIDIAN_HANDS] if you bring me ten Onyx Scraps. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<!--<lineText>You have done well aiding me so far, [name], but there are still many more Runes of Summoning in the Cabal's possession.  If you bring me ten Minor Runes of Summoning, I will be able to lay yet more of my fallen comrades to rest. In return, I will reward you with the [OBSIDIAN_HANDS], armour more powerful that the [ONYX_HANDS] you already own. Will you help me?</lineText>-->
+<lineText>To earn the [OBSIDIAN_HANDS], you must bring me ten Minor Runes of Summoning, which can be looted from many of the Blackstone Cabal's forces around this area. Do you have the runes yet, or are you still searching for them?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm still searching.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_OB_FEET</lineTag>
+<!--<lineText>I can make you some [OBSIDIAN_FEET] if you bring me ten Onyx Scraps. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<!--<lineText>You have done well aiding me so far, [name], but there are still many more Runes of Summoning in the Cabal's possession.  If you bring me ten Lesser Runes of Summoning, I will be able to lay yet more of my fallen comrades to rest. In return, I will reward you with the [OBSIDIAN_FEET], armour more powerful that the [ONYX_FEET] you already own. Will you help me?</lineText>-->
+<lineText>To earn the [OBSIDIAN_FEET], you must bring me ten Lesser Runes of Summoning, which can be looted from many of the Blackstone Cabal's forces around this area. Do you have the runes yet, or are you still searching for them?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm still searching.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_OB_HELM</lineTag>
+<!--<lineText>I can make you some [OBSIDIAN_HELM] if you bring me ten Onyx Scraps. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<!--<lineText>You have done well aiding me so far, [name], but there are still many more Runes of Summoning in the Cabal's possession.  If you bring me ten Common Runes of Summoning, I will be able to lay yet more of my fallen comrades to rest. In return, I will reward you with the [OBSIDIAN_HELM], armour more powerful that the [ONYX_HELM] you already own. Will you help me?</lineText>-->
+<lineText>To earn the [OBSIDIAN_HELM], you must bring me ten Common Runes of Summoning, which can be looted from many of the Blackstone Cabal's forces around this area. Do you have the runes yet, or are you still searching for them?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm still searching.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_OB_LEGS</lineTag>
+<!--<lineText>I can make you some [OBSIDIAN_LEGS] if you bring me ten Onyx Scraps. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<!--<lineText>You have done well aiding me so far, [name], but there are still many more Runes of Summoning in the Cabal's possession.  If you bring me ten Greater Runes of Summoning, I will be able to lay yet more of my fallen comrades to rest. In return, I will reward you with the [OBSIDIAN_LEGS], armour more powerful that the [ONYX_LEGS] you already own. Will you help me?</lineText>-->
+<lineText>To earn the [OBSIDIAN_LEGS], you must bring me ten Greater Runes of Summoning, which can be looted from many of the Blackstone Cabal's forces around this area. Do you have the runes yet, or are you still searching for them?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm still searching.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_OB_TORSO</lineTag>
+<!--<lineText>I can make you some [OBSIDIAN_TORSO] if you bring me ten Onyx Scraps. Will you do this? (Placeholder Text, please do not report).</lineText>-->
+<!--<lineText>You have done well aiding me so far, [name], but there are still many more Runes of Summoning in the Cabal's possession.  If you bring me ten Grand Runes of Summoning, I will be able to lay yet more of my fallen comrades to rest. In return, I will reward you with the [OBSIDIAN_TORSO], armour more powerful that the [ONYX_TORSO] you already own. Will you help me?</lineText>-->
+<lineText>To earn the [OBSIDIAN_TORSO], you must bring me ten Grand Runes of Summoning, which can be looted from many of the Blackstone Cabal's forces around this area. Do you have the runes yet, or are you still searching for them?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm still searching.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ON_HANDS</lineTag>
+<!--<lineText>Here's your [ONYX_HANDS]. Would you like to do another quest? (Placeholder Text, please do not report).</lineText>-->
+<lineText>You have the Runes of Summoning? That is glad news indeed, [class]! Here is your reward, the [ONYX_HANDS]. The Blackstone Cabal no doubt still have more Runes of Summoning in their possession, but we have dealt them a heavy blow this day. Thank you, [name]. I bid you good fortune until next we meet.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ON_FEET</lineTag>
+<!--<lineText>Here's your [ONYX_FEET]. Would you like to do another quest? (Placeholder Text, please do not report).</lineText>-->
+<!--You have my thanks, and - though they cannot say it - the thanks of my fallen comrades, who you have finally helped to find peace. -->
+<lineText>You have the Runes of Summoning? That is glad news indeed, [class]! Here is your reward, the [ONYX_FEET]. The Blackstone Cabal no doubt still have more Runes of Summoning in their possession, but we have dealt them a heavy blow this day. Thank you, [name]. I bid you good fortune until next we meet.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ON_HELM</lineTag>
+<!--<lineText>Here's your [ONYX_HELM]. Would you like to do another quest? (Placeholder Text, please do not report).</lineText>-->
+<lineText>You have the Runes of Summoning? That is glad news indeed, [class]! Here is your reward, the [ONYX_HELM]. The Blackstone Cabal no doubt still have more Runes of Summoning in their possession, but we have dealt them a heavy blow this day. Thank you, [name]. I bid you good fortune until next we meet.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ON_LEGS</lineTag>
+<!--<lineText>Here's your [ONYX_LEGS]. Would you like to do another quest? (Placeholder Text, please do not report).</lineText>-->
+<lineText>You have the Runes of Summoning? That is glad news indeed, [class]! Here is your reward, the [ONYX_LEGS]. The Blackstone Cabal no doubt still have more Runes of Summoning in their possession, but we have dealt them a heavy blow this day. Thank you, [name]. I bid you good fortune until next we meet.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ON_TORSO</lineTag>
+<!--<lineText>Here's your [ONYX_TORSO]. Would you like to do another quest? (Placeholder Text, please do not report).</lineText>-->
+<lineText>You have the Runes of Summoning? That is glad news indeed, [class]! Here is your reward, the [ONYX_TORSO]. The Blackstone Cabal no doubt still have more Runes of Summoning in their possession, but we have dealt them a heavy blow this day. Thank you, [name]. I bid you good fortune until next we meet.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_OB_HANDS</lineTag>
+<!--<lineText>Here's your [OBSIDIAN_HANDS]. Would you like to do another quest? (Placeholder Text, please do not report).</lineText>-->
+<lineText>You have the Runes of Summoning? That is glad news indeed, [class]! Here is your reward, the [OBSIDIAN_HANDS]. The Blackstone Cabal no doubt still have more Runes of Summoning in their possession, but we have dealt them a heavy blow this day. Thank you, [name]. I bid you good fortune until next we meet.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_OB_FEET</lineTag>
+<!--<lineText>Here's your [OBSIDIAN_FEET]. Would you like to do another quest? (Placeholder Text, please do not report).</lineText>-->
+<lineText>You have the Runes of Summoning? That is glad news indeed, [class]! Here is your reward, the [OBSIDIAN_FEET]. The Blackstone Cabal no doubt still have more Runes of Summoning in their possession, but we have dealt them a heavy blow this day. Thank you, [name]. I bid you good fortune until next we meet.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_OB_HELM</lineTag>
+<!--<lineText>Here's your [OBSIDIAN_HELM]. Would you like to do another quest? (Placeholder Text, please do not report).</lineText>-->
+<lineText>You have the Runes of Summoning? That is glad news indeed, [class]! Here is your reward, the [OBSIDIAN_HELM]. The Blackstone Cabal no doubt still have more Runes of Summoning in their possession, but we have dealt them a heavy blow this day. Thank you, [name]. I bid you good fortune until next we meet.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_OB_LEGS</lineTag>
+<!--<lineText>Here's your [OBSIDIAN_LEGS]. Would you like to do another quest? (Placeholder Text, please do not report).</lineText>-->
+<lineText>You have the Runes of Summoning? That is glad news indeed, [class]! Here is your reward, the [OBSIDIAN_LEGS]. The Blackstone Cabal no doubt still have more Runes of Summoning in their possession, but we have dealt them a heavy blow this day. Thank you, [name]. I bid you good fortune until next we meet.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_OB_TORSO</lineTag>
+<!--<lineText>Here's your [OBSIDIAN_TORSO]. Would you like to do another quest? (Placeholder Text, please do not report).</lineText>-->
+<lineText>You have the Runes of Summoning? That is glad news indeed, [class]! Here is your reward, the [OBSIDIAN_TORSO]. The Blackstone Cabal no doubt still have more Runes of Summoning in their possession, but we have dealt them a heavy blow this day. Thank you, [name]. I bid you good fortune until next we meet.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have my thanks, [name], and - though they cannot say it - the thanks of my fallen comrades, who you have finally helped to find peace. I'm afraid I have no more armour with which to reward you. Is there anything else that I can help you with?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I need some information.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_POSTCOMP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_OPEN</lineTag>
+<!--<lineText>This page will contain some information about me (Placeholder Text, please do not report).</lineText>-->
+<lineText>What would you like to know about?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tell me about you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_OPEN_NPC</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Fortress</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_OPEN_PRISON</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Blackstone Cabal</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_OPEN_CABAL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Wraiths.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_OPEN_WRAITHS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_OPEN_NPC</lineTag>
+<!--<lineText>(Placeholder Text, please do not report).</lineText>-->
+<lineText pageNext="Next.">Once I was one of the Wardens of Dal Riata, but that was long ago. The power of the dark god Crom turned us against one another, and only a handful of Wardens loyal to the gods survived. The wisest of us, Oisin, led five others back to Dal Riata with the discs that held Crom's power. The rest of us stayed here, to buy them time to escape. Once he had gone, Oisin sealed the portal behind him, and those of us that remained were stranded here in the Otherworld.</lineText>
+
+<lineText>I am a Warden no more. Now I am only Jowan. Though only a few of my fellows remain, we still try to undo the evil that Crom and his followers have wrought here. Crom is not free yet, and with the assistance of [class]s like you, we may yet defeat the Blackstone Cabal and restore peace and harmony to this shattered land.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_OPEN_PRISON</lineTag>
+<!--<lineText>(Placeholder Text, please do not report).</lineText>-->
+<lineText pageNext="Next.">Back in ancient times, evil ruled over the land. Chief among these forces - in Dal Riata, at least - was the dark god Crom Cruach. The Celtic gods fought Crom, and imprisoned him in their own stronghold - the great fortress of Rath Parras, that lies beyond this bridge. There he has remained, down through the aeons. It is not a simple thing to imprison a god, however, and over time Crom's power has started to return.</lineText>
+
+<lineText>The Wardens of Dal Riata stood guard over the fortress, but Crom's powers are subtle, and he was able to turn us against one another. As one of their last acts, the loyal Wardens sealed the gates of the fortress, and Crom was forever locked inside. Even now you can see Crom's power growing - just look at the storm he has summoned atop the tallest tower. The wards still hold, though, and Crom is contained... for now.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_OPEN_CABAL</lineTag>
+<!--<lineText>(Placeholder Text, please do not report).</lineText>-->
+<lineText pageNext="Next.">The Blackstone Cabal are an evil cult dedicated to freeing Crom. They were formed by Madoc Blackstone, the very first Warden who sided with Crom. Since then, the Cabal has been dedicated to freeing Crom from his imprisonment, gathering followers from across Dal Riata with promises of power. The most trusted among the Cabal are given the honour, such as it is, of taking the name 'Blackstone' as their own.</lineText>
+
+<lineText>I have been doing what little I can to stop - or at least, delay - the Cabal's plans. Not long ago, they tried to bring a shipment of powerful weapons and armour carved from Onyx and Obsidian to their forces here in the Otherworld. I attacked the shipment, and was able to take all the armour - this armour will be your reward for helping me. Alas, I could not stop the weapons getting through. If you want them, you will have to take them from the hands of the Cabal.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_OPEN_WRAITHS</lineTag>
+<!--<lineText>(Placeholder Text, please do not report).</lineText>-->
+<lineText pageNext="Next.">The Wraiths that haunt this area are none other than my fallen comrades, once proud members of the Wardens. The bodies of both those who remained loyal and those who turned to Crom lie beneath the ground here. Their past allegiances do not matter now, though, for the Blackstone Cabal have summoned them from the grave, and control their actions.</lineText>
+
+<lineText>The Cabal use Runes of Summoning to raise the Wraiths and control them. If I can get some of these runes, I can use them to lay the Wraiths they control to rest, giving my fallen comrades the peace they deserve.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_POSTCOMP</lineTag>
+<lineText>What would you like to know about?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tell me about you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_POSTCOMP_NPC</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Fortress</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_POSTCOMP_PRISON</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Blackstone Cabal</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_POSTCOMP_CABAL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Wraiths.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_POSTCOMP_WRAITHS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 482</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 482</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_POSTCOMP_NPC</lineTag>
+<!--<lineText>(Placeholder Text, please do not report).</lineText>-->
+<lineText pageNext="Next.">Once I was one of the Wardens of Dal Riata, but that was long ago. The power of the dark god Crom turned us against one another, and only a handful of Wardens loyal to the gods survived. The wisest of us, Oisin, led five others back to Dal Riata with the discs that held Crom's power. The rest of us stayed here, to buy them time to escape. Once he had gone, Oisin sealed the portal behind him, and those of us that remained were stranded here in the Otherworld.</lineText>
+
+<lineText>I am a Warden no more. Now I am only Jowan. Though only a few of my fellows remain, we still try to undo the evil that Crom and his followers have wrought here. Crom is not free yet, and with the assistance of [class]s like you, we may yet defeat the Blackstone Cabal and restore peace and harmony to this shattered land.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_POSTCOMP_PRISON</lineTag>
+<!--<lineText>(Placeholder Text, please do not report).</lineText>-->
+<lineText pageNext="Next.">Back in ancient times, evil ruled over the land. Chief among these forces - in Dal Riata, at least - was the dark god Crom Cruach. The Celtic gods fought Crom, and imprisoned him in their own stronghold - the great fortress of Rath Parras, that lies beyond this bridge. There he has remained, down through the aeons. It is not a simple thing to imprison a god, however, and over time Crom's power has started to return.</lineText>
+
+<lineText>The Wardens of Dal Riata stood guard over the fortress, but Crom's powers are subtle, and he was able to turn us against one another. As one of their last acts, the loyal Wardens sealed the gates of the fortress, and Crom was forever locked inside. Even now you can see Crom's power growing - just look at the storm he has summoned atop the tallest tower. The wards still hold, though, and Crom is contained... for now.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_POSTCOMP_CABAL</lineTag>
+<!--<lineText>(Placeholder Text, please do not report).</lineText>-->
+<lineText>The Blackstone Cabal are an evil cult dedicated to freeing Crom. They were formed by Madoc Blackstone, the very first Warden who sided with Crom. Since then, the Cabal has been dedicated to freeing Crom from his imprisonment, gathering followers from across Dal Riata with promises of power. The most trusted among the Cabal are given the honour, such as it is, of taking the name 'Blackstone' as their own.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_POSTCOMP_WRAITHS</lineTag>
+<!--<lineText>(Placeholder Text, please do not report).</lineText>-->
+<lineText>The Wraiths that haunt this area are none other than my fallen comrades, once proud members of the Wardens. The bodies of both those who remained loyal and those who turned to Crom lie beneath the ground here. Their past allegiances do not matter now, though, for the Blackstone Cabal have summoned them from the grave, and control their actions.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

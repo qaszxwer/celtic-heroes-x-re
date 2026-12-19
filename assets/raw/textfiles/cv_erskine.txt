@@ -1,0 +1,369 @@
+<!-- Old Blind Erskine -->
+
+<xml>
+    
+<start>
+<startCondition>STAGE_AVAILABLE 47 1</startCondition>
+<startGoto>GOT_ITEMS_3A</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 46 1</startCondition>
+<startCondition>HAVE_ITEM 15117 5</startCondition>
+<startGoto>GOT_ITEMS_2A</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 45 1</startCondition>
+<startCondition>HAVE_ITEM 15116 5</startCondition>
+<startGoto>GOT_ITEMS_1A</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 47</startCondition>
+<startGoto>CURRENT_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 46</startCondition>
+<startGoto>CURRENT_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 45</startCondition>
+<startGoto>CURRENT_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 46</startCondition>
+<startGoto>OPEN_QUEST_ALT_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 45</startCondition>
+<startGoto>OPEN_QUEST_ALT_2</startGoto>
+</start>
+    
+<start>
+<startCondition>QUEST_COMPLETE 44</startCondition>
+<startGoto>OPEN_QUEST_ALT_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 44 0</startCondition>
+<startGoto>GOT_PASSWORD</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Excuse me, [class]. I've just got a new guide dog. I've called him Scruffy, but I don't know the first thing about him.\n\nYou couldn't do me a favour and tell me what colour his fur is, could you?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>He has black fur.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DOG_FUR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>He has golden fur.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DOG_FUR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>He has white fur.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DOG_FUR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DOG_FUR</lineTag>
+<lineText>Does he now? That's a nice colour to be, if you're a dog.\n\nWell, don't let me stop you from getting about your business.\n\nMy eyesight may be long gone, but my bones tell me rain's on the way...</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PASSWORD</lineTag>
+<lineText>Excuse me, [class]. I've just got a new guide dog. I've called him Scruffy, but I don't know the first thing about him.\n\nYou couldn't do me a favour and tell me what colour his fur is, could you?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The colour of stolen gold.</choiceText>
+<choiceAction>STAGE_COMPLETE 44 0</choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Ah, Katherine sent you. Well, if she trusts you, I do too.\n\nThe Skullcrushers have taken all my best loot for themselves! So there's only one thing for it - we're going to have to take them back!\n\n They'll have my loot stashes heavily guarded, but I wager they won't be expecting a [class] like you!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Smuggled Goods</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I have to go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_ALT_1</lineTag>
+<lineText>Have you come back to help me out, [name]?\n\nThere are lots of items I need, but one blind old man isn't much of a match for the fearsome Norse hordes, is he?\n\nI need your help!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Smuggled Goods, Part 1</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_1</lineTag>
+<lineText>My first loot stash is just nearby on the path to Farcrag Castle.\n\nYou'll come to a tree with some chests under it. Find five Figurines of Belenus for my next big order.\n\nBe careful though, it's guarded by fierce Norse Guard Dogs! Think you can do it?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes, I can.</choiceText>
+<choiceAction>QUEST_ADD 45</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_1A</lineTag>
+<lineText>Have you got those Figurines of Belenus for me, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got the items.</choiceText>
+<choiceAction>STAGE_COMPLETE 45 1</choiceAction>
+<choiceGoto>GOT_ITEMS_1B</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_1B</lineTag>
+<lineText>You do? Let me have a feel... ah, yes, that's what I'm after!\n\nHere's a little gold for your troubles as well.\n\nNow, I have a second loot stash - fancy helping me reclaim that?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Hilltop Loot</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_ALT_2</lineTag>
+<lineText>Have you come back to help me out, [name]?\n\nThere are lots of items I need, but one blind old man isn't much of a match for the fearsome Norse hordes, is he? I need your help!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Hilltop Loot</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2</lineTag>
+<lineText>My second loot stash is on a hill along the eastern coast, you'll find it if you head north from here, hugging the coastline.\n\nI need you to search the chests and bring me five flasks of Saltfire Brew, one of my customers' favourites.\n\nYou might face tougher resistance this time though, [name]. Think you can do it?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes, I can.</choiceText>
+<choiceAction>QUEST_ADD 46</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2A</lineTag>
+<lineText>Have you got that Saltfire Brew for me, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got it right here.</choiceText>
+<choiceAction>STAGE_COMPLETE 46 1</choiceAction>
+<choiceGoto>GOT_ITEMS_2B</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2B</lineTag>
+<lineText>Ah yes, I can smell the fumes from here.\n\nI'm not partial to the stuff myself, but I have some customers in Dumnonia who just lap it up.\n\nHere's the gold you've earned. Now, I have one more challenge for you - can you help?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Secret Stash</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_ALT_3</lineTag>
+<lineText>Have you come back to help me out, [name]?\n\nThere are lots of items I need, but one blind old man isn't much of a match for the fearsome Norse hordes, is he? I need your help!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Secret Stash</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_3</lineTag>
+<lineText>I've heard bad news about my third loot stash. The Saltfire Brew hidden up there has been seized by the Jotun Alemaster.\n\nThe Jotun are notorious drunks and will drink the whole lot unless someone stops them. I need you to go up there and kill a Jotun Alemaster to teach them a lesson!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 47</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_3A</lineTag>
+<lineText>Did you manage to take down an Alemaster, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>He was no match for me.</choiceText>
+<choiceAction>STAGE_COMPLETE 47 1</choiceAction>
+<choiceGoto>GOT_ITEMS_3B</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_3B</lineTag>
+<lineText>Great, that should buy us a little breathing room.\n\nHere, take this gold as a reward. Of course, it's only a matter of time until another Alemaster turns up. I'll keep my ears open for any news - maybe you'll be able to help me again?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_1</lineTag>
+<lineText>My first loot stash in just nearby, under a tree next to the road.\n\nOnce you've found five Figurines of Belenus in the chests I've hidden there, bring them back to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2</lineTag>
+<lineText>My second loot stash in on a hill on the eastern coast of Lir's Reach. Walk north from here and stay next to the coast, and you'll come across it.\n\nWhen you've collected five flasks of Saltfire Brew from the chests in my stash, come back to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_3</lineTag>
+<lineText>On the Northern Peninsula, by the Skullcrusher's camp, there's a giant called a Jotun Alemaster.\n\nI need you to kill an Alemaster before they find my hidden stash - it's full of Saltfire Brew. If those Jotuns find it they'll drink it all!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thank you for getting those items for me, [name].\n\nKatherine and I are going to wait until nightfall before we smuggle them out.\n\nI know there aren't too many guards about, but with Spymaster Knavelaw and those other rogues working for Clan MacLir, you never know who's watching.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

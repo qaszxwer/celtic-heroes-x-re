@@ -1,0 +1,416 @@
+<xml>
+
+<stringSub originalString="FOREMAN">
+<stringSubLine replacementString="Galvaig"/>
+</stringSub>
+
+<stringSub originalString="FLOWER_1_MULT">
+<stringSubLine replacementString="Ambershade"/>
+</stringSub>
+
+<stringSub originalString="FLOWER_2_MULT">
+<stringSubLine replacementString="Moongrace"/>
+</stringSub>
+
+<stringSub originalString="FLOWER_3_MULT">
+<stringSubLine replacementString="Nightpearl"/>
+</stringSub>
+
+<stringSub originalString="NUM_FLOWERS_1">
+<stringSubLine replacementString="three"/>
+</stringSub>
+
+<stringSub originalString="NUM_FLOWERS_2">
+<stringSubLine replacementString="three"/>
+</stringSub>
+
+<stringSub originalString="NUM_FLOWERS_3">
+<stringSubLine replacementString="three"/>
+</stringSub>
+
+<stringSub originalString="FLOWER_1_DIRECTION">
+<stringSubLine replacementString="can be found in a cavern to the north, watched over by an ancient statue of Lir."/>
+</stringSub>
+
+<stringSub originalString="FLOWER_2_DIRECTION">
+<stringSubLine replacementString="can be found in a cavern to the south, watched over by an ancient statue of Danu."/>
+</stringSub>
+
+<stringSub originalString="FLOWER_3_DIRECTION">
+<stringSubLine replacementString="can be found on a precipice far to the northeast, watched over by an ancient statue of Lir."/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 458</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 458 8</startCondition>
+<startGoto>CURRENT_CAMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 458 4</startCondition>
+<startGoto>CURRENT_MINERS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 458 4</startCondition>
+<startGoto>GOT_WATER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 458</startCondition>
+<startGoto>CURRENT_FLOWERS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 457 3</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 458</startCondition>
+<startGoto>OPEN_QUEST_3</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>*Cough*... ah, [race]. Greetings. Alas, I am a little under the weather. Please, unless you need anything of me, leave me to rest.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Good day, [race]. Well, I say good day - truth be told, I have lost any concept of time in these cursed tunnels. I see you have come from [FOREMAN] the Foreman, is that right?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>That's right.</choiceText>
+<choiceAction>STAGE_COMPLETE 457 3</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Then you'll know... *cough*... you'll know we need your help. Some of us are stricken with this plague. Don't tell [FOREMAN], but... I, too, have the early signs of the sickness. Soon all of us who are infected will be taken by the madness the plague brings, and will turn on our fellows. The only way to stop it is to find the Black Font - the source of the plague - and purify it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About the Black Font.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FONT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Black Font.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FONT_INFO</lineTag>
+<!--<lineText>Some information about the Black Font.</lineText>-->
+<lineText>I'm a scholar. Mostly I'm interested in the legends of our forefathers. Before I came to these tunnels, I tried to learn all I could about the legends of this place. Thunderstone Ore was legendary, I thought, yet that's what we sought. Could the other legends not exist as well? It seems that all the legends involving this place were very real, not least the Firbolg.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Firbolg.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FONT_INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FONT_INFO_2</lineTag>
+<lineText>The Firbolg are said to have once lived above the ground. They were a race of evil beings, like men, but with black and twisted hearts. They were a scourge to our ancestors, spurning peace and seeking only destruction. When the Celtic gods came to this land, they scattered these creatures. The survivors fled below the ground where it is said they first encountered Bolg.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Bolg.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FONT_INFO_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FONT_INFO_3</lineTag>
+<lineText>Bolg is the being the Firbolg worship now. I know little of what Bolg is - whether he is truly a deity or merely an idea. Still, it is said that Bolg offered the Firbolg his blood to drink so they could survive in the tunnels. The blood of Bolg caused them to become vile creatures, stunted and twisted, but this process takes years. If one were to drink the blood of Bolg in great quantities... well, I am beginning to get a picture of what would happen.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Plague</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FONT_INFO_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FONT_INFO_4</lineTag>
+<lineText>The plague we are seeing is caused - initially - by a human drinking the blood of Bolg, possibly being captured and forced to drink it. It is said that the blood of Bolg causes a change in whoever drinks it, and the spreading of a blight that can be transferred to others who are healthy. I think that the first three men who caught the disease were captured by the Firbolg and had the blood forced upon them.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Black Fonts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FONT_INFO_5</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FONT_INFO_5</lineTag>
+<lineText>The blood of Bolg seeps up through the rock at certain places that - when translated from the Firbolg tongue - are called 'Black Fonts'. The unlucky prisoners are forced into the fonts to drink from the rank liquid therein. However, through my study of the old legends, I have also discovered a potential cure.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Purifying flowers.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FONT_INFO_6</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FONT_INFO_6</lineTag>
+<lineText>For every evil, [name], there is something pure and good to counter it. It is said that certain flowers grow down in these caverns. [FLOWER_1_MULT], [FLOWER_2_MULT] and [FLOWER_3_MULT]. If all of them are cast into a Black Font, the water within will be purified. When our ancestors mined Thunderstone Ore down here, it is said that they built statues of the gods they belived were responsible for each flower. You can find the flowers growing around the base of the statues.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>To purify the Black Font, find [NUM_FLOWERS_1] [FLOWER_1_MULT], [NUM_FLOWERS_2] [FLOWER_2_MULT], and [NUM_FLOWERS_3] [FLOWER_3_MULT], cast them into the water. Then, bring some of the purified water back to me.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>[FLOWER_1_MULT]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FLOWER_1_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>[FLOWER_2_MULT]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FLOWER_2_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>[FLOWER_3_MULT]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FLOWER_3_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the flowers.</choiceText>
+<choiceAction>QUEST_ADD 148</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FLOWER_1_INFO</lineTag>
+<lineText>It is said that the [FLOWER_1_MULT] [FLOWER_1_DIRECTION]</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 458</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 458</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_FLOWERS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FLOWER_2_INFO</lineTag>
+<lineText>It is said that the [FLOWER_2_MULT] [FLOWER_2_DIRECTION]</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 458</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 458</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_FLOWERS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FLOWER_3_INFO</lineTag>
+<lineText>It is said that the [FLOWER_3_MULT] [FLOWER_3_DIRECTION]</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 458</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 458</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_FLOWERS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FLOWERS</lineTag>
+<lineText>To purify the waters of the Black Font, you need to get [NUM_FLOWERS_1] [FLOWER_1_MULT], [NUM_FLOWERS_2] [FLOWER_2_MULT], and [NUM_FLOWERS_3] [FLOWER_3_MULT]. Collect the flowers, throw them into the Black Font, then bring some of the purified water back to me.</lineText>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 458 3</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[FLOWER_1_MULT]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FLOWER_1_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 458 3</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[FLOWER_2_MULT]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FLOWER_2_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 458 3</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[FLOWER_3_MULT]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FLOWER_3_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 458 3</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the flowers.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 458 3</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll purify the font.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_WATER</lineTag>
+<!--<lineText>You're back, [name]. Do you have the purified water?</lineText>-->
+<lineText>I've been awaiting your return, [name]. It is good to see you... *cough*... do you have the purified water?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 458 4</choiceAction>
+<choiceGoto>GOT_WATER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_WATER_2</lineTag>
+<lineText>Ah... I can feel the sickness lifting from my body... thank you, [name]. With your help, we'll stop this disease in its tracks. You must treat the infected miners now though, or it might still be too late for all of us.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll treat the miners.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MINERS</lineTag>
+<lineText>You should give some of the purified water to the miners now. They're right here, in this cavern.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll treat the miners.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CAMP</lineTag>
+<lineText>You should go back to Master MacBonnar now and tell him all that you've done for us. I'm sure he'll be keen to reward you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>The Firbolg should have known better than to challenge a [race], eh? Thank you for your help purifying the Black Font, noble [class]. Certainly, your actions have saved my life. We will begin to make our way back to the Expedition Encampment as soon as we are able. I bid you farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

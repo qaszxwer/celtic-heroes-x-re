@@ -1,0 +1,169 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 414</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 8</startCondition>
+<startGoto>CURRENT_NPC_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 5</startCondition>
+<startGoto>CURRENT_NPC_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 4</startCondition>
+<startGoto>Mice_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 3</startCondition>
+<startGoto>CURRENT_Mice</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 2</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 1</startCondition>
+<startGoto>NOT_DONE_PREVIOUS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 0</startCondition>
+<startGoto>NOT_DONE_PREVIOUS</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Look at the rats, swarming out of the barn where I store my grain!\n\nMy father, Drummond, the Quartermaster of Farcrag Castle, promised to hire a rat-catcher to deal with this problem, but still no-one has come to help.\n\nI hope that rat-catcher turns up soon, or my entire supply of grain will be lost to the hairy little devils!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Have you been sent by my father, Drummond? He said he'd find a rat-catcher to help with this infestation.\n\nNow I'm no weakling, you know - I'm a man of the country... but this swarm of them are bigger and tougher than any that I've seen before! Will you help me, and drive off the rats?\n\n[FFFF33]Beating three Large Village Rats[-] should be enough to control the numbers.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'll beat the rats.</choiceText>
+<choiceAction>STAGE_COMPLETE 414 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>Mice_DEAD</lineTag>
+<lineText>You've returned, [race].\n\nHave you driven off the Large Village Rats?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 414 4</choiceAction>
+<choiceGoto>Mice_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>Mice_DEAD_2</lineTag>
+<lineText>Then I am in your debt, good [class]. I only hope that you are in time to help my younger brother, Baird.\n\nHe told me yesterday that he'd seen a rodent of unusual size in the cellar of the Tavern where he works. Seeing how quickly these rats grow, Daghda only knows how large these ones will be!\n\nPlease, [FFFF33]go to the Tavern and talk to [00CC00]Baird the Baker[-][-], before it's too late!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Baird.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_Mice</lineTag>
+<lineText>I need you to [FFFF33]beat three Large Village Rats[-] and return to me.\n\nYou can find the rats all around this barn.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll kill the Mice.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_NPC_1</lineTag>
+<lineText>I hear that you have helped Baird too. Truly you are as formidable a rat-catcher as you are a [class], [race].\n\nYou should return to Farcrag Castle and seek talk to my father, Drummond. He will give you your payment.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Drummond.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_NPC_3</lineTag>
+<lineText>My younger brother, Baird, has told me of an infestation of Mice in cellar of the Tavern, where he works.\n\n[FFFF33]Travel to the Tavern in the east of Lir's Reach and talk to [00CC00]Baird the Baker[-].[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Baird.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_PREVIOUS</lineTag>
+<lineText>Are you [name], the rat-catcher? A [class] and a slayer of rats, eh?\n\nTruly you have many talents and I'm glad that you have come to my aid, but you should help my father, [00CC00]Drummond the Quartermaster[-], before you help me.\n\n[FFFF33]You can find him in Farcrag Castle.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have my gratitude, friend. A [class] and a slayer of rats, eh?\n\nTruly you have many talents and my grain will be safe for today, thanks to you.\n\nI'll begin to turn it into flour as soon as I can. Of course, it's only a matter of time until the rats replenish their numbers and Drummond is looking for fresh help daily, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

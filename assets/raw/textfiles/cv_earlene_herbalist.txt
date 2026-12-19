@@ -1,0 +1,267 @@
+<xml>
+
+<!-- Earlene the Herbalist -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<start>
+<startCondition>STAGE_AVAILABLE 2561 3</startCondition>
+<startGoto>DONE_BLOOM</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2559 2</startCondition>
+<startGoto>DONE_FROSTY</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 58 1</startCondition>
+<startGoto>DONE_SALVE</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hello there, friend. I wouldn't normally ask a mighty [class] like yourself for help, but the plants I need grow in land that's now crawling with enemy troops.\n\nI need to make some healing salves for our injured troops, maybe you could assist me?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 58</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Salve-ation</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SALVE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 58</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 58 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Salve-ation</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SALVE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2559</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Frosty Fungus</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FROSTY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2559</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2559 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Frosty Fungus</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_FROSTY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2561</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Daily: Alchemist's Bloom</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BLOOM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2561</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2561 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Alchemist's Bloom</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BLOOM</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Salve-ation -->
+
+<line>
+<lineTag>OPEN_SALVE</lineTag>
+<lineText>I need some Fettlecap Mushrooms to make the healing salve, they grow close to the water's edge all around the lake to the east of us.\n\nIf you bring four of the mushrooms to me, I'll mix them into powerful healing salves, enough for the injured troops and for a spare remedy to share with you!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find them.</choiceText>
+<choiceAction>QUEST_ADD 58</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SALVE</lineTag>
+<lineText>I need you to bring me four Fettlecap Mushrooms. They can be found throughout Shalemont Ravine, but there are some particularly large patches to the east of here, by the lake!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Will do!</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SALVE</lineTag>
+<lineText>Have you found the four Fettlecap Mushrooms I asked for, [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes. Here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 58 1</choiceAction>
+<choiceGoto>END_SALVE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_SALVE</lineTag>
+<lineText>You've done well. Here, take this as a reward. My herbal remedies are useful in all situations.\n\nI'm sure I'll need to make more of this salve at some point too, so do come back if you want to earn another little something to put in your backpack.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Frosty Fungus -->
+
+<line>
+<lineTag>OPEN_FROSTY</lineTag>
+<lineText>I heard through the grapevine that you're fighting those damnable Connacht!\n\nIf you're interested, I can brew up a little something that will boost your cold resist, helping you to shrug off the Connacht mages' ice magics.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What do you need?</choiceText>
+<choiceGoto>OPEN_FROSTY_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FROSTY_2</lineTag>
+<lineText>I need you to bring me four Rimecap Mushrooms from the Twisted Tunnels within Fingal's Cave, to the south, and a single Deathcap Mushroom, found here in Shalemont Ravine.\n\nAnd [name], don't eat the Deathcaps! Their potent toxin can only be neutralised when mixed by myself.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the mushrooms.</choiceText>
+<choiceAction>QUEST_ADD 2559</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Another time perhaps.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FROSTY</lineTag>
+<lineText>I need you to bring me four Rimecap Mushrooms from the Twisted Tunnels within Fingal's Cave, and a single Deathcap Mushroom from right here in Shalemont Ravine!\n\nThe sooner you gather them, the sooner I can brew you a potion to boost your cold resist.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Will do!</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FROSTY</lineTag>
+<lineText>Have you found the mushrooms I requested, [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes. Here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 2559 2</choiceAction>
+<choiceGoto>END_FROSTY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_FROSTY</lineTag>
+<lineText>There you are [name], a Potion of Glacial Defence. This should help you tackle the Connacht's mages!\n\nIf you need any more, feel free to come back!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Alchemist's Bloom -->
+
+<line>
+<lineTag>OPEN_BLOOM</lineTag>
+<lineText>I have a particularly powerful balm I'd like to make, but I need a few rare ingredients found in Shalemont. I'd collect them myself, but the Connacht invasion has complicated things.\n\nCare to assist me, [name]?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What do you need?</choiceText>
+<choiceGoto>OPEN_BLOOM_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BLOOM_2</lineTag>
+<lineText>I need you to gather three Milkstalk Mushrooms, two Deathcap Mushrooms, and a single Shalemont Foxglove.\n\nAll of these can be found right here in Shalemont, though some are rarer than others!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll gather the ingredients!</choiceText>
+<choiceAction>QUEST_ADD 2561</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Another time perhaps.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BLOOM</lineTag>
+<lineText>I need you to gather three Milkstalk Mushrooms, two Deathcap Mushrooms, and a single Shalemont Foxglove.\n\nIf you're struggling to find a foxglove, bear in mind they only grow next to water!\n\n</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Will do!</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BLOOM</lineTag>
+<lineText>Have you found the ingredients [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 2561 3</choiceAction>
+<choiceGoto>END_BLOOM</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_BLOOM</lineTag>
+<lineText>Here you go, a freshly mixed Foxglove Balm. This should bolster your regenerative abilities for a while.\n\nCome and see me again tomorrow and I'll make another, provided you bring me the ingredients of course!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Til tomorrow then.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

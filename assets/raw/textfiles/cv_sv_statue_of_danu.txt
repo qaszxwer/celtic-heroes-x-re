@@ -1,0 +1,270 @@
+<xml>
+
+<!-- Statue of Danu -->
+
+<start>
+<startCondition>QUEST_COMPLETE 1465</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1464</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1463</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1465 1</startCondition>
+<startGoto>GOTO_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1464 1</startCondition>
+<startGoto>GOTO_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1463 1</startCondition>
+<startGoto>GOTO_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1465</startCondition>
+<startGoto>CURRENT_C</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1464</startCondition>
+<startGoto>CURRENT_B</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1463</startCondition>
+<startGoto>CURRENT_A</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1465</startCondition>
+<startCondition>HAVE_ITEM 51525 1</startCondition>
+<startGoto>OPEN_QUEST_C</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1464</startCondition>
+<startCondition>HAVE_ITEM 51524 1</startCondition>
+<startGoto>OPEN_QUEST_B</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1463</startCondition>
+<startCondition>HAVE_ITEM 51523 1</startCondition>
+<startGoto>OPEN_QUEST_A</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1465</startCondition>
+<startGoto>OPEN_QUEST_NO_ITEM</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1464</startCondition>
+<startGoto>OPEN_QUEST_NO_ITEM</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1463</startCondition>
+<startGoto>OPEN_QUEST_NO_ITEM</startGoto>
+</start>
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>This statue is dedicated to [FF33CC]Danu[-], goddess of nature.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_NO_ITEM</lineTag>
+<lineText>This statue is dedicated to [FF33CC]Danu[-], goddess of nature.\n\nThere is a small hollow at the base of the statue where you might leave a suitable offering.\n\nUnfortunately, you have nothing to give. Perhaps if you return with an offering, the goddess may grant you the vision you seek.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_A</lineTag>
+<lineText>This statue is dedicated to [FF33CC]Danu[-], goddess of nature.\n\nThere is a small hollow at the base of the statue where you might leave a suitable offering.</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1462</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Make an offering.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_A_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_A_2</lineTag>
+<lineText>As you place the offering at the base of the statue, you hear a soft, lilting voice in your head.\n\n[FF3300]"Scallathrax the Mystic"[-] it says. "is the one who threatens this place."\n\nThe voice fades, and you steel yourself for the challenge ahead. Are you ready to defeat [FF3300]Scallathrax the Mystic[-] and stop the ritual that threatens Stonevale?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat Scallathrax.</choiceText>
+<choiceAction>QUEST_ADD 1463</choiceAction>
+<choiceAction>TAKE_ITEM 51523</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I'm not ready yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_A</lineTag>
+<!--<lineText>As you stand before the statue, you see an image of a sinister visage and hear a soft, lilting voice in your head. "This is Bloodgrove Mystic A. It is he who threatens this place." The vision fades, and you turn from the shrine, resolved to defeat Bloodgrove Mystic A and stop the ritual that threatens Stonevale.</lineText>-->
+<lineText>As you stand before the statue, you hear a soft, lilting voice in your head.\n\n[FF3300]"Scallathrax the Mystic"[-] it says. "is the one who threatens this place."\n\nThe voice fades, and you turn from the statue, resolved to defeat [FF3300]Scallathrax the Mystic[-] and stop the ritual that threatens Stonevale.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_B</lineTag>
+<lineText>This statue is dedicated to [FF33CC]Danu[-], goddess of nature.\n\nThere is a small hollow at the base of the statue where you might leave a suitable offering.</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1462</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Make an offering.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_B_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_B_2</lineTag>
+<lineText>As you place the offering at the base of the statue, you hear a soft, lilting voice in your head.\n\n[FF3300]"Vaarblad the Mystic"[-] it says. "is the one who threatens this place."\n\nThe voice fades, and you steel yourself for the challenge ahead. Are you ready to defeat [FF3300]Vaarblad the Mystic[-] and stop the ritual that threatens Stonevale?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat Vaarblad.</choiceText>
+<choiceAction>QUEST_ADD 1464</choiceAction>
+<choiceAction>TAKE_ITEM 51524</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I'm not ready yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_B</lineTag>
+<lineText>As you stand before the statue, you hear a soft, lilting voice in your head.\n\n[FF3300]"Vaarblad the Mystic"[-] it says. "is the one who threatens this place."\n\nThe voice fades, and you turn from the statue, resolved to defeat [FF3300]Vaarblad the Mystic[-] and stop the ritual that threatens Stonevale.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_C</lineTag>
+<lineText>This statue is dedicated to [FF33CC]Danu[-], goddess of nature.\n\nThere is a small hollow at the base of the statue where you might leave a suitable offering.</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1462</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Make an offering.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_C_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_C_2</lineTag>
+<lineText>As you place the offering at the base of the statue, you hear a soft, lilting voice in your head.\n\n[FF3300]"Kurzan the Mystic"[-] it says. "is the one who threatens this place."\n\nThe voice fades, and you steel yourself for the challenge ahead. Are you ready to defeat [FF3300]Kurzan the Mystic[-] and stop the ritual that threatens Stonevale?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat Kurzan.</choiceText>
+<choiceAction>QUEST_ADD 1465</choiceAction>
+<choiceAction>TAKE_ITEM 51525</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I'm not ready yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_C</lineTag>
+<lineText>As you stand before the statue, you hear a soft, lilting voice in your head.\n\n[FF3300]"Kurzan the Mystic"[-] it says. "is the one who threatens this place."\n\nThe voice fades, and you turn from the statue, resolved to defeat [FF3300]Kurzan the Mystic[-] and stop the ritual that threatens Stonevale.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOTO_DRUID</lineTag>
+<lineText>You stand before the statue, but no vision or voice greets you. You should speak to [00CC00]Pedrek the Druid[-], who will no doubt be eager to hear the result of your quest.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>With your quest complete, the statue is silent, though you sense that somehow [FF33CC]Danu[-] is watching you, quietly pleased with your work.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

@@ -1,0 +1,571 @@
+<xml>
+
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3357 2</startCondition>
+		<startGoto>EX6_Q3_2</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3355 0</startCondition>
+		<startGoto>EX6_Q1_0</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3348</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+	</start>
+	<start>
+		<startCondition>STAGE_AVAILABLE 3348 2</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+	</start>
+	<start>
+		<startCondition>QUEST_COMPLETE 3349</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3349 2</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+	</start>
+	<start>
+		<startCondition>QUEST_COMPLETE 3350</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3350 2</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3351</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+	</start>
+	<start>
+		<startCondition>STAGE_AVAILABLE 3351 2</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3352</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3352 2</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+	</start>
+	
+	<start>
+		<startCondition>QUEST_COMPLETE 3307</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3307 2</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3321 3</startCondition>
+		<startGoto>EX5_Q14_3</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_AVAILABLE 3321</startCondition>
+		<startGoto>EX5_Q14_0</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3320 3</startCondition>
+		<startGoto>EX5_Q13_3</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_CURRENT 3320</startCondition>
+		<startGoto>EX5_Q13_0_1</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_AVAILABLE 3320</startCondition>
+		<startGoto>EX5_Q12_2_3</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3285 2</startCondition>
+		<startGoto>EX5_Q12_2</startGoto>
+	</start>
+
+	
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]The creature stares into you and through you, barely acknowledging you on a physical or spiritual level.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave it be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q12_2</lineTag>
+		<lineText>At last, you are welcomed to my humble sanctuary.\n\n[i]She smiles. Her smile is strange.[/i]\n\nI am the Seer of the Hiddenfolks, Farsighted Siani, and you have brought to us the enchanter Cian, [name]. What great service, lamb! Well done.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>You're a Faerie Seer?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q12_2_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q12_2_1</lineTag>
+		<lineText>How incredibly perceptive! I am, and why not, too? When you next meet Mirain eye-to-eye...\n\n[i]An eerie chuckle at her own joke.[/i]\n\nPlease tell her not to try to pry so much into my head. It's very rude.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Speak of your mission.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q12_2_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q12_2_2</lineTag>
+		<lineText>So I suspected. Heed my advice, we stand little chance, or none, at defeating Crom, even if the imprisonment should weaken him.\n\nI'm not even sure it has. He is the cthonic god of fire, death, and murder. There's never a shortage of that!</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Don't you also seek to stop him?</choiceText>
+			<choiceAction>STAGE_COMPLETE 3285 2</choiceAction>
+			<choiceGoto>EX5_Q12_2_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q12_2_3</lineTag>
+		<lineText>Yes. The smart way. The cunning way. We keep him imprisoned. Reinforce his shackles.\n\nTake from him all traces of magic that slips from his crumbled prison-palace.\n\nDid Eilish say to you already? You shall be our agent henceforth. Good luck!</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Rude Awakening</choiceText>
+			<choiceAction>QUEST_ADD 3320</choiceAction>
+			<choiceGoto>EX5_Q13_0</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q13_0</lineTag>
+		<lineText>First and foremost...The meddlers. The Blackstone Cultists responsible for cracking the seals upon his tomb in the first place!\n\nWe call them the Dreamlocked now...Interlopers and intruders, like you, but unlike you, they've not proven to be very useful or helpful.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>You want them eliminated?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q13_0_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q13_0_1</lineTag>
+		<lineText>Yes! Yes, of course! Trounce them good. But not too many at once, see? We do not want to risk empowering Crom, see?\n\nOh, I know! Cull the rank-and-file, and seek the traces of magicks locked in the rubble of the castle. Bring them to me. They are not to go to Crom.\n\nUnderstand? Simple, yes?</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Simple. I'm off.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!-- Quest 3320 "Rude Awakening" Turn in -->
+
+	<line>
+		<lineTag>EX5_Q13_3</lineTag>
+		<lineText>Welcome back, lamb! And a job well done, it seems. My word, your Mirain doesn't lie, you are capable.\n\nBring the rubbles here. I will glean what I can from them when I have a moment to spare.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>What will you do with them?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q13_3_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q13_3_1</lineTag>
+		<lineText>Not to worry, not to worry. Some of it will be in your reward.\n\nThese gleaned traces of ancient magic I will siphon to Eilish, who will in turn siphon to her artificer, who will...Best believe there are some treasure in it for you.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Understood. What's next?</choiceText>
+			<choiceAction>STAGE_COMPLETE 3320 3</choiceAction>
+			<choiceGoto>EX5_Q14_0</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q14_0</lineTag>
+		<lineText>Next, we perform some merciful killing. No doubt you've seen some of the peaceful denizens of the Valley have fallen under the Dreamlocked's spell.\n\nThere is but one recourse, and it does not involve any curselifting for the masters or the creatures. They are not to go into service of Crom.</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Made Monsters.</choiceText>
+			<choiceAction>QUEST_ADD 3321</choiceAction>
+			<choiceGoto>EX5_Q14_0_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q14_0_1</lineTag>
+		<lineText>The ones you seek this time are stronger. Trounce them and their minions both!\n\nSeek out the Dreamlocked Spellmakers, and whatever bewitched, whatever ensorcelled fiends you find. Take them to the grave. But not too many at a time.\n\nCrom's domain, Crom's sphere of influence, understand? Simple, yes?</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>I'll return when done.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q14_3</lineTag>
+		<lineText>Welcome back, lamb! And a job well done, it seems. My word, your Mirain doesn't lie, you are capable!</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>You said exactly the same thing last time.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q14_3_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q14_3_1</lineTag>
+		<lineText>Oh, are you counting? And why not? The same words for the same message! I sent you out, you come back with it completed. But this time, I think you've proven yourself plenty.\n\nVery well! Consider yourself a ingratiated to the Hiddenfolks.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Very well indeed. Thank you.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3321 3</choiceAction>
+			<choiceGoto>EX5_Q15_0</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q15_0</lineTag>
+		<lineText>You're welcome! Don't thank me yet, you're still bound to deal with Eilish's humourlessness until your head falls off.\n\nNow you go, and tell her I say you're now 'acceptable'.</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Arcane Arts and Crafts.</choiceText>
+			<choiceAction>QUEST_ADD 3322</choiceAction>
+			<choiceGoto>QUEST_HUB</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_HUB</lineTag>
+		<lineText>Ah, by-the-by, I gleaned what I could from those magicked rubble. I used most of it - obviously - and wasted the rest, but if you bring more for me in the future, I could spare you some flakes and fluffs that I don't need. Maybe you'll find a use for it, hmm?</lineText>
+		<choice>
+			<choiceCondition>QUEST_COMPLETE 3357</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Remind me why you think we can't wake the gods?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q3_2_3</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3307 2</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I brought some magicked rubble per Senga's advice.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>DAILY_GELEBRON_SHARD_TURN_IN</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3348 2</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I brought some magicked rubble per Senga's advice.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>DAILY_GELEBRON_SHARD_TURN_IN</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3349 2</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I brought some magicked rubble per Senga's advice.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>DAILY_GELEBRON_SHARD_TURN_IN</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3350 2</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I brought some magicked rubble per Senga's advice.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>DAILY_GELEBRON_SHARD_TURN_IN</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3351 2</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I brought some magicked rubble per Senga's advice.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>DAILY_GELEBRON_SHARD_TURN_IN</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3352 2</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I brought some magicked rubble per Senga's advice.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>DAILY_GELEBRON_SHARD_TURN_IN</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Perhaps some other time.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!-- Shard Quest Turn In -->
+
+	<line>
+		<lineTag>DAILY_GELEBRON_SHARD_TURN_IN</lineTag>
+		<lineText>Of course, lamb, of course! And a job well done, it seems.\n\nBring those rubbles here, and see the magic happen.</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3307 2</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Handover the Magicked Rubble.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3307 2</choiceAction>
+			<choiceGoto>DAILY_GELEBRON_SHARD_TURN_IN_1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3348 2</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Handover the Magicked Rubble.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3348 2</choiceAction>
+			<choiceGoto>DAILY_GELEBRON_SHARD_TURN_IN_1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3349 2</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Handover the Magicked Rubble.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3349 2</choiceAction>
+			<choiceGoto>DAILY_GELEBRON_SHARD_TURN_IN_1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3350 2</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Handover the Magicked Rubble.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3350 2</choiceAction>
+			<choiceGoto>DAILY_GELEBRON_SHARD_TURN_IN_1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3351 2</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Handover the Magicked Rubble.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3351 2</choiceAction>
+			<choiceGoto>DAILY_GELEBRON_SHARD_TURN_IN_1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3352 2</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Handover the Magicked Rubble.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3352 2</choiceAction>
+			<choiceGoto>DAILY_GELEBRON_SHARD_TURN_IN_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>DAILY_GELEBRON_SHARD_TURN_IN_1</lineTag>
+		<lineText>[i]The Seer pulls stray magic out of the rubble like a tangible film being ripped off of the stone and it crumbles to dust.[/i]\n\n[i]Most of the magic fuses with her. Fleeting flakes go into you.[/i]\n\nAnd done! How do you feel? Anything different?\n\nNo? A shame. Well, I hope you find some use out of it. The Anvil, yes, the Anvil shall be eager to assist.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>I'll find use for it, perhaps.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!-- Expac 6 Quests -->
+
+	<line>
+		<lineTag>EX6_Q1_0</lineTag>
+		<lineText>[i]The Seer is humming to herself, one moment endearing, one moment obnoxious. She doesn't notice you until you're very close.[/i] Lamb! What are you doing, skulking about in my grove like that, you frightened me half to death!\n\nSomething you want?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I come to ask about your plans.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q1_0_1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Sorry, I'm leaving.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q1_0_1</lineTag>
+		<lineText>My plan? Oh! You see that patch of grass there, by the pond? Yes! I'm going to have it replaced with a shrubbery.\n\nIt's going to be nice, and soft, and it has to smell sweet, like bodies or the earth after rain. What do you think?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I meant your plans against Crom.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q1_0_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q1_0_2</lineTag>
+		<lineText>Oh, that? P-shaw! You're no fun anymore.\n\nAh, well, I suppose you've helped me help us, and you've helped us help me enough. Fine, fine, fine...\n\nYou remember the rubble you collected, right? Each bit, each crumbs, has some of Crom in it.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I remember.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q1_0_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q1_0_3</lineTag>
+		<lineText>Those rubble are gleaned of his power, and with that, we take that little bit of him out of the game board. You follow me?\n\nHis presence bleeding out of the castle, there's nothing we can do to stop that. But we can sort of...run away with pieces of him.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Sounds dangerous.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q1_0_4</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q1_0_4</lineTag>
+		<lineText>A bit. A bit. But, hey, if we're fighting ultimate doom, we have to dabble with danger, naturally! You worry too much.\n\nOur dear Senga the Artificer, and the man you brought in from outside, Cian? They know what to do with it, they know how to make it work for us.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>What about the 'bits' we miss?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q1_0_5</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q1_0_5</lineTag>
+		<lineText>Oh, that's inevitable! There are great fiends on the Valley that has pieces of him, now, and there's that Seething Leystone in the castle Vestibule that just...[i]bleeds[/i] Crom. All that is inevitable. Just...he'll be lesser, if he manages to slip a piece of himself out.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>That's a lot of risk and conjecture.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q1_0_6</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q1_0_6</lineTag>
+		<lineText>Watch your mouth! You're capable, sure, but I'm not hearing much plan from you and your dear Mirain the Seer, either, am I?\n\nI've been contending with Crom's stenchy eminence for a while. We'll handle it! You just ready yourself for that day, if you'll even live that long!</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Yes, we're done here.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3355 0</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q3_2</lineTag>
+		<lineText>[i]Siani looks like she's been expecting you, her blind face turned your way, tracking you closely.[/i]\n\nMy, my, my...what's this scent on you? Been contending with those 'bits' we missed, have you? Good...good...This bodes very well.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>How so?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q3_2_1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>No time for riddles, later.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q3_2_1</lineTag>
+		<lineText>If you're powerful enough to defeat these 'bits', these 'great fiends' that haunt the Valley...Very good! It's decided.\n\nYou're hereby appointed as one of our steadfast guardians! The day Crom appears, in whatever shape or form bar his true might, you'll be there to...\n\n...Put him back in his place! That's right!</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>What's his 'true might'?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q3_2_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q3_2_2</lineTag>
+		<lineText>Something far beyond anyone's capabilities, that's what! But as we continue to leech pieces of him, that won't come to pass. And even if it does...\n\nYour lovely Mirain has plans for that, doesn't she? Wake the gods! Ambitious. A little less realistic than what I have going on, though. Do you believe in her plan?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Yes.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q3_2_2_Y</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Not wholly.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q3_2_2_N</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q3_2_2_Y</lineTag>
+		<lineText>Very good, and whatever! We all have to believe something, don't we?\n\nHow does she think she's going to succeed anyway? Bah! No matter. I'll keep having our mental conversations. She'll slip it out, sooner or later. Then I'll probably laugh.\n\nUnless it's some genius I've never thought about...</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Why do you think that?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q3_2_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q3_2_2_N</lineTag>
+		<lineText>Good to hear, you've got some sensibilities about you still.\n\nWaking the gods, I'll tell you, require a timespan that will probably exceed yours and hers. Always plan what you can pull off in your lifetime, I always say. Then again...my lifetime is lo-o-o-ong.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Why would it take so long?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q3_2_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q3_2_3</lineTag>
+		<lineText>The gods are slumbering like mortal patients in the houses of healing, Lamb, that's why.\n\nTrying to recovery from the Morrigan's poison, they are, waiting for the Oculus Stone to pull them through time, fight off the poison in one sleep. But the Oculus Stone is no more! Shattered into pieces, it's been.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Let her spill.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q3_2_4</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q3_2_4</lineTag>
+		<lineText>The Leystones, yes...There is no reconstituting the Oculus' true potential until all the Leystones are cleansed and resonant. And there's a very stinky, very stenchy, seething and corrupted stone standing in the Castle downstairs, seeped with Crom's essence.\n\nI'm afraid your Mirain's plan is moot.</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3357 2</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Let her continue.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q3_2_5</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>QUEST_COMPLETE 3357</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Alright then.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>QUEST_HUB</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q3_2_5</lineTag>
+		<lineText>And now, you'll continue to aid us, yes? Now that you understand? There's nothing to do but fight, learn, glean, and hide.\n\nYou want to aid us, and us to aid you, against Crom, Lamb? Oooh, I'm afraid this is the only path forward.\n\nPray give Eilish a visit, will you? Let's put those fiend-fending strength to good, repeatable use.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Farewell, then.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3357 2</choiceAction>
+			<choiceGoto>QUEST_HUB</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

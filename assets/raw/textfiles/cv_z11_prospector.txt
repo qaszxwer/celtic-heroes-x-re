@@ -1,0 +1,170 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 464</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 464 4</startCondition>
+<startGoto>DONE_TASK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 464</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 464</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail, [race]. You'd think a prospector like me would be out hunting for ore, but on my second morning down here I chipped at an outcrop with my hammer and a great stone fell on my leg! I'm looking for someone to take my place for a while, but prospecting can be dangerous work, and I wouldn't want to entrust such a task to one as inexperienced as you. Come back to me when you're level 35 and I'll have some work for you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<!--<lineText>I need someone to go and collect some rock samples.</lineText>-->
+<!--<lineText>I'm a prospector by trade - I earn a fee for any traces of metal I find down in these caverns. Perhaps the gods can't smile on me this far underground though, for on my second morning I chipped at a rock column with my hammer and a great stone fell on my leg! If you help me prospect while my leg heals, I'll give you a share of the coin I earn.</lineText>-->
+<lineText>Hail, [race]. You'd think a prospector like me would be out hunting for ore, but on my second morning down here I chipped at an outcrop with my hammer and a great stone fell on my leg! Some luck - I've been resting here ever since waiting for it to heal. If you'd be willing to help with my prospecting I'll share a special prospector's draught with you. What do you say, [class]?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Daily: Good Prospects</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<!--<lineText>You want to help? That's great. You'll need to get a prospecting hammer from the chest next to me. Use it on the four rocks that I'll mark on your map, and bring me back the samples that you get from those rocks. Will you help me now?</lineText>-->
+<!--<lineText>So you want to try your hand at prospecting? That's good. I've marked the ore deposits I need samples from on your map. Collect a sample from each of those deposits by destroying them with your weapon, then come back to me. If you do this, I'll split the prospector's fee with you.</lineText>-->
+<!--<lineText>You want to try your hand at prospecting? Excellent, I knew I could count on you, [class]. There are four sets of ore deposits around this cavern - iron, copper, tin and coal. I need you to collect a sample from each by destorying one of the deposits with your weapon. After you've done that, come back to me and I'll split my prospector's fee with you.</lineText>-->
+<!--<lineText>I can't do any prospecting while I'm injured, so I need some help. If you sample each of the ore deposits in this cavern for me by hitting them with a prospecting hammer, I'll split my prospector's fee with you. You can find a Prospecting Hammer in the tent being me. Will you help me, [name]?</lineText>-->
+<lineText>I can't do any prospecting while I'm injured, so I need some help. Take a Prospecting Hammer from inside my tent and use it to take a sample from each of the four stone outcrops around this cavern. If you do that, I'll share a special prospector's draught with you. What do you say?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Prospecting.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PROSPECTING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do the prospecting.</choiceText>
+<choiceAction>QUEST_ADD 464</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PROSPECTING</lineTag>
+<lineText>Once you have a Prospecting Hammer, equip it like a weapon. Then, hit one of the stone outcrops to take a sample. I've marked the outcrops - Jagged, Rough, Smooth and Sharp - on your map. Once you've sampled each stone outcrop, come back to me with your results. You can get a Prospecting Hammer from my tent, just behind me.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 464</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 464</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TASK</lineTag>
+<lineText>Have you sampled the ore deposits, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 464 4</choiceAction>
+<choiceGoto>DONE_TASK_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TASK_2</lineTag>
+<!--<lineText>Well done, [name]. Here's a reward. Come back tomorrow and I'll have some more prospecting that needs doing.</lineText>-->
+<lineText>Ah, this is the sort of thing I'm looking for. Little bits of metal in amongst the stone. I'll certainly need more of these though - if I wasn't injured, I'd be out there every day, after all. Anyway, have a sip of this prospector's draught. If you'd like to help again, come back tomorrow - you'll know where to find me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I can't do any prospecting while I'm injured, so I need some help. Take a Prospecting Hammer from inside my tent and use it take a sample from each of the four stone outcrops around this cavern. If you do that, I'll split my prospecting fee with you.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Prospecting.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PROSPECTING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do the prospecting.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>If you'd like to help again, come back tomorrow and we'll have more samples to collect. I'll be here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

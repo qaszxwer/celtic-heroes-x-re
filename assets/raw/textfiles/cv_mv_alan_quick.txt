@@ -1,0 +1,72 @@
+<!-- Alan Quickfingers -->
+ 
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2515</startCondition>
+<startGoto>INFO_DEAD_END</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 2515 2</startCondition>
+<startGoto>INFO_DEAD_END</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2515 2</startCondition>
+<startGoto>INFO_DEAD</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The man's armour failed to protect him from the vicious blows that rained down upon him.\n\nBy the signs he fought to his last breath to defeat his enemies.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DEAD</lineTag>
+<lineText>Alan's body seems to have broken under the weight of the blows from the Skur weapons.\n\nIf only you could have been here to fight with him then he may have been able to escape.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>This gets worse.</choiceText>
+<choiceAction>STAGE_COMPLETE 2515 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DEAD_END</lineTag>
+<lineText>Was it worth the cost.\n\nDid, Alan, simply die in vain or was there some greater purpose from the Gods?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

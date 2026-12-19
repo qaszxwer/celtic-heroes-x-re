@@ -1,0 +1,428 @@
+<!-- Spring2015 Great Hunt -->
+
+<xml>
+
+<stringSub originalString="BOAR_60">
+<stringSubLine replacementString="the powerful boar Thorch "/>
+</stringSub>
+
+<stringSub originalString="BOAR_60_DIRECTION">
+<stringSubLine replacementString="who is found to the west of the Tavern in Lir's Reach"/>
+</stringSub>
+
+<stringSub originalString="STAG_60">
+<stringSubLine replacementString="the wise stag Criopus "/>
+</stringSub>
+
+<stringSub originalString="STAG_60_DIRECTION">
+<stringSubLine replacementString="who can be found on the eastern edge of the bandit camp in Lir's Reach"/>
+</stringSub>
+
+<stringSub originalString="BEAR_60">
+<stringSubLine replacementString="the cunning bear Peither "/>
+</stringSub>
+
+<stringSub originalString="BEAR_60_DIRECTION">
+<stringSubLine replacementString="who is found behind Crookback Hollow in Lir's Reach"/>
+</stringSub>
+
+<stringSub originalString="BOAR_120">
+<stringSubLine replacementString="the mighty boar Cullach "/>
+</stringSub>
+
+<stringSub originalString="BOAR_120_DIRECTION">
+<stringSubLine replacementString="who can be found just over bridge, west of the Macroin Camp in Shalemont Ravine"/>
+</stringSub>
+
+<stringSub originalString="STAG_120">
+<stringSubLine replacementString="the ancient stag Braich "/>
+</stringSub>
+
+<stringSub originalString="STAG_120_DIRECTION">
+<stringSubLine replacementString="who can be found on the south side of the lake in Shalemont Ravine"/>
+</stringSub>
+
+<stringSub originalString="BEAR_120">
+<stringSubLine replacementString="the muscular bear Goloko "/>
+</stringSub>
+
+<stringSub originalString="BEAR_120_DIRECTION">
+<stringSubLine replacementString="who is north of the Shalemont River Leystone in Shalemont Ravine"/>
+</stringSub>
+
+<stringSub originalString="BOAR_180">
+<stringSubLine replacementString="the most sacred of boars, Dukar "/>
+</stringSub>
+
+<stringSub originalString="BOAR_180_DIRECTION">
+<stringSubLine replacementString="who is found on the path leading east from Warden's Crossing Leystone in the Otherworld"/>
+</stringSub>
+
+<stringSub originalString="STAG_180">
+<stringSubLine replacementString="the legendary stag Cabrach "/>
+</stringSub>
+
+<stringSub originalString="STAG_180_DIRECTION">
+<stringSubLine replacementString="who is found to the north of the path where wraiths swarm in the Otherworld"/>
+</stringSub>
+
+<stringSub originalString="BEAR_180">
+<stringSubLine replacementString="the dominant bear Ursor "/>
+</stringSub>
+
+<stringSub originalString="BEAR_180_DIRECTION">
+<stringSubLine replacementString="who is found west of the Gelebron's Tower Leystone in the Otherworld"/>
+</stringSub>
+
+<!--
+
+[15:43:53] Mark Higgins: the level 60 hunter quest mobs are in lirs
+[15:43:57] Mark Higgins: level 60 bear, behind castle
+level 60 stag, just at the east edge of the bandit camp
+level 60 boar, just west of the tavern
+[15:44:10] Mark Higgins: the level 120 mobs are in shalemont
+[15:44:10] Mark Higgins: level 120 boar, just over bridge, west of the macroin camp
+level 120 bear, east of the bear, on the other side of the river
+level 120 stag, on the south side of the loch
+[15:44:20] Mark Higgins: and the level 180 mobs are in the otherworld
+[15:44:20] Mark Higgins: level 180 stag, just north of the ghost path
+level 180 boar, just east of the start of the zone area
+level 180 bear, at the south end of the golems
+
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 1761</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1760</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1759</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1761 4</startCondition>
+<startGoto>HAND_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1760 4</startCondition>
+<startGoto>HAND_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1759 4</startCondition>
+<startGoto>HAND_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1761</startCondition>
+<startGoto>CURRENT_180</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1760</startCondition>
+<startGoto>CURRENT_120</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1759</startCondition>
+<startGoto>CURRENT_60</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1761</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1760</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1759</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail [class], we are proud to welcome you, yet you seem a little inexperienced to undertake the Great Hunt.\n\nCome back to see me when you have reached Level 45 and you will be able to aid us in defeating the Connacht scum and their plans!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hail [class], my name is Seda, one of Herne's Hunters.\n\nWe travel far and wide to partake in the greatest hunts across the lands of men and now we have arrived here, in Farcrag Castle.\n\nWould you be interested in taking part in the hunt and help drive back the Connacht scum, gain a powerful potion and potentially win an Archers Hat?</lineText>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Legendary Beasts</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_BEASTS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Connacht Uprising</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_CONNACHT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1759</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 105</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Targets Marked</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_60</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1760</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 165</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Games Afoot</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_120</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1761</choiceCondition>
+<choiceCondition>LEVEL_GREATER_THAN_164</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Hunter, Prey</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_180</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_60</lineTag>
+<lineText>You must defeat three knights defending your marks and gather tusks, antlers and pelts.\n\nGather the tusks of [BOAR_60][BOAR_60_DIRECTION], the antlers of [STAG_60][STAG_60_DIRECTION] and the pelt of [BEAR_60][BEAR_60_DIRECTION] and then return to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll vanquish the beasts.</choiceText>
+<choiceAction>QUEST_ADD 1759</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_120</lineTag>
+<lineText>Defeat three knights about your targets.\n\nCollect the tusks of [BOAR_120][BOAR_120_DIRECTION], the antlers of [STAG_120][STAG_120_DIRECTION] and the pelt of [BEAR_120][BEAR_120_DIRECTION] and then return to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll vanquish the beasts.</choiceText>
+<choiceAction>QUEST_ADD 1760</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_180</lineTag>
+<lineText>You must defeat three knights defending your marks and obtain tusks, antlers and pelts.\n\nCollect the tusks of [BOAR_180][BOAR_180_DIRECTION], the antlers of [STAG_180][STAG_180_DIRECTION] and the pelt of [BEAR_180][BEAR_180_DIRECTION] and then return to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll vanquish the beasts.</choiceText>
+<choiceAction>QUEST_ADD 1761</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_60</lineTag>
+<lineText>You don't seem to have completed all the tasks required of you, [class].\n\nYou should seek out the Connacht knights and obtain tusks, antlers and pelts from Herne's legendary beasts.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are they?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO_60</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_120</lineTag>
+<lineText>You don't seem to have completed all the tasks required of you, [class].\n\nYou should seek out the Connacht knights and obtain tusks, antlers and pelts from Herne's legendary beasts.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are they?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO_120</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_180</lineTag>
+<lineText>You don't seem to have completed all the tasks required of you, [class].\n\nYou should seek out the Connacht knights and obtain tusks, antlers and pelts from Herne's legendary beasts.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are they?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO_180</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAND_IN_ALL</lineTag>
+<lineText>Ah [class], you have returned.\n\nDo you have the tusks, antlers and pelt to prove your mettle as a great hunter, [name]?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1761 4</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1761 4</choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1760 4</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1760 4</choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1759 4</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1759 4</choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Not only have you brought back these treasures hunter, you've also helped frustrate the plans of Queen Medb, beating back her mighty Connacht knights.\n\nThey won't stop trying to feed their campaign of terror [name] so I'd be delighted if you return to help Herne's Hunters again. Please take this potion as a sign of my thanks.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow, then.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_CONNACHT</lineTag>
+<lineText>The Connacht knights, each belonging to a secret order who swear loyalty to Queen Medb, are seeking to trap and destroy the legendary beasts.\n\nThey will use the golden marks in dark rituals to the evil gods, seeking aid to fund their villainy.\n\nWe must do our utmost to ensure the sanctity of the Great Hunt is not destroyed by these varlets and drive them back from these shores.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_BEASTS</lineTag>
+<lineText>Herne, god of the hunt, has set legendary beasts loose upon the lands of men, a great hunt to prove their loyalty to the gods.\n\nThese mighty beasts; boars, stags and bears each carry the golden mark of Herne, left after the mythical creature is bested.\n\nEach golden mark is of the utmost value to my hunters and we would provide a handsome reward to those who collect them from each beast.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO_60</lineTag>
+<lineText>You must defeat three knights defending your marks and obtain tusks, antlers and pelts.\n\nCollect the tusks of [BOAR_60][BOAR_60_DIRECTION], the antlers of [STAG_60][STAG_60_DIRECTION] and the pelt of [BEAR_60][BEAR_60_DIRECTION].\n\nThen return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO_120</lineTag>
+<lineText>You must defeat three knights defending your marks and obtain tusks, antlers and pelts.\n\nCollect the tusks of [BOAR_120][BOAR_120_DIRECTION], the antlers of [STAG_120][STAG_120_DIRECTION] and the pelt of [BEAR_120][BEAR_120_DIRECTION].\n\nThen return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO_180</lineTag>
+<lineText>You must defeat three knights defending your marks and obtain tusks, antlers and pelts.\n\nCollect the tusks of [BOAR_180][BOAR_180_DIRECTION], the antlers of [STAG_180][STAG_180_DIRECTION] and the pelt of [BEAR_180][BEAR_180_DIRECTION].\n\nThen return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

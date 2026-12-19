@@ -1,0 +1,805 @@
+<!-- Mirain the Seer -->
+
+<xml>
+
+  <start>
+    <startCondition>QUEST_COMPLETE 3284</startCondition>
+    <startGoto>EX5_Q11_1_2</startGoto>
+  </start>
+
+  <start>
+    <startCondition>STAGE_AVAILABLE 3284 0</startCondition>
+    <startGoto>EX5_Q11_1</startGoto>
+  </start>
+
+  <start>
+    <startCondition>STAGE_COMPLETE 3283 0</startCondition>
+    <startGoto>EX5_Q10_0_4</startGoto>
+  </start>
+
+  <start>
+    <startCondition>STAGE_AVAILABLE 3283 0</startCondition>
+    <startGoto>EXPAC_5_QUEST_10</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_COMPLETE 3269</startCondition>
+    <startGoto>POST_MORTAL_INTERVENTION</startGoto>
+  </start>
+
+
+  <start>
+    <startCondition>QUEST_CURRENT 3269</startCondition>
+    <startGoto>MORTAL_INTERVENTION_3</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_COMPLETE 3268</startCondition>
+    <startCondition>QUEST_AVAILABLE 3269</startCondition>
+    <startGoto>DREGS_OF_MADNESS_3</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_CURRENT 3268</startCondition>
+    <startGoto>INVESTIGATION_TURN_IN_3</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_AVAILABLE 3268</startCondition>
+    <startGoto>INVESTIGATION_TURN_IN_3</startGoto>
+  </start>
+
+  <start>
+    <startCondition>STAGE_AVAILABLE 3267 3</startCondition>
+    <startGoto>INVESTIGATION_TURN_IN</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_CURRENT 3266</startCondition>
+    <startGoto>SLAVERING_FANGS_3</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_CURRENT 3265</startCondition>
+    <startGoto>SLAVERING_FANGS_3</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_AVAILABLE 3265</startCondition>
+    <startGoto>SLAVERING_FANGS</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_COMPLETE 2510</startCondition>
+    <startGoto>QUEST_LINE_ASTRAL</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_COMPLETE 204</startCondition>
+    <startGoto>POSTCOMP</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_COMPLETE 199</startCondition>
+    <startGoto>CURRENT_MANUS</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_CURRENT 199</startCondition>
+    <startGoto>CURRENT_DRUIDS</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_AVAILABLE 199</startCondition>
+    <startGoto>HAGVAR_DEAD_6</startGoto>
+  </start>
+
+  <start>
+    <startCondition>STAGE_AVAILABLE 198 0</startCondition>
+    <startGoto>HAGVAR_DEAD</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_COMPLETE 186</startCondition>
+    <startGoto>CURRENT_SKULLCRUSHERS</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_CURRENT 186</startCondition>
+    <startGoto>CURRENT_GRUMPSHOT</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_AVAILABLE 186</startCondition>
+    <startGoto>GOT_MUSHROOM_2</startGoto>
+  </start>
+
+  <start>
+    <startCondition>STAGE_AVAILABLE 2427 3</startCondition>
+    <startGoto>GOT_MUSHROOM</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_CURRENT 2427</startCondition>
+    <startGoto>CURRENT_MUSHROOM</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_AVAILABLE 2427</startCondition>
+    <startGoto>DONE_SKILL_4</startGoto>
+  </start>
+
+  <start>
+    <startCondition>STAGE_COMPLETE 181 0</startCondition>
+    <startGoto>ASSASSINS_DEAD</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_CURRENT 181</startCondition>
+    <startGoto>CURRENT_ASSASSINS</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_AVAILABLE 181</startCondition>
+    <startGoto>OPEN_QUEST_3</startGoto>
+  </start>
+
+  <start>
+    <startCondition>QUEST_COMPLETE 180</startCondition>
+    <startGoto>OPEN_QUEST</startGoto>
+  </start>
+
+  <start>
+    <startCondition>STAGE_AVAILABLE 180 0</startCondition>
+    <startGoto>OPEN_QUEST</startGoto>
+  </start>
+
+  <!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+  <!--5.0 QUESTS HERE-->
+
+  <line>
+    <lineTag>EXPAC_5_QUEST_10</lineTag>
+    <lineText>[i]Once more, her range of recognition has reduce to the usual distance. She is already busy with preparations.[/i]\n\nI've prepared a few clean drafts and ink. Are you ready to write?[/i]</lineText>
+    <choice>
+      <choiceOptions>[P]</choiceOptions>
+      <choiceText>I write well enough. Let's begin.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>EX5_Q10_0_1</choiceGoto>
+    </choice>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>I'll come back later.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>EX5_Q10_0_1</lineTag>
+    <lineText>[i]Mirain dictates to you a few letters to be sent to agents across the realm, but most important of all is one for Lord McLir himself.[/i]\n\n[i]This letter is long and generous on the formalities, but there is certainly a sense of urgency in them.[/i]\n\n"...Thus we urge you to consider these preparations. Peril is coming, and we must make haste to shield those we can from encrouching madness."\n\n"Your subject in peace and war, The Seer Mirain."\n\nHave you finished?</lineText>
+    <choice>
+      <choiceOptions>[P]</choiceOptions>
+      <choiceText>Yes. What now?</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>EX5_Q10_0_2</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>EX5_Q10_0_2</lineTag>
+    <lineText>Now, the Valley's Seer requires - or rather, demands - the presence of a powerful artificer and enchanter. It appears she intends to reform the seal on Crom's prison.\n\nNot an unwise plan, but a half-measure, nonetheless. She may be persuaded yet.</lineText>
+    <choice>
+      <choiceOptions>[P]</choiceOptions>
+      <choiceText>Seems a temporary solution, so far.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>EX5_Q10_0_3</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>EX5_Q10_0_3</lineTag>
+    <lineText>You're right, of course. The Blackstone has already broken the seal once, even if only partially. Our plan to awaken the divine gods remain, and I see little reason for the Valley's Seer to oppose.\n\nNow, an artificer and enchanter, there is one I know shall make a good fit. Make for the Infernal Armouries and seek a man called Adamant Cian.</lineText>
+    <choice>
+      <choiceCondition>QUEST_COMPLETE 3289</choiceCondition>
+      <choiceOptions>[P]</choiceOptions>
+      <choiceText>I'm familiar. What do I tell him?</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>EX5_Q10_0_4</choiceGoto>
+    </choice>
+    <choice>
+      <choiceCondition>QUEST_NOT_COMPLETE 3289</choiceCondition>
+      <choiceOptions>[P]</choiceOptions>
+      <choiceText>What do I tell him?</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>EX5_Q10_0_4</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>EX5_Q10_0_4</lineTag>
+    <lineText>We petition his expertise in the craftsmans' magic, prospecting, and metallurgy.\n\nApprise him of the situation, and extend an invitation for him to join us in the Valley. I dare say this shall capture his attention.\n\nBut please, deliver the missive to Lord McLir, first and foremost.</lineText>
+    <choice>
+      <choiceCondition>STAGE_AVAILABLE 3283 0</choiceCondition>
+      <choiceOptions>[C]</choiceOptions>
+      <choiceText>Understood. I'll be off.</choiceText>
+      <choiceAction>STAGE_COMPLETE 3283 0</choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+    <choice>
+      <choiceCondition>STAGE_COMPLETE 3283 0</choiceCondition>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>I'll be off.</choiceText>
+      <choiceAction></choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>EX5_Q11_1</lineTag>
+    <lineText>I heard back from Lord McLir, [name]. It goes as well as we can hope for.\n\nHow goes your quest, then? Has Adamant Cian agreed?</lineText>
+    <choice>
+      <choiceOptions>[P]</choiceOptions>
+      <choiceText>He did. He'll need to learn Projection.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>EX5_Q11_1_1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>EX5_Q11_1_1</lineTag>
+    <lineText>We take every bit of excellent news we can get, henceforth. This bodes very well for us, I believe.\n\nWe can continue to earn the trust of the Seer in the Valley, and work towards the defeat of Crom.</lineText>
+    <choice>      
+      <choiceOptions>[C]</choiceOptions>
+      <choiceText>What about our own plans?</choiceText>
+      <choiceAction>STAGE_COMPLETE 3284 0</choiceAction>
+      <choiceGoto>EX5_Q11_1_2</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>EX5_Q11_1_2</lineTag>
+    <lineText>Our plan remains in motion, rest assured. The Valley's Seer simply needs to be convinced of its merits.\n\nFor now our course remains with fulfilling the her demands. And that is both for the benefit of our realm and theirs.\n\nI shall aid Cian in practicing the art of Projection, meanwhile. Find us again in the Valley, [class].</lineText>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>Moving out.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <!--4.1 QUESTS HERE-->
+
+  <line>
+    <lineTag>SLAVERING_FANGS</lineTag>
+    <lineText>The sound of your steps has changed, [name]. For the better.\n\n[i]Mirain pauses for a long moment, straining to sense something far away.[/i]</lineText>
+    <choice>
+      <choiceOptions>[P]</choiceOptions>
+      <choiceText>Something amiss?</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>SLAVERING_FANGS_2</choiceGoto>
+    </choice>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>I'll come back later.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>SLAVERING_FANGS_2</lineTag>
+    <lineText>My visions have been fogged of late. But there is yet work to be done.\n\nWork that requires your involvement and your strength.</lineText>
+    <choice>
+      <choiceOptions>[Q]</choiceOptions>
+      <choiceText>Slavering Fangs</choiceText>
+      <choiceAction>QUEST_ADD 3265</choiceAction>
+      <choiceGoto>SLAVERING_FANGS_3</choiceGoto>
+    </choice>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>Busy at the moment.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>SLAVERING_FANGS_3</lineTag>
+    <lineText>I've been experiencing strange sensasions, [name]. So have others nearby, without even the need for Farsight.\n\nI see ichor on the river bank...I feel beasts growing rabid...And dark influence seeping out of the earth. People - common folks - falling into insanity.\n\nBe careful.</lineText>
+    <choice>
+      <choiceCondition>STAGE_AVAILABLE 3265 0</choiceCondition>
+      <choiceOptions>[C]</choiceOptions>
+      <choiceText>I'm always careful.</choiceText>
+      <choiceAction>STAGE_COMPLETE 3265 0</choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>I'm not ready.</choiceText>
+      <choiceAction></choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>INVESTIGATION_TURN_IN</lineTag>
+    <lineText>Your footfalls are comforting. What news from the region, [name]?</lineText>
+    <choice>
+      <choiceCondition>STAGE_AVAILABLE 3267 3</choiceCondition>
+      <choiceOptions>[P]</choiceOptions>
+      <choiceText>[i]Relay your findings.[/i]</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>INVESTIGATION_TURN_IN_2</choiceGoto>
+    </choice>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>No news yet.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>INVESTIGATION_TURN_IN_2</lineTag>
+    <lineText>[i]Mirain is lost in a pause, and doesn't respond until you make a noise to nudge her. Her voice is breathless.[/i]\n\nAs I feared. I know what must be done, but I am...uncertain. I need time to ponder. Would you help the afflicted, meanwhile?\n\nTake these pastries and I will teach you the recipe. The scent should calm them, and the taste should make them lucid, even just for a moment.</lineText>
+    <choice>
+      <choiceOptions>[C]</choiceOptions>
+      <choiceText>And what then?</choiceText>
+      <choiceAction>STAGE_COMPLETE 3267 3</choiceAction>
+      <choiceGoto>INVESTIGATION_TURN_IN_3</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>INVESTIGATION_TURN_IN_3</lineTag>
+    <lineText>Truth be told? I do not know myself what they might have to say, or what they might do. Madness is not easy to come back from.\n\nI only hope we are not entirely too late.</lineText>
+    <choice>
+      <choiceCondition>QUEST_AVAILABLE 3268</choiceCondition>
+      <choiceOptions>[Q]</choiceOptions>
+      <choiceText>The Dregs of Madness</choiceText>
+      <choiceAction>QUEST_ADD 3268</choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+    <choice>
+      <choiceCondition>STAGE_AVAILABLE 3268 3</choiceCondition>
+      <choiceOptions>[P]</choiceOptions>
+      <choiceText>I talked to them all.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>DREGS_OF_MADNESS</choiceGoto>
+    </choice>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>I'll let you know.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>DREGS_OF_MADNESS</lineTag>
+    <lineText>I catch no scent of the pastries on you. You've fed them, yes?\n\nDid it work? What did they say?</lineText>
+    <choice>
+      <choiceOptions>[P]</choiceOptions>
+      <choiceText>You seem uncharacteristicly eager.</choiceText>
+      <choiceAction></choiceAction>
+      <choiceGoto>DREGS_OF_MADNESS_2</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>DREGS_OF_MADNESS_2</lineTag>
+    <lineText>I know. And not without good cause. Their testimony will drive our next step in one of a few drastically different directions.\n\nPlease, tell me what they said.</lineText>
+    <choice>
+      <choiceOptions>[C]</choiceOptions>
+      <choiceText>They mentioned the gods, then went into a stupor.</choiceText>
+      <choiceAction>STAGE_COMPLETE 3268 3</choiceAction>
+      <choiceGoto>DREGS_OF_MADNESS_3</choiceGoto>
+    </choice>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>Soon, just not now.</choiceText>
+      <choiceAction></choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>DREGS_OF_MADNESS_3</lineTag>
+    <lineText>Mirain seems shocked, her mouth agape for a second before she composes herself.\n\nFire, death, murder...The three domains of Crom. Now someone disguises his influence as the work of the gods.\n\nThe Morrigan. This must be her doing. This shall not stand.</lineText>
+    <choice>
+      <choiceOptions>[P]</choiceOptions>
+      <choiceText>You sound very certain.</choiceText>
+      <choiceAction></choiceAction>
+      <choiceGoto>MORTAL_INTERVENTION</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>MORTAL_INTERVENTION</lineTag>
+    <lineText>[i]Mirain does not address your comment. She thinks, and decides on something quickly.[/i]\n\nListen well, [name]. We need materials. Firstly, know you of the dragon Dhiothu? His corrupted essence could help us, but I fear his blood would be too unstable. We shall settle for his minions siphoning from his ambient energy.</lineText>
+    <choice>
+      <choiceOptions>[P]</choiceOptions>
+      <choiceText>And secondly?</choiceText>
+      <choiceAction></choiceAction>
+      <choiceGoto>MORTAL_INTERVENTION_2</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>MORTAL_INTERVENTION_2</lineTag>
+    <lineText>Secondly, I need you to go to three Leystones and take charcoal rubbings from their surfaces.\n\nIt is high-time we repay the corruption Crom and Morrigan has visited upon us.</lineText>
+    <choice>
+      <choiceOptions>[Q]</choiceOptions>
+      <choiceText>Mortal Intervention</choiceText>
+      <choiceAction>QUEST_ADD 3269</choiceAction>
+      <choiceGoto>MORTAL_INTERVENTION_3</choiceGoto>
+    </choice>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>Not quite ready.</choiceText>
+      <choiceAction></choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>MORTAL_INTERVENTION_3</lineTag>
+    <lineText>I need the corrupted essences from Dhiothu's minions, [name], and I need you to take charcoal rubbings from Leystones found across Lir's Reach.\n\nI'm confident that these are within your power. Please hurry. Time is of the essence.</lineText>
+    <choice>
+      <choiceCondition>STAGE_AVAILABLE 3269 4</choiceCondition>
+      <choiceOptions>[P]</choiceOptions>
+      <choiceText>I've done as you asked.</choiceText>
+      <choiceAction></choiceAction>
+      <choiceGoto>MORTAL_INTERVENTION_4</choiceGoto>
+    </choice>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>I'm on my way.</choiceText>
+      <choiceAction></choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>MORTAL_INTERVENTION_4</lineTag>
+    <lineText>[i]Mirain is as eager as she was before at the sound of your footsteps.[/i]You're back. I hear papers and I feel the corruption from something strong. What have you found?</lineText>
+    <choice>
+      <choiceOptions>[P]</choiceOptions>
+      <choiceText>[i]Speak of the carvings.[/i]</choiceText>
+      <choiceAction></choiceAction>
+      <choiceGoto>MORTAL_INTERVENTION_5</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>MORTAL_INTERVENTION_5</lineTag>
+    <lineText>Yes! These shall work perfectly.\n\n[i]Mirain takes the materials in hand, and runs her fingers across the charcoal. She seems nostaligic.[/i]\n\nI will need some time to work, [name]. But not too long. We shall become proactive in this fight very soon.</lineText>
+    <choice>
+      <choiceOptions>[C]</choiceOptions>
+      <choiceText>Do you...plan to wake the gods?</choiceText>
+      <choiceAction>STAGE_COMPLETE 3269 4</choiceAction>
+      <choiceGoto>POST_MORTAL_INTERVENTION</choiceGoto>
+    </choice>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>Won't disturb you then.</choiceText>
+      <choiceAction></choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>POST_MORTAL_INTERVENTION</lineTag>
+    <lineText>[i]Mirain smiles with hopefulness.[/i]\n\nI shall perform a ritual to create a sort of key that would lead us to the gods' slumbering place.\n\nOnce that door is opened, we do not know what tribulations stand in our way. There will be many.\n\nI hope we will be ready.</lineText>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>Send for me when it's time.</choiceText>
+      <choiceAction></choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <!-- Mirain the Astral Quest Lines -->
+
+  <line>
+    <lineTag>QUEST_LINE_ASTRAL</lineTag>
+    <lineText>Mirain appears to be in a trance, as if she is using all her powers to project herself to another location.\n\nPerhaps you will find her there.</lineText>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>I shall leave.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+
+  <!--OLDER QUESTS HERE-->
+
+
+  <line>
+    <lineTag>OPEN</lineTag>
+    <lineText>Your future is clouded, [race]. The fates hold their own counsel.</lineText>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>Goodbye.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>OPEN_QUEST</lineTag>
+    <lineText>Greetings, [name]. I can still smell the dust of Crookback on your skin and know why Ranger MacKay sent you to me.\n\nI am Mirain, born blind to the natural world but gifted with a far more powerful sight by the goddess Cerridwen. Able to sense the fates of those around me and sometimes even glimpse into their futures.\n\nYou seek to know more about the black robed men who plague this land.</lineText>
+    <choice>
+      <choiceOptions>[C]</choiceOptions>
+      <choiceText>I do.</choiceText>
+      <choiceAction>STAGE_COMPLETE 180 0</choiceAction>
+      <choiceGoto>OPEN_QUEST_2</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>OPEN_QUEST_2</lineTag>
+    <lineText>I sense the darkness that surrounds them, I even feel them close, like a dark shadow closing upon me.\n\nQuick, [name], there are assassins creeping up on us, behind the building immediately east of here.\n\nYou must stop them.</lineText>
+    <choice>
+      <choiceOptions>[Q]</choiceOptions>
+      <choiceText>The Assassins</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>OPEN_QUEST_3</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>OPEN_QUEST_3</lineTag>
+    <lineText>Assassins have used dark magick to conceal their approach, even from my powerful senses, but now I know they plot to attack and kill me.\n\nPlease, [name], [FFFF33]defeat three Shadowy Assassins[-] and then I can aid you further in discovering the truth of what has befallen these lands.</lineText>
+    <choice>
+      <choiceOptions>[Y]</choiceOptions>
+      <choiceText>I'll defeat them.</choiceText>
+      <choiceAction>QUEST_ADD 181</choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>CURRENT_ASSASSINS</lineTag>
+    <lineText>I sense the Assassins are immediately east of here, hiding behind the building and cloaked in dark magick to conceal them until they are ready to strike.\n\nPlease, [name], [FFFF33]defeat three Shadowy Assassins[-] and then I can aid you further in discovering the truth of what has befallen these lands.</lineText>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>I'll defeat them.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>ASSASSINS_DEAD</lineTag>
+    <lineText>Ah, [name].\n\nAs soon as I sensed you had seen through their shadowy cloaks I perceived your victory.\n\nThus I have decided to grant you the gift of [FF9900]Meditate[-], [FFFF33]which allows you to regain energy for a short while[-], to honour your victory.</lineText>
+    <choice>
+      <choiceOptions>[Y]</choiceOptions>
+      <choiceText>My thanks.</choiceText>
+      <choiceAction>STAGE_COMPLETE 181 1</choiceAction>
+      <choiceGoto>ASSASSINS_DEAD_2</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>ASSASSINS_DEAD_2</lineTag>
+    <lineText>Think nothing of it. Your deeds sing out in the astral plane, like the names of those mighty heroes who helped the gods drive The Morrigan from these lands.\n\nI sense you are destined for greatness, [name]. Yet more of that later as it is time for you to gather the things I need to perform the Ritual of Farsight.</lineText>
+    <choice>
+      <choiceOptions>[Q]</choiceOptions>
+      <choiceText>The Ritual of Farsight</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>DONE_SKILL_4</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>DONE_SKILL_4</lineTag>
+    <lineText>The Ritual of Farsight requires a number of ingredients which are bound together in my brazier and then ignited with an incantation.\n\nThe astral flame guiding my sight as I seek what you need to know. The answer to your questions.\n\nI need three types of ingredient to grind together in my pestle and mortar, will you seek them out?</lineText>
+    <choice>
+      <choiceOptions>[Y]</choiceOptions>
+      <choiceText>I will indeed.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>DONE_SKILL_5</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>DONE_SKILL_5</lineTag>
+    <lineText>I need [FFFF33]three Red Wanderer Mushrooms which grow on the ridge behind the [FF33CC]Temple of Belenus[-], to the South East of here.[-]\n\n[FFFF33]A White Stags antler[-], who graze on the grass before the temple[-] itself and a [FFFF33]Watcher's Eye[-].\n\nThe [FFFF33]Watchers are just North of the village[-] on the cliff top overlooking the bay.</lineText>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>I'll find those items.</choiceText>
+      <choiceAction>QUEST_ADD 2427</choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>CURRENT_MUSHROOM</lineTag>
+    <lineText>I need [FFFF33]three Red Wanderer Mushrooms which grow on the ridge behind the [FF33CC]Temple of Belenus[-], to the South East of here.[-]\n\n[FFFF33]A White Stags antler[-], who graze on the grass before the Temple[-] itself and a [FFFF33]Watcher's Eye[-].\n\nThe [FFFF33]Watchers are just North of the village[-] on the cliff top overlooking the bay.</lineText>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>I'll find the items.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>GOT_MUSHROOM</lineTag>
+    <lineText>It is good to hear your steps, [name].\n\nHave you brought me the items for the ritual?</lineText>
+    <choice>
+      <choiceOptions>[C]</choiceOptions>
+      <choiceText>I have indeed.</choiceText>
+      <choiceAction>STAGE_COMPLETE 2427 3</choiceAction>
+      <choiceGoto>GOT_MUSHROOM_2</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>GOT_MUSHROOM_2</lineTag>
+    <lineText>Then I am ready to begin the process... but wait! I sense a new foe, whose forces mass to the east.\n\nA norse king dressed in gold. A red tide of death and destruction. A force of MacLir soldiers desperate for supplies.\n\nI see you running into battle, [name]! You must aid them. It is your destiny!</lineText>
+    <choice>
+      <choiceOptions>[Q]</choiceOptions>
+      <choiceText>A New Threat</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>WATCHER_DEAD_4</choiceGoto>
+    </choice>
+  </line>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[FF33CC]PURPLE[-]
+[FF9900]ORANGE[-]
+-->
+
+  <line>
+    <lineTag>WATCHER_DEAD_4</lineTag>
+    <lineText>Shadowy magick is blocking me from travelling further on the astral plane, but the danger is imminent, [name].\n\n[FFFF33]Journey to the East of the Temple and meet with [00CC00]Sergeant Grumpshot[-] of the MacLir guards, who waits for aid outside the Dustwither Graveyard.[-] I sense he has lost valuble munitions.\n\nFear not, we will speak again soon.</lineText>
+    <choice>
+      <choiceOptions>[Y]</choiceOptions>
+      <choiceText>I'll talk to Grumpshot.</choiceText>
+      <choiceAction>QUEST_ADD 186</choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>CURRENT_GRUMPSHOT</lineTag>
+    <lineText>[FFFF33]Journey South East of here and meet with [00CC00]Sergeant Grumpshot[-] of the MacLir guards, who waits for aid beyond the Temple of Belenus.[-] He requires aid as I sense he has lost valuble munitions.</lineText>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>I'll talk to Grumpshot.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>CURRENT_SKULLCRUSHERS</lineTag>
+    <lineText>I'm preparing to perform the Ritual of Farsight, [name]: Go and fight the Skullcrushers. I'll be safe here for the time being and will send word if I discover anything regarding the whereabouts of those who are plotting against Clan MacLir.</lineText>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>Goodbye.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>HAGVAR_DEAD</lineTag>
+    <lineText>The golden king has been slain and you have returned, [name]. I felt each one of your victories send a ripple across the astral plane.\n\nAs soon as those scryers were beaten I could perform the ritual you helped me prepare and, alas, I now sense more about the evil that we face.</lineText>
+    <choice>
+      <choiceOptions>[C]</choiceOptions>
+      <choiceText>What did you foresee?</choiceText>
+      <choiceAction>STAGE_COMPLETE 198 0</choiceAction>
+      <choiceGoto>HAGVAR_DEAD_3</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>HAGVAR_DEAD_3</lineTag>
+    <lineText>I saw the black cloaked figures gathering. A dark cabal: [FF33CC]Blackstone![-] Formed by the will of a powerful evil, chained deep in a prison that was once a palace of the gods.\n\nI peered deeper still, wishing to know this evil's name, staring into the abyss to find him, realising the legends may be true and they were.\n\nIt is the dark god of murder and sacrifice himself. [FF33CC]It is Crom![-]</lineText>
+    <choice>
+      <choiceOptions>[I]</choiceOptions>
+      <choiceText>Crom?</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>HAGVAR_DEAD_4</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>HAGVAR_DEAD_4</lineTag>
+    <lineText>A child of the mother of chaos and evil, [FF33CC]The Morrigan[-], Crom is a tyrant of malice who was spared death after the [FF33CC]Battle of Magh Tuirhead[-] and locked deep in the dungeon of [FF33CC]Rath Parras[-].\n\nImprisoned by [FF33CC]six mighty seals[-] that bound him to that place and stopped his power.\n\nYet the some seals have been broken, his darkness is loose.</lineText>
+    <choice>
+      <choiceOptions>[I]</choiceOptions>
+      <choiceText>Loose!</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>HAGVAR_DEAD_5</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>HAGVAR_DEAD_5</lineTag>
+    <lineText>It corrupted those who were there to guard him, twisted their minds centuries ago to set brother against brother.\n\nWhat was left was the [FF33CC]Blackstone Cabal[-], a sinister force dedicated to Crom's release and now in the final throes of completing that task, unless a hero of your might and power can stop them, [name].</lineText>
+    <choice>
+      <choiceOptions>[Q]</choiceOptions>
+      <choiceText>Eclipse</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>HAGVAR_DEAD_6</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>HAGVAR_DEAD_6</lineTag>
+    <lineText>You should journey to the Temple of Belenus that lies next to the Dustwither Catacombs, and speak with the Druids there.\n\nThey know more about this evil then they have been telling and I foresee that they can help you stop the darkness spreading.\n\nAsk them "What happened to the sun!".</lineText>
+    <choice>
+      <choiceOptions>[Y]</choiceOptions>
+      <choiceText>I will.</choiceText>
+      <choiceAction>QUEST_ADD 199</choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>CURRENT_DRUIDS</lineTag>
+    <lineText>You should journey to the Temple of Belenus that lies next to the Dustwither Catacombs, and speak with the Druids there.\n\nThey know more about this evil then they have been telling and I foresee that they can help you stop the darkness spreading.\n\nAsk them "What happened to the sun!".</lineText>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>I'll speak to the Druids.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>CURRENT_MANUS</lineTag>
+    <lineText>I have assisted you all I can for now, [name], but my gifts prevent me from acting directly again Manus Blackstone.\n\nThe salvation of this land is now up to you.</lineText>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>Farewell.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+  <line>
+    <lineTag>POSTCOMP</lineTag>
+    <lineText>Your victory over Manus Blackstone has freed my sight. Though you have stopped a dark chapter in the history of Lir's Reach, I feel the darkness is spreading in other lands.\n\nI will be here if you need me in the future, [name].\n\nI know we shall hear more of your adventures.</lineText>
+    <choice>
+      <choiceOptions>[X]</choiceOptions>
+      <choiceText>Farewell.</choiceText>
+      <choiceAction> </choiceAction>
+      <choiceGoto>-1</choiceGoto>
+    </choice>
+  </line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions>[P]</choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

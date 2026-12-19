@@ -1,0 +1,337 @@
+<!-- Stratton the Druid -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 204</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 204</startCondition>
+<startGoto>CURRENT_DUSTWITHER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 203</startCondition>
+<startGoto>CURRENT_DUSTWITHER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 202</startCondition>
+<startGoto>CURRENT_DUSTWITHER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 201</startCondition>
+<startGoto>CURRENT_DUSTWITHER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 200 1</startCondition>
+<startGoto>CURRENT_TYRIC</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 200 0</startCondition>
+<startGoto>GOT_ESSENCES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 200 0</startCondition>
+<startGoto>CURRENT_WIGHTS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 200</startCondition>
+<startGoto>OPEN_QUEST_4</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 199 1</startCondition>
+<startGoto>RETURNING</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 199 0</startCondition>
+<startGoto>OPEN_ECLIPSE</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>My fellow Druids are occupied in a ritual at this time.\n\nI'm afraid there is nothing we can do for you, [race].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ECLIPSE</lineTag>
+<lineText>Greetings, [race]. I am Stratton, Druid of [FF33CC]Belenus[-]: He who sees fit to grace us with his warmth and light.\n\nWe are busy performing rituals at the moment so I wonder what help we can give a, [class] like you?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Mirain sent me.</choiceText>
+<choiceAction>STAGE_COMPLETE 199 0</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Mirain, eh? The seer from the village. I would question why she has sent you to us?\n\nHer foresight has always been clouded when it comes to temple matters.\n\nPray tell me what she feels we can aid you with?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What happened to the sun?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>How can she have foreseen that! Then she knows about Crom, about the [FF33CC]six seals that imprison him in Rath Parras[-], has sensed his evil spreading and will have guessed that some of those seals have fractured and broken, allowing Crom's evil to seep into the very world.\n\nYou may be the one who is prophesised to end this! I should explain more.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Rath Parras?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_RATH_PARRAS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Six Seals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SEALS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Tell me more!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>Centuries past, in the [FF33CC]Age of Mist[-], the world was beset by a tempest of chaos which rose from nowhere and dispersed as quickly as it came.\n\nAs it raged across [FF33CC]The Otherworld[-] the tempest threw all in its path into confusion, causing the moon to blot out the sun.\n\nAlas, this event caused the seals of Sun and Moon binding Crom's chains to crack, letting his evil seep forth into The Otherworld.\n\nI can tell you more but first I would ask if you can help me?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Graveyard Shift?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_5</lineTag>
+<lineText>As the darkness has spread across the land we have seen that evil Grave Spirits have risen from the tombs surrounding the entrance to the Dustwither Catacombs to the east.\n\n[FFFF33]If you defeat three [FF3300]Grave Spirits[-] and bring me three Wight Essences[-] I can keep more from rising to terrorise the people of Lir's Reach and grant you a charm - the [FFFF33]Blessing of Belenus[-] - which will help protect you from any ice magic your enemies may use against you.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Wight Essences.</choiceText>
+<choiceAction>QUEST_ADD 200</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[FF33CC]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>GOT_ESSENCES</lineTag>
+<lineText>I see you have the Wight Essences, [name]!\n\nBy driving back those spectres you have gained my orders trust and so I grant you the [FFFF33]Blessing of Belenus[-], god of the sun, which helps protect you from the freezing cold of winter and enemies who use ice magic against you.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What should I do now?</choiceText>
+<choiceAction>STAGE_COMPLETE 200 1</choiceAction>
+<choiceGoto>RETURNING</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNING</lineTag>
+<lineText>You have helped me so I will explain more about what we have learned and the terrible events that have befallen the lands.\n\nCrom's evil spread like a plague, infecting the very earth and spirit of The Otherworld and corrupting its nature, continuing the treachery that he and his kin had planned aeons before.\n\nThe once cordial, peaceful land falling under the hue of his chaos and evil, changing the very nature of the things there and seeping into the very pores of those who acted as his captors.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>His captors?</choiceText>
+<choiceAction>STAGE_COMPLETE 200 1</choiceAction>
+<choiceGoto>RETURNING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNING_2</lineTag>
+<lineText>Yes, [name], when Crom was imprisoned, [FF33CC]Nuada[-], in his wisdom, sought to ensure he would never break free and spread his chaos across the world; charging the great hero [FF33CC]Scathach[-] with the task of training a group of wardens to guard him.\n\nYet something must be very wrong, as the Blackstone Cabal seem to have risen from the roots of those wardens, some of the seals have cracked and we are desperately praying for guidance from Belenus.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>And what does Belenus say?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RETURNING_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNING_3</lineTag>
+<lineText>Nothing, [name], he says nothing. It as if his voice is shrouded in the mists of a thousand years and we cannot hear his guidance.\n\nAt first we were vain and did not read the auspices of his silence, but then a man named Manus Blackstone came to us, declaring himself to be a warden, his eyes burning with the ancient chaos magic, making arrogant claims that Crom was now our new master and spreading unease amongst our number.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>How can I help?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RETURNING_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNING_4</lineTag>
+<lineText>Your offer is most welcome, [name], as our leader [00CC00]High Druid Canonach[-] and [00CC00]Tyric[-], a powerful mage, chased him into Dustwither Catacombs but we have not heard from them since\n\n[FFFF33]Please travel to the graveyard east of here, and enter the large crypt at the centre, [FF33CC]Dustwither Catacombs[-].[-]\n\n[FFFF33]You should first seek out [00CC00]Tyric[-][-], if he is alive. He should be able to guide you to Canonach and ultimately Manus Blackstone.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll enter Dustwither.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Is it true [name], have you broken the curse on our lands? This is good news indeed, friend. May Belenus smile on your for the rest of your days!\n\nDo you wish to learn about Rath Parras or the Six Seals again?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Rath Parras?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_RATH_PARRAS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Six Seals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SEALS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_WIGHTS</lineTag>
+<lineText>[FFFF33]If you defeat three [FF3300]Grave Spirits[-] and bring me three Wight Essences[-] I can keep more from rising to terrorise the people of Lir's Reach.\n\n[FFFF33]They can be found in the graveyard to my east.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Wight Essences.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TYRIC</lineTag>
+<lineText>[FFFF33]Please travel to the graveyard east of here, and enter the large crypt, Dustwither Catacombs, at the centre.[-]\n\n[FFFF33]You should first seek out [00CC00]Tyric[-][-], if he is alive. He should be able to guide you to Canonach and ultimately Manus Blackstone.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll look for them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DUSTWITHER</lineTag>
+<lineText>[FF3300]Manus Blackstone[-] has yet to be defeated, [name].\n\n[FFFF33]You should travel into the bowels of Dustwither Catacombs to stop his spread of evil.[-]\n\n[FF9900]However if you wish to gain more experience before doing this there are a number of other tasks in the area you could help with.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll look for them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+<line>
+<lineTag>INFO_RATH_PARRAS</lineTag>
+<lineText>[FF33CC]Rath Parras[-] was once the palace of the gods, an exquisite jewel which shone brightly with divine power in their mystical land of [FF33CC]The Otherworld[-].\n\nYet things change, [name], and ages past the children of [FF33CC]The Morrigan[-] sought to defile that great place, destroy the gods and descend the world into chaos.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What happened?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_RATH_PARRAS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_RATH_PARRAS_2</lineTag>
+<lineText>When The Morrigan's horde were finally defeated at the [FF33CC]Battle of Magh Tuiread[-], the desecrated shell of Rath Parras was consigned to become a prison for the forces of chaos and evil and deep, deep in its heart, lay [FF33CC]Crom[-].\n\nSecured by six mighty chains, each with a mystical seal, shackling him to the foundations of the once great palace.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 200</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Sounds good.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 204</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Sounds good.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_SEALS</lineTag>
+<lineText>When [FF33CC]Crom[-] was captured at the [FF33CC]Battle of Magh Tuiread[-], [FF33CC]Nuada[-] knew that the power of chaos still coursed through him and, to this end, he ordered the smith [FF33CC]Gofannon[-] to craft [FF33CC]six discs[-] to absorb the chaos; each disc marked with a seal which drew upon the world itself.\n\nSo Gofannon chose to bind the chaos to the [FF33CC]Sun[-], [FF33CC]Moon[-], [FF33CC]Oak[-], [FF33CC]Elm[-], [FF33CC]Crown[-] and [FF33CC]Dragon[-] as they were constant, each becoming the vessel of one of Crom?s vices and making the chains shackling him within [FF33CC]Rath Parras[-], unbreakable.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 200</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Glad he's locked up!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 204</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Glad he's locked up!.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

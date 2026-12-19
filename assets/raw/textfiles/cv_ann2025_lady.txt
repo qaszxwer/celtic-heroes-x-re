@@ -1,0 +1,140 @@
+<xml>
+
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3360 1</startCondition>
+		<startGoto>QUEST_ANN_HAND_IN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3359 2</startCondition>
+		<startGoto>QUEST_ANN_1</startGoto>
+	</start>
+
+
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Visions, dreams... My fearless knight, hopefully he is doing okay!</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+<line>
+	<lineTag>QUEST_ANN_1</lineTag>
+	<lineText>You came? good. My fearless knight has mentioned few words of a hero that could possible help us. Ah... my head...</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Lady Eira? Are you hurt?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_ANN_2</choiceGoto>
+	</choice>
+</line>
+
+
+<line>
+	<lineTag>QUEST_ANN_2</lineTag>
+	<lineText>No wounds that bleed, but harm has been done all the same. Three nights ago, I dreamt of monsters-shapes born from shadow and rot. They came in silence, clawing through stone as though it were clay. They destoned everything-statues, keeps, even dreams-leaving behind only dust and silence. I awoke with ice in my lungs.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>A vision?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_ANN_3</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_ANN_3</lineTag>
+	<lineText>Yes. And a warning, I thought. I gathered my guards, traveled to seek help from the King. But while traveling we were ambushed. No war cries. No horns. Just a sound like bones grinding in the earth? then they came. Clawed things, half-formed, like nightmares not fully dreamt.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>But you survived!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_ANN_4</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_ANN_4</lineTag>
+	<lineText>We did only because we had something they wanted. The monsters didn't want our lives. They wanted our feathers. The Crow Feathers-they tore them from us like plucking out souls. Without them, we are... just people. Slower. Mortal. Vulnerable. The enchantment is broken.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>They knew what they were taking.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_ANN_5</choiceGoto>
+	</choice>
+</line>
+
+
+<line>
+	<lineTag>QUEST_ANN_5</lineTag>
+	<lineText>Yes. Which means they understand what the feathers are. Worse still, they might know how to use them. This is no random attack. It?s a beginning.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Then we end it!</choiceText>
+		<choiceAction>STAGE_COMPLETE 3359 2 </choiceAction>
+		<choiceGoto>QUEST_ANN_6</choiceGoto>
+	</choice>
+</line>
+
+
+<line>
+	<lineTag>QUEST_ANN_6</lineTag>
+	<lineText>The Crow feather hungry monsters are called Dream Echo Wizards according to my knight. They have most probably corrupted our feathers so please bring some back to us to investigate what exactly they are trying to do with them!</lineText>
+	<choice>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>The Echo Below</choiceText>
+		<choiceAction>QUEST_ADD 3360</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<!--Hand in item-->
+
+
+
+<line>
+	<lineTag>QUEST_ANN_HAND_IN</lineTag>
+	<lineText>You were able to get some feathers back?</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Yes! Here they are.</choiceText>
+		<choiceAction>STAGE_COMPLETE 3360 1</choiceAction>
+		<choiceGoto>QUEST_ANN_HAND_IN_1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_ANN_HAND_IN_1</lineTag>
+	<lineText>Good! We still have a lot to do. Go speak with the Crowsight Kignts, they will tell you what more needs to be done.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Okay.</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</xml>

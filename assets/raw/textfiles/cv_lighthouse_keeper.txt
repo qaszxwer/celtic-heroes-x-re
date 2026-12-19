@@ -1,0 +1,402 @@
+<!-- Eryn the Lighthouse Keeper -->
+
+<xml>
+
+<stringSub originalString="CLASS_HAT">
+<stringSubLine className = "WARRIOR" replacementString="Dauntless Helm"/>
+<stringSubLine className = "DRUID" replacementString="Meadowsun Circlet"/>
+<stringSubLine className = "RANGER" replacementString="Crestseeker Hood"/>
+<stringSubLine className = "MAGE" replacementString="Spellbound Hat"/>
+<stringSubLine className = "ROGUE" replacementString="Dusklight Cowl"/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 156</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 156 1</startCondition>
+<startGoto>CURRENT_ROSS</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition>QUEST_AVAILABLE 157</startCondition>
+<startGoto>DESTROYED_OBJECT_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 156 0</startCondition>
+<startGoto>DESTROYED_OBJECT</startGoto>
+</start>
+-->
+
+<start>
+<startCondition>QUEST_CURRENT 156</startCondition>
+<startGoto>CURRENT_OBJECT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 156</startCondition>
+<startGoto>GOT_TORCHES_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 155 1</startCondition>
+<startGoto>GOT_TORCHES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 155 0</startCondition>
+<startGoto>NOT_ENOUGH_TORCHES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 155</startCondition>
+<startGoto>CURRENT_TORCHES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 154 0</startCondition>
+<startGoto>OPEN_TORCHES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 155</startCondition>
+<startGoto>OPEN_TORCHES_2</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+<stringSub originalString="">
+<stringSubLine className = "WARRIOR" replacementString=""/>
+<stringSubLine className = "DRUID" replacementString=""/>
+<stringSubLine className = "RANGER" replacementString=""/>
+<stringSubLine className = "MAGE" replacementString=""/>
+<stringSubLine className = "ROGUE" replacementString=""/>
+</stringSub>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>There's a man in golden armour lying injured on the sand - I can't get past these Picts to help him though. Perhaps you could go to his aid, [class]? Go back to the beach, to your east, and talk to Brennan the Mighty.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TORCHES</lineTag>
+<lineText>Hail, [class]! What are you doing in such a dangerous place? It's not safe here, you know - even now, the Draken Wyldfire are preparing to burn my lighthouse to the ground!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About the Lighthouse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LIGHTHOUSE_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About the Flamebringers.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FLAMEBRINGERS_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Saving the Lighthouse.</choiceText>
+<choiceAction>STAGE_COMPLETE 154 0</choiceAction>
+<choiceGoto>OPEN_TORCHES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LIGHTHOUSE_INFO_QUEST</lineTag>
+<lineText pageNext="Next.">The stones beneath our feet have been trodden by my family for generations. All of them were lighthouse keepers, and I feared that I would be the last until you arrived!</lineText>
+
+<lineText pageNext="Next.">Often I stand atop of the tower and look out across the sea. I retreated to the top of the tower when I saw the Pictish boats approaching, but there was something that worried me even more than the sight of the Picts.</lineText>
+
+<lineText>Strange men in black robes approached the lighthouse, and stood in watching me from below! I swear, [race], it sent a chill down my spine just seeing them. I've never seen such people in Lir's Reach before. I wonder why they're here.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TORCHES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FLAMEBRINGERS_INFO_QUEST</lineTag>
+<lineText pageNext="Next.">In their determination to destroy the lighthouse, the Draken invaders have brought their elite Wyldfire to bear upon us - they carry great War Torches, and will burn the lighthouse to the ground unless they are stopped!</lineText>
+
+<lineText>The Draken come from a dark and dangerous place, their Flamebringers are elite warriors who can harness the power of fire. They light their tribe's way through the night, and ward off the great beasts that roam the moors and fells of Pictland. In times of war, the Picts of the Darkfell Tribe use their Flamebringers as weapons to bring fiery ruin to their victims.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TORCHES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TORCHES_2</lineTag>
+<lineText>You're here to protect the lighthouse? Then you are welcome here indeed! I need you to defeat the Darkfell Flamebringers and take their War Torches, so they cannot burn down this lighthouse. Loot three War Torches from the Darkfell Flamebringers, then bring them back here to me as proof of your deeds.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Looting items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LOOTING_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Torches.</choiceText>
+<choiceAction>QUEST_ADD 155</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LOOTING_INFO_QUEST</lineTag>
+<lineText>Enemies often drop items when you defeat them. When this happens, the items are automatically added to your inventory. We Celts call this process 'looting'. You can access your inventory by tapping the menu button in the upper-left corner of the screen, and then tapping the 'Inventory' button. Remember to keep hold of any items you need to complete a quest!</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 155</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TORCHES_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 155</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_TORCHES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_TORCHES</lineTag>
+<lineText>Welcome back, [class]. Have you defeated the Flamebringers and recovered the War Torches?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 155 1</choiceAction>
+<choiceGoto>GOT_TORCHES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_TORCHES_2</lineTag>
+<lineText>Thank you, my friend. I am grateful for all your help. I've been keeping this armoured [CLASS_HAT] for myself in case I needed to defend the lighthouse alone, but a [class] like you would get much more use from it. Please, take it, as a reward for your help. We're not safe yet though, [name] - the Darkfell Picts are already planning their next assault.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Equipping items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>EQUIP_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Fires of War</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_TORCHES_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>EQUIP_INFO_QUEST</lineTag>
+<lineText>You equip items from the Inventory Page. You can access the inventory by tapping the menu button in the upper-left corner of the screen, and then tapping the 'Inventory' button. One you're on the Inventory Page, tap on the item you want to equip, and then tap 'equip'. You'll see the item appear on your character.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_TORCHES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_TORCHES_3</lineTag>
+<lineText>The Darkfell Picts have a number of large barrels filled with burning tar on the beach. They're going to use these Tar Barrels to relight their War Torches and come at us again. Please, [class], destroy the Tar Barrels to stop the Flamebringers for good, then report to Captain Ross of Clan MacLir so he can move his troops in to hold the area!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Captain Ross</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ROSS_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Destroying objects.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DESTROYING_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll destroy the Barrels.</choiceText>
+<choiceAction>QUEST_ADD 156</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DESTROYING_INFO_QUEST</lineTag>
+<lineText>You can destroy certain objects in the world in the same way you defeat enemies. To destroy the Tar Barrels, simply select a Tar Barrel by tapping on it and then tap the action button to begin attacking.</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 156</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_TORCHES_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 156</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_OBJECT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ROSS_INFO_QUEST</lineTag>
+<lineText>You'll find Captain Ross just south of the beach with the Tar Barrels on it, standing by the side of the path leading to Farcrag Castle.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Quest navigation.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NAVIGATION_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 156</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_TORCHES_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 156</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_ROSS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NAVIGATION_INFO_QUEST</lineTag>
+<lineText>You can tell when someone can advance your quest by looking for the '?' symbol above their heads, so look for the '?' symbol above Captain Ross. Don't forget, any '?' symbols will be displayed on your compass as well - you can find that in the lower-left corner of your screen.</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 156</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_TORCHES_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 156</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_ROSS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TORCHES</lineTag>
+<lineText>The Picts of the Darkfell Tribe use their Flamebringers as weapons of war to bring fiery ruin to their victims. I need you to defeat the Darkfell Flamebringers and take their War Torches from them, so they cannot burn down this lighthouse. Loot three War Torches from the Darkfell Flamebringers, then bring them back here to me as proof of your deeds.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Looting items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LOOTING_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Torches.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_ENOUGH_TORCHES</lineTag>
+<lineText>It looks like you don't have enough torches in your inventory. I need you to bring my three War Torches in total. Maybe you dropped one on your way back to me? Don't forget, you can always check your inventory to see how many torches you have.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Torches.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_OBJECT</lineTag>
+<lineText>The Darkfell Picts have a number of large barrels filled with burning tar on the beach. They're going to use these Tar Barrels to relight their War Torches and come at us again. Please, [class], destroy the Tar Barrels to stop the Flamebringers for good, then report to Captain Ross of Clan MacLir so he can move his troops in to hold the area!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Destroying objects.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DESTROYING_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll destroy the Barrels.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ROSS</lineTag>
+<lineText>Now you've destroyed the Tar Barrels, you should report your victory to Captain Ross of Clan MacLir. He and his men have been unable to break through the Pictish forces to reach the lighthouse, but luckily you arrived in time instead. Captain Ross is just south of this headland. He'll be glad to know that you aided us, and I'm sure he'll reward you well.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Quest navigation.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NAVIGATION_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thank you for your help saving my lighthouse, [name]. Now many more heroes like you will be able to come to the aid of Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>
+
+
+
+
+
+
+
+

@@ -1,0 +1,267 @@
+<!-- Fortitude Statue -->
+
+<xml>
+
+<start>
+<startCondition>HAS_ABILITY 19</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 293</startCondition>
+<startGoto>DONE_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 293</startCondition>
+<startGoto>GOT_LEAVES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 293</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-- Not completed quest 'A Hero Rises'
+<start>
+<startCondition>QUEST_NOT_COMPLETE 146</startCondition> 
+<startGoto>NOT_DONE_HERO_RISES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 154</startCondition> - Not completed quest 'The Lighthouse'-
+<startGoto>NOT_DONE_LIGHTHOUSE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 158</startCondition> - Not completed quest 'The Healer'-
+<startGoto>NOT_DONE_HEALER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 160</startCondition> - Not completed quest 'The Crossroads Guard'-
+<startGoto>NOT_DONE_CROSSROADS_GUARD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 162</startCondition> - Not completed quest 'Farcrag Castle'-
+<startGoto>NOT_DONE_FARCRAG_CASTLE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 164</startCondition> - Not completed quest 'Lord MacLir'-
+<startGoto>NOT_DONE_LORD_MACLIR</startGoto>
+</start>
+-->
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>This statue is dedicated to the Daghda, the father-god of the Celts. There is some writing at the base of the statue, but you cannot make it out. Perhaps with more experience you will be able to read it. Return here when you are level 25, and the writing will become clear.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>This statue is dedicated to the Daghda, the father-god of the Celts. The statue is crumbling from age, but is well cared for and clearly greatly revered. You can make out some writing at the base of the statue.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 293</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Favour of the Daghda.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>You read the inscription, which reads: "Summer, Autumn, Winter, Spring, to my altar these leaves bring." You wonder whether you should seek out this god's blessing.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I want to do it.</choiceText>
+<choiceAction>QUEST_ADD 293</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_LEAVES</lineTag>
+<lineText>This statue is dedicated to the Daghda, the father-god of the Celts. The statue is crumbling from age, but is well cared for and clearly greatly revered. You can make out some writing at the base of the statue, which reads: "Summer, Autumn, Winter, Spring, to my altar these leaves bring."</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 293 4</choiceCondition>
+<choiceCondition>HAVE_ITEM 20122 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 20123 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 20124 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 20125 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Make an offering.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_LEAVES_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_LEAVES_2</lineTag>
+<lineText>Are you sure you want to offer the leaves to the Daghda?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 293 4</choiceCondition>
+<choiceCondition>HAVE_ITEM 20122 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 20123 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 20124 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 20125 1</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes, make the offering.</choiceText>
+<choiceAction>STAGE_COMPLETE 293 4</choiceAction>
+<choiceAction>LEARN_ABILITY 19 0</choiceAction>
+<choiceGoto>GOT_LEAVES_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No, not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_LEAVES_3</lineTag>
+<lineText>Placing the offering at the statue's feet, you suddely feel stronger, tougher, able to withstand the the greatest trials and perils of life as a [class].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_QUEST</lineTag>
+<lineText>You place your offering at the statue's feet. As you look upon the statue, you feel the favour of the goddess begin to manifest itself.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction>LEARN_ABILITY 19 0</choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have already gained the favour of the Daghda.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_HERO_RISES</lineTag>
+<lineText>As you look at the statue, you get the feeling that the Daghda wants you to begin some mighty task befitting an heroic [class]. You should head back to the beach where you first landed and talk to Brennan the Mighty.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_LIGHTHOUSE</lineTag>
+<lineText>As you look at the statue, you get the feeling that the Daghda wants you to finish the work you have started. You should head back to the lighthouse by the beach where you first landed and talk to Eryn the Lighthouse Keeper.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_HEALER</lineTag>
+<lineText>As you look at the statue, you get the feeling that the Daghda wants you to finish the work you have started. You should go and talk to Lilas the Healer, who you can find north of the Crossroads in Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_CROSSROADS_GUARD</lineTag>
+<lineText>As you look at the statue, you get the feeling that the Daghda wants you to finish the work you have started. You should go and talk to Sergeant Arnhuin, who you can find at the Crossroads in Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_FARCRAG_CASTLE</lineTag>
+<lineText>As you look at the statue, you get the feeling that the Daghda wants you to finish the work you have started. You should go and talk to Gate Captain Grun, who you can find near the castle gates in Farcrag Castle.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_LORD_MACLIR</lineTag>
+<lineText>As you look at the statue, you get the feeling that the Daghda wants you to finish the work you have started. You should go and talk to Lord MacLir, who you can find in the courtyard of Farcrag Castle.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,245 @@
+<!-- Captain Garret
+
+Starts: 75,76
+Completes: 74,75,76
+ -->
+ 
+<xml>
+
+<!-- After killing Luther -->
+<start>
+<startCondition>QUEST_COMPLETE 74</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<!-- On 'Luther's Judgement', going to kill Luther -->
+<start>
+<startCondition>STAGE_AVAILABLE 74 2</startCondition>
+<startGoto>CURRENT_3</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'Ice Cold in Shalemont' -->
+<start>
+<startCondition>QUEST_COMPLETE 76</startCondition>
+<startGoto>HAGVAR_DEAD_2</startGoto>
+</start>
+
+<!-- On 'Ice Cold in Shalemont', after killing Coldseers -->
+<start>
+<startCondition>STAGE_AVAILABLE 76 1</startCondition>
+<startGoto>HAGVAR_DEAD</startGoto>
+</start>
+
+<!-- Currently killing Coldseers -->
+<start>
+<startCondition>QUEST_CURRENT 76</startCondition>
+<startGoto>CURRENT_2</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'Spoils of Battle' -->
+<start>
+<startCondition>QUEST_COMPLETE 75</startCondition>
+<startGoto>RETURNED_2</startGoto>
+</start>
+
+<!-- Return after getting Spoils of Battle -->
+<start>
+<startCondition>STAGE_AVAILABLE 75 1</startCondition>
+<startCondition>HAVE_ITEM 17002 10</startCondition>
+<startGoto>RETURNED</startGoto>
+</start>
+
+<!-- Currently getting Spoils of Battle -->
+<start>
+<startCondition>QUEST_CURRENT 75</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!-- Nothing to do, after talking to Garret -->
+<start>
+<startCondition>STAGE_COMPLETE 74 0</startCondition>
+<startGoto>OPEN_BRUCE_2</startGoto>
+</start>
+
+<!-- On 'Luther's Judgement', going to speak with Garret -->
+<start>
+<startCondition>STAGE_AVAILABLE 74 0</startCondition>
+<startGoto>OPEN_SIMON</startGoto>
+</start>
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>This is the Forward Base, and we're the last bulkwark of defence against those murderous Connacht scum.\n\nIf you want to help, grab your weapons and get swinging. If not, stay out of our way!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SIMON</lineTag>
+<lineText>Welcome to the Forward Base, [class]. You're the one who is investigating this plot for Isla, aren't you? As you can see, we don't have much in the way of hospitality, here.\n\nAlthough we've kept the area behind us from being overrun by the main Connacht army, some of their Skirmishers have slipped past us. What brings you out this way, are you looking for someone?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The traitor, Luther.</choiceText>
+<choiceAction>STAGE_COMPLETE 74 0</choiceAction>
+<choiceGoto>OPEN_BRUCE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BRUCE_2</lineTag>
+<lineText>Luther is behind the plot? He is a peculiar character, to be sure. I haven't seen him, but I have some scouts out in the field.\n\nWhen they report back, I'll happily ask them if they've seen anything. In the meantime soldier, how about making yourself useful?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Spoils of Battle</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BRUCE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BRUCE_3</lineTag>
+<lineText>When the Connacht scum seized the castle they took Spoils of Battle from the heroic MacCroin troops that died.\n\nThe Battleforged ahead outnumber us, plain and simple but now they have been joined by the Battleblades who carry the Spoils of War like war medallions.\n\nIf you retrieve ten of the Spoils of War from the Battleblades it'll buy us some valuable time and you will help restore Clan MacCroin honour.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Spoils.</choiceText>
+<choiceAction>QUEST_ADD 75</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNED</lineTag>
+<lineText>Welcome back, [name]. Have you recovered the Spoils of Battle?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have. Here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 75 1</choiceAction>
+<choiceGoto>RETURNED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNED_2</lineTag>
+<lineText>Excellent work, you must have taken down a fair few of those cold-hearted devils to get these, I'll wager, and you have done much to restore the clans honour.\n\nI've not heard any news yet of Luther's whereabouts, but one of my scouts should be reporting back soon. With luck, you'll have the information you seek before too long.\n\nIn the meantime, I have another task I think you would excel at.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Ice Cold in Shalemont</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RETURNED_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNED_3</lineTag>
+<lineText>Beyond the Battleforged, some of Connacht's most powerful troops are preparing for battle - there's a flat plain to the Southwest below the promontory where Bromhold Keep sits, and the area is crawling with Defenders and Warmages.\n\nTo stop us getting into this area, MacRoth has deployed some mages called Coldseers.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What's special about them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2</lineTag>
+<lineText>Coldseers can cast powerful ice magic spells. If you can kill six of these Coldseers, that should give us an advantage when the time comes to launch our own assault - there's no way we'd get past them otherwise.\n\nThey are stationed near the old ruins in the plains to the South West of this location.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help.</choiceText>
+<choiceAction>QUEST_ADD 76</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD</lineTag>
+<lineText>I have some good news for you [name], but first tell me... have you put paid to those damned Coldseers?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 76 1</choiceAction>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_2</lineTag>
+<lineText>Good work. Now, the scout I told you about has reported back. He says that he has seen Luther making his way up to Bromhold Keep that sits on the crag in the middle of Shalemont Ravine, south of here.\n\nMove quickly, [name], and defeat Luther before he gets into the castle!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat Luther.</choiceText>
+<choiceAction>STAGE_COMPLETE 74 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I need you to fetch me ten Spoils of Battle - you can find them on Connacht Battleblades.\n\nIn the meantime, I'll see if I can can find out where Luther might be found.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find the Spoils of Battle.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2</lineTag>
+<lineText>The Connacht Coldseers can cast powerful ice magic spells. If you're struggling against them you may want to band together with other heroes?\n\nI'll wait for my scout to return - maybe he'll have some information about where Luther might be hiding.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_3</lineTag>
+<lineText>Luther is making his way up to Bromhold Keep that sits on the crag in the middle of Shalemont Ravine, south of here.\n\nMove quickly, [name], and defeat Luther before he gets into the castle!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat Luther.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You've done Clan MacCroin a great service this day.\n\nWhen this is all over we'll raise a mug of ale to [name], the great [class] who saved the clan from treachery!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

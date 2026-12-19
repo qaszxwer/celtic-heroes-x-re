@@ -1,0 +1,80 @@
+<!-- Myrna the Scout -->
+
+<xml>
+
+    <stringSub originalString="class_thanks">
+        <stringSubLine className="WARRIOR"  replacementString="a Warrior come to rescue me from the Connacht forces who have cut me off from my unit"/>
+        <stringSubLine className="RANGER" replacementString="a Ranger race to my aid, using their honed skills to strike distant targets"/>
+        <stringSubLine className="DRUID" replacementString="a Druid call on the power of nature to free me from the approaching Connachts"/>
+        <stringSubLine className="MAGE" replacementString="a Mage use their powerful arcane magic of fire and ice to help find me"/>
+        <stringSubLine className="ROGUE" replacementString="a Rogue to use their cunning and quick wits to beat a path to my hiding place"/>
+    </stringSub>
+
+<!--
+<start>
+<startCondition>QUEST_COMPLETE 21</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+-->
+
+<start>
+<startCondition>STAGE_AVAILABLE 63 2</startCondition>
+<startGoto>GOT_CHICKEN</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I can't stay here much longer. I'm sure the enemy is closing in!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN</lineTag>
+<lineText>Who are you. You're not a Connacht!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Camryn sent me.</choiceText>
+<choiceAction>STAGE_COMPLETE 63 2</choiceAction>
+<choiceGoto>GOT_CHICKEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN_2</lineTag>
+<lineText>Hail, friend. It is fine to see [class_thanks].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Travel safely.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>	
+
+
+

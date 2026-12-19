@@ -1,0 +1,99 @@
+<xml>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>My name is [00CC00]]Riona MacDougall[-], I ride the lands, pushing back the darkness in the name of Epona. \n\nI have lower grade luxurious treasures to aid the clever adventurer as they delve deeper into these mystical realms.\n</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 89</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me your Jewelry.</choiceText>
+<choiceAction>SHOP 12007</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+
+
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 90</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Why can't I see them?</choiceText>
+<choiceGoto>TOO_LOW</choiceGoto>
+</choice>
+
+
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 139</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where's the Mid Lux Trader?</choiceText>
+<choiceGoto>TO_MID_VENDOR</choiceGoto>
+</choice>
+
+
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 189</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where's the  High Lux Trader?</choiceText>
+<choiceGoto>TO_HIGH_VENDOR</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>TOO_LOW</lineTag>
+<lineText>Return to me when you have gained more experience.\n\n When you are level 90, you will be ready to wear my items.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TO_MID_VENDOR</lineTag>
+<lineText>Those brave adventurers who have ventured to the ends of the Otherworld, may find that my fellow rider [00CC00]Fraser MacTavish[-] has items better suited to their needs.\n\n He stands next to the entrance to Gelebron's domain, at the far end of the Otherworld and awaits your custom. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TO_HIGH_VENDOR</lineTag>
+<lineText>Those brave adventurers who have travelled as far as Gelebron's Tower, may find that my fellow rider [00CC00]Seonaid Ashcroft[-] has items better suited to their needs.\n\n She stands on the Bridge of Despair, in sight of Gelebron's Tower and awaits your custom. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+</line>
+
+
+
+</xml>
+
+
+
+

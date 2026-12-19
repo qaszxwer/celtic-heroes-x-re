@@ -1,0 +1,690 @@
+<xml>
+	
+<start>
+	<startCondition>QUEST_COMPLETE 3464</startCondition>
+	<startCondition>QUEST_COMPLETE 3466</startCondition>
+	<startCondition>QUEST_COMPLETE 3468</startCondition>
+	<startCondition>QUEST_COMPLETE 3470</startCondition>
+	<startGoto>ALL_DONE</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3470</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3470</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3469</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3469</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+	
+<start>
+	<startCondition>QUEST_CURRENT 3468</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3468</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3467</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3467</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_NOT_AVAILABLE 3467</startCondition>
+	<startCondition>QUEST_COMPLETE 3465</startCondition>  
+	<startCondition>QUEST_COMPLETE 3463</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3466</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3466</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3465</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3465</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3464</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3464</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3463</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3463</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+<!-- ================================================================================================================ -->
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Your intent is clear, but the cycle will not bend for the unready. Return at level 60, and the path will open.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- ==================================== QUESTS POP UP ==================================================== -->
+
+<line>
+	<lineTag>QUEST_WINDOW</lineTag>
+	<lineText>We have been waiting for you. Time is short - a curse has taken hold, and spring itself is in peril.</lineText>
+
+	<!-- ========== QUEST 9 ========================== -->
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3463</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Seeds of a Fragile Dawn</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q1_STAGE_1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>STAGE_AVAILABLE 3463 2</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Seeds of a Fragile Dawn</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q1_STAGE_2</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3463</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3463 2</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Seeds of a Fragile Dawn</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q1_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<!-- ========== QUEST 11 ========================== -->
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3465</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Sacrifice of the Silent</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q3_STAGE_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>STAGE_AVAILABLE 3465 1</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Sacrifice of the Silent</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q3_STAGE_2</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3465</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3465 1</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Sacrifice of the Silent</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q3_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<!-- ========== QUEST 13 ========================== -->
+
+	<choice>
+		<choiceCondition>QUEST_NOT_AVAILABLE 3467</choiceCondition>
+		<choiceCondition>QUEST_COMPLETE 3463</choiceCondition>
+		<choiceCondition>QUEST_COMPLETE 3465</choiceCondition>
+		<choiceCondition>LEVEL_LESS_THAN 70</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>The Verdant Blight</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>LEVEL_LOW</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3467</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>The Verdant Blight</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q5_STAGE_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3467</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>The Verdant Blight</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q5_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<!-- ========== QUEST 15 ========================== -->
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3469</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Fires of Beltane</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q7_STAGE_1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3469</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3469 1</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3469 2</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Fires of Beltane</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q7_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<!-- ==================================== -->
+
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Repeatable Quests</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_HUB</choiceGoto>
+	</choice>
+
+
+	<!-- ==================================== -->
+
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+
+</line>
+
+
+
+<!-- ========================================================================= -->
+<!-- QUEST 9 (3463) -->
+
+
+<line>
+	<lineTag>Q1_STAGE_1</lineTag>
+	<lineText>Balance alone is not enough. Rebirth itself is faltering. Ancient dragon eggs - relics of spring?s charge - lie scattered and vulnerable. These eggs carry the promise of rebirth. Gather them before that promise is extinguished.</lineText>
+	<choice>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>I will return with the eggs.</choiceText>
+		<choiceAction>QUEST_ADD 3463</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STAGE 0 & 1 IS DONE - GOING INTO STAGE 3 -->
+
+<line>
+	<lineTag>Q1_STAGE_2</lineTag>
+	<lineText>You have done more than gather fragile shells, hero. You have preserved tomorrow.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Here are the Wyrmling Eggs.</choiceText>
+		<choiceAction>STAGE_COMPLETE 3463 2</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STOPPER-->
+
+<line>
+	<lineTag>Q1_IN_PROGRESS</lineTag>
+	<lineText>How is it going with your task?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Working on it!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<!-- ========================= -->
+<!-- QUEST 11 (3465)  -->
+
+<line>
+	<lineTag>Q3_STAGE_1</lineTag>
+	<lineText>The Enchanted Hares, once bearers of renewal, now stand as the final vessels of spring's fading promise. Their sacrifice is a grim necessity to release what remains of rebirth. Find them and bring them.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will sacrifice them and bring them back.</choiceText>
+		<choiceAction>QUEST_ADD 3465</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STAGE 1 IS DONE - GOING INTO STAGE 2 -->
+
+<line>
+	<lineTag>Q3_STAGE_2</lineTag>
+	<lineText>The Enchanted Hares... gentle heralds of bloom and thaw... now lie silent. I take no joy in this, nor should you. Their sacrifice was not cruelty - it was release.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Here are the Enchanted Hares.</choiceText>
+		<choiceAction>STAGE_COMPLETE 3465 1</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STOPPER-->
+
+<line>
+	<lineTag>Q3_IN_PROGRESS</lineTag>
+	<lineText>Have you found the Enchanted Hares?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3465 1</choiceCondition>
+		<choiceText>Working on it!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<!-- ============================================================== -->
+<!-- QUEST 13 (3467)   -->
+
+<line>
+	<lineTag>Q5_STAGE_1</lineTag>
+	<lineText>All broken rites and stolen renewal lead to one source: Balorach, once a druid-king, now a parasite upon the cycle of spring. If he rises, rebirth will become an endless curse. End him now - or doom spring forever.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will face Balorach The Verdant Blight!</choiceText>
+		<choiceAction>QUEST_ADD 3467</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STOPPER-->
+
+<line>
+	<lineTag>Q5_IN_PROGRESS</lineTag>
+	<lineText>Have you ended Balorach The Verdant Blight?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Not yet.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- ========================= -->
+<!-- QUEST 15 (3469)            -->
+
+<line>
+	<lineTag>Q7_STAGE_1</lineTag>
+	<lineText>With Balorach slain, unchecked growth still threatens the land. The legacy beasts of Beltane rise once more, testing whether rebirth will bring harmony - or ruin. Face the fires of Beltane. Only then will spring truly endure.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will hunt him down and end him for good.</choiceText>
+		<choiceAction>QUEST_ADD 3469</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STOPPER-->
+
+<line>
+	<lineTag>Q7_IN_PROGRESS</lineTag>
+	<lineText>How is it going with your task?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Working on it!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- ========== REP QUEST HUB =============== -->
+
+<line>
+	<lineTag>QUEST_HUB</lineTag>
+	<lineText>Here you will find all repeatable quests that I can offer to you! As rewards you will receive some of our special tokens.</lineText>
+	
+	<!-- ========================= -->
+	<!-- QUEST 10 (3464)            -->
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3464</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: Preserving the Spark</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q2_STAGE_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>STAGE_AVAILABLE 3464 2</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Daily: Preserving the Spark</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q2_STAGE_2</choiceGoto>
+	</choice>
+
+
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3464</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3464 2</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Daily: Preserving the Spark</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q2_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<!-- ========================= -->
+	<!-- QUEST 12 (3466)            -->
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3466</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: The Cost of Renewal</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q4_STAGE_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>STAGE_AVAILABLE 3466 1</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: The Cost of Renewal</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q4_STAGE_2</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3466</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3466 1</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Daily: The Cost of Renewal</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q4_IN_PROGRESS</choiceGoto>
+	</choice>
+
+
+	<!-- ========================= -->
+	<!-- QUEST 14 (3468)            -->
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3468</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: Ensuring His Fall</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q6_STAGE_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3468</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3468 1</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Daily: Ensuring His Fall</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q6_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<!-- ========================= -->
+	<!-- QUEST 16 (3470)========== -->
+
+ 	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3470</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Weekly: Guardians of the Flame</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q8_STAGE_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3470</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3470 1</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Weekly: Guardians of the Flame</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q8_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_WINDOW</choiceGoto>
+	</choice>
+</line>
+
+<!-- ========================= -->
+<!-- QUEST 10 (3464)  -->
+
+<line>
+	<lineTag>Q2_STAGE_1</lineTag>
+	<lineText>The eggs remain at risk. Each one secured protects the fragile spark of new life.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will gather all the eggs needed.</choiceText>
+		<choiceAction>QUEST_ADD 3464</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STOPPER-->
+
+<line>
+	<lineTag>Q2_IN_PROGRESS</lineTag>
+	<lineText>The eggs must be gathered. Have you got all Wyrmling Eggs?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Not yet.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>Q2_STAGE_2</lineTag>
+	<lineText>I can feel them - the ancient shells, humming softly with spring's first breath. You have done what many feared impossible.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Here are the Wyrmling eggs.</choiceText>
+		<choiceAction>STAGE_COMPLETE 3464 2</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- ========================= -->
+<!-- QUEST 12 (3466)  -->
+
+<line>
+	<lineTag>Q4_STAGE_1</lineTag>
+	<lineText>The rite is not yet complete. More sacrifices are needed to fuel the ancient fires. Find the rest of the Enchanted Hares.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will hunt them and bring them to you.</choiceText>
+		<choiceAction>QUEST_ADD 3466</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>Q4_STAGE_2</lineTag>
+	<lineText>The Enchanted Hares... thank you so much [NAME]. Give them to me!</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Here are the Enchanted Hares.</choiceText>
+		<choiceAction>STAGE_COMPLETE 3466 1</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STOPPER-->
+
+<line>
+	<lineTag>Q4_IN_PROGRESS</lineTag>
+	<lineText>Did you sacrifice them?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Not yet.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- ========================= -->
+<!-- QUEST 14 (3468)  -->
+
+<line>
+	<lineTag>Q6_STAGE_1</lineTag>
+	<lineText>Balorach?s influence lingers. His defeat must be reaffirmed to prevent his return.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will face him!</choiceText>
+		<choiceAction>QUEST_ADD 3468</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STOPPER-->
+
+<line>
+	<lineTag>Q6_IN_PROGRESS</lineTag>
+	<lineText>Tell me, hero? has Balorach fallen, or does his flame still defy the turning of the season?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Not yet.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- ========================= -->
+<!-- QUEST 16 Weekly (3470)  -->
+
+<line>
+	<lineTag>Q8_STAGE_1</lineTag>
+	<lineText>Ostara?s power was never meant to linger. End the Ostara Legacies, and the cycle may yet stabilize.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will face the Ostara Legacy Enemy.</choiceText>
+		<choiceAction>QUEST_ADD 3470</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STOPPER-->
+
+<line>
+	<lineTag>Q8_IN_PROGRESS</lineTag>
+	<lineText>The breach still trembles. Have you confronted the Ostara Enemy?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3470 1</choiceCondition>
+		<choiceText>Not yet.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- ======== ALL REP QUESTS DONE ================= -->
+
+<line>
+	<lineTag>ALL_DONE</lineTag>
+	<lineText>Ops, seems this is all I have for you! Come back tomorrow for more.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Okay</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>LEVEL_LOW</lineTag>
+	<lineText>Ops, seems you need to be level 70 or more for this quest!</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Okay</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+</xml>

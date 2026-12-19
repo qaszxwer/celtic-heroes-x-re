@@ -1,0 +1,140 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 465</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 465 2</startCondition>
+<startGoto>DONE_TASK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 465</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 465</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings, [race]. I am Ambros, the healer of this expedition. The Fianna are being stung by giant scorpions whenever they venture out of this encampment, and those scorpions must be dealt with at the source - by destroying their nests! Alas, I cannot ask you to do this for fear you would be stung badly yourself. Still, return to me when you are level 96 and I will have some work for you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<!--<lineText>There are lots of dangerous Cave Scorpions in this cavern, and some of the miners have almost ended up being stung by the beasts! I've been tasked with cutting down their numbers, but it's too much for one man - I need some help!</lineText>-->
+<!--<lineText>Every day I have to heal a miner who has been stung by a scorpion in these caverns. I've seen these scorpions too, huge beasts they are, with a deadly stinger in the tail! But for the grace of Danu, some of those miners would be dead. I have told the guards, but they say they are busy with guard duty, in case of a Connacht invasion from Stonevale. Perhaps a brave [class] like you would help in their stead?</lineText>-->
+<lineText>Greetings, [race]. I am Ambros, the healer of this expedition. I follow the teachings of the great healer Diancecht, but even he would struggle with the bites and stings I see on the bodies of the brave Fianna, who are stung by giant scorpions whenever they venture out of this camp. There is only one way to save these warriors - by destroying the scorpions' nests!</lineText>
+
+
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Daily: Sting in the Tail</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<!--<lineText>You want to help? That's great! I need you to defeat ten red scorpions then destroy one of their nests - that's the only way to cut down the numbers. Once you've dealt with the red scorpions, I need you to do the same to the black scorpions - defeat ten of them then destory the nest. Can you help me with that now?</lineText>-->
+<!--<lineText>There are two kinds of scorpions, each as deadly as the other. I need you to defeat [NUM] Red Scorpions first, then destroy one of their nests. Once you've done that, do the same thing to the Black Scorpions. When you've dealt with both sets of scorpions, come back to me. Can you do this, [race]? There'll be [REWARD] for you if you do.</lineText>-->
+<lineText>There are Black Scorpions and Red Scorpions, both of which make their nests in the tunnels north of here. If you destroy two Black Scorpion Nests and two Red Scorpion Nests for me, I will call upon Diancecht to boost your health and energy regeneration. Will you help me by destroying those nests, [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll destroy the nests.</choiceText>
+<choiceAction>QUEST_ADD 465</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TASK</lineTag>
+<lineText>I'm glad you did not tarry too long, [class] - I've already had to treat several stinger wounds while you were gone. Have you destroyed the scorpion nests?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 465 2</choiceAction>
+<choiceGoto>DONE_TASK_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TASK_2</lineTag>
+<!--<lineText>Well done, [name]. Here's a reward. We've got to cut the scorpions numbers every day if we're to make this cave safe though. Come back to me tomorrow and I'll have some more work for you.</lineText>-->
+<!--<lineText>Excellent work - I knew that a [class] like you would be able to get the job done. Please accept this [REWARD] as payment. Our troubles are not over though - more scorpions come out of those nests every day, so the only way for us to stay safe in this cavern is to cut down the scorpions' numbers regularly. Come back to me tomorrow, and I'll have some more work for you.</lineText>-->
+<lineText>Well done, [race]. Destroying those nests will help me more than any amount of bandages and salve. As a reward, I will use my skills to call upon Diancecht to bless you so that your health and energy will regenerate more quickly. If you wish to help me again, and receive the Blessing of Diancecht once more, please come and speak to me tomorrow.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>There are Black Scorpions and Red Scorpions, both of which make their nests in the tunnels north of here. I need you to destroy two Black Scorpion Nests and two Red Scorpion Nests. If you're successful, return to me and I will call upon Diancecht to boost your health and energy regeneration.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll destroy the nests.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I fear the scorpions will rebuild their nests overnight, and come the morn I will again have to ask for your help to destroy them. If you wish to help me again, and receive the Blessing of Diancecht once more, please come and speak to me tomorrow.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

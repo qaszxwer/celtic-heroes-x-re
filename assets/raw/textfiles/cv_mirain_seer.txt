@@ -1,0 +1,760 @@
+<!-- Mirain the Seer -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 204</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 199</startCondition>
+<startGoto>CURRENT_MANUS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 199</startCondition>
+<startGoto>CURRENT_DRUIDS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 199</startCondition>
+<startGoto>HAGVAR_DEAD_7</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 198 0</startCondition>
+<startGoto>HAGVAR_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 186</startCondition>
+<startGoto>CURRENT_SKULLCRUSHERS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 186</startCondition>
+<startGoto>CURRENT_GRUMPSHOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 186</startCondition>
+<startGoto>WATCHER_DEAD_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 185 0</startCondition>
+<startCondition>HAVE_ITEM 17987 1</startCondition>
+<startGoto>WATCHER_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 185 0</startCondition>
+<startGoto>CURRENT_WATCHER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 185</startCondition>
+<startGoto>NIGHTMARE_DEAD_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 184</startCondition>
+<startGoto>NIGHTMARE_DEAD_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 184 0</startCondition>
+<startCondition>HAVE_ITEM 17986 1</startCondition>
+<startGoto>NIGHTMARE_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 184 0</startCondition>
+<startGoto>CURRENT_NIGHTMARE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 184</startCondition>
+<startGoto>GOT_MUSHROOM_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 183</startCondition>
+<startGoto>GOT_MUSHROOM_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 183 0</startCondition>
+<startCondition>HAVE_ITEM 17985 3</startCondition>
+<startGoto>GOT_MUSHROOM</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 183 0</startCondition>
+<startGoto>CURRENT_MUSHROOM</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 183</startCondition>
+<startGoto>DONE_SKILL_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 182 0</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 182 0</startCondition>
+<startCondition>HAVE_ITEM 1083 1</startCondition>
+<startGoto>CURRENT_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 182 0</startCondition>
+<startGoto>DROPPED_BOOK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 182</startCondition>
+<startGoto>ASSASSINS_DEAD_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 181 0</startCondition>
+<startGoto>ASSASSINS_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 181</startCondition>
+<startGoto>CURRENT_ASSASSINS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 181</startCondition>
+<startGoto>OPEN_QUEST_12</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 180</startCondition>
+<startGoto>OPEN_QUEST_11</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 180 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Your future is clouded, [race]. The fates hold their own counsel.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hmm... from the sound of your tread, I'd say you were a [race], am I right? I heard that some of your kind had come to Lir's Reach.\n\nMy name is Mirain. I'm a seer from Kernow, a land to the south of here, far beyond Dal Riata's borders, beyond even the great forests and mountains of Annwyn.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Kernow?</choiceText>
+<choiceAction>STAGE_COMPLETE 180 0</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Kernow is a land of towering castles, great forests and glittering seas. It is a land of knights, of chivalry and honour.\n\nI have been sent from the court of Kernow, the ancient seat of power, on a special mission. </lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>A Seer?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>A Seer is an individual who surrenders their ability to see the mundane, in order to witness the extraordinary.\n\nThough blind, we can feel the abstract, shifting winds of magic, and can see into the past, the future, and beyond.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>You are not of this land, [race], but I sense that your own fate and that of Lir's Reach are somehow intertwined.\n\nTell me, what has been happening here?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Black-robed Men.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_5</lineTag>
+<lineText>So there have been sightings of black-robed men here? A short while ago, settlements on the coast of Kernow came under attack, and behind these attacks we uncovered a group of masked mages known as the Blackstone Cabal. These sound much like your black-robed men, do they not?\n\nWhat else has been happening here?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Pictish Invasion</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_6</lineTag>
+<lineText>This sounds like the hallmark of the Cabal, always working in the background, seldom revealing their true nature.\n\nIn Kernow, they paid Saxon mercenaries to attack our villages.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Curse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_7</lineTag>
+<lineText>I heard about the curse from the people here in Highshore Village.\n\nThis too happened to us in Kernow, and we traced its roots back to a particularly evil Cabal sorcerer named Manus Blackstone.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What happened in Kernow?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_8</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_8</lineTag>
+<lineText>In Kernow we mustered a large army of knights, and drove the Saxon mercenaries back, forcing Manus Blackstone to retreat from Kernow, lifting the curse. Our king sent us to track him down and we have followed him relentlessly.\n\nThe trail has finally led us here, to Lir's Reach, and now to you.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Assassins.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_9</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_9</lineTag>
+<lineText>So, the Cabal have hired assassins to kill me? This confirms my suspicions that they know I am following them.\n\nI sense the powers of the Blackstone Cabal are stronger here than when we encountered them in Kernow. We must hurry, they grow in strength with each passing day, their power clouding my abilities.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_10</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_10</lineTag>
+<lineText>I plan to perform a Seer ritual, the Ritual of Farsight, to allow me to track down Manus Blackstone and find out where in Lir's Reach he is hiding.\n\nPerhaps in this way, I could also help you in your quest to break the curse that lies over this land?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_11</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_11</lineTag>
+<lineText>The ritual will leave me weakened and unable to defend myself against assassins.\n\nIf I am to perform the Ritual of Farsight, I will need your protection from the assassins that stalk me.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Assassins</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_12</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_12</lineTag>
+<lineText>I have used my Seer magic to locate the assassins, but I cannot pursue them myself. I sense they are immediately east of here, hiding in a field of corn and cloaked in dark spells to conceal them until they are ready to strike.\n\nPlease, [name], defeat the Assassins who seek to kill me so that we can work together on breaking the Curse.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat them.</choiceText>
+<choiceAction>QUEST_ADD 181</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ASSASSINS</lineTag>
+<lineText>I sense the Assassins are immediately east of here, hiding in a field of corn and cloaked in dark spells to conceal them until they are ready to strike.\n\nPlease, [name], defeat the Assassins who seek to kill me so that we can work together on breaking the Curse.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ASSASSINS_DEAD</lineTag>
+<lineText>Is that you, [name]? I think I recognise your footfalls.\n\nTell me, is my life still in danger or are the Assassins no more?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated the Assassins.</choiceText>
+<choiceAction>STAGE_COMPLETE 181 1</choiceAction>
+<choiceGoto>ASSASSINS_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ASSASSINS_DEAD_2</lineTag>
+<lineText>Then I have much to thank you for. I have carried a heavy burden of fear since I received that message, and to cast it from me is no small relief.\n\nPlease, take this Meditation Training Manual. It will allow you to learn the Meditate skill.	</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Meditation.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ASSASSINS_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ASSASSINS_DEAD_3</lineTag>
+<lineText>Seers must learn to meditate in order to retain their concentration when in the vision-stream. This ability is not limited to us though, and can be learned by anyone with a strong will and disciplined mind.\n\nWhenever you meditate you will regain some of your energy. Why don't you practice it now?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction>QUEST_ADD 182</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL</lineTag>
+<lineText>Greetings, [name].\n\nHave you mastered your new mediation technique?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 182 1</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_2</lineTag>
+<lineText>Good. Now, with the threat of the assassins taken care of, I can perform the Ritual of Farsight - a special ritual that can temporarily increase a Seer's affinity with the vision-stream, allowing us to see things, for a brief moment, that have been hidden from our sight.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_3</lineTag>
+<lineText>This will allow me to cut through the dark magic Manus Blackstone is using to hide from me.\n\nThen, you will be able to find him, and stop the Curse before the enemies of this land overwhelm it.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Ritual of Farsight</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_4</lineTag>
+<lineText>The ritual requires a number of ingredients that are ground in a pestle and mortar to a fine dust. The dust is then set alight on a brazier, and the smoke is inhaled, allowing the Seer to enter the vision-stream.\n\nI'll need three types of ingredient ground up in the right order, so I'll ask you for them one at a time. The first type of item is a Red Wanderer Mushroom.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>A Mushroom?	</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_5</lineTag>
+<lineText>Red Wanderer Mushrooms have been used by Seers for generations and are a common ingredient in our rituals. They allow the mind of the Seer to wander outside the body, and through physical objects.\n\nFarmer Moffat here tells me that they grow on the ridge behind the temple of Belenus, to the southeast of here. Could you find some for me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the Mushrooms.</choiceText>
+<choiceAction>QUEST_ADD 183</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_MUSHROOM</lineTag>
+<lineText>It that you, [name]?\n\nHave you brought me the Red Wanderer Mushrooms?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 183 1</choiceAction>
+<choiceGoto>GOT_MUSHROOM_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_MUSHROOM_2</lineTag>
+<!--<lineText>Thank you. I hope you didn't eat any yourself, they can have some unfortunate side effects.\n\nThe next ingredient I'll need is the Mane of a Nightmare, a creature formed of dark magic that takes the form of a mighty black horse. Local legend says that they are found just south of this village.</lineText>-->
+<lineText>Thank you. I hope you didn't eat any yourself, they can have some unfortunate side effects!\n\nThe next ingredient I'll need is the antler of a White Stag. These rare creatures are descended from the Mythical Stags of the Otherworld, and magic flows in their veins. I've heard that a few White Stags have recently been seen just south of this village.\n\nWill you bring me one of their antlers, [class]?</lineText>
+
+<!--<choice>
+<choiceOptions></choiceOptions>
+<choiceText>A Nightmare?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_MUSHROOM_3</choiceGoto>
+</choice>-->
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the antler.</choiceText>
+<choiceAction>QUEST_ADD 184</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>GOT_MUSHROOM_3</lineTag>
+<!--<lineText>A Nightmare is a spirit being that takes the shape of a dark horse with blazing red eyes. They are drawn to areas where a large amount of dark and evil magic is being used. Do not confuse this with a normal horse though, [name], for a Nightmare is a strange and dangerous beast.\n\nCan you track down a Nightmare and bring me its mane?</lineText>-->
+<lineText>The next ingredient I'll need is the antler of a White Stag. These rare creatures are descended from the Mythical Stags of the Otherworld, and magic flows in their veins. I've heard that a few White Stags have recently been seen to the southeast of this village.\n\nWill you bring me one of their antlers, [class]?</lineText>
+<!--<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find a Nightmare.</choiceText>
+<choiceAction>QUEST_ADD 184</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>-->
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the antler.</choiceText>
+<choiceAction>QUEST_ADD 184</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NIGHTMARE_DEAD</lineTag>
+<!--<lineText>That's you, isn't it, [name]?\n\nHave you managed to bring me the Mane of a Nightmare?</lineText>-->
+<lineText>That's you, isn't it, [name]?\n\nHave you managed to bring me the antler of a White Stag?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have, take it.</choiceText>
+<choiceAction>STAGE_COMPLETE 184 1</choiceAction>
+<choiceGoto>NIGHTMARE_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NIGHTMARE_DEAD_2</lineTag>
+<!--<lineText>Thank you. The Mane of a Nightmare allows the Seer's mind to travel as quickly as the fastest steed. When I undergo the Ritual of Farsight, it'll allow me to search Lir's Reach in a heartbeat for the source of the Curse.\n\nThe third item I need is an Eye of a Watcher.</lineText>-->
+<lineText>Thank you. The antler of a White Stag allows the Seer's mind to travel as quickly as the stag itself. When I undergo the Ritual of Farsight, it'll allow me to search Lir's Reach in a heartbeat for the source of the Curse.\n\nThe third item I need is an Eye of a Watcher.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>A Watcher?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NIGHTMARE_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NIGHTMARE_DEAD_3</lineTag>
+<lineText>Watchers are strange magical creatures, unblinking eyes that see only the darkness in things.\n\nThey are created using magical energy from the Otherworld, and although powerful, Watchers are mere shadows of the great evil eyes that exist in the Otherworld itself.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Otherworld?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NIGHTMARE_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NIGHTMARE_DEAD_4</lineTag>
+<lineText>The Otherworld is a parallel world of magic that sits alongside the mortal realm.\n\nFor a long time the Otherworld has been closed off to us, but lately strange energies have been seeping into this world, as if a doorway to the Otherworld has been somehow opened.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Can I go there?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NIGHTMARE_DEAD_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NIGHTMARE_DEAD_5</lineTag>
+<lineText>Many of the heroes of old are said to have journeyed to the Otherworld, but I have never met anyone who has been in my lifetime. If it is true that a doorway has somehow been opened, then perhaps one day you can go there.\n\nBut for now we must locate a Watcher.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Where should I look?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NIGHTMARE_DEAD_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NIGHTMARE_DEAD_6</lineTag>
+<lineText>The local druids tell me that hunters have sometimes seen them near the edge of the sea, just north of this village.\n\nPerhaps you could look for a Watcher there?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the eye.</choiceText>
+<choiceAction>QUEST_ADD 185</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WATCHER_DEAD</lineTag>
+<lineText>Welcome back, [name].\n\nHave you found the Eye of a Watcher?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have, here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 185 1</choiceAction>
+<choiceGoto>WATCHER_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WATCHER_DEAD_2</lineTag>
+<lineText>Excellent, the Eye of a Watcher allows a Seer to take in the whole land in a single glance, or peer into the heart of a person to see their darkest secrets.\n\nI now have everything I need to perform the Ritual of Farsight, but I sense our plans may be in peril before we have even begun.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Why is that? </choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WATCHER_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WATCHER_DEAD_3</lineTag>
+<lineText>I sense a new threat approaching from the east. Already many soldiers have fallen to the blades of these new foes.\n\nYou must help, [name] - we cannot allow our ritual to be stopped.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>A New Peril</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WATCHER_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WATCHER_DEAD_4</lineTag>
+<lineText>Some magic is blocking my sight, but I sense the danger. [name], journey south out of Highshore Village and head east.\n\nMeet with Sergeant Grumpshot of the MacLir guards who waits by the Temple of Belenus. Perhaps he can shed some light on this new peril. Fear not, we will speak again soon.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to Grumpshot.</choiceText>
+<choiceAction>QUEST_ADD 186</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL</lineTag>
+<lineText>Seers must learn to meditate in order to retain their concentration when in the vision-stream. This ability is not limited to us though, and can be learned by anyone with a strong will and disciplined mind.\n\nWhenever you meditate you will regain some of your energy. Learn the Meditate skill, equip it, and practice using it on yourself at least once, then come back to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MUSHROOM</lineTag>
+<lineText>Red Wanderer Mushrooms have been used by Seers for generations and are a common ingredient in our rituals. They allow the mind of the Seer to wander outside the body, and through physical objects.\n\nFarmer Moffat here tells me that they grow on the ridge behind the temple of Belenus, to the southeast of here. Could you find some for me?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find the Mushrooms.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_NIGHTMARE</lineTag>
+<!--<lineText>The next ingredient I'll need is the Mane of a Nightmare, a creature formed of dark magic that takes the form of a mighty black horse. Local legend says that they are found just south of this village.\n\nWill you bring me the Mane of a Nightmare?</lineText>-->
+<lineText>I need you to bring me the antler of a White Stag. These rare creatures are descended from the Mythical Stags of the Otherworld, and magic flows in their veins. I've heard that a few White Stags have recently been seen just south of this village.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the antler.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WATCHER</lineTag>
+<lineText>I need you to bring me the Eye of a Watcher. Watchers are strange magical creatures, unblinking eyes that see only the darkness in things.\n\nThe local druids tell me that hunters have sometimes seen them near the edge of the sea, just north of this village. Perhaps you could look for one there?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find the eye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GRUMPSHOT</lineTag>
+<lineText>Journey south out of Highshore Village and head east.\n\nMeet with Sergeant Grumpshot of the MacLir guards who waits by the Temple of Belenus. Perhaps he can shed some light on thie new peril.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Grumpshot.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKULLCRUSHERS</lineTag>
+<lineText>I'm preparing to perform the Ritual of Farsight, [name]. Go and fight the Skullcrushers - I'll be safe here for the time being.\n\nI'll send word if I discover anything regarding the whereabouts of Manus Blackstone.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD</lineTag>
+<lineText>Ah, [name], you're back. I'm growing to know your footsteps quite well. Though I could not see the threat, I could sense it as a red tide overtaking me.\n\nAre we safe from the peril I sensed?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, we are safe.</choiceText>
+<choiceAction>STAGE_COMPLETE 198 0</choiceAction>
+<choiceGoto>HAGVAR_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_3</lineTag>
+<lineText>I am glad to hear it. To be a Seer is to view the world as shadows and abstracts. The Ritual of Farsight has left me feeling strange... drained in body, but elevated in mind.\n\nLet me close my eyes and begin to see... I'm rising above Lir's Reach now, and I can see the village where we are now. Next to it is the Temple of Belenus, then just to the east of there, there is...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_4</lineTag>
+<lineText>...there is a darkness, like a black hole in the earth leading below the graveyard. And down below the tombs are tunnels full of evil creatures... remnants of a great catastrophe, long ago.\n\nThey call this place Dustwither Catacombs.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_5</lineTag>
+<lineText>I travel through the Catacombs, and I can see a great Totem, burning with evil power, like the eye of a god. And next to them stands the sorcerer Manus Blackstone.\n\nHe... senses me, I think . He is waiting for us, waiting for us to challenge him.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_6</lineTag>
+<lineText>I'm coming back now... back through the Catacombs, up through the darkness and into the land above.\n\nAbove the graveyard, and the Temple of Belenus, over the village, and I can see the two of us standing talking... back now, back, into my body, into my mind.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_7</lineTag>
+<lineText>So. It seems there are ancient tunnels that lie beneath the tombs to the east of the Temple of Belenus, and that is where Manus Blackstone hides. I also saw a great Totem of some kind.\n\nWhen I looked upon the Totem I saw, for a second, the visions that those who suffer this Curse see... a great portal leading to another world, a force of evil, trapped in a great prison.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Origins of the Curse</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_8</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_8</lineTag>
+<lineText>I know little about Dustwither Catacombs, but the evil Totem I saw filled me with foreboding.\n\nYou should journey to the Temple of Belenus that lies next to these tombs, and speak with the Druids there, They will know more about what lies ahead on your quest to defeat Manus Blackstone and stop the curse.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Thank you, I will.</choiceText>
+<choiceAction>QUEST_ADD 199</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DRUIDS</lineTag>
+<lineText>I know little about Dustwither Catacombs, but the evil Totem I saw in my vision filled me with foreboding.\n\nYou should journey to the Temple of Belenus that lies next to these tombs, and speak with the Druids there, They will know more about what lies ahead on your quest to defeat Manus Blackstone and stop the curse.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to the Druids.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MANUS</lineTag>
+<lineText>I have assisted you all I can, but I cannot go after Manus Blackstone myself. The salvation of this land is now up to you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DROPPED_BOOK</lineTag>
+<lineText>You've dropped your Meditate skill book, [name]? How did that happen?\n\nNever mind, I can give you a replacement for five gold, if you like.</lineText>
+    <choice>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2020</choiceAction>
+        <choiceGoto>CURRENT_SKILL</choiceGoto>
+    </choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Your victory over Manus Blackstone has freed this land from a terrible curse. A dark chapter in the history of Lir's Reach has come to an end, but your own story, I feel, has only just begun.\n\nI will stay in Lir's Reach a little longer before heading back to Kernow. I'm starting to like this place. Good day, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

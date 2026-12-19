@@ -1,0 +1,281 @@
+<!-- Agatha Carbuncle -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 99</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 99 1</startCondition>
+<startCondition>HAVE_ITEM 17535 4</startCondition>
+<startGoto>GOT_STUFF_C</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 98 1</startCondition>
+<startCondition>HAVE_ITEM 17535 4</startCondition>
+<startGoto>GOT_STUFF_B</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 97 1</startCondition>
+<startCondition>HAVE_ITEM 17535 4</startCondition>
+<startGoto>GOT_STUFF</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 99</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 98</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 97</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 99</startCondition>
+<startGoto>OPEN_QUEST_C</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 98</startCondition>
+<startGoto>OPEN_QUEST_B</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition> </startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hello dearie! I'm Agatha Carbuncle - witch, and local potion expert. Last year my cough syrup turned Lord MacLir's wife into a bad-tempered, hairy boar. Well, I said I couldn't tell the difference, and all of a sudden the whole castle's up in arms! Ever since then I've kept a low profile, but around this time of year, what's one more witch?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Witch's Brew, Part 1</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>Wicked Witches often carry Witch's Brews around with them - you can tell Wicked Witches from other witches because they have green skin. If you can fetch me four Witch's Brews, I can turn them into a special potion. What kind of potion, you ask? I couldn't possibly say - you'll have to take your chances with me I'm afraid!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Brews.</choiceText>
+<choiceAction>QUEST_ADD 97</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_STUFF</lineTag>
+<lineText>Do you have those Witch's Brews I asked for, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 97 1</choiceAction>
+<choiceGoto>GOT_STUFF_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_STUFF_2</lineTag>
+<lineText>At that's the stuff. Let me just throw those into my pot here, add a bit of my magic ingredient... and there you are. A good strong potion for a good strong [class]. I can make you another one if you like. Interested?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_B</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_B</lineTag>
+<lineText>You're back, [name]. Would you like another potion?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Witch's Brew, Part 2</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_B</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_B</lineTag>
+<lineText>It's the same thing as before. If you can fetch me four Witch's Brews, I can turn them into a special potion for you. Remember, though, there's no telling what kind until I've made it!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Brews.</choiceText>
+<choiceAction>QUEST_ADD 98</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_STUFF_B</lineTag>
+<lineText>Do you have those Witch's Brews I asked for, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 98 1</choiceAction>
+<choiceGoto>GOT_STUFF_2_B</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_STUFF_2_B</lineTag>
+<lineText>Good work. I'll just throw those into the pot and give them a good stir... and there you are. One potion just for you. I can make you one more if you like, and as you've helped me so much, the potion I make this time will be extra special! Interested?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_C</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_C</lineTag>
+<lineText>You're back, [name]. Would you like another potion?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Witch's Brew, Part 3</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_C</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_C</lineTag>
+<lineText>You know the drill by now, [name]. Fetch me four Witch's Brews and bring them back to your Aunt Aggie!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Brews.</choiceText>
+<choiceAction>QUEST_ADD 99</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_STUFF_C</lineTag>
+<lineText>Do you have those Witch's Brews I asked for, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 99 1</choiceAction>
+<choiceGoto>GOT_STUFF_2_C</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_STUFF_2_C</lineTag>
+<lineText>You've collected some nice Brews there, [name]. Let me put them in the pot, add a bit o' this an' that... and there's your potion! I'm afraid that's all I can make for you for the moment. You keep safe now, and don't forget your Aunt Aggie!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>If you fetch me four Witch's Brews, I can turn them into a special potion just for you! You can get Witch's Brews from Wicked Witches - you can tell them apart from other witches because they have green skin.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I'm afraid that's all the potions I can make for you for the moment. You keep safe now, and don't forget your Aunt Aggie!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

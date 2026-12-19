@@ -1,0 +1,590 @@
+<!-- Updated -->
+
+<xml>
+
+    <stringSub originalString="class_colour">
+        <stringSubLine className="WARRIOR"  replacementString="Red"/>
+        <stringSubLine className="RANGER" replacementString="Yellow"/>
+        <stringSubLine className="DRUID" replacementString="Green"/>
+            <stringSubLine className="MAGE" replacementString="Blue"/>
+        <stringSubLine className="ROGUE" replacementString="Purple"/>
+    </stringSub>    
+	
+	    <stringSub originalString="class_meteor_armour">
+        <stringSubLine className="WARRIOR"  replacementString="Astral Greaves"/>
+        <stringSubLine className="RANGER" replacementString="Lunar Greaves"/>
+        <stringSubLine className="DRUID" replacementString="Cosmic Leggings"/>
+            <stringSubLine className="MAGE" replacementString="Celestial Skirt"/>
+        <stringSubLine className="ROGUE" replacementString="Zodiac Breeches"/>
+    </stringSub>  
+	
+	    <stringSub originalString="class_frozen_armour">
+        <stringSubLine className="WARRIOR"  replacementString="Frozen Astral Greaves"/>
+        <stringSubLine className="RANGER" replacementString="Frozen Lunar Greaves"/>
+        <stringSubLine className="DRUID" replacementString="Frozen Cosmic Leggings"/>
+            <stringSubLine className="MAGE" replacementString="Frozen Celestial Skirt"/>
+        <stringSubLine className="ROGUE" replacementString="Frozen Zodiac Breeches"/>
+    </stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 301</startCondition>
+<startGoto>GOT_CREST_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 307</startCondition>
+<startGoto>GOT_CREST_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 313</startCondition>
+<startGoto>GOT_CREST_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 319</startCondition>
+<startGoto>GOT_CREST_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 325</startCondition>
+<startGoto>GOT_CREST_3</startGoto>
+</start>
+	
+<start>
+<startCondition>STAGE_AVAILABLE 301 3</startCondition>
+<startCondition>HAVE_ITEM 20514 7</startCondition>
+<startGoto>GOT_CREST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 307 3</startCondition>
+<startCondition>HAVE_ITEM 20514 7</startCondition>
+<startGoto>GOT_CREST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 313 3</startCondition>
+<startCondition>HAVE_ITEM 20514 7</startCondition>
+<startGoto>GOT_CREST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 319 3</startCondition>
+<startCondition>HAVE_ITEM 20514 7</startCondition>
+<startGoto>GOT_CREST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 325 3</startCondition>
+<startCondition>HAVE_ITEM 20514 7</startCondition>
+<startGoto>GOT_CREST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 301</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 307</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 313</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 319</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 325</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 301</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 307</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 313</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 319</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 325</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+	
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail, [class]. I am Carraden, of the Champions of Tir Na Og, the island of the gods. When we heard that the Blackstone Cabal were planning to break down the walls of Crom's prison here in the Otherworld, removing the final barrier between them and their master, we came here to stop them.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText pageNext = "Next.">Alas, we were ambushed as soon as we came through the portal by some of the Cabal's most powerful allies. I myself was set upon by the Chained Emperor and the Chained King, the greatest and most powerful spirits in the Otherworld. I could feel my strength draining away as I fought them. Unable to fell such creatures, I was forced to retreat.</lineText>
+
+<lineText>Now my [class_colour] Crests of the Stag are in the clutches of the Cabal and their allies. If we do not act soon, the Blackstone Cabal will use the power of the crests for their own evil purposes.\n\nWe do not have the strength to defeat the Cabal's allies, though, and that is why we must look to you, [class], for aid.</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 136</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2_FAIL_LEVEL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 136</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2_FAIL_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 137</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2_FAIL_LEVEL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 137</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2_FAIL_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 138</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2_FAIL_LEVEL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 138</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2_FAIL_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 139</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2_FAIL_LEVEL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 139</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2_FAIL_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 140</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2_FAIL_LEVEL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 140</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2_FAIL_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2_FAIL_LEVEL</lineTag>
+<lineText>I see you have gained the [class_meteor_armour]. This means that we have a chance. I can freeze your [class_meteor_armour] with the amazing power of the [class_colour] Crests of the Stag, transforming it into the mighty [class_frozen_armour]. Alas, such power requires more experience to wield than you currently possess. Come back when you reach level 125 and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2_FAIL_QUEST</lineTag>
+<lineText>While we sat at this campfire, tending our injuries, we heard tales of a powerful piece of armour known as the [class_meteor_armour]. Bring me this item and I will enchant it even further, making you strong enough to confront anything the Blackstone Cabal can throw at you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Greetings, [race]. I am Carraden, of the Champions of Tir Na Og. Long have we protected the Otherworld from the threat of Crom Cruach and his minions. We came here to slay the powerful and evil creatures allied to Crom, but we have failed in this task. If you are strong enough to do this in our stead, we can reward you.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Who are you?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WHO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Crest of the Stag</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Crest of the Stag</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Crest of the Stag</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Crest of the Stag</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Crest of the Stag</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Bring me two [class_colour] Crests of the Stag, along with seven Orbs of Frostweaving, and I will bind the crests to your [class_meteor_armour] to create the mighty [class_frozen_armour], making you strong enough to confront anything the Blackstone Cabal can throw at you.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ITEM_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Crests.</choiceText>
+<choiceAction>QUEST_ADD 301</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Crests.</choiceText>
+<choiceAction>QUEST_ADD 307</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Crests.</choiceText>
+<choiceAction>QUEST_ADD 313</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Crests.</choiceText>
+<choiceAction>QUEST_ADD 319</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Crests.</choiceText>
+<choiceAction>QUEST_ADD 325</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ITEM_INFO</lineTag>
+<lineText>You can loot [class_colour] Crests of the Stag from the Chained Emperor and the Chained King, the greatest and most powerful spirits in the Otherworld, while Orbs of Frostweaving can be looted from many of the most powerful creatures here in the Otherworld.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 301</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 307</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 313</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 319</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 325</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 301</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 307</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 313</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 319</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 325</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WHO</lineTag>
+<lineText pageNext = "Next.">We are the Champions of Tir Na Og, sworn to protect the Otherworld.\n\nWe heard that the Blackstone Cabal were planning to break down the walls of Crom's prison, removing the final barrier between them and their master.</lineText>
+
+<lineText pageNext = "Next.">We planned to use our enchanted crests in a ritual to banish the Cabal's dark magic from the Otherworld.\n\nAlas, we were ambushed as soon as we arrived in this region by some of the Cabal's strongest allies. I was set upon by the Chained Emperor and the Chained King, the greatest and most powerful spirits in the Otherworld.</lineText>
+
+<lineText pageNext = "Next.">I could feel my strength draining away as I fought them. Unable to fell such creatures, I was forced to retreat, leaving my [class_colour] Crests of the Stag in the clutches of the Cabal and their allies.</lineText>
+
+<lineText>If we do not act soon, the Blackstone Cabal will use the power of the crests for their own evil purposes.\n\nWe do not have the strength to defeat the Cabal's allies, though, and that is why we must look to you, [class], for aid.</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Crest of the Stag</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Crest of the Stag</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Crest of the Stag</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Crest of the Stag</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Crest of the Stag</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CREST</lineTag>
+<lineText>I am glad to see that you have returned, [name]. Tell me, have you secured the Crests of the Stag, along with the Orbs of Frostweaving? Would you like me to bond the crests to your [class_meteor_armour]?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, please take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 301 3</choiceAction>
+<choiceGoto>GOT_CREST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, please take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 307 3</choiceAction>
+<choiceGoto>GOT_CREST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, please take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 313 3</choiceAction>
+<choiceGoto>GOT_CREST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, please take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 319 3</choiceAction>
+<choiceGoto>GOT_CREST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, please take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 325 3</choiceAction>
+<choiceGoto>GOT_CREST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CREST_2</lineTag>
+<lineText>There we are [name]. I'm glad to see these items taken from the clutches of those creatures, and safely in the hands of a noble [class] like you. I have bonded the Crests of the Stag to your armour, coating it in freezing magical ice which will help you if choose to cross the lava field to the north and confront the great dragon, Aggragoth - one of Crom's greatest servants.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CREST_3</lineTag>
+<lineText>Thank you for your assistance, [name]. Although our mission ended in failure, we can return to the blessed isle of Tir Na Og safe in the knowledge that the crests did not fall into the hands of the Blackstone Cabal.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>Bring me two [class_colour] Crests of the Stag, along with seven Orbs of Frostweaving, and I will bind the crests to your [class_meteor_armour] to create the mighty [class_frozen_armour], making you strong enough to confront anything the Blackstone Cabal can throw at you.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ITEM_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

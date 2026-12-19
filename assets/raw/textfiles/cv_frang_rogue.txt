@@ -1,0 +1,118 @@
+<!-- Frang the Rogue -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 164</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 169</startCondition>
+<startGoto>TRAINING_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 169 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>OPEN_ROGUE</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings, [race]. I am Frang Duskstrike, chief advisor to Lord MacLir concerning all things about the Rogue class.\n\nI'm afraid the skills and knowledge I offer would be of little use to a [class] like you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MAGE</lineTag>
+<lineText>Greetings, [name]. I had heard a new [class] hero had landed on our shores.\n\nMy name is Frang Duskstrike and I am chief advisor to Lord MacLir, aiding him with my advice and council concerning all things related to the Rogue class.\n\nYou seem to have strayed from the path a little though, you should [FFFF33]go back and speak to [00CC00]Gate Captain Grun[-] at the main gate of Farcrag Castle[-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Greetings, [name]. I had heard a new [class] hero had defeated the Draken who threatened our livelihood.\n\nMy name is Frang Duskstrike and Lord MacLir has commanded me to teach you the [FF9900]Hide[-] and [FF9900]Sneaky Attack[-] skills before you speak to him.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Hide and Sneaky Attack?</choiceText>
+<choiceAction>STAGE_COMPLETE 169 0</choiceAction>
+<choiceGoto>TRAINING</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TRAINING</lineTag>
+<lineText>[FFFF33][FF9900]Hide[-] is a [class] only skill that allows you to conceal yourself from your enemies to either sneak past or perform a [FF9900]Sneaky Attack[-].[-]\n\n[FFFF33][FFFF33]Sneaky Attack[-] allows you to cause a devastating blow to any enemies who don't see you coming.[-]\n\nUsed together you can often do a significant amount of damage to an enemy at the start of battle to gain the advantage.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TRAINING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TRAINING_2</lineTag>
+<lineText>Now it's time for you to speak to [00CC00]Lord MacLir[-].\n\n[FFFF33]He's standing before the great keep at the south of  Farcrag Castle Courtyard. The courtyard is just beyond the Guild Alley.[-]\n\nI know he wishes to speak to you about your achievements so far and a rising evil that has beset the land.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll speak to Lord MacLir.</choiceText>
+<choiceAction>QUEST_ADD 164</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I hope your skills come in useful on your adventures, [name].\n\nMake sure you get everything you need here in Farcrag Castle before you head out into the wild - it can be dangerous out there.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

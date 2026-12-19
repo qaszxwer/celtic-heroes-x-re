@@ -1,0 +1,918 @@
+<!-- Piranus the Mad -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 270</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 270 3</startCondition>
+<startCondition>HAVE_ITEM 17958 1</startCondition>
+<startCondition>HAVE_ITEM 18027 1</startCondition>
+<startCondition>HAVE_ITEM 18028 1</startCondition>
+<startGoto>GOT_CRYSTAL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 270 3</startCondition>
+<startGoto>NO_CRYSTAL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 270</startCondition>
+<startGoto>CURRENT_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 270</startCondition>
+<startGoto>GOT_KEYS_SEVENTH_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 263 1</startCondition>
+<startGoto>GOT_KEYS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 264 1</startCondition>
+<startGoto>GOT_KEYS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 265 1</startCondition>
+<startGoto>GOT_KEYS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 266 1</startCondition>
+<startGoto>GOT_KEYS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 267 1</startCondition>
+<startGoto>GOT_KEYS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 268 1</startCondition>
+<startGoto>GOT_KEYS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 269 1</startCondition>
+<startGoto>GOT_KEYS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 263</startCondition>
+<startGoto>CURRENT_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 264</startCondition>
+<startGoto>CURRENT_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 265</startCondition>
+<startGoto>CURRENT_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 266</startCondition>
+<startGoto>CURRENT_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 267</startCondition>
+<startGoto>CURRENT_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 268</startCondition>
+<startGoto>CURRENT_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 269</startCondition>
+<startGoto>CURRENT_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 269</startCondition>
+<startGoto>GOT_KEYS_SIXTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 268</startCondition>
+<startGoto>GOT_KEYS_FIFTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 267</startCondition>
+<startGoto>GOT_KEYS_FOURTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 266</startCondition>
+<startGoto>GOT_KEYS_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 265</startCondition>
+<startGoto>GOT_KEYS_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 264</startCondition>
+<startGoto>GOT_KEYS_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 263</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 268</startCondition>
+<startGoto>GOT_KEYS_SIXTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 267</startCondition>
+<startGoto>GOT_KEYS_FIFTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 266</startCondition>
+<startGoto>GOT_KEYS_FOURTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 265</startCondition>
+<startGoto>GOT_KEYS_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 264</startCondition>
+<startGoto>GOT_KEYS_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 263</startCondition>
+<startGoto>GOT_KEYS_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 20</startCondition>
+<startGoto>THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 10</startCondition>
+<startGoto>SECOND</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>FIRST</lineTag>
+<lineText>Piranus warn them all that this would happen. Oh yes, but they not listen to Piranus. No one listen to Piranus. They call Piranus mad, but everything Piranus say is coming true, no?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Excuse me, I have to go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SECOND</lineTag>
+<lineText>Piranus hears of men in red masks, pointed antlers sprouting from their heads. Knows who they are, yes, but none want to hear, none want to listen to Piranus. Only want to shout at poor Piranus, and tell him to go away. No matter. Piranus will not open his mouth on such matters again to those who will not listen.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Excuse me, I have to go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>THIRD</lineTag>
+<lineText>Piranus can tell when portal opens, because Piranus has been there. Piranus has been to Otherworld. Has seen great prison of the stars. Terrible place, great tragedy there many years ago. But [name] does not understand. Not yet. But [name] will, in time.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Piranus has seen you before, [race]. Why are you here... surely you do not want to talk to Piranus?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I want to talk.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Skip to the quest.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKIP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I have to go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SKIP</lineTag>
+<lineText>Are you sure you want to skip what I want to say now? Don't worry about missing anything - you can come back and hear what I have to say when you're on the quest.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Yes, skip it.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Actually, tell me now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText pageNext="The Blackstone Cabal.">Ah, this is good! You look like you have seen much, [race]. Have wise head on young shoulders. Or young head on wise shoulders. Piranus does not know, but perhaps you will listen to Piranus, yes? Perhaps you will even help him. These black-robed men are only the beginning, the smallest point on a deadly blade. They are a warning of the great threat that is rising in the Otherworld. Do you know the name of these black-robed men, [race]?</lineText>
+
+<lineText pageNext="Next.">You know of the [FF3300]Blackstone Cabal[-]? Then you already know more than most. The [FF3300]Blackstone Cabal[-] are servants of [FF33CC]Crom[-], the ancient god of chaos and sacrifice. Long ago, [FF33CC]Crom[-] was defeated by the Celtic gods, stripped of his powers, and locked in a great prison in the Otherworld - the parallel realm of magic that lies alongside this world. I bear a terrible truth that has until now remained hidden from the mortal realm - [FF33CC]Crom's[-] powers are returning.</lineText>
+
+<lineText pageNext="Next.">All the chaos that is wrought in [FF33CC]Crom's[-] name replenishes his power. The raiders, the curse, the Cabal, the invasion of Connacht... all these ultimately have been serving [FF33CC]Crom[-], restoring his power and allowing him to grow stronger. Already he commands much of the Otherworld, but still he is confined to his prison. Soon he will have grown powerful enough to break free, to return to the mortal realm and claim dominion over it... unless the forces of good rise to stop him.</lineText>
+
+<lineText pageNext="Next.">People here are concerned with what they can see and touch. They call Piranus mad, and don't believe a threat that could tear this land asunder draws ever closer. Piranus can cast a spell that would conjure up a window into the Otherworld so the people of Dal Riata can see the threat, prepare themselves for the battle to come, and maybe even stop [FF33CC]Crom[-] before he escapes his confinement.</lineText>
+
+<lineText pageNext="Portal?">In his hurry to escape, Piranus left his three most precious magical artfacts in the Otherworld, and without their influence his power is limited. Piranus cannot make the journey back, but a [class] like you could travel to the Otherworld and collect the artifacts. It is a dangerous place, but could yield great rewards for a [class] like you. Of course, you can only get there through the Stonevale Portal.</lineText>
+
+<lineText pageNext="Next">To travel through the Portal, you will need a Portal Key so you don't get lost in the swirling ether between the worlds. The [FF3300]Blackstone Cabal[-] have a Portal Key, but they have split it up between their seven Keymasters. The Key Pieces they carry are not things of iron and brass though... they are made of energy, and are bound to the soul of the bearer.</lineText>
+
+<lineText>With each Keymaster you defeat, their Key Piece will pass on to you. If you collect all seven Key Pieces and bring them back here, Piranus will use the last of his magic to bind them together into a working Portal Key that will allow you to travel to the Otherworld.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The First Key Piece</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>The first Keymaster you should defeat is [FF3300]Bronnuc Blackstone[-]. I believe you will find him somewhere in Crookback Hollow. All hope of convincing this land about the threat of [FF33CC]Crom[-] now rests with you, [race]. Will you help Piranus?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes, I will.</choiceText>
+<choiceAction>QUEST_ADD 263</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS</lineTag>
+<lineText>You are back, [name], have you defeated the Keymaster and absorbed the key piece?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 263 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 263 1</choiceAction>
+<choiceGoto>GOT_KEYS_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 264 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 264 1</choiceAction>
+<choiceGoto>GOT_KEYS_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 265 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 265 1</choiceAction>
+<choiceGoto>GOT_KEYS_THIRD</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 266 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 266 1</choiceAction>
+<choiceGoto>GOT_KEYS_FOURTH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 267 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 267 1</choiceAction>
+<choiceGoto>GOT_KEYS_FIFTH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 268 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 268 1</choiceAction>
+<choiceGoto>GOT_KEYS_SIXTH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 269 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 269 1</choiceAction>
+<choiceGoto>GOT_KEYS_SEVENTH</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_FIRST</lineTag>
+<lineText>Good work, [name]. Now let's proceed to the next key piece.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 34</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Second Key Piece</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_KEYS_FIRST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 35</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Second Key Piece</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_KEYS_FIRST_LOW_LEVEL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_SECOND</lineTag>
+<lineText>Good work, [name]. Now let's proceed to the next key piece.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 39</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Third Key Piece</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_KEYS_SECOND_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 40</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Third Key Piece</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_KEYS_SECOND_LOW_LEVEL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_THIRD</lineTag>
+<lineText>Good work, [name]. Now let's proceed to the next key piece.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 44</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Fourth Key Piece</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_KEYS_THIRD_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 45</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Fourth Key Piece</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_KEYS_THIRD_LOW_LEVEL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_FOURTH</lineTag>
+<lineText>Good work, [name]. Now let's proceed to the next key piece.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 49</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Fifth Key Piece</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_KEYS_FOURTH_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 50</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Fifth Key Piece</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_KEYS_FOURTH_LOW_LEVEL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_FIFTH</lineTag>
+<lineText>Good work, [name]. Now let's proceed to the next key piece.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 54</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Sixth Key Piece</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_KEYS_FIFTH_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 55</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Sixth Key Piece</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_KEYS_FIFTH_LOW_LEVEL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_SIXTH</lineTag>
+<lineText>Good work, [name]. Now let's proceed to the next key piece.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 59</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Seventh Key Piece</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_KEYS_SIXTH_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 60</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Seventh Key Piece</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_KEYS_SIXTH_LOW_LEVEL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_FIRST_2</lineTag>
+<lineText>The next Keymaster you must defeat is [FF3300]Remia Blackstone[-]. I believe you can find him somewhere in Lir's Reach. Are you ready to defeat this foe and claim his key piece?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the key piece.</choiceText>
+<choiceAction>QUEST_ADD 264</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_SECOND_2</lineTag>
+<lineText>The next Keymaster you must defeat is [FF3300]Grimonric Blackstone[-]. I believe you can find him somewhere in Dustwither Catacombs. Are you ready to defeat this foe and claim his key piece?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the key piece.</choiceText>
+<choiceAction>QUEST_ADD 265</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_THIRD_2</lineTag>
+<lineText>The next Keymaster you must defeat is [FF3300]Davian Blackstone[-]. I believe you can find him somewhere in Shalemont Ravine. Are you ready to defeat this foe and claim his key piece?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the key piece.</choiceText>
+<choiceAction>QUEST_ADD 266</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_FOURTH_2</lineTag>
+<lineText>The next Keymaster you must defeat is [FF3300]Bellacrix Blackstone[-]. I believe you can find him somewhere in Shalemont Ravine. Are you ready to defeat this foe and claim his key piece?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the key piece.</choiceText>
+<choiceAction>QUEST_ADD 267</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_FIFTH_2</lineTag>
+<lineText>The next Keymaster you must defeat is [FF3300]Corvis Blackstone[-]. I believe you can find him somewhere in Stonevale. Are you ready to defeat this foe and claim his key piece?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the key piece.</choiceText>
+<choiceAction>QUEST_ADD 268</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_SIXTH_2</lineTag>
+<lineText>The next Keymaster you must defeat is [FF3300]Ulean Blackstone[-]. I believe you can find him somewhere in Stonevale. Are you ready to defeat this foe and claim his key piece?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the key piece.</choiceText>
+<choiceAction>QUEST_ADD 269</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_SEVENTH</lineTag>
+<lineText>Piranus is glad to see that you are back, [name]. You have now recovered all the key pieces. This is good news, there is hope for this land yet it seems. Let me draw what little power I still have to me now. I will reform the key pieces within you, manipulate the energy, bind them together, until the seven... are as one.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The Portal Key</choiceText>
+<choiceAction>STAGE_COMPLETE 269 1</choiceAction>
+<choiceGoto>GOT_KEYS_SEVENTH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_SEVENTH_2</lineTag>
+<lineText pageNext="Artifacts?">The Portal Key is now complete. Its energy resides within you, and you can now travel to the Otherworld. Now perhaps you will assist Piranus to create a window to the Otherworld and show the people of Dal Riata the growing threat of [FF33CC]Crom[-] and his minions. To regain his magical power, Piranus needs his magical artifacts.</lineText>
+
+<lineText>Piranus was chased from the Otherworld by summoned Eyes, horrible servants of [FF33CC]Crom[-]. In his hurry to leave, Piranus dropped three valuable magical artifacts, which have surely been recovered by the eyes. The artifacts are the Foci of Knowledge, the Bands of Power, and the Orb of Mystery.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Lost Artifacts</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_KEYS_SEVENTH_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_SEVENTH_3</lineTag>
+<lineText pageNext="Next.">Piranus asks for your help - find the Stonevale Portal, then travel through the portal to the Otherworld. When you get there, recover the artifacts from the Eyes, and bring them back here to Piranus. Beware though, [name], for the Otherworld Eyes can see through any disguise - the Hide and Play Dead skills of Rogues, the Camouflage skill of Rangers, even Invisibility Potions.</lineText>
+
+<lineText>Piranus has faith in you though, [race]. With his power restored, Piranus can show these people the danger that lies beyond the Portal. Maybe we can save all Dal Riata in time, yes. Will you help, [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help.</choiceText>
+<choiceAction>QUEST_ADD 270</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_FIRST_LOW_LEVEL</lineTag>
+<lineText>Alas, you are not yet powerful enough to absorb any more of the Keymasters' keys. The energy could tear you apart, my friend. No, come back to me when you are Level 35 or higher and we will continue your search for the Blackstone Keymasters.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_SECOND_LOW_LEVEL</lineTag>
+<lineText>Alas, you are not yet powerful enough to absorb any more of the Keymasters' keys. The energy could tear you apart, my friend. No, come back to me when you are Level 40 or higher and we will continue your search for the Blackstone Keymasters.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_THIRD_LOW_LEVEL</lineTag>
+<lineText>Alas, you are not yet powerful enough to absorb any more of the Keymasters' keys. The energy could tear you apart, my friend. No, come back to me when you are Level 45 or higher and we will continue your search for the Blackstone Keymasters.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_FOURTH_LOW_LEVEL</lineTag>
+<lineText>Alas, you are not yet powerful enough to absorb any more of the Keymasters' keys. The energy could tear you apart, my friend. No, come back to me when you are Level 50 or higher and we will continue your search for the Blackstone Keymasters.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_FIFTH_LOW_LEVEL</lineTag>
+<lineText>Alas, you are not yet powerful enough to absorb any more of the Keymasters' keys. The energy could tear you apart, my friend. No, come back to me when you are Level 55 or higher and we will continue your search for the Blackstone Keymasters.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEYS_SIXTH_LOW_LEVEL</lineTag>
+<lineText>Alas, you are not yet powerful enough to absorb any more of the Keymasters' keys. The energy could tear you apart, my friend. No, come back to me when you are Level 60 or higher and we will continue your search for the Blackstone Keymasters.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CRYSTAL</lineTag>
+<lineText>You're back, [name]. And not just back, you're alive! Oh, Piranus is happy to see you, yes he is. And the magical artifacts, [name], do you have them?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 270 3</choiceAction>
+<choiceGoto>GOT_CRYSTAL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CRYSTAL_2</lineTag>
+<lineText>Ah, these artifacts are the centre of Piranus' power. Yes, I can feel my magical powers returning... I feel more focused, more myself, more alive. I think I will soon be ready to talk to Lord MacLir, and to finally show him the threat that [FF33CC]Crom[-] represents. You have my thanks, [name]. In time we stike more blows against [FF33CC]Crom[-]. For now though, [name], I bid you farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NO_CRYSTAL</lineTag>
+<lineText>Ah, [name]. Piranus senses that you found the artifacts, but have dropped them, or lost them. A little careless, but Piranus is not one to complain. Still, [name] should return to Otherworld and obtain all three artifacts before returning to Piranus.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the artifacts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>CURRENT_1</lineTag>
+<lineText>Yes, [name]? What would you like Piranus to talk about?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Quest.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_KEYS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Portal.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PORTAL_KEY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About Piranus.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BACKSTORY_KEY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2</lineTag>
+<lineText>Yes, [name]? What would you like Piranus to talk about?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Quest.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_CRYSTAL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Portal.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PORTAL_CRYSTAL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About Piranus.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BACKSTORY_CRYSTAL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BACKSTORY_KEY</lineTag>
+<lineText pageNext="Next.">Long time ago, Piranus lived in Otherworld. Was apprentice to Gelebron, a great wizard. Piranus lived in Gelebron's tower, and spent his day in the library learning the ways of magic. From his window he could see a great distance. Beyond the forest that surrounded the tower was the purple swamp, where strange trees raised their pink-leafed branches like fingers toward the sky. That was where the portal back to the mortal realm lay.</lineText>
+
+<lineText pageNext="Next.">If he cast his gaze to the north, Piranus could see the towers of the Prison of the Stars rising above the cliffs. Although the Otherworld was a vast place, the area around Gelebron's tower in was dominated by this Prison. Indeed, Piranus had never seen any other part of the Otherworld, for the region in which he lived was bordered on all sides by impassable cliffs, the rock glowing with an eerie light.</lineText>
+
+<lineText pageNext="Next.">One day Gelebron told Piranus what was held within the Prison. A great evil had once been imprisoned there - an ancient god known as Crom Cruach, who had been defeated long ago by the Celtic gods. He warned Piranus never to go to the Prison, for it was said that although Crom had been stripped of his powers, some part of him still remained, that could reach out and touch the minds of those who were not prepared.</lineText>
+
+<lineText pageNext="Next.">Although Piranus obeyed his master, his couldn't help thinking about [FF33CC]Crom[-], the imprisoned god. He sat at his desk, but instead of studying he would look out of his window, across the forest and cliffs to where the granite towers of the Prison tore at the dark sky... but the more he looked, the more he felt that something was out there, looking back at him. A presence that had slowly turned its mighty gaze upon the tower.</lineText>
+
+<lineText pageNext="Next.">With each day that he sat and watched, Piranus became more aware of the presence beyond his window. Thoughts and images filled his mind until they became a distinct presence... nay, a voice. The voice of [FF33CC]Crom Cruach[-].</lineText>
+
+<lineText pageNext="Next.">'How long have you been here?' the voice taunted Piranus. 'How long have you been under Gelebron's heel? He never wants you to succeed. As long as he lives, you will always be the student, and never the master'. 'If you help me, I will make you more powerful that Gelebron ever could. I will show you magic that has been lost to mankind since the dawn of time'.</lineText>
+
+<lineText pageNext="Next.">Piranus banished the voice from his head. He was a sorcerer, proud and defiant, and would not be used a pawn in a game that only gods can play, but even as Piranus struggled to keep the influence of [FF33CC]Crom[-] from his mind, events were inexorably bringing about change in the Otherworld.</lineText>
+
+<lineText pageNext="Next.">A cold wind had begun to blow in from the north, bringing with it all manner of strange beasts. Even the Wardens, who guarded the Prison of the stars and counted some of the most powerful and noble [class]s among their number, now seemed tense and quick to anger. Gelebron, too, was becoming more isolated, and would spend his days locked in his private chamber, chanting in a language Piranus had never heard.</lineText>
+
+<lineText pageNext="Next.">One night soon after, Gelebron woke Piranus from his sleep. 'Get up' he said. 'The time we have waited for has come. The Wardens battle one another, and fully half of them have turned to our master's cause. Now we must go and join the fight in the name of [FF33CC]Crom[-]'. True enough, the sounds of battle could clearly be heard, and flames lit the stone of the distant Prison.</lineText>
+
+<lineText pageNext="Next.">'Are you mad?' said Piranus, as he got up from his bed and pulled on his robe. 'I do not serve [FF33CC]Crom[-], and neither do you Gelebron'.</lineText>
+
+<lineText pageNext="Next.">'Piranus' said Gelebron. 'Surely you have heard the master's call. Why have you not heeded his words, as I have? The power he promises is more than I could attain through a lifetime of study.'</lineText>
+
+<lineText pageNext="Next.">'It is power you will never have, Gelebron' exclaimed Piranus 'Much as I respect you, you are a fool to think [FF33CC]Crom Cruach[-] would share his power with you.'</lineText>
+
+<lineText pageNext="Next.">'No Piranus', spoke Gelebron gravely, 'you are the fool, for those who do not submit to [FF33CC]Crom[-] bring only swift death upon their heads'. As Gelebron raised his hands, Eldritch power crackling from his fingertips, Piranus did the only thing he could do - he fled.</lineText>
+
+<lineText>Once outside the tower, Piranus paused to cast a locking spell on the door of the tower, using a great deal of his power to seal Gelebron inside. Then he made his way to the Portal. When he came through the Portal to Stonevale, the [FF3300]Blackstone Cabal[-] - foul servants of [FF33CC]Crom[-] - were already on his tail. Piranus used most of what was left of his magic power getting to Stonevale, and to safety. How long this place remains safe though, Piranus cannot say.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PORTAL_KEY</lineTag>
+<lineText pageNext="Next.">The Otherworld is a world of magic, a parallel world. It is on another plane of existence, very different from the mortal realm. That is why they call it the Otherworld, ha ha! Some see Otherworld in dreams and visions, but the only way to truly travel there is through a Portal. Portals appear where a rift has formed between this world and the Otherworld that is stable enough for people to travel through.</lineText>
+
+<lineText pageNext="Next.">Portals can be closed and opened with powerful magic. Recently, [FF33CC]Crom[-] has used his powers to open the portal the leads from the Otherworld to Stonevale, and through this Portal his will march upon this world when the day of invasion comes. Portals though, can be unstable. The Stonevale Portal is newly formed, and people travelling through it may get pulled off the path, lost forvever in the magical ether between the worlds.</lineText>
+
+<lineText pageNext="Next.">A Portal Key allows safe passage through an unstable portal like the one in Stonevale. It anchors the bearer as soon as they step through the portal, and guides them safely to their destination. Most Portal Keys are made of magical energy and are bound to their bearer, though in some cases that energy may be bound to an object, like a physical key.</lineText>
+
+<lineText pageNext="Next.">Piranus had to get out of Stonevale as fast as he could, lest he was caught by the [FF3300]Blackstone Cabal[-], or their allies like the [FF3300]Bloodgrove Druids[-]. However, if you are travelling there, it would help to know where the Stonevale Portal lies, would it not? If you exit Stonevale Farm to the north, then head northwest into the wilds, you will come to the corrupted glade of the [FF3300]Bloodgrove Druids[-]. At the heart of that glade lies the Stonevale Portal.</lineText>
+
+<lineText>Travelling through a portal is just like travelling to any other area. Simply walk up to the portal, and when you receive a prompt asking whether you'd like to travel, tap 'Yes' and you'll be transported to your destination. Of course, if you don't have the right Portal Key, you won't be able to go anywhere!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BACKSTORY_CRYSTAL</lineTag>
+<lineText pageNext="Next.">Long time ago, Piranus lived in Otherworld. Was apprentice to Gelebron, a great mage. Piranus lived in Gelebron's tower, and spent his day in the library learning the ways of magic. From his window he could see a great distance. Beyond the forest that surrounded the tower was the purple swamp, where strange trees raised their pink-leafed branches like fingers toward the sky. That was where the portal back to the mortal realm lay.</lineText>
+
+<lineText pageNext="Next.">If he cast his gaze to the north, Piranus could see the towers of the Prison of the Stars rising above the cliffs. Although the Otherworld was a vast place, the area around Gelebron's tower in was dominated by this Prison. Indeed, Piranus had never seen any other part of the Otherworld, for the region in which he lived was bordered on all sides by impassable cliffs, the rock glowing with an eerie light.</lineText>
+
+<lineText pageNext="Next.">One day Gelebron told Piranus what was held within the Prison. A great evil had once been imprisoned there - an ancient god known as [FF33CC]Crom[-], who had been defeated long ago by the Celtic gods. He warned Piranus never to go to the Prison, for it was said that although [FF33CC]Crom[-] had been stripped of his powers, some part of him still remained, that could reach out and touch the minds of those who were not prepared.</lineText>
+
+<lineText pageNext="Next.">Although Piranus obeyed his master, his couldn't help thinking about [FF33CC]Crom[-], the imprisoned god. He sat at his desk, but instead of studying he would look out of his window, across the forest and cliffs to where the granite towers of the Prison tore at the dark sky... but the more he looked, the more he felt that something was out there, looking back at him. A presence that had slowly turned its mighty gaze upon the tower.</lineText>
+
+<lineText pageNext="Next.">With each day that he sat and watched, Piranus became more aware of the presence beyond his window. Thoughts and images filled his mind until they became a distinct presence... nay, a voice. The voice of [FF33CC]Crom[-].</lineText>
+
+<lineText pageNext="Next.">'How long have you been here?' the voice taunted Piranus. 'How long have you been under Gelebron's heel? He never wants you to succeed. As long as he lives, you will always be the student, and never the master'. 'If you help me, I will make you more powerful that Gelebron ever could. I will show you magic that has been lost to mankind since the dawn of time'.</lineText>
+
+<lineText pageNext="Next.">Piranus banished the voice from his head. He was a sorcerer, proud and defiant, and would not be used a pawn in a game that only gods can play, but even as Piranus struggled to keep the influence of [FF33CC]Crom[-] from his mind, events were inexorably bringing about change in the Otherworld.</lineText>
+
+<lineText pageNext="Next.">A cold wind had begun to blow in from the north, bringing with it all manner of strange beasts. Even the Wardens, who guarded the Prison of the stars and counted some of the most powerful and noble [class]s among their number, now seemed tense and quick to anger. Gelebron, too, was becoming more isolated, and would spend his days locked in his private chamber, chanting in a language Piranus had never heard.</lineText>
+
+<lineText pageNext="Next.">One night soon after, Gelebron woke Piranus from his sleep. 'Get up' he said. 'The time we have waited for has come. The Wardens battle one another, and fully half of them have turned to our master's cause. Now we must go and join the fight in the name of [FF33CC]Crom[-]'. True enough, the sounds of battle could clearly be heard, and flames lit the stone of the distant Prison.</lineText>
+
+<lineText pageNext="Next.">'Are you mad?' said Piranus, as he got up from his bed and pulled on his robe. 'I do not serve [FF33CC]Crom[-], and neither do you Gelebron'.</lineText>
+
+<lineText pageNext="Next.">'Piranus' said Gelebron. 'Surely you have heard the master's call. Why have you not heeded his words, as I have? The power he promises is more than I could attain through a lifetime of study.'</lineText>
+
+<lineText pageNext="Next.">'It is power you will never have, Gelebron' exclaimed Piranus 'Much as I respect you, you are a fool to think [FF33CC]Crom[-] would share his power with you.'</lineText>
+
+<lineText pageNext="Next.">'No Piranus', spoke Gelebron gravely, 'you are the fool, for those who do not submit to [FF33CC]Crom[-] bring only swift death upon their heads'. As Gelebron raised his hands, Eldritch power crackling from his fingertips, Piranus did the only thing he could do - he fled.</lineText>
+
+<lineText>Once outside the tower, Piranus paused to cast a locking spell on the door of the tower, using a great deal of his power to seal Gelebron inside. Then he made his way to the Portal. When he came through the Portal to Stonevale, the [FF3300]Blackstone Cabal[-] - foul servants of [FF33CC]Crom[-] - were already on his tail. Piranus used most of what was left of his magic power getting to Stonevale, and to safety. How long this place remains safe though, Piranus cannot say.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PORTAL_CRYSTAL</lineTag>
+<lineText pageNext="Next.">The Otherworld is a world of magic, a parallel world. It is on another plane of existence, very different from the mortal realm. That is why they call it the Otherworld, ha ha! Some see Otherworld in dreams and visions, but the only way to truly travel there is through a Portal. Portals appear where a rift has formed between this world and the Otherworld that is stable enough for people to travel through.</lineText>
+
+<lineText pageNext="Next.">Portals can be closed and opened with powerful magic. Recently, [FF33CC]Crom[-] has used his powers to open the portal the leads from the Otherworld to Stonevale, and through this Portal his will march upon this world when the day of invasion comes. Portals though, can be unstable. The Stonevale Portal is newly formed, and people travelling through it may get pulled off the path, lost forever in the magical ether between the worlds.</lineText>
+
+<lineText pageNext="Next.">A Portal Key allows safe passage through an unstable portal like the one in Stonevale. It anchors the bearer as soon as they step through the portal, and guides them safely to their destination. Most Portal Keys are made of magical energy and are bound to their bearer, though in some cases that energy may be bound to an object, like a physical key.</lineText>
+
+<lineText pageNext="Next.">Piranus had to get out of Stonevale as fast as he could, lest he was caught by the [FF3300]Blackstone Cabal[-], or their allies like the [FF3300]Bloodgrove Druids[-]. However, if you are travelling there, it would help to know where the Stonevale Portal lies, would it not? If you exit Stonevale Farm to the north, then head northwest into the wilds, you will come to the corrupted glade of the [FF3300]Bloodgrove Druids[-]. At the heart of that glade lies the Stonevale Portal.</lineText>
+
+<lineText>Travelling through a portal is just like travelling to any other area. Simply walk up to the portal, and when you receive a prompt asking whether you'd like to travel, tap 'Yes' and you'll be transported to your destination. Of course, if you don't have the right Portal Key, you won't be able to go anywhere!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_KEYS</lineTag>
+<lineText>To travel through the Stonevale Portal, you will need a Portal Key, that anchors you to your destination and stops you getting lost in the swirling ether between the worlds. The [FF3300]Blackstone Cabal[-] have a Portal Key, but they have split it up between their seven Keymasters. The Key Pieces they carry are not things of iron and brass though... they are made of energy, and are bound to the soul of the bearer. With each Keymaster you defeat, their Key Piece will pass on to you.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_KEYS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_KEYS_2</lineTag>
+<lineText>Piranus has seen the Keymasters both in Lir's Reach and Shalemont Ravine, though they may be in other places too. Regardless, they will surely be keeping out of sight, trying not to draw attention to themselves. If you collect all seven Key Pieces and bring them back here, Piranus will use the last of his magic to bind them together into a working Portal Key that will allow you to travel to the Otherworld. </lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Blackstone Cabal.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_KEYS_CABAL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_KEYS_CABAL</lineTag>
+
+<lineText pageNext="Next.">You know of the [FF3300]Blackstone Cabal[-]? Then you already know more than most. The [FF3300]Blackstone Cabal[-] are servants of [FF33CC]Crom[-], the ancient god of chaos and sacrifice. Long ago, [FF33CC]Crom[-] was defeated by the Celtic gods, stripped of his powers, and locked in a great prison in the Otherworld - the parallel realm of magic that lies alongside this world. I bear a terrible truth that has until now remained hidden from the mortal realm - [FF33CC]Crom's[-] powers are returning.</lineText>
+
+<lineText pageNext="Next.">All the chaos that is wrought in [FF33CC]Crom's[-] name replenishes his power. The raiders, the curse, the Cabal, the invasion of Connacht... all these ultimately have been serving [FF33CC]Crom[-], restoring his power and allowing him to grow stronger. Already he commands much of the Otherworld, but still he is confined to his prison. Soon he will have grown powerful enough to break free, to return to the mortal realm and claim dominion over it... unless the forces of good rise to stop him.</lineText>
+
+<lineText pageNext="Next.">People here are concerned only what they can see and touch. They call Piranus mad, and don't believe a threat that could tear this land asunder draws ever closer. Piranus can cast a spell that would conjure up a window into the Otherworld so the people of Dal Riata can see the threat, prepare themselves for the battle to come, and maybe even stop [FF33CC]Crom[-] before he escapes his confinement.</lineText>
+
+<lineText pageNext="Portal?">Piranus' used all his magic to get here safely, and only his precious magical artifacts can restore his power. Piranus cannot make the journey back, but a [class] like you could travel to the Otherworld and collect the artifacts for him. It is a dangerous place, but could yield great rewards for a [class] like you. Of course, you can only get there through the Stonevale Portal.</lineText>
+
+<lineText pageNext="Next">To travel through the Portal, you will need a Portal Key so you don't get lost in the swirling ether between the worlds. The [FF3300]Blackstone Cabal[-] have a Portal Key, but they have split it up between their seven Keymasters. The Key Pieces they carry are not things of iron and brass though... they are made of energy, and are bound to the soul of the bearer.</lineText>
+
+<lineText>With each Keymaster you defeat, their Key Piece will pass on to you. If you collect all seven Key Pieces and bring them back here, Piranus will use the last of his magic to bind them together into a working Portal Key that will allow you to travel to the Otherworld.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_KEYS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CRYSTAL</lineTag>
+<lineText>Piranus asks for your help - asks you to travel to Stonevale, find the Stonevale Portal, then travel through the portal to the Otherworld. When you get there, recover the artifacts from the Eyes, and bring them back here to Piranus. With his power restored, Piranus can show these people the danger that lies beyond the Portal. Maybe we can save all Dal Riata in time, yes. Will you help, [name]?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>For everything you have done to help, Piranus thanks you. Now we can warn the people of Lir's Reach of the threat that [FF33CC]Crom[-] represents.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

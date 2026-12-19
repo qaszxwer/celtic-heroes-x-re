@@ -1,0 +1,225 @@
+<!-- Harry Hammers
+Occupation: Blunt Trainer
+Location: Lir's Reach
+-->
+
+<xml>
+
+<start>
+<startCondition>QUEST_CURRENT 2602</startCondition>
+<startCondition>STAGE_AVAILABLE 2602 1</startCondition>
+<startGoto>DELIVER_FISH</startGoto>
+</start>
+
+<start>
+<startCondition>HAS_ABILITY 1</startCondition>
+<startGoto>ALREADY_HAS</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS WARRIOR</startCondition>
+<startCondition>HAS_COINS 10</startCondition>
+<startGoto>OPEN_CAN</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>OPEN_MONEY</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN_CANNOT</lineTag>
+<lineText>Who am I? My name's Harold Gunnach, but everyone around here calls me Harry Hammers. I'm the four time hammer-throwing champion in Dun Omhain, but I'm not shy of using my hammers to break some heads when I need to.</lineText>
+<choice>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Blunt training.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CANNOT_TRAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CAN</lineTag>
+<lineText>Who am I? My name's Harold Gunnach, but everyone around here calls me Harry Hammers. I'm the four time hammer-throwing champion in Dun Omhain, but I'm not shy of using my hammers to break some heads when I need to.</lineText>
+<choice>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Blunt training.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MONEY</lineTag>
+<lineText>Who am I? My name's Harold Gunnach, but everyone around here calls me Harry Hammers. I'm the four time hammer-throwing champion in Dun Omhain, but I'm not shy of using my hammers to break some heads when I need to.</lineText>
+<choice>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Blunt training.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ALREADY_HAS</lineTag>
+<lineText>I see your skills in blunt weapons are developing well, [name]. Keep it up, and break some heads!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CAN_TRAIN</lineTag>
+<lineText>Broad shoulders and arms like tree trunks - you look like you'd get along well with blunt weapons. Well you're in luck, because if it goes 'thud', and then your enemies fall over, I can train you in it!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Train in Blunt (10 Gold)</choiceText>
+<choiceAction>LEARN_ABILITY 1 10</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What is the Blunt ability?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I don't want to train.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CAN_TRAIN_2</lineTag>
+<lineText>Broad shoulders and arms like tree trunks - you look like you'd get along well with blunt weapons. Well you're in luck, because if it goes 'thud', and then your enemies fall over, I can train you in it!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Train in Blunt (10 Gold)</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NO_MONEY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What is the Blunt ability?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I don't want to train.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CANNOT_TRAIN</lineTag>
+<lineText>The Blunt ability makes your blunt attacks more effective. Sadly though, it is not an ability that a [class] can become accomplished in.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NO_MONEY</lineTag>
+<lineText>Don't imagine me to be slow in the head, [class]! I'm generous, aye, but I'm not about to train people for free. All Dal Riada would be at my door were that the case. Come back with 10 gold and I'll gladly train you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>The Blunt ability makes your blunt attacks more effective.  The more you use blunt weapons in combat, the more powerful you'll become with them in future as your ability increases.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>The Blunt ability makes your blunt attacks more effective.  The more you use blunt weapons in combat, the more powerful you'll become with them in future as your ability increases.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN_2</choiceGoto>
+</choice>
+</line>
+
+<!-- Fishing Daily Delivery -->
+
+<line>
+<lineTag>DELIVER_FISH</lineTag>
+<lineText>Hmm? Is that Smoked Mackerel I can smell [class]?\n\nI assume you're here to deliver food to me eh? Gotta keep my strength up for training after all!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Here you go!</choiceText>
+<choiceAction>STAGE_COMPLETE 2602 1</choiceAction>
+<choiceGoto>DELIVER_FISH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DELIVER_FISH_2</lineTag>
+<lineText>Hah! James' food never fails to disappoint! Thanks for the delivery [class], it's much appreciated, I was starving!\n\nHead on back to James at the pier and he'll reimburse you, we've got a standing arrangement.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Will do!</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

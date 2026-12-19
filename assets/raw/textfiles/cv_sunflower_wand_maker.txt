@@ -1,0 +1,131 @@
+<!-- Elsya the Shaper (Sunflower Wand Maker) -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 348</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 348 5</startCondition>
+<startGoto>FAERIES_DEFEATED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 348</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 348</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hello, [class]. Perhaps you could help me... no, I fear I am too bold. Let me put it another way - perhaps you would let me tell you a story? It won't take long, I promise.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Sunflowers and Curses</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I've no time for stories.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText pageNext="Next.">When I was a child, I played down by the waterfall just behind the Tavern here in Lir's Reach. One summer, on a day much like this one, I found a faerie drowning in the pool. I rescued her from the pool and nursed her back to health until, at the summer's end, she was once again able to fly.</lineText>
+
+<lineText pageNext="Next.">Over the time she was with me, the faerie said that her tribe were the guardians of summer, and that sunflowers were their symbol. The faerie said that she had given me a gift - the power to shape magic wands from sunflowers that grew on the faerie mounds.</lineText>
+
+<lineText pageNext="Can I have a wand?">This power would manifest only once a year - for a few months every summer. So, every summer I pick sunflowers from the faerie mounds and give them to any worthy [class]s and other adventurers that seek me out.</lineText>
+
+<lineText pageNext="Can I lift the curse?">Alas, this year a trap was set for me. The evil Stinkroot Faeries have placed a curse on the sunflowers - as soon as I cut the stem of the first flower, the curse fell upon me, and took my powers away! This sunflower I hold in my hand is no wand - indeed, until my powers return it is simply a plant, and will remain so until the curse is lifted.</lineText>
+
+<lineText>You can indeed. If the five Stinkroot Faeries are defeated, the curse will be lifted. Physically weak they may be, but they are small and very good at hiding, so they'll be difficult to find. If you are able to lift the curse though, my powers return, and I will shape a Sunflower Wand for you as a reward. Will you help me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the faeries.</choiceText>
+<choiceAction>QUEST_ADD 348</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FAERIES_DEFEATED</lineTag>
+<lineText>You're returned, [name]. Have you defeated the Stinkroot Faeries?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 348 5</choiceAction>
+<choiceGoto>FAERIES_DEFEATED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FAERIES_DEFEATED_2</lineTag>
+<lineText>Well done, [name]! Ah, I can feel the curse lifting even as we speak. I can feel the power returning to my hands. Let me shape this sunflower into a wand for you straight away... yes, there we go, that'll do. Here, your own sunflower wand. Take it, with my thanks.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>To lift the curse that afflicts me, the five Stinkroot Faeries need to be found and defeated. Their names are Darkleaf, Rankthorn, Swamprain, Fenstink, and Pouchreed. Physically weak they may be, but they are small and very good at hiding, so they'll be difficult to find. If you are able to lift the curse though, my powers return, and I will shape a Sunflower Wand for you as a reward.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat the faeries.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>The curse that afflicted me is lifted thanks to you, [name]. I can once again shape Sunflower Wands and join in the summer celebrations. I hope you're enjoying using the Sunflower Wand I made for you - they certainly help you stand out in a crowd!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

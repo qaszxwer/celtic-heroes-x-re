@@ -1,0 +1,412 @@
+<xml>
+
+<stringSub originalString="SPIDER_LORD_60">
+<stringSubLine replacementString="Spider Lord Corash"/>
+</stringSub>
+
+<stringSub originalString="SPIDER_LORD_120">
+<stringSubLine replacementString="Spider Lord Ronax"/>
+</stringSub>
+
+<stringSub originalString="SPIDER_LORD_180">
+<stringSubLine replacementString="Spider Lord Arachnus"/>
+</stringSub>
+
+<stringSub originalString="SPIDER_LORD_60_LOCATION">
+<stringSubLine replacementString="to the west of the Tavern in Lir's Reach"/>
+</stringSub>
+
+<stringSub originalString="SPIDER_LORD_120_LOCATION">
+<stringSubLine replacementString="in the northeast of Lir's Reach"/>
+</stringSub>
+
+<stringSub originalString="SPIDER_LORD_180_LOCATION">
+<stringSubLine replacementString="in Fingal's Cave to the North of the bridge to Carrowmore"/>
+</stringSub>
+
+<stringSub originalString="FALL2014_SPIDER_MEGA_BOSS">
+<stringSubLine replacementString="Urchaid"/>
+</stringSub>
+
+<stringSub originalString="CLASS_GOD">
+<stringSubLine className = "WARRIOR" replacementString="Camulus"/>
+<stringSubLine className = "DRUID" replacementString="Druantia"/>
+<stringSubLine className = "RANGER" replacementString="Flidais"/>
+<stringSubLine className = "MAGE" replacementString="Nechtan"/>
+<stringSubLine className = "ROGUE" replacementString="Lugh"/>
+</stringSub>
+
+<stringSub originalString="CLASS_BONUS">
+<stringSubLine className = "WARRIOR" replacementString="TEST TEST TEST"/>
+<stringSubLine className = "DRUID" replacementString="TEST TEST TEST"/>
+<stringSubLine className = "RANGER" replacementString="TEST TEST TEST"/>
+<stringSubLine className = "MAGE" replacementString="TEST TEST TEST"/>
+<stringSubLine className = "ROGUE" replacementString="TEST TEST TEST"/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 1602</startCondition>
+<startGoto>POSTCOMP_HIGH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1602 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1602</startCondition>
+<startGoto>CURRENT_HIGH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1602</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1601</startCondition>
+<startGoto>POSTCOMP_MID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1601 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1601</startCondition>
+<startGoto>CURRENT_MID</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1601</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1600</startCondition>
+<startGoto>POSTCOMP_LOW</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1600 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1600</startCondition>
+<startGoto>CURRENT_LOW</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1600</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail, [class]. I am Phelan, a druid of the Fianna. Urchaid, the great spider, has risen from the depths, and now a terrible fate has befallen this land.\n\nThe Fianna will stand against such evil, but I hope that - with your help - we will not do so alone.\n\nAlas, you still lack the experience to fight our enemies - return when you are level 60 and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<!--<lineText>Hello, [class], I am a druid of the Fianna. I need your help in a quest to defeat the evil Spider Lords.</lineText>-->
+<lineText>Hail, [class]. I am Phelan of the Fianna. [FALL2014_SPIDER_MEGA_BOSS], the great spider, has risen from the depths, and her minions the Spider Lords now threaten this land.\n\nIf you aid me in the fight against them, you will gain invaluable experience.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Spider Lords?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SPIDER_LORD_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1600</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 105</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Spider Lord Corash</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1601</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 165</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Spider Lord Ronax</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MID</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1602</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Spider Lord Arachnus</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_HIGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SPIDER_LORD_INFO</lineTag>
+<lineText pageNext="How horrible!">Spider Lords are beings who have been infected through a bite from Urchaid or one of her kin.\n\nOnce bitten by such a spider, the victim is implanted with a clutch of spider eggs that eventually hatch and unleash a new wave of the hellish creatures into the world.</lineText>
+
+<lineText>Horrible is the right word, [class].\n\nWhen the cycle is nearing its terrible conclusion and the spiders are almost ready to emerge, the host falls completely under the control of its parasites, and in addition gains extraordinary powers of strength and regeneration.\n\nI pity those who fell victim to the spiders, but they must be destroyed, lest we suffer the same fate.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_LOW</lineTag>
+<lineText>I need you to defeat [SPIDER_LORD_60]. The infestation of spiders within his body grant him incredible powers of resilience, so you must defeat him three times to be certain of his demise.\n\nWhen you have defeated [SPIDER_LORD_60] three times, return to me. Will you help, [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat him.</choiceText>
+<choiceAction>QUEST_ADD 1600</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_MID</lineTag>
+<lineText>I need you to defeat [SPIDER_LORD_120]. The infestation of spiders within his body grant him incredible powers of resilience, so you must defeat him three times to be certain of his demise.\n\nWhen you have defeated [SPIDER_LORD_120] three times, return to me. Will you help, [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat him.</choiceText>
+<choiceAction>QUEST_ADD 1601</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_HIGH</lineTag>
+<lineText>I need you to defeat [SPIDER_LORD_180]. The infestation of spiders within his body grant him incredible powers of resilience, so you must defeat him three times to be certain of his demise.\n\nWhen you have defeated [SPIDER_LORD_180] three times, return to me. Will you help, [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat him.</choiceText>
+<choiceAction>QUEST_ADD 1602</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LOW</lineTag>
+<lineText>I need you to seek out [SPIDER_LORD_60] and defeat him three times to be certain of his demise. You can find [SPIDER_LORD_60] [SPIDER_LORD_60_LOCATION]. Beware, though, of the spiders that surround him.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What spiders?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ADDS_INFO_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MID</lineTag>
+<lineText>I need you to seek out [SPIDER_LORD_120] and defeat him three times to be certain of his demise. You can find [SPIDER_LORD_120] [SPIDER_LORD_120_LOCATION]. Beware, though, of the spiders that surround him.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What spiders?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ADDS_INFO_MID</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HIGH</lineTag>
+<lineText>I need you to seek out [SPIDER_LORD_180] and defeat him three times to be certain of his demise. You can find [SPIDER_LORD_180] [SPIDER_LORD_180_LOCATION]. Beware, though, of the spiders that surround him.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What spiders?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ADDS_INFO_HIGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_ALL</lineTag>
+<lineText>Welcome back, [class]. Have you defeated the Spider Lord?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1600 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated him.</choiceText>
+<choiceAction>STAGE_COMPLETE 1600 1</choiceAction>
+<choiceGoto>TURN_IN_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1601 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated him.</choiceText>
+<choiceAction>STAGE_COMPLETE 1601 1</choiceAction>
+<choiceGoto>TURN_IN_MID</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1602 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated him.</choiceText>
+<choiceAction>STAGE_COMPLETE 1602 1</choiceAction>
+<choiceGoto>TURN_IN_HIGH</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_LOW</lineTag>
+<lineText>This is splendid news, [name]! [FALL2014_SPIDER_MEGA_BOSS] will no doubt find another victim to take [SPIDER_LORD_60]'s place before long, but I am pleased that - for the time being - this land is safe from the nightmarish creatures he once harboured.\n\n No doubt you will have gained invaluable experience in this task, but return to me tomorrow, for I will no doubt have need of your skills again before Samhain is done.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_MID</lineTag>
+<lineText>This is splendid news, [name]! [FALL2014_SPIDER_MEGA_BOSS] will no doubt find another victim to take [SPIDER_LORD_120]'s place before long, but I am pleased that - for the time being - this land is safe from the nightmarish creatures he once harboured.\n\n No doubt you will have gained invaluable experience in this task, but return to me tomorrow, for I will no doubt have need of your skills again before Samhain is done.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_HIGH</lineTag>
+<lineText>This is splendid news, [name]! [FALL2014_SPIDER_MEGA_BOSS] will no doubt find another victim to take [SPIDER_LORD_180]'s place before long, but I am pleased that - for the time being - this land is safe from the nightmarish creatures he once harboured.\n\n No doubt you will have gained invaluable experience in this task, but return to me tomorrow, for I will no doubt have need of your skills again before Samhain is done.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_LOW</lineTag>
+<lineText>Thank you for your help in defeating [SPIDER_LORD_60], [name]. Although [FALL2014_SPIDER_MEGA_BOSS] will no doubt find another victim to take his place before long, at least Lir's Reach is safe for the time being.\n\nReturn to me tomorrow, when we may once again have need of you. For now though, farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_MID</lineTag>
+<lineText>Thank you for your help in defeating [SPIDER_LORD_120], [name]. Although [FALL2014_SPIDER_MEGA_BOSS] will no doubt find another victim to take his place before long, at least Lir's Reach is safe for the time being.\n\nReturn to me tomorrow, when we may once again have need of you. For now though, farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_HIGH</lineTag>
+<lineText>Thank you for your help in defeating [SPIDER_LORD_180], [name]. Although [FALL2014_SPIDER_MEGA_BOSS] will no doubt find another victim to take his place before long, at least Lir's Reach is safe for the time being.\n\nReturn to me tomorrow, when we may once again have need of you. For now though, farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ADDS_INFO_LOW</lineTag>
+<lineText>[SPIDER_LORD_60] is guarded by spiders whose bite can mean death to those who are unprepared. Fortunately, the scorpions you'll find nearby can provide a ready source of antidote for a specific vemon.\n\nIf you are bitten by a Pyre Spider, for example, defeat a Pyre Scorpion and use the Pyre Balm it drops to cure yourself of the effects of the bite. Don't forget, too, that balms can be used as both prevention and cure.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_LOW</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ADDS_INFO_MID</lineTag>
+<lineText>[SPIDER_LORD_120] is guarded by spiders whose bite can mean death to those who are unprepared. Fortunately, the scorpions you'll find nearby can provide a ready source of antidote for a specific vemon.\n\nIf you are bitten by a Pyre Weaver, for example, defeat a Pyre Scorpion and use the Pyre Balm it drops to cure yourself of the effects of the bite. Don't forget, too, that balms can be used as both prevention and cure.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_MID</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ADDS_INFO_HIGH</lineTag>
+<lineText>[SPIDER_LORD_180] is guarded by spiders whose bite can mean death to those who are unprepared. Fortunately, the scorpions you'll find nearby can provide a ready source of antidote for a specific vemon.\n\nIf you are bitten by a Pyre Stalker, for example, defeat a Pyre Scorpion and use the Pyre Balm it drops to cure yourself of the effects of the bite. Don't forget, too, that balms can be used as both prevention and cure.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_HIGH</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

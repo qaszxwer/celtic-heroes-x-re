@@ -1,0 +1,90 @@
+<!-- Gilbert the Guard -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1496</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1496 3</startCondition>
+<startGoto>SEARCHED_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1496 2</startCondition>
+<startGoto>SEARCHED_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1496 2</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The body is twisted in fear.\n\nWhat are MacLir Guards doing so far from the Castle?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>The body seems to have been torn apart by rats.\n\nAfter a few minutes of searching you can't find the journal but you can confirm this was Gilbert the Guard.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction>STAGE_COMPLETE 1496 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SEARCHED_CURRENT</lineTag>
+<lineText>You've searched the body of Gilbert the Guard already.\n\nYou should go and find out what happened to Joan the Guard next.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SEARCHED_AFTER</lineTag>
+<lineText>You've searched the body of Gilbert the Guard already. The journal wasn't there.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>
+

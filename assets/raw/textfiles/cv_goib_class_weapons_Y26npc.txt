@@ -1,0 +1,205 @@
+?<xml>
+
+<!--Comment -->
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Well met, wanderer. Here you'll find class weapons refashioned into legendary visages. Protection? Nay - but elegance aplenty. </lineText>
+
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Story Weapon Replicas</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>SIMPLE_CLASS_SHOPS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Voidsworn Cosmetic Weapons</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>PARTICLE_CLASS_SHOPS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Batwing Cosmetic Weapons</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>PARTICLE_CLASS_SHOPS_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave</choiceText> 
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	</line>
+
+	<!--Non-particle shops -->
+
+    <line>
+	<lineTag>SIMPLE_CLASS_SHOPS</lineTag>
+	<lineText>Here are the questline weapon replicas I can offer you for your class!</lineText>
+
+	     <choice>
+	        <choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Warrior Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 731</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+         </choice>
+
+		 <choice>
+	        <choiceCondition>CLASS DRUID</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Druid Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 733</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+         </choice>
+
+		 <choice>
+	        <choiceCondition>CLASS MAGE</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Mage Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 735</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+         </choice>
+	
+		 <choice>
+	        <choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Ranger Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 737</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+         </choice>
+
+		 <choice>
+	        <choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Rogue Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 739</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+         </choice>
+
+	 <choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Return</choiceText> 
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN</choiceGoto>
+	 </choice>
+
+    </line>
+
+	<!--Particle shop -->
+
+	<line>
+	<lineTag>PARTICLE_CLASS_SHOPS</lineTag>
+	<lineText>Here are the Voidsworn cosmetic weapons I can offer you for your class!</lineText>
+
+	     <choice>
+	        <choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Voidsworn Warrior Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 732</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+         </choice>
+
+		 <choice>
+	        <choiceCondition>CLASS DRUID</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Voidsworn Druid Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 734</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+         </choice>
+
+		 <choice>
+	        <choiceCondition>CLASS MAGE</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Voidsworn Mage Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 736</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+         </choice>
+	
+		 <choice>
+	        <choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Voidsworn Ranger Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 738</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+         </choice>
+
+		 <choice>
+	        <choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Voidsworn Rogue Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 740</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+         </choice>
+
+	 <choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Return</choiceText> 
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN</choiceGoto>
+	 </choice>
+
+    </line>
+
+		<!--Particle shop Batwing -->
+
+	<line>
+	<lineTag>PARTICLE_CLASS_SHOPS_1</lineTag>
+	<lineText>Here are the Batwing cosmetic weapons I can offer you for your class!</lineText>
+
+	     <choice>
+	        <choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Batwing Warrior Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 753</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+         </choice>
+
+		 <choice>
+	        <choiceCondition>CLASS DRUID</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Batwing Druid Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 754</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+         </choice>
+
+		 <choice>
+	        <choiceCondition>CLASS MAGE</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Batwing Mage Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 755</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+         </choice>
+	
+		 <choice>
+	        <choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Batwing Ranger Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 756</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+         </choice>
+
+		 <choice>
+	        <choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Batwing Rogue Weapons</choiceText>
+			<choiceAction>TOKENVENDOR 757</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+         </choice>
+
+	 <choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Return</choiceText> 
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN</choiceGoto>
+	 </choice>
+
+    </line>
+
+
+</xml>

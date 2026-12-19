@@ -1,0 +1,216 @@
+<!-- Captain Teague -->
+
+<xml>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<start>
+<startCondition>STAGE_AVAILABLE 71 0</startCondition>
+<startGoto>FROM_FALLON</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 71 1</startCondition>
+<startGoto>NO_KEY_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 71 2</startCondition>
+<startGoto>GOT_KEY_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 71 3</startCondition>
+<startGoto>NO_KEY_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 71 4</startCondition>
+<startGoto>GOT_KEY_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 71 5</startCondition>
+<startGoto>TO_FALLON</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 72 0</startCondition>
+<startGoto>GANNON</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 71</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 71 2</startCondition>
+<startGoto>GOT_KEY_1A</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 71 0</startCondition>
+<startGoto>FROM_FALLON_2</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>We've been taken prisoner, [class]. Most embarassing. I'd get out of here before they find you too!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye then.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FROM_FALLON</lineTag>
+<!--<lineText>Hail, [class]. Excuse my attire - had a spot of bother with some ruffians.</lineText>-->
+<lineText>Hail, [class]. Excuse my dress - myself and my men are being held prisoner just at the moment. You... ah... haven't come to rescue us, have you?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'm here to rescue you.</choiceText>
+<choiceAction>STAGE_COMPLETE 71 0</choiceAction>
+<choiceGoto>FROM_FALLON_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FROM_FALLON_2</lineTag>
+<!--<lineText>You are? Jolly good! Myself and the other chaps will be most grateful. Well, I imagine that wily old mage has filled you in on most of the details. We're in a bit of a bind, see. Each of us has two shackles on - one on the wrist, the other on the ankle. Hardly fitting for warriors of Clan MacCroin, you know?</lineText>-->
+<lineText>You are? Thanks the gods for that! Each of us has two shackles - and the two Prison Guards - Glumstump and Ruffcramp - have one key each.\n\nGlumstump is in the north of this encampment, and I need you to obtain Glumstump's Shackle Key and bring it back here to me so I can undo the first shackle. Will you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the key.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NO_KEY_1</lineTag>
+<lineText>I need you to obtain Glumstump's Shackle Key and bring it back here to me so I can undo the first shackle. You can find Glumstump in the north of this encampment.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the key.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEY_1</lineTag>
+<lineText>Have you liberated the key from that oaf, Glumstump?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the key.</choiceText>
+<choiceAction>STAGE_COMPLETE 71 2</choiceAction>
+<choiceGoto>GOT_KEY_1A</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEY_1A</lineTag>
+<!--<lineText>Good show! Now all we need is the second key. It's in the possession of that rotten dullard, Ruffcramp. He shouldn't be far away - fetch me the key, and we can get out of this ghastly place.</lineText>-->
+<lineText>Thank you, [name]. Now I need you to get the second key from Ruffcramp, who is hiding somewhere in the south of this camp.\n\nObtain Ruffcramp's Shackle Key and bring it back here to me so I can undo the second shackle and get out of this ghastly place. Will you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the key.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NO_KEY_2</lineTag>
+<lineText>I need you to obtain Ruffcramp's Shackle Key and bring it back here to me so I can undo the first shackle. You can find Ruffcramp in the south of this encampment.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEY_2</lineTag>
+<lineText>[name], my friend! Have you recoverd the key from that greasy-haired fool, Ruffcramp?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the key.</choiceText>
+<choiceAction>STAGE_COMPLETE 71 4</choiceAction>
+<choiceGoto>GOT_KEY_2A</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEY_2A</lineTag>
+<lineText>Then you have secured our freedom, [class], and you have my thanks for that! I will begin freeing my men. You should make your way back to Mage Fallon now - we'll make our move as soon as the coast is clear.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TO_FALLON</lineTag>
+<lineText>Don't tarry here, friend. Head on back to Mage Fallon.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GANNON</lineTag>
+<lineText>Marshal Gannon? The last time I saw him he was celebrating with the Galloglach - no doubt celebrating capturing me! Well he won't be celebrating any more, will he? Go and show him how a [race] fights, [name]!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>My gratitude once again for your assistance, [name]. As soon as my men are ready to go we'll get out of here and prepare our counteroffensive. Hit 'em where it hurts, eh?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,48 @@
+<!-- Lulach the Late -->
+
+<xml>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[FF33CC]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Gosh... Hi, [FF9900][class][-]. I was looking for the [00CC00]Wardens[-] but I slept in.\n\nAll that's left is a note that says, "Gone to the Warden's Grove in [FF33CC]Stonevale[-]."\n\nDo you know where that is?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>You slept in?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SLEEP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Beyond Shalemont.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SLEEP</lineTag>
+<lineText>Well, yes...\n\nDon't look at me like that, [FF9900][class][-], it's not like they've been here for years... have they?!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Best get going.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

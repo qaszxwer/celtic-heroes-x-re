@@ -1,0 +1,250 @@
+<xml>
+
+<start>
+<startCondition>LEVEL_LESS_THAN 180</startCondition>
+<startGoto>OPEN_TOO_LOW</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2979</startCondition>
+<startGoto>QUEST_GATES_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2979</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2978 1</startCondition>
+<startGoto>SEALING_FINISH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2978</startCondition>
+<startGoto>SEALING_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2978</startCondition>
+<startGoto>QUEST_GATES_1</startGoto>
+</start>
+
+
+<!-- OPEN STATEMENTS -->
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome [name], you're here just in time! \n\nWe have battled long and hard against the malevolent and distructive forces of the Blackstone Cabal but I fear that we may have failed in our duty.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Failed?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Long ago, upon leaving the Otherworld, [FF33CC]Nuada[-], King of the Gods, imparted a sacred duty upon his most faithful champions, to watch over the entrace to the mighty citadel of Rath Parras until his return. \n\nDeep within the caverns below Rath Parras lies the prison of [FF33CC]Crom[-], the God of Death and Darkness. He was bound for all eternity by the Gods in order to protect this world against his destructive fury. \n\nCenturies have passed yet we, the Wardens, still stand strong in our resolve and will defend this land until the last man falls. </lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tell me more!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_3</lineTag>
+<lineText>Legends passed through the ages speak of six discs that were created as seals upon [FF33CC]Crom's[-] Prison. Crafted by the God of Smithing himself, [FF33CC]Gofannon[-], these discs would prevent [FF33CC]Crom's[-] escape as long as they stayed safe and whole. \n\nBut over time some of these seals were lost and broken by the forces of evil that work against us, trying to free their master [FF33CC]Crom[-]. Now that the seals are damaged Crom has awoken and his evil is spreading through the Otherworld and we must stop him now or die!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What can we do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_4</lineTag>
+<lineText>We must prevent the rise of [FF33CC]Crom[-] at all costs as our world could not survive his wrath. \n\nYears ago I tasked some of our order to find the seals and return them to the Otherworld. They travelled to Stonevale and I believe that you may have met them. \n\nThe seals that you gathered for us were indeed sent to me, but I fear that some were lost when my messengers were assaulted trying to cross the bridge held by the Blackstone. </lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Well, that's not good.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_5</lineTag>
+<lineText>Will you aid me in finding the [FFFF33]Stolen Disc Fragments?[-] I must have them in order to protect our world from [FF33CC]Crom[-].</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Sealing the Breach</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SEALING_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- TOO LOW -->
+<line>
+<lineTag>OPEN_TOO_LOW</lineTag>
+<lineText>Welcome [name]. \n\nI respect your enthusiasm [class], however I don't have any tasks for you currently. Please return when you have reached level 180 and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Sealing the Breach -->
+<line>
+<lineTag>QUEST_SEALING_1</lineTag>
+<lineText>Many thanks [name]! \n\nIf you can find those [FFFF33]Stolen Disc Fragments[-] for me then I will be leading a force of Wardens into Rath Parras in order to repair the seals and to keep [FF33CC]Crom[-] contained within. \n\n[FFFF33]Seek out the [FF3300]Blackstone Assailants[-] here in The Otherworld and defeat them.[-] One of them is sure to have the Stolen Disc Fragments we need!.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My Reward?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SEALING_REWARD_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find the Fragments?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SEALING_FRAGMENTS_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes, I will find them!</choiceText>
+<choiceAction>QUEST_ADD 2978</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SEALING_REWARD_INFO</lineTag>
+<lineText>If you are able to complete this task then I will grant you a place among us as we enter [FFFF33]The Corrupted Gardens of Rath Parras[-], fighting at my side as we battle the forces of evil. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SEALING_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SEALING_FRAGMENTS_INFO</lineTag>
+<lineText>The [FFFF33]Stolen Disc Fragments[-] were taken by [FF3300]Blackstone Assailants[-] here in the Otherworld.\n\nThey must still be lurking around, and one of them will have those ill gotten gains in their possession.[FFFF33]Seek out and defeat [FF3300]Blackstone Assailants[-] and recover the Stolen Disc Fragments![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SEALING_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SEALING_CURRENT</lineTag>
+<lineText>The [FFFF33]Stolen Disc Fragments[-] were taken by [FF3300]Blackstone Assailants[-] here in the Otherworld.\n\nThey must still be lurking around, and one of them will have those ill gotten gains in their possession.[FFFF33]Seek out and defeat [FF3300]Blackstone Assailants[-] and recover the Stolen Disc Fragments![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SEALING_FINISH</lineTag>
+<lineText>Welcome back [name]! \n\nHave you managed to secure the [FFFF33]Stolen Disc Fragments[-] that we need?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have them all.</choiceText>
+<choiceAction>STAGE_COMPLETE 2978 1</choiceAction>
+<choiceGoto>SEALING_FINISH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SEALING_FINISH_2</lineTag>
+<lineText>Wonderful news! With these fragments recovered, we can finally push forward on our mission deep into the corrupted gardens of Rath Parras.\n\nI assume you'll be joining us, [name]? We'd appreciate the extra pair of hands!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Absolutely, what's our next step?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_GATES_1</choiceGoto>
+</choice>
+</line>
+
+<!-- THROUGH THE GATES-->
+<line>
+<lineTag>QUEST_GATES_1</lineTag>
+<lineText>Thank you again [name] for bringing us the [FFFF33]Stolen Disc Fragments[-], they are essential if we are ever to reseal the prison of [FF33CC]Crom[-]. \n\nI must ask your help again. Our forces have travelled through the Gates of Rath Parras and are gathering their strength in the Corrupted Gardens to retake the fortress from [FF33CC]Crom's[-] minions. \n\nWill you join us? </lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Through the Gates</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_GATES_2</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>QUEST_GATES_2</lineTag>
+<lineText>Excellent, I knew I could count upon your support [name]! \n\nTravel through the Gates behind me and seek Warden Aisling. She is a mighty warrior and one of the fiercest fighters amongst us, entrusted with our first assault upon the dark forces that have become corrupted by the will of [FF33CC]Crom[-]. </lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction>QUEST_ADD 2979</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_GATES_CURRENT</lineTag>
+<lineText>Good luck in your battles [name], go through the Gates behind me and seek out Warden Aisling.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- FINISHED -->
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thank you for all your help [name] in recovering the [FFFF33]Stolen Disc Fragments.[-] \n\nPlease join us in our fight to contain the evil of [FF33CC]Crom[-] by travelling to Crom's Prison Gardens and join our gathering forces.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+</xml>

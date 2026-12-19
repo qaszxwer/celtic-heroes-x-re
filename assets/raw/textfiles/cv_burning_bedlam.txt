@@ -1,0 +1,207 @@
+<xml>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3268</startCondition>
+		<startGoto>POST_MAIN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3268 0</startCondition>
+		<startGoto>POST_MAIN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3268 0</startCondition>
+		<startGoto>OPEN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3267</startCondition>
+		<startGoto>OPEN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_CURRENT 3267</startCondition>
+		<startGoto>OPEN</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>It burns! It hurts! It's all burning!\n\n[i]Though he wails and cries, there's no fire in sight.[/i]\n\nHelp me! Help us! Do something!</lineText>
+		<choice>
+			<choiceOptions></choiceOptions>
+			<choiceText>Nothing's burning!</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>OPEN_2</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3268 0</choiceCondition>
+			<choiceOptions></choiceOptions>
+			<choiceText>[i]Bring Mirain's pastries close.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>MAIN_QUEST</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>OPEN_2</lineTag>
+		<lineText>How can you - You're just like the rest!\n\n[i]His voice rises in screeches. His pain sounds very real.[/i].\n\nSelfish scum! Someone help!</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>You're too far gone.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3267 0</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>MAIN_QUEST</lineTag>
+		<lineText>[i]He seems charmed, drawn to the scent. He eats whimpering and groaning.[/i]\n\nThe...The fire, it's...\n\nIt's gone. It's gone!</lineText>
+		<choice>
+			<choiceOptions></choiceOptions>
+			<choiceText>It was never there. You were in a delusion.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>MAIN_QUEST_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>MAIN_QUEST_2</lineTag>
+		<lineText>Delusion? But it felt so...real.\n\nI saw the docks, my body, on fire. Slow burning, painful, turning everything to coal, I - I can still...I can still. What has the gods done to me...?\n\n[i]He falls into a stupor, idly scratching at his skin. The madness is largely gone, but something still lingers.[/i]</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Leave him be.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3268 0</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>POST_MAIN</lineTag>
+		<lineText>[i]He falls into a stupor, idly scratching at his skin. The madness is largely gone, but something still lingers.[/i]</lineText>
+		<choice>
+			<choiceOptions></choiceOptions>
+			<choiceText>[i]Leave him be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+
+<!-- Unused Conditions
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3271</startCondition>
+		<startGoto>POST_OP</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3271 2</startCondition>
+		<startGoto>POST_OP</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3271 2</startCondition>
+		<startGoto>QUEST_OP_2</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_CURRENT 3271</startCondition>
+		<startGoto>QUEST_OP_2</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_AVAILABLE 3271</startCondition>
+		<startGoto>QUEST_OP_OPEN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_NOT_AVAILABLE 3271</startCondition>
+		<startGoto>POST_MAIN</startGoto>
+	</start>
+
+-->
+
+<!-- CUT QUEST
+
+	<line>
+		<lineTag>QUEST_OP_OPEN</lineTag>
+		<lineText>[i]He breaks out of his stupor at your approach. His skin is itched red and raw, and he speaks between winces.[/i]\n\nYou, you're back! The fire...The fire still lingers.\n\nI can see it at the edge of my vision and I feel it on my skin. If the pastry didn't work, maybe there are other foods out there we could try!
+	</lineText>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3271</choiceCondition>
+			<choiceOptions></choiceOptions>
+			<choiceText>Got something in mind?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>QUEST_ACCEPT</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>You'll have to wait.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_ACCEPT</lineTag>
+		<lineText>The pastries took away most of the vision, but not all...Maybe if we could get our hands on something else? Something for health, for focus, for resilience? You must know something!\n\nPlease, I'm begging you, I can't stand the pain anymore!</lineText>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3271</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Lucidity Snacks.</choiceText>
+			<choiceAction>QUEST_ADD 3271</choiceAction>
+			<choiceGoto>QUEST_OP_2</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Not a clue, sorry.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_OP_2</lineTag>
+		<lineText>Well? Do you have an idea? Something for health, focus, resilience?\n\nGods, please hurry!</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3271 2</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Bring the food close.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>QUEST_OP_3</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>I'll get back to you.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_OP_3</lineTag>
+		<lineText>[i]He takes it and eats it with the haste of an animal.[/i]\n\nOh! That did it! It's gone, I can feel it fading!\n\nOh, [class], I feel so light, so free! I could kiss you!</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Stay where you are or the pain comes back.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3271 2</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>POST_OP</lineTag>
+		<lineText>Oh, [class], I feel so light, so free! I could kiss you!</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Stay where you are.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+-->
+
+</xml>

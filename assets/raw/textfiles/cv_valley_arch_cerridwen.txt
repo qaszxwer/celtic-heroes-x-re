@@ -1,0 +1,73 @@
+<xml>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3275</startCondition>
+		<startGoto>EXPAC_5_QUEST_2_COMPLETED</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3275 2</startCondition>
+		<startGoto>EXPAC_5_QUEST_2_COMPLETED</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3275 2</startCondition>
+		<startGoto>EXPAC_5_QUEST_2</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]Arches of rough stone surround the courtyard, flanked by tattered banners of once-perfect craftsmanship.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave them.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_2</lineTag>
+		<lineText>[i]Arches of rough stone surround the courtyard, flanked by tattered banners of once-perfect craftsmanship.[/i]\n\n[i]Their gold and silver trims have long since frayed into rags.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Examine the banners closely.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q1_1_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q1_1_1</lineTag>
+		<lineText>[i]You eyes recognise what remains of their individuality and emblems.[/i]\n\n[i]On one is a fiery cauldron. The marks of Cerridwen, goddess of fire, fury, and unbridled life.[/i]\n\n[i]On another the head of a black hound, dead-guide of Arawn, the lord of the dead.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Continue.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q1_1_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q1_1_2</lineTag>
+		<lineText>[i]Another still, the sigils of the blessing hand of the wise god-king Nuada.[/i]\n\n[i]And last on this side of the yard, the warlike crossed-weapons of god-general Camulus and patron of Warriors.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Pay your respects and move on.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3275 2</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_2_COMPLETED</lineTag>
+		<lineText>[i]Arches of rough stone surround the courtyard, flanked by tattered banners of once-perfect craftsmanship.[/i]\n\n[i]This one's banner is a cauldron aflame, dedicated to the goddess Cerridwen.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave it be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

@@ -1,0 +1,40 @@
+<xml>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome [name]. Have a spare Sun Masks? Trade your lesser Sun Masks for rarer colors, Champion. Even VFX masks can be earned - by offering normal masks of matching color and a few of [FFFF33]Bounty Harvest Coins[-]. A special harvest coin forged in the radiant warmth of Lugh's light.</lineText>
+
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Sun and Solarflare Sun Masks</choiceText>
+    <choiceAction>TOKENVENDOR 645</choiceAction>
+    <choiceGoto>AFTER</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Goodbye</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>-1</choiceGoto>
+    </choice>
+</line>
+
+
+
+</xml>

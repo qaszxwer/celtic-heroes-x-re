@@ -1,0 +1,94 @@
+<!-- Branwal the Troubador -->
+<xml>
+
+<start>
+<startCondition>QUEST_CURRENT 2611</startCondition>
+<startCondition>STAGE_AVAILABLE 2611 1</startCondition>
+<startGoto>DELIVER_FISH_AGAIN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2596</startCondition>
+<startCondition>STAGE_AVAILABLE 2596 1</startCondition>
+<startGoto>DELIVER_FISH</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ah, an adoring fan!\n\nNot that I blame you, but would you mind waiting until after my performance? I'm incredibly talented, but talking and singing don't tend to go hand in hand!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- A Bite for Branwal -->
+
+<line>
+<lineTag>DELIVER_FISH</lineTag>
+<lineText>Hmm? Is that Whiting Soup I can smell?\n\nI assume you're here to deliver my usual?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I am indeed!</choiceText>
+<choiceAction>STAGE_COMPLETE 2596 1</choiceAction>
+<choiceGoto>DELIVER_FISH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DELIVER_FISH_2</lineTag>
+<lineText>Wonderful! I'll take it off your hands now then [class] if that's quite alright?\n\nHead on back to James at the pier and he'll reimburse you, we've got a standing arrangement.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Will do!</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Another Bite for Branwal -->
+
+<line>
+<lineTag>DELIVER_FISH_AGAIN</lineTag>
+<lineText>Hmm? Is that my Bream Quiches I can smell?\n\nI assume you're here to deliver the food I ordered?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I am indeed!</choiceText>
+<choiceAction>STAGE_COMPLETE 2611 1</choiceAction>
+<choiceGoto>DELIVER_FISH_AGAIN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DELIVER_FISH_AGAIN_2</lineTag>
+<lineText>Wonderful! I'll take it off your hands now then [class] if that's quite alright?\n\nHead on back to Morcan Lerner in Stonevale and he'll reimburse you, we've got a standing arrangement.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Will do!</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

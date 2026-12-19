@@ -1,0 +1,44 @@
+<xml>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>All the other witches in my coven say that I'm good with a needle and thread. In fact, they say that I might make a little gold from all the pretty dresses that I make if I sell them... so here I am! Now, before you look - these clothes are for girls only... that said, would you like to see what I've got?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 1066</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>You won't regret buying from me, [name], these clothes will last a lifetime - they're tough as well as beautiful!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

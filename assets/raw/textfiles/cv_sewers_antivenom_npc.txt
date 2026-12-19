@@ -1,0 +1,636 @@
+<xml>
+
+<!-- Finlow the Smuggler -->
+
+<stringSub originalString="GOOD_SMUGGLERS">
+<stringSubLine replacementString="Aldington Company"/>
+</stringSub>
+
+<stringSub originalString="EVIL_SMUGGLERS">
+<stringSubLine replacementString="Hawkhurst Gang"/>
+</stringSub>
+
+<!--
+<stringSub originalString="">
+<stringSubLine replacementString=""/>
+</stringSub>
+-->
+
+<!-- Open -->
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Ah, I'd heard there was a [class] snooping around our den, and I thought to myself "They'll be perfect to help reclaim our precious cargo, so they will."\n\nSee, the cursed [EVIL_SMUGGLERS] have taken our Cargo Caches and scattered them around these sewers. I need someone to help get them back.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Evil Smugglers.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>EVIL_SMUG_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 492</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Stolen Cargo</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 492</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 492 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Stolen Cargo</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 492 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've recovered the caches.</choiceText>
+<choiceAction>STAGE_COMPLETE 492 1</choiceAction>
+<choiceGoto>GOT_ITEMS_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2661 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Aiding Aldington.</choiceText>
+<choiceAction>STAGE_COMPLETE 2661 2</choiceAction>
+<choiceGoto>DONE_AIDING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2663</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Hawkhurst Poisons</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_POISONS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2663</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2663 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Hawkhurst Poisons</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_POISONS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2663 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've recovered the poisons.</choiceText>
+<choiceAction>STAGE_COMPLETE 2663 1</choiceAction>
+<choiceGoto>DONE_POISONS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 119</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2663</choiceCondition>
+<choiceCondition>QUEST_NOT_AVAILABLE 2664</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NOT_DANIL</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2919</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>More Hawkhurst Poisons</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_POISONS_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2919</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2919 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More Hawkhurst Poisons</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_POISONS_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2919 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've recovered the poisons.</choiceText>
+<choiceAction>STAGE_COMPLETE 2919 1</choiceAction>
+<choiceGoto>DONE_POISONS_AGAIN</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2664</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Danil the Fleet</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DANIL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2664</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2663 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Danil the Fleet</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DANIL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2669 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Death By Drevin</choiceText>
+<choiceAction>STAGE_COMPLETE 2669 3</choiceAction>
+<choiceGoto>DONE_DREVIN</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2922 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Drevin's Dreaded Double</choiceText>
+<choiceAction>STAGE_COMPLETE 2922 3</choiceAction>
+<choiceGoto>DONE_DREVIN_AGAIN</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 120</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2670</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_SNAKE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 121</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2669</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_NOT_SNAKE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Stolen Cargo -->
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>The [EVIL_SMUGGLERS] have scattered our Cargo Caches all around Dunskeig Sewers. If you bring me five Cargo Caches, I'll give you an Smuggler's Tonic that you can take to cure the effects of the Withering Pox that is transmitted by many creatures here in Dunskeig Sewers. Is this deal of interest to you, [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Caches.</choiceText>
+<choiceAction>QUEST_ADD 492</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS</lineTag>
+<lineText>The wanderer returns, I see. So, [name], do you have my Cargo Caches?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have them.</choiceText>
+<choiceAction>STAGE_COMPLETE 492 1</choiceAction>
+<choiceGoto>GOT_ITEMS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2</lineTag>
+<lineText>Excellent work, we'll make a smuggler of you yet, I think. Here's the Antivenom Potion I promised as a reward. If you're unlucky enough to contract Sewerblight, drink the potion and you'll be cured of all the effects. We've still reclaimed but a fraction of our Cargo Caches though, so anytime you want another of these potions, just come back and see me. I'll have some work for you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Aiding Aldington -->
+
+<line>
+<lineTag>DONE_AIDING</lineTag>
+<lineText>Ah, you must be the new "recruit". Boss told me that I should be expectin' some [class] type hero back here soon enough, so he did.\n\nI take it you've done us a service?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have indeed.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_AIDING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_AIDING_2</lineTag>
+<lineText>Hah, fine work! Not much of a scratch on you either, you're a hardy one for sure. I've got a little coin for the trouble, and if you're lookin' for more, I've got plenty of work for a [class] of your talents, so I do...</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Happy to help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_POISONS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Perhaps later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Hawkhurst Poisons -->
+
+<line>
+<lineTag>OPEN_POISONS</lineTag>
+<lineText>The biggest problem that we're currently facing is that our fellows can only fight those Hawkhurst traitors for so long before we get nicked by one of their blades.\n\nAnd a slice from those blades, small as they are, can be more deadly than you could imagine.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Hawkhurst Poisons</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_POISONS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Hold that thought.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_POISONS_2</lineTag>
+<lineText>The poisons that the Hawkhurst use to coat their weapons is an horrific mixture, so it is.\n\n[FFFF33]I need you to head to the western section of the sewers and bring me three samples of Hawkhurst Poison so I can get Mender Raahn working on making a cure.[-]\n\nThe [FF3300]Hawkhurst Blackblades[-] should be carrying vials of the stuff, so hunt them down.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2663</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>On second thought...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_POISONS</lineTag>
+<lineText>Well that's an awfully fancy bottle for something so sinister, so it is.\n\nThe Hawkhurst don't have the capital to afford something this gaudy, let alone the craftsmen to make 'em...</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Perhaps the Blackstone...?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_POISONS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_POISONS_2</lineTag>
+<lineText>We always assumed something was changing hands, gold was the popular theory, but it looks like the Hawkhurst are getting more than just coin for their services.\n\nThis is deeply unsettling...</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2664</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NOT_DANIL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2664</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to move on!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DANIL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I could get more samples?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_POISONS_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need a breather.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- More Hawkhurst Poisons -->
+
+<line>
+<lineTag>OPEN_POISONS_AGAIN</lineTag>
+<lineText>We could do with some more samples of that nasty stuff, so we could.\n\n[FFFF33]I need you to head to the western section of the sewers and bring me three samples of Hawkhurst Poison so I can get more to Mender Raahn for her cure.[-]\n\nThe [FF3300]Hawkhurst Blackblades[-] should be carrying vials of the stuff, so hunt them down.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2919</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>On second thought...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_POISONS_AGAIN</lineTag>
+<lineText>I don't think I'll ever get over how gaudy these bottles are.\n\nSinister, horrible things, so they are!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Here are the vials.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_POISONS_AGAIN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_POISONS_AGAIN_2</lineTag>
+<lineText>We always assumed something was changing hands, gold was the popular theory, but it looks like the Hawkhurst are getting more than just coin for their services.\n\nThis is deeply unsettling...</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2664</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NOT_DANIL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2664</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to move on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DANIL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I want to get more samples.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_POISONS_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need a breather.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Danil The Fleet -->
+
+<line>
+<lineTag>OPEN_DANIL_NOT</lineTag>
+<lineText>[FFFF33]You'll need to complete your current quest for Hawkhurst Poisons before I can send you on the next quest line, [class].[-]\n\nThe [FF3300]Hawkhurst Blackblades[-] in the western sewer tunnels should be carrying vials of the stuff, so hunt them down.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DANIL</lineTag>
+<lineText>I'm not confident that you'd be any use to us currently beyond what you've already done, [class]. No offense intended,  but [FFFF33]come back when you are [00CCFF]Level 119[-].[-]\n\n[FFFF33]However you could still acquire us more samples of that Hawkhurst Poison, if you fancy it?[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get more poisons!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_POISONS_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Another time perhaps.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DANIL</lineTag>
+<lineText>One of my best men is deep in the western sewer tunnels, completely surrounded by Hawkhurst and Blackstone. I sent him through to recover some items discreetly, but he hasn't reported back in quite some time.\n\nI need you to go check up on him.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Danil The Fleet</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DANIL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DANIL_2</lineTag>
+<lineText>[FFFF33]I need you to head through the western tunnels and find [00CC00]Danil the Fleet[-].[-]\n\nHelp him out if he needs it, I'm having second thoughts about sending someone so green into the lion's den, so I am.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will!</choiceText>
+<choiceAction>QUEST_ADD 2664</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>He'll be fine.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<!-- Death By Drevin -->
+
+<line>
+<lineTag>DONE_DREVIN</lineTag>
+<lineText>Good to see you back in one piece [name]. I was beginning to get a bit worried, so I was.\n\nWhat's that there you've brought me?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Drevin the Dreaded's manual.</choiceText>
+<choiceAction>STAGE_COMPLETE 2669 3</choiceAction>
+<choiceGoto>DONE_DREVIN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_DREVIN_2</lineTag>
+<lineText>Well I'll be! You certainly weren't resting on your laurels back there!\n\nI'll get this off to Mender Raahn so she can have a look into developing a cure...</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 120</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_SNAKE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 121</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_NOT_SNAKE</choiceGoto>
+</choice>
+</line>
+
+<!-- Drevin's Dreaded Double -->
+
+<line>
+<lineTag>DONE_DREVIN_AGAIN</lineTag>
+<lineText>A body double of Drevin you say? Those Hawkhurst sure are wiley, so they are.\n\nDid you manage to deal with him, at least?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I did, here's the manual.</choiceText>
+<choiceAction>STAGE_COMPLETE 2922 3</choiceAction>
+<choiceGoto>DONE_DREVIN_AGAIN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_DREVIN_AGAIN_2</lineTag>
+<lineText>He had a copy of the Manual of Many Toxins? I'll destroy it immediately! It simply can't be allowed to fall into the wrong hands, so it can't.\n\nThank you again for your service, [name]. Is there anything else I can help you with?</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 120</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_SNAKE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 121</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_NOT_SNAKE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_SNAKE</lineTag>
+<lineText>Mender Raahn will be taking a look at that Manual that you brought, trying to puzzle out a cure.\n\n[FFFF33]Maybe take a breather, a bit of a rest for yourself, and then go chat with her and see if she needs any help?[-]\n\nYou've done good work here [name], and I look forward to having you around in future, so I do!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, Finlow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_NOT_SNAKE</lineTag>
+<lineText>You could still do with a bit of training, if you don't mind me saying so!\n\n[FFFF33]Once you reach [00CCFF]Level 121[-] you should speak with Mender Raahn.[-]\n\nUntil then, [FFFF33]Danil should still be dealing with stragglers in the western tunnels, I'm sure he'd appreciate a hand, so he would.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall, Finlow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_DREVIN_</lineTag>
+<lineText>Good to see you again [name], anything I can help you with?</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 120</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What can I do next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_SNAKE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 121</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What can I do next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_NOT_SNAKE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Stolen Cargo</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>The [EVIL_SMUGGLERS] have scattered our Cargo Caches all around Dunskeig Sewers. If you bring me five Cargo Caches, I'll give you an Antivenom Potion that you can take to cure the effects of the Sewerblight that is transmitted by many creatures here in Dunskeig Sewers. Is this deal of interest to you, [class]?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Caches.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_POISONS</lineTag>
+<lineText>Remember [class], [FFFF33]I need you to head to the western section of the sewers and bring me three samples of Hawkhurst Poison.[-]\n\nThe [FF3300]Hawkhurst Blackblades[-] should be carrying vials of the stuff, target them when you're ready.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_POISONS_AGAIN</lineTag>
+<lineText>[FFFF33]You'll need to complete your quest for Hawkhurst Poisons before I can send you on the next quest line, [class].[-]\n\nThe [FF3300]Hawkhurst Blackblades[-] in the western sewer tunnels should be carrying vials of the stuff, target them when you're ready.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DANIL</lineTag>
+<lineText>Don't forget, [FFFF33]I need you to head through the western tunnels and find [00CC00]Danil the Fleet[-].[-]\n\nHelp him out if he needs it, I'm having second thoughts about sending someone so green into the lion's den, so I am.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm on my way.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+<line>
+<lineTag>EVIL_SMUG_INFO</lineTag>
+<lineText pageNext="Next.">The [GOOD_SMUGGLERS] - that's myself and the rest of the men and women you see around you - have operated out of Dunskeig Sewers for many a year. Not long before the tremors shook the earth and exposed these sewers for adventurous types like you to explore, men from a group called the Blackstone Cabal came to see us, and gave us an offer.</lineText>
+
+<lineText pageNext="Next.">They wanted us to smuggle corpses for them, no matter if they came from the battlefield or the graveyard. The pay was good, but we refused to do such vile work... at least, some of us did. There are always those who forget their morals when they see the flash of gold, and the Cabal's coin proved too tempting. We fell to arguing, and the group that wanted to side with the Cabal left us and formed the [EVIL_SMUGGLERS].</lineText>
+
+<lineText>The [EVIL_SMUGGLERS] have raided our hidden vaults, and now many of our valuable Cargo Caches lie scattered across these sewers, and if we want to turn a profit we need to get them back. If you ask me, the [EVIL_SMUGGLERS] are sending us a message - a declaration of war. Well I'll tell you something, [race]. No [GOOD_SMUGGLERS] Smuggler is going down without a fight.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

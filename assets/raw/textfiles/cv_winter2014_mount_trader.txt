@@ -1,0 +1,58 @@
+<!-- Winter2014 Mount Trader -->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 10000</startCondition>
+<startGoto>OPEN_ENOUGH</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I am Dolina, from the hidden valley of Glenmor. There, amongst the snow-capped hills, our tribe of artisans work tirelessly to create ever greater feats of craftsmanship.\n\nAlas, you do not have enough to afford my wares - return to me when you have at least 10,000 gold, and I will happily show you what I have to offer.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ENOUGH</lineTag>
+<lineText>I am Dolina, from the hidden valley of Glenmor. There, amongst the snow-capped hills, our tribe of artisans work tirelessly to create ever greater feats of craftsmanship.\n\nYou have enough to afford my wares, so I am happy to show you what I have to offer - magical wings, that will carry you through the air. Would you like to take a look?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me.</choiceText>
+<choiceAction>SHOP 12005</choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

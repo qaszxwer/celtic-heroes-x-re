@@ -1,0 +1,334 @@
+<!-- Taliesin the Bard -->
+
+<xml>
+
+<!-- On 'Enchanted', hasn't yet talked to Taliesin -->
+<start>
+<startCondition>STAGE_AVAILABLE 1884 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-- On 'Enchanted', has talked to Taliesin -->
+<start>
+<startCondition>QUEST_CURRENT 1884</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings, [class]. You are a traveller, I presume, though are we not all travellers, riding the current down the great river of life? I'm Taliesin, a wandering bard. I've come to know a great deal about the world from my travels. Tell me, is there anything I can help you with?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How to play.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLAY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The World.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WORLD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PLAY</lineTag>
+<lineText>You wish to become a hero? I can see fire in your heart, young [class]. I believe you have what it takes. What in particular would you like help with?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Movement.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MOVEMENT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Characters and disposition.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHARACTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Attacking.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ATTACKING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TALKING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>MOVEMENT</lineTag>
+<lineText>You can move around using the virtual joystick in the bottom left corner of your screen. Dragging across any other part of the screen moves the camera. Pinch and zoom to move the camera closer or further, or all the way in for a first person view. To configure the controls just how you like them go to the options page by pressing the Celtic symbol at the top left of your screen.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FASTTRAVEL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FASTTRAVEL</lineTag>
+<lineText>If you need to travel somewhere quickly, you can instantly 'fast-travel' to a Leystone by tapping on your map screen. Leystones are ancient stones dotted around the world that are connected by magical energy. You can discover new Leystones by moving close to them. You have already found the Leystone here at the beach when you arrived here. The map screen is accessed via the Celtic symbol at the top left of your screen.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Anything else?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FASTTRAVEL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FASTTRAVEL_2</lineTag>
+<lineText>You can only fast-travel with a certain number of items in your inventory. If you have picked up too many items, it will destabilise the currents of magic energy connecting the Leystones, and you will be unable to fast-travel. However, you can buy a 'Backpack Expansion' to increase your fast-travel limit, or buy some 'Leystone Fragments' - each fragment allows one free fast-travel regardless of what items you have. Both can be bought from the Item Shop.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLAY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHARACTER</lineTag>
+<lineText>There are many people and creatures in the world that you'll encounter on your travels. A name above their head tells you who they are, and their disposition towards you. If their name is green, they are friendly towards you and can be talked to. If their name is yellow, they are non-hostile, but will defend themselves if attacked. If their name is red, they will attack you on sight, and you will have to defend yourself!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Anything else?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHARACTER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHARACTER_2</lineTag>
+<lineText>Yes. An enemy's 'power rating' is displayed just above their name as one or more stars. The more powerful an enemy, the more stars they will have. Five or six star enemies will often require large groups of heroes working together in order to defeat them. A creature's level is also displayed in brackets next to it's name. Enemies of a higher level than you will present a serious challenge to you in combat.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLAY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ATTACKING</lineTag>
+<lineText>If you see a person or creature whose name is displayed in yellow or red, they can be attacked. First, tap on the creature you want to attack so that a green circle appears at their feet, then to attack them tap the round sword button in the bottom-right of the screen. You only have to tap once to keep attacking automatically, leaving you free to concentrate on other things like using skills and items.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLAY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TALKING</lineTag>
+<lineText>All heroes possess 'skills' - special techniques to give you an edge in combat. You probably have one equipped right now, in the 'hotbar' on the right of your screen. You can learn new skills by buying 'Skill Books' from characters you meet around the world. Once you have a skill book, go into your inventory, select the skill book, and tap 'use'. You will now learn the skill contained within the book.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUESTS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUESTS</lineTag>
+<lineText>Each time you go up a level, you get a 'Skill Point'. You can use Skill Points to upgrade your skills, making them more powerful. To do this, go to the skills page, and tap on one of your skills. If you have Skill Points available, you will see an 'Upgrade' button on it. Tap this, and you will increase your skill by one level. At higher levels, skills are very powerful, but they also use more energy, so make sure you have enough to use them!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Anything else?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUESTS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUESTS_2</lineTag>
+<lineText>You can also learn 'Abilities'. Abilities provide a bonus to your damage with weapons and skills, and to your chance to hit with weapons. A different Ability is required for each type of weapon, and for each type of skill. You can learn an Ability by talking to the appropriate trainer. Most trainers will only train certain classes. Once you have an Ability, you can increase it by using that type of weapon or skill.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Give me an example.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUESTS_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUESTS_3</lineTag>
+<lineText>Very well. Say you have a sword, you would want to learn the 'Sword' Ability. So, you'd go and see a Sword Trainer. I think there's one in Farcrag Castle, in fact. You'd talk to him, pay his fees, and receive the training. Your Sword Ability would now be at 0. To increase it, you would have to fight some enemies using a sword. Your Sword Ability would soon increase, and with it would come increased damage and chance to hit whenever you used a sword.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLAY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WORLD</lineTag>
+<lineText>I have travelled far and wide in these lands, [name]. I have listened, learned, and told of my travels in story and song. What would you like to know about?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Celtic lands.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LANDS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The gods.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GODS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Enemies and threats.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>THREATS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>You, Taliesin.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TALIESIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LANDS</lineTag>
+<lineText>The Celtic lands are vast, stretching from Pictland in the north to Gaul in the south. Of course, the Celtic lands aren't a single kingdom, but rather are a whole patchwork of small realms, clans and factions. This region is called Lir's Reach. It's on the coast of one of the northernmost kingdoms, known as Dal Riata. South of Lir's Reach lies Shalemont Ravine, home to Clan MacCroin, and the magical region of Stonevale.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WORLD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GODS</lineTag>
+<lineText>Once, long ago, the gods walked the land like you or I. They have long since departed for the Otherworld - the world of magic. Never fear though, [class], for they look down upon us, and guide us through the journey of our lives. Danu is the mother of all the gods, and so the mother of us all. However, there are many other gods too.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Tell me more.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MORE_GODS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WORLD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MORE_GODS</lineTag>
+<lineText>Well, I can't tell you about all the gods right now, but I'll mention the more powerful ones. Lugh is the champion of the gods, a mighty warrior. Lir is the god of the sea, and controls the tides. The MacLirs believe they are descended from him. Kernunnos is the god of the wilds, the patron of rangers. Nechtan is the wisest of the gods, and guards the well of knowledge, and Morrigan is the dark goddess of war and slaughter.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WORLD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>THREATS</lineTag>
+<lineText>It's a dangerous world out there, to be sure. Here in Lir's reach, a traveller can usually walk the roads in peace, but of late things have become a lot more dangerous, with bandits and outlaws on the roads. Even the wolves seem to be more vicious than usual. Still, if you travel south to Shalemont Ravine or Stonevale, things will be even more dangerous.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WORLD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TALIESIN</lineTag>
+<lineText>Me? I've been many different things in my time. A bit of everything. I'm a bard, a poet, a chronicler, a traveller and a magician. When I'm not travelling, I'm usually at the court of the Magician-King, Math, in the kingdom of Gwynedd, far to the south. That's my home. Snow-capped mountains, rugged coasts, misty forests... it really is beautiful, [name]. Maybe you'll travel there yourself sometime.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WORLD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Good day, [name]. Surely you're too experienced by now to need my advice, but I'm happy to talk you through some of the basics if that's what you'd like. Or... was there something else?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The Falling Star.</choiceText>
+<choiceAction>STAGE_COMPLETE 1884 0</choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>Ah, you know about the Falling Star! I saw it land in the shallows just off the beach, and retrieved it from the water. It was heavy, and still warm to the touch! A most peculiar object, I must say. Alas, I lost it in a game of Knucklebones with Jaryn the Smuggler. If you seek the Falling Star, talk to him. You can find Jaryn at the Smuggler's Rest tavern, in the east of Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I mislaid the Falling Star down by the Eastern Dock. One of the people down there will probably have it. You should ask around down there and see what you can dig up. Good luck in your search!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

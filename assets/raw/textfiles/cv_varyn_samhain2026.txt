@@ -1,0 +1,151 @@
+<xml>
+
+<start>
+		<startCondition>QUEST_COMPLETE 3502</startCondition>
+		<startGoto>ALL_DONE</startGoto>
+</start> 
+
+<start>
+		<startCondition>QUEST_CURRENT 3502</startCondition>
+		<startCondition>STAGE_AVAILABLE 3502 1</startCondition>
+		<startCondition>HAVE_ITEM 76244 6</startCondition>
+		<startGoto>QUEST_HAND_IN</startGoto>
+</start> 
+
+<start>
+		<startCondition>QUEST_CURRENT 3502</startCondition>
+		<startCondition>STAGE_AVAILABLE 3502 1</startCondition>
+		<startCondition>NOT_HAVE_ITEM 76244 6</startCondition>
+		<startGoto>QUEST_IN_PROGRESS</startGoto>
+</start> 
+
+<start>
+		<startCondition>QUEST_CURRENT 3502</startCondition>
+		<startCondition>STAGE_NOT_AVAILABLE 3502 1</startCondition>
+		<startGoto>QUEST_IN_PROGRESS</startGoto>
+</start>
+
+<start>
+		<startCondition>QUEST_AVAILABLE 3502</startCondition>
+		<startCondition>HAVE_ITEM 76248 1</startCondition>
+		<startGoto>QUEST_START</startGoto>
+</start>
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Howling Key... make sure you first have the keys then come to me.\n\nThe keys can be obtained from Kane or the Samhain Legacy Bosses.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_START</lineTag>
+	<lineText>...and then I figured out that a drop of lilly made the spell work...</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>What was that?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_START_2</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_START_2</lineTag>
+	<lineText>Ah, it's you. Kane told me about you. Now after you cleaned a few Legacy monsters you have to know they feed on souls and once killed the souls get bind into chests I enchanted. Only a Howling key can open the chest.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>How do I find those chests?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_START_3</choiceGoto>
+	</choice>
+</line>
+
+
+
+<line>
+	<lineTag>QUEST_START_3</lineTag>
+	<lineText>The chests are located in the zones where the Legacy Monsters usually are. Recently I had few chests opened by strangers that want to sell the orbs, so I can put a Howling Scorpion to protect the chests. Slay the scorpio and there is a chance the next spawn to be the Howling Chest.\n\nIf you fall short on keys try killing more Legacy Monsters, they most probably have stolen some keys from Kane. You will have to open chests and retrieve the orbs back to me.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>And I will get?</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>QUEST_START_4</choiceGoto>
+	</choice>
+</line>
+
+
+<line>
+	<lineTag>QUEST_START_4</lineTag>
+	<lineText>Kane was right, an annoying one you are. Weapon Legacy Samhain Bat Fragments. I can cook up a spell for those if you want them?</lineText>
+	<choice>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Souls from Beyond</choiceText>
+		<choiceAction>QUEST_ADD 3502</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Nope, not interested</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+<line>
+	<lineTag>QUEST_IN_PROGRESS</lineTag>
+	<lineText>Remember, there are scorpios protecting the chests. Slay the Howling Scorpio to make the purple chests spawn. If you fall short on keys more can be found in the Legacy monsters - they must have stolen some keys from Kane. \n\nDon't come back if you don't have all 6 orbs! </lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Noted!</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<line>
+	<lineTag>QUEST_HAND_IN</lineTag>
+	<lineText>Ah, you did it? I mean yes you did, I always believed you will bring them back to me. Good job. Here is the rewards, your Weapon Legacy Samhain Bat Fragment.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Thanks</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>QUEST_HAND_IN_1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_HAND_IN_1</lineTag>
+	<lineText>Come back again soon! I may have more of those to offer you!</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Okay</choiceText>
+		<choiceAction>STAGE_COMPLETE 3502 1</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>ALL_DONE</lineTag>
+	<lineText>Come back again next week! I may have more of those Weapon Legacy Samhain Bat Fragments!</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Okay</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+</xml>

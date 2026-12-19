@@ -1,0 +1,397 @@
+<!-- Mage Fallon
+
+Starts: 70,71,72,73
+Completes: 69,70,71,72
+ -->
+ 
+<xml>
+
+<!-- You're the hero -->
+<start>
+<startCondition>QUEST_COMPLETE 74</startCondition>
+<startGoto>HERO</startGoto>
+</start>
+
+<!-- Bringing Gannon's Letter back to Mage Fallon -->
+<start>
+<startCondition>STAGE_AVAILABLE 72 1</startCondition>
+<startCondition>HAVE_ITEM 17007 1</startCondition>
+<startGoto>DARRION_DEAD</startGoto>
+</start>
+
+<!-- After finding the position during 'To Grey Gorge' -->
+<start>
+<startCondition>STAGE_AVAILABLE 69 1</startCondition>
+<startGoto>OPEN_SIMON</startGoto>
+</start>
+
+<!-- Returning after killing Connacht Trappers -->
+<start>
+<startCondition>STAGE_AVAILABLE 70 1</startCondition>
+<startGoto>HAGVAR_DEAD</startGoto>
+</start>
+
+<!-- Return after freeing Captain Teague -->
+<start>
+<startCondition>STAGE_AVAILABLE 71 5</startCondition>
+<startGoto>RETURNED</startGoto>
+</start>
+
+<!-- Currently killing Trappers -->
+<start>
+<startCondition>QUEST_CURRENT 70</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!-- Currently freeing Captain Teague -->
+<start>
+<startCondition>QUEST_CURRENT 71</startCondition>
+<startGoto>CURRENT_2</startGoto>
+</start>
+
+<!-- Currently killing Marshal Gannon -->
+<start>
+<startCondition>QUEST_CURRENT 72</startCondition>
+<startGoto>CURRENT_3</startGoto>
+</start>
+
+<!-- Currently taking Gannon's Letter back to Isla -->
+<start>
+<startCondition>QUEST_CURRENT 73</startCondition>
+<startGoto>CURRENT_4</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'Marshal Gannon' -->
+<start>
+<startCondition>QUEST_COMPLETE 72</startCondition>
+<startGoto>DARRION_DEAD_2</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'The Rescue' -->
+<start>
+<startCondition>QUEST_COMPLETE 71</startCondition>
+<startGoto>RETURNED</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'The Other Side' -->
+<start>
+<startCondition>QUEST_COMPLETE 70</startCondition>
+<startGoto>HAGVAR_DEAD_2</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'To Grey Gorge' -->
+<start>
+<startCondition>QUEST_COMPLETE 69</startCondition>
+<startGoto>OPEN_BRUCE_2</startGoto>
+</start>
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>What are you doing out here, [class]? Don't you know it's dangerous? Well, if you must go waltzing around a war zone, at least don't give away our position!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SIMON</lineTag>
+<lineText>[class], I see you do not bear the colours of Connacht. I'll resist roasting you with a ball of flame, then, and ask you your purpose here - we've been trying to hide from the Connacht patrols ever since our war party was wiped out. So who are you, and more importantly, who sent you to us?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Captain Cullen sent me.</choiceText>
+<choiceAction>STAGE_COMPLETE 69 1</choiceAction>
+<choiceGoto>OPEN_BRUCE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BRUCE_2</lineTag>
+<lineText>Then I am surprised you are alive! Most of his plans seem to result in the death of our own troops... I am Mage Fallon - and from the look of it, I'm the last mage Clan MacCroin has. I'm pleased to make your acquaintance, [name]. Now, I would know more of what Cullen has had you doing - what tasks has he sent you on?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Killing Pitfighters.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BRUCE_2A</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BRUCE_2A</lineTag>
+<lineText>Hmm... those who potentially posed a direct threat to the camp where he was stationed... such a low-ranking type of soldier would not know... well, forgive me my musings. Do go on - what else have you been doing for Cullen?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Recovering Ternstones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BRUCE_2B</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BRUCE_2B</lineTag>
+<lineText>Ternstones? Ha - I suppose you were told they were a valuable gem or some such, am I right? [name], Ternstones are nothing but a common stone found in Connacht - true, they are carried by many Connacht mages, but only as a traditional trinket, a thing of superstition. They have no real power whatsoever, and I warrant that Cullen knows that. Ternstones, ha ha... then he sent you here, yes?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>That's right.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BRUCE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BRUCE_3</lineTag>
+<lineText>Allow me to let you in on a theory of mine, the thoughts of a wary old mage. Cullen has been sending our troops on hopeless missions for a while now. Either into ambushes or against impossible odds. The troops wouldn't question him - he's their commander, after all. I am not a common soldier, but as soon as I questioned Cullen, I found myself sent on this suicide mission.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Suicide mission?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BRUCE_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BRUCE_4</lineTag>
+<lineText>What else can I call it? We were ordered to retake the bridge over the river below us, but it was an impossible task - we were attacked from all sides, and shot to pieces on the bridge. Many were captured, including our leader, Captain Teague. Well, I seemed to be second in command after that, so I led the survivors back here. I think Cullen intended to see us killed - and I think the same goes for you.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Cullen wants me dead?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BRUCE_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BRUCE_5</lineTag>
+<lineText>Think about it, [name]. He's sent you on your own into dense pockets of enemies, against tougher and tougher opponents, and all on pointless missions and wild goose chases. I think he sent you down here knowing that you would be walking into the jaws of death. But he has underestimated you - you have survived, as have we. Long have I suspected a plot within the Clan - now we must devise a plot of our own.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What do we do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BRUCE_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BRUCE_6</lineTag>
+<!--<lineText>We cannot act without evidence against Cullen - the soldiers will always take his word over ours. Their loyalty though lies with Isla - she is the current leader of our clan. We need to find some evidence and get it to Isla. Now, it so happens that we managed to capture one of Lord MacRoth's soldiers during our retreat. I propose that I question him for information that could help us.</lineText>-->
+<lineText>We need to find some evidence that Cullen is working for the Connacht. During our attack on the bridge, several of our own were captured, but we took a Connacht prisoner in return. I need you to go to the other side of the river and rescue our people. In the meantime, I'll question the prisoner and see what he knows about Cullen's deception.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Other Side</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BRUCE_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BRUCE_7</lineTag>
+<!--<lineText>While I question the prisoner, I need you to rescue our comrades who have been taken captive by MacRoth's forces. Now, when we tried to cross the bridge, we were stopped by a type of Connacht archer called a trapper - they use bolases to slow down their foes before shooting them full of arrows. I counted five trappers when we made our assault on the bridge - I want you to kill them all.</lineText>-->
+<lineText>Before you can rescue anyone, you'll need to deal with the Connacht Trappers who lurk on the other side of the river. Their bolases can slow you down and make any rescue impossible.\n\nI need you to defeat five Connacht Trappers then return to me. Will you defeat the Trappers, [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the Trappers.</choiceText>
+<choiceAction>QUEST_ADD 70</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>The fields to the north are crawling with Skullcrusher Scouts, and we need to know where they're coming from. I need you to go the Northern Peninsula and see if you can spot where the raiders might have made camp. Try and sneak past the Scouts and keep heading northeast until you reach the Peninsula. You'll know when you get there.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 15</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNED</lineTag>
+<lineText>Were you able to free Captain Teague, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I was.</choiceText>
+<choiceAction>STAGE_COMPLETE 71 5</choiceAction>
+<choiceGoto>RETURNED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNED_2</lineTag>
+<lineText>What a blessing you are, [name]. I grieve for the warriors we lost in the initial assault, but to know that our captured comrades will soon be making their way back here will raise the spirits of us all.\n\nOur friend from Connacht has yielded further information - I think we have what we need. From what I understand, one of the four who made the pact was MacRoth's right-hand man, Marshal Gannon.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Marshall Gannon</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RETURNED_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNED_3</lineTag>
+<!--<lineText>Marshal Gannon is in charge of the prisoners in MacRoth's army. Apparently, he always oversees taking them to the castle himself. This means he's likely to be on the other side of the river right now, probably somewhere in the camps. You must find him, and do what you have to do to find some evidence about this pact, and about the traitors within our clan.</lineText>-->
+<lineText>Marshal Gannon has a letter from MacRoth that confirms the identity of the other traitors amongst our ranks.\n\nGannon can be found across the river, on the eastern edge of the Connacht camp. I need you to defeat him, take his letter, and return it to me. Will you do this, [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the letter.</choiceText>
+<choiceAction>QUEST_ADD 72</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD</lineTag>
+<lineText>Good to see you once again, [name]. I trust you taught those Trappers a lesson?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I certainly did!</choiceText>
+<choiceAction>STAGE_COMPLETE 70 1</choiceAction>
+<choiceGoto>HAGVAR_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_2</lineTag>
+<lineText>Excellent - that should make it easier to cross that bridge in future. You'll be interested to know that our prisoner has divulged some information - certain members of Clan MacCroin used to serve alongside Lord MacRoth before his exile.\n\nIt seems that there were three in particular who were MacRoth's favourites.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_3</lineTag>
+<lineText>Well, these three, along with MacRoth himself, took an oath of brotherhood with one another - they created a pact that forbade any disloyalty to their brothers, but gave them great power in return. I don't yet know who these might be, but I will continue my questioning.\n\nIn the meantime, I need you to undertake the next stage of our rescue mission.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Rescue</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_4</lineTag>
+<lineText>Captain Teague and the other captives from our warband have been imprisoned somewhere to the South of the camp on the other side of the river. From what I can tell, they're held there before they're taken up to the castle itself.\n\nI need you to free the captives before they get taken beyond our reach. Can you do this?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 71</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DARRION_DEAD</lineTag>
+<lineText>I am glad to see you have returned safely, [name]. Do you have the evidence we seek?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I found this letter.</choiceText>
+<choiceAction>STAGE_COMPLETE 72 1</choiceAction>
+<choiceGoto>DARRION_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DARRION_DEAD_2</lineTag>
+<lineText>A letter - let me see... "My brothers - Cullen, Gannon and Luther. Soon we shall be reunited, and the long years of hurt and loyalty will be repaid in full. MacRoth." By Nechtan's Well! This not only implicates Cullen, as we suspected, but Luther - the chieftain's brother and my own superior!\n\nThis is the evidence we need to uncover this plot!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Traitors Unmasked</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DARRION_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DARRION_DEAD_3</lineTag>
+<lineText>You must take this letter back to Isla MacCroin as soon as possible but I know Private Bruce also has something for you to resolve.\n\nI give my gratitude for all that you've done for us, [name]. I hope our paths cross again.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction>QUEST_ADD 73</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I need you to defeat five Connacht Trappers then return to me.\n\nYou can find the Trappers on the other side of the river from me, near the water's edge.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2</lineTag>
+<lineText>You need to find Captain Teague.\n\nHe and the other prisoners were taken across the other side of the river to where the enemy campsite is - I expect you'll find them mining the rocks to the South of there.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_3</lineTag>
+<lineText>Marshal Gannon has a letter from MacRoth that confirms the identity of the other traitors amongst our ranks.\n\nGannon can be found across the river, on the eastern edge of the Connacht camp. I need you to defeat him, take his letter, and return it to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the letter.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_4</lineTag>
+<lineText>Make sure you have Marshal Gannon's letter, then take it with you back to the MacCroin Encampment and show it to Isla MacCroin.\n\nWe'll show these traitors that Mage Fallon and [name] are not forces to be trifled with!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HERO</lineTag>
+<lineText>The sun shines a little brighter today, [name]\n\nWe have heard of Luther's defeat and the Connacht have fallen into disarray. Soon we will gather our forces and take back Bronhold Keep.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

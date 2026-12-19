@@ -1,0 +1,235 @@
+<xml>
+
+<start>
+		<startCondition>QUEST_COMPLETE 3485</startCondition>
+		<startGoto>ALL_DONE</startGoto>
+</start> 
+
+<start>
+		<startCondition>QUEST_CURRENT 3485</startCondition>
+		<startCondition>STAGE_AVAILABLE 3485 4</startCondition>
+		<startGoto>MASTER_HAND_IN</startGoto>
+</start>  
+
+<start>
+		<startCondition>QUEST_CURRENT 3485</startCondition>
+		<startCondition>STAGE_NOT_AVAILABLE 3485 4</startCondition>
+		<startGoto>MASTER_IN_PROGRESS</startGoto>
+</start>  
+
+<start>
+		<startCondition>QUEST_AVAILABLE 3485</startCondition>
+		<startGoto>MASTER_SEASONS_1</startGoto>
+</start>  
+
+<start>
+		<startCondition>QUEST_CURRENT 3487</startCondition>
+		<startGoto>QUEST_TEST_CHEST_IN_PROGRESS</startGoto>
+</start>
+
+<start>
+		<startCondition>QUEST_AVAILABLE 3487</startCondition>
+		<startGoto>TEST_CHEST_Q1</startGoto>
+</start>
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Kane Dreadblade is the name you seek first.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>TEST_CHEST_Q1</lineTag>
+	<lineText>...and then I figured out that a drop of lilly made the spell work...</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>I met Kane. He said you handle what happens after the monsters die.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>TEST_CHEST_Q2</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>TEST_CHEST_Q2</lineTag>
+	<lineText>Ah, yes. He deals with the violence. I deal with the consequences.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>How? When Kane kills one...</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>TEST_CHEST_Q3</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>TEST_CHEST_Q3</lineTag>
+	<lineText>The souls are released. Without intervention, they would scatter and be lost forever. But I bind them into orbs. These souls must eventually be freed properly. Until then, we preserve them.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>How is that done?</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>TEST_CHEST_Q4</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>TEST_CHEST_Q4</lineTag>
+	<lineText>By locking empty orbs into enchanted chests. The chests are for safe keeping, I don't want some nasty hards touching the orbs. Souls are drawn to the orbs and then retrieved and I do my magic on them, releasing them afterwards. </lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>You need help retrieving the orbs and at the end I can have one as a reward too?</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>TEST_CHEST_Q5</choiceGoto>
+	</choice>
+</line>
+
+
+<line>
+	<lineTag>TEST_CHEST_Q5</lineTag>
+	<lineText>The soul can take over you, you know? I made the mistake once and now that person thinks he is a prophet and has some crazy card addiction - making people spend platinum on stolen goods he got from some graves...</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>I have a faint memory I have seen... Never mind, what else you have?</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>TEST_CHEST_Q6</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>TEST_CHEST_Q6</lineTag>
+	<lineText>First let's see if you are even fit for the job. Kane has give you a bunch of keys, the same onse he uses to open the chests. Have a look on them, note the colors they are! Here is a test chest infront of me, think which key you should use.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>What's going to happen if I don't use the correct key?</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>TEST_CHEST_Q7</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>TEST_CHEST_Q7</lineTag>
+	<lineText>First let's see if you are even fit for the job. Kane has give you a bunch of keys, the same onse he uses to open the chests. Have a look on them, note the colors they are! Here is a test chest infront of me, think which key you should use.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>What's going to happen if I don't use the correct key?</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>TEST_CHEST_Q8</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>TEST_CHEST_Q8</lineTag>
+	<lineText>It disappears, that is why you need to be very careful.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Okay</choiceText>
+		<choiceAction>QUEST_ADD 3487</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_TEST_CHEST_IN_PROGRESS</lineTag>
+	<lineText>Come on choose one key, and use it on the chest. Don't be shy!</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Okay</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<line>
+	<lineTag>MASTER_SEASONS_1</lineTag>
+	<lineText>Great work! You will have to open chests and retrieve the orbs back to me. The chests are located in the zones where the Legacy Monsters Kane kills are. Make sure you use the right key on the right chest. If you fall short on keys try killing more Legacy Monsters, they most probably have stolen some keys from Kane.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>And I will get?</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>MASTER_SEASONS_2</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>I will think about it.</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>MASTER_SEASONS_2</choiceGoto>
+	</choice>
+</line>
+
+
+<line>
+	<lineTag>MASTER_SEASONS_2</lineTag>
+	<lineText>Kane was right, an annoying one you are. Cometic Weapon Tokens. I can cook up a spell for those if you want them?</lineText>
+	<choice>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Final Phase: Master of Seasons!</choiceText>
+		<choiceAction>QUEST_ADD 3485</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Nope, not interested</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+<line>
+	<lineTag>MASTER_IN_PROGRESS</lineTag>
+	<lineText>Remember to use the right key on the right chest, either way you will loose the key and will have to go fight more Bosses in hopes of more keys falling from them.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Noted!</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<line>
+	<lineTag>MASTER_HAND_IN</lineTag>
+	<lineText>Ah, you did it? I mean yes you did, I always believed you will bring them back to me. Good job. Here is the rewards, your Cosmetic Weapon Tokens.  </lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Thanks</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>MASTER_HAND_IN_1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>MASTER_HAND_IN_1</lineTag>
+	<lineText>Come back again soon! I may have more of those to offer you!</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Okay</choiceText>
+		<choiceAction>STAGE_COMPLETE 3485 4</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>ALL_DONE</lineTag>
+	<lineText>Come back again soon! I may have more of Cosmetic Weapon Tokens to offer you!</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Okay</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+</xml>

@@ -1,0 +1,156 @@
+<xml>
+
+<start>
+<startCondition>QUEST_CURRENT 3347</startCondition>
+<startGoto>QUEST_HUB_REPEATABLE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3346</startCondition>
+<startGoto>QUEST_HUB_REPEATABLE</startGoto>
+</start>
+
+
+
+<start>
+	<startCondition>QUEST_COMPLETE 3345</startCondition>
+	<startCondition>QUEST_COMPLETE 3344</startCondition>
+	<startGoto>QUEST_HUB_REPEATABLE</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3344</startCondition>
+	<startGoto>OPEN_2</startGoto>
+</start>
+
+	<start>
+		<startCondition>QUEST_CURRENT 3345</startCondition>
+		<startGoto>OPEN_2</startGoto>
+	</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3344</startCondition>
+	<startGoto>OPEN_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 3345</startCondition>
+<startGoto>OPEN_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 3344</startCondition>
+<startGoto>OPEN_2</startGoto>
+</start>
+
+
+<!-- Open Statements -->
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>You feel it too right? You hear their low whispers hiding in the shadows seeping through the cracks of the castle. Something is coming and we need to prevent it.\n\nBut I am afraid you need to be more powerful to help us though, [class]. Get stronger, return and help us investigate and defeate whatever dares to cross our path.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>[i]Leave him.[/i]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>You feel it too right? The ground is shaking. You hear their low whispers hiding in the shadows seeping through the cracks of the castle...</lineText>	
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3344</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Whispers of the Yule!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WHISPER</choiceGoto>
+
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3345</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Heart of the Yule!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TROLL</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>[i]Leave him.[/i]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WHISPER</lineTag>
+<lineText>They are near, the Wraiths are getting closer and closer by the second. Spirits hungered for the warmth of the living. Attracted by the festive sounds the castle and near by camps make during Yule. \n\nWe must eliminate them! Are you up for this life-threatening challenge?\n\nOnce you destroy them, if you live to tell the tale, I will grant you with a seventy of my precious Crow Feathers!</lineText>	
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3344</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes!</choiceText>
+<choiceAction>QUEST_ADD 3344 </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Bye!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TROLL</lineTag>
+<lineText>The crows are uneased. Something big is coming our way! The air is filled with the stench of a... of a... TROLL!\n\nYou must take the Giant Troll back to the depth of Dubnos! Do you accept the challenge?Attracted by the festive sounds the castle and near by camps make during Yule. \n\nWe must eliminate them!\n\nOnce you destroy the troll, if you live to tell the tale, I will grant you with a seventy of my precious Crow Feathers!</lineText>	
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3345</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes!</choiceText>
+<choiceAction>QUEST_ADD 3345 </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+	
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Bye!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Repeatable-->
+
+<line>
+<lineTag>QUEST_HUB_REPEATABLE</lineTag>
+<lineText>Hm... two legs, two arms. Noting lost in fight. Impressive! At least now we know you can handle the bad news. It seems more and more filth is rising from the grounds hoping to get in here! Help us fight back and get your hands on some feathers!</lineText>	
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3346</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Frosty, Ghostly Challenges!</choiceText>
+<choiceAction>QUEST_ADD 3346</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3347</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Elite Frosty Challenges</choiceText>
+<choiceAction>QUEST_ADD 3347 </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>[i]Leave him.[/i]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+</xml>

@@ -1,0 +1,887 @@
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2442 0</startCondition>
+<startGoto>QUEST_TALK</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings [name]! I trade in some of the finest, battle-ready mounts available in Dal Riata!\n\nThese mounts are suitable for all types of heroes, yes, even [class]s such as you!\n\nWhich mounts can I interest you in today?</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>War Bears.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEAR</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>War Wolves.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>War Horses.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HORSE</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>War Elk.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ELK</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>War Tiger.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TIGER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Spirit Mounts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIRIT</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Hellsteed.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HELLSTEED</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Nightmare Steed.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_NIGHTMARESTEED</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do mounts work?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MOUNT_INFO</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing, thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Bears -->
+
+<line>
+<lineTag>OPEN_BEAR</lineTag>
+<lineText>Ah, so it's a battle-ready bear that interests you today then [name]? I not only sell bears, but I'm also happy to take any battle-ready ones that you have acquired off your hands for some tokens!\n\nSo, what'll it be?</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Buy a War Bear.</choiceText>
+<choiceAction>TOKENVENDOR 181</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Sell your War Bear.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SELL_BEAR</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>NOT_HAS_ABILITY 37</choiceCondition>
+<choiceCondition>NOT_HAS_COINS 100</choiceCondition>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Learn Bear Riding. (100 Gold)</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ABILITY_BEAR_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>NOT_HAS_ABILITY 37</choiceCondition>
+<choiceCondition>HAS_COINS 100</choiceCondition>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Learn Bear Riding. (100 Gold)</choiceText>
+<choiceAction>LEARN_ABILITY 37 100</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ABILITY_BEAR_NOT</lineTag>
+<lineText>It seems that you don't have enough gold to pay me for my tutoring in bear riding.\n\n[FFFF33]Return when you've amassed one hundred gold and I'll happily train you in how to ride these fearsome bear mounts![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Wolves -->
+
+<line>
+<lineTag>OPEN_WOLF</lineTag>
+<lineText>Ah, so it's a battle-ready wolf that interests you today then [name]? I not only sell wolves, but I'm also happy to take any battle-ready ones that you have acquired off your hands for some tokens!\n\nSo, what'll it be?</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Buy a War Wolf.</choiceText>
+<choiceAction>TOKENVENDOR 180</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Sell your War Wolf.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SELL_WOLF</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>NOT_HAS_ABILITY 36</choiceCondition>
+<choiceCondition>NOT_HAS_COINS 100</choiceCondition>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Learn Wolf Riding. (100 Gold)</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ABILITY_WOLF_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>NOT_HAS_ABILITY 36</choiceCondition>
+<choiceCondition>HAS_COINS 100</choiceCondition>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Learn Wolf Riding. (100 Gold)</choiceText>
+<choiceAction>LEARN_ABILITY 36 100</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ABILITY_WOLF_NOT</lineTag>
+<lineText>It seems that you don't have enough gold to pay me for my tutoring in wolf riding.\n\n[FFFF33]Return when you've amassed one hundred gold and I'll happily train you in how to ride these fearsome wolf mounts![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Horses -->
+
+<line>
+<lineTag>OPEN_HORSE</lineTag>
+<lineText>Ah, so it's a battle-ready horse that interests you today then [name]? I not only sell horses, but I'm also happy to take any battle-ready ones that you have acquired off your hands for some tokens!\n\nSo, what'll it be?</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Buy a War Horse.</choiceText>
+<choiceAction>TOKENVENDOR 262</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Sell your War Horse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SELL_HORSE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>NOT_HAS_ABILITY 42</choiceCondition>
+<choiceCondition>NOT_HAS_COINS 100</choiceCondition>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Learn Horse Riding. (100 Gold)</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ABILITY_HORSE_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>NOT_HAS_ABILITY 42</choiceCondition>
+<choiceCondition>HAS_COINS 100</choiceCondition>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Learn Horse Riding. (100 Gold)</choiceText>
+<choiceAction>LEARN_ABILITY 42 100</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ABILITY_HORSE_NOT</lineTag>
+<lineText>It seems that you don't have enough gold to pay me for my tutoring in horse riding.\n\n[FFFF33]Return when you've amassed one hundred gold and I'll happily train you in how to ride these fearsome horse mounts![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Elk -->
+
+<line>
+<lineTag>OPEN_ELK</lineTag>
+<lineText>Ah, so it's a battle-ready Elk that interests you today then [name]? I not only sell Elk, but I'm also happy to take any battle-ready ones that you have acquired off your hands for some tokens!\n\nSo, what'll it be?</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Buy a War Elk.</choiceText>
+<choiceAction>TOKENVENDOR 314</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Sell your War Elk.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SELL_ELK</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>NOT_HAS_ABILITY 43</choiceCondition>
+<choiceCondition>NOT_HAS_COINS 100</choiceCondition>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Learn Elk Riding. (100 Gold)</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ABILITY_ELK_NOT</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>NOT_HAS_ABILITY 43</choiceCondition>
+<choiceCondition>HAS_COINS 100</choiceCondition>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Learn Elk Riding. (100 Gold)</choiceText>
+<choiceAction>LEARN_ABILITY 43 100</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ABILITY_ELK_NOT</lineTag>
+<lineText>It seems that you don't have enough gold to pay me for my tutoring in Elk riding.\n\n[FFFF33]Return when you've amassed one hundred gold and I'll happily train you in how to ride these fearsome Elk mounts![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Tiger -->
+
+<line>
+<lineTag>OPEN_TIGER</lineTag>
+<lineText>Ah, so it's a battle-ready Tiger that interests you today then [name]? I not only sell Tigers, but I'm also happy to take any battle-ready ones that you have acquired off your hands for some tokens!\n\nSo, what'll it be?</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Buy a War Tiger.</choiceText>
+<choiceAction>TOKENVENDOR 364</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Sell your War Tiger.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SELL_TIGER</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>NOT_HAS_ABILITY 46</choiceCondition>
+<choiceCondition>NOT_HAS_COINS 100</choiceCondition>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Learn Tiger Riding. (100 Gold)</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ABILITY_TIGER_NOT</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>NOT_HAS_ABILITY 46</choiceCondition>
+<choiceCondition>HAS_COINS 100</choiceCondition>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Learn Tiger Riding. (100 Gold)</choiceText>
+<choiceAction>LEARN_ABILITY 46 100</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ABILITY_TIGER_NOT</lineTag>
+<lineText>It seems that you don't have enough gold to pay me for my tutoring in Tiger riding.\n\n[FFFF33]Return when you've amassed one hundred gold and I'll happily train you in how to ride these fearsome Tiger mounts![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Spirit -->
+
+<line>
+<lineTag>OPEN_SPIRIT</lineTag>
+<lineText>Spirit Mounts? To be honest I don't fully understand these magical creatures myself. \n\nMore powerful than any Elite mortal mount you have ever ridden.\n\nI will need an exchange of 2 Primal Battle Mounts of the highest tier.</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Buy a Spirit Mount.</choiceText>
+<choiceAction>TOKENVENDOR 379</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Sell your Spirit Mount.</choiceText>
+<choiceAction>TOKENVENDOR 457</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+
+</line>
+
+<!-- Hellsteed -->
+
+<line>
+<lineTag>OPEN_HELLSTEED</lineTag>
+<lineText>Ah, so it's a battle-ready Hellsteed that interests you today then [name]? This limited mount is only available for a limited time!\n\nSo, what'll it be?</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Buy a Hellsteed.</choiceText>
+<choiceAction>TOKENVENDOR 438</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Sell your Hellsteed.</choiceText>
+<choiceAction>TOKENVENDOR 458</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>NOT_HAS_ABILITY 49</choiceCondition>
+<choiceCondition>NOT_HAS_COINS 100</choiceCondition>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Learn Hellsteed Riding. (100 Gold)</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ABILITY_HELLSTEED_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>NOT_HAS_ABILITY 49</choiceCondition>
+<choiceCondition>HAS_COINS 100</choiceCondition>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Learn Hellsteed Riding. (100 Gold)</choiceText>
+<choiceAction>LEARN_ABILITY 49 100</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ABILITY_HELLSTEED_NOT</lineTag>
+<lineText>It seems that you don't have enough gold to pay me for my tutoring in Hellsteed riding.\n\n[FFFF33]Return when you've amassed one hundred gold and I'll happily train you in how to ride this fearsome Hellsteed![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Nightmare Steed -->
+
+<line>
+<lineTag>OPEN_NIGHTMARESTEED</lineTag>
+<lineText>Ah, so it's the Nighmtare Steed that interests you today then [name]? It takes guts to stand up to it!\n\nSo, what'll it be?</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Buy a Nightmare Steed.</choiceText>
+<choiceAction>TOKENVENDOR 485</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Sell your Nightmare Fire Steed.</choiceText>
+<choiceAction>TOKENVENDOR 487</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Sell your Nightmare Frost Steed.</choiceText>
+<choiceAction>TOKENVENDOR 490</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Sell your Nightmare Magic Steed.</choiceText>
+<choiceAction>TOKENVENDOR 491</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Sell your Nightmare Umbral Steed.</choiceText>
+<choiceAction>TOKENVENDOR 535</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>NOT_HAS_ABILITY 52</choiceCondition>
+<choiceCondition>NOT_HAS_COINS 100</choiceCondition>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Learn Nightmare Steed Riding. (100 Gold)</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ABILITY_NIGHTMARESTEED_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>NOT_HAS_ABILITY 52</choiceCondition>
+<choiceCondition>HAS_COINS 100</choiceCondition>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Learn Nightmare Steed Riding. (100 Gold)</choiceText>
+<choiceAction>LEARN_ABILITY 52 100</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ABILITY_NIGHTMARESTEED_NOT</lineTag>
+<lineText>It seems that you don't have enough gold to pay me for my tutoring in Nightmare Steed riding.\n\n[FFFF33]Return when you've amassed one hundred gold and I'll happily train you in how to ride this fearsome Nightmare Steed![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Info -->
+
+<line>
+<lineTag>MOUNT_INFO</lineTag>
+<lineText>Battle Mounts are new, permanent additions to Celtic Heroes.\n\nWhat do you want to know?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Getting Battle Mounts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GET_MOUNT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Battle Mount Ability.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ABILITY_MOUNT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Upgrading Battle Mounts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BREED_MOUNT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About Mount Whistles.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WHISTLE_MOUNT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GET_MOUNT</lineTag>
+<lineText>I sell these mounts in exchange for [FFFF33]Mount Tokens[-]. You can get these tokens from [FFFF33]Seasonal Mystery Chests[-] in the item shop, and [FFFF33]Sunken Lockboxes[-] from fishing.\n\nIf you don't have any Mount Tokens, you can also buy mounts from [00CC00]Leigh the Sturdy[-] in exchange for completing bounties and collecting Bounty Prizes.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about Battle Mounts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MOUNT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ABILITY_MOUNT</lineTag>
+<lineText>To get the most out of your Battle Mount you need to learn how to handle it!\n\nEach one has it's own mount riding [00CCFF]ability[-], which I will be happy to teach you.\n\nThe higher your riding ability, the more powerful your mount's skill becomes!\n\n[FFFF33]Remember: The more you use your [FF9900]mount's skill[-], the better your riding ability will become.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about Battle Mounts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MOUNT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BREED_MOUNT</lineTag>
+<lineText>You can [FFFF33]upgrade[-] your mounts by giving [00CC00]James the Mount Breeder[-] [FFFF33]two mounts of the same colour and level[-], and in return he will give you a higher level mount of the same colour.\n\nSo, for example, if you give him [FFFF33]two Tame Brown Bears[-], he will upgrade them and give you a [FFFF33]Trained Brown Bear[-] in return.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about Battle Mounts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MOUNT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WHISTLE_MOUNT</lineTag>
+<lineText>If you are defeated while in mounted combat, you will be [FFFF33]Dismounted[-]. When you revive with an idol or return to the laystone, you will not be able to use your mount for a while.\n\nThere are two ways around this: you can pay a visit to [FFFF33]Bowen the Horsemaster[-], or you can use a [FFFF33]Mount Whistle[-] to immediately bring your mount back to you. Mount whistles are avaliable in the [FFFF33]Item Shop[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about Battle Mounts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MOUNT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!--
+
+<line>
+<lineTag>INVISIBLE_MOUNT</lineTag>
+<lineText>Your pet will only stay by your side while you have the [FFFF33]correct pet food active[-].\n\nIf your pet is not fed it will wander off in search of food.\n\nIf you don't see your pet you will need to use the correct food for your type and level. [FFFF33]As soon as your food is active your pet will return by your side.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>A Mount Whistle?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WHISTLE_MOUNT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about Battle Mounts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MOUNT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+-->
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Thanks for trading with me, [name].\n\nFeel free to swing by any time!</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Keep trading?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Selling Pet Section -->
+
+<line>
+<lineTag>SELL_BEAR</lineTag>
+<lineText>So you're looking to exchange your Bear Mount? Which type of bear do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Brown War Bear.</choiceText>
+<choiceAction>TOKENVENDOR 194</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Grey War Bear.</choiceText>
+<choiceAction>TOKENVENDOR 195</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Black War Bear.</choiceText>
+<choiceAction>TOKENVENDOR 196</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Silver War Bear.</choiceText>
+<choiceAction>TOKENVENDOR 197</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SELL_WOLF</lineTag>
+<lineText>So you're looking to exchange your Wolf Mount? Which type of wolf do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Brown War Wolf.</choiceText>
+<choiceAction>TOKENVENDOR 190</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Red War Wolf.</choiceText>
+<choiceAction>TOKENVENDOR 191</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Black War Wolf.</choiceText>
+<choiceAction>TOKENVENDOR 192</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Silver War Wolf.</choiceText>
+<choiceAction>TOKENVENDOR 193</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SELL_HORSE</lineTag>
+<lineText>So you're looking to exchange your Horse Mount? Which type of horse do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Brown War Horse.</choiceText>
+<choiceAction>TOKENVENDOR 267</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Red War Horse.</choiceText>
+<choiceAction>TOKENVENDOR 268</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Black War Horse.</choiceText>
+<choiceAction>TOKENVENDOR 269</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Silver War Horse.</choiceText>
+<choiceAction>TOKENVENDOR 270</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Selling Elk -->
+
+<line>
+<lineTag>SELL_ELK</lineTag>
+<lineText>So you're looking to exchange your Elk Mount? Which type of Elk do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Brown War Elk.</choiceText>
+<choiceAction>TOKENVENDOR 319</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Red War Elk.</choiceText>
+<choiceAction>TOKENVENDOR 320</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Black War Elk.</choiceText>
+<choiceAction>TOKENVENDOR 321</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Silver War Elk.</choiceText>
+<choiceAction>TOKENVENDOR 322</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Selling Tiger-->
+
+<line>
+<lineTag>SELL_TIGER</lineTag>
+<lineText>So you're looking to exchange your Tiger Mount? Which type of Tiger do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Orange War Tiger.</choiceText>
+<choiceAction>TOKENVENDOR 365</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Yellow War Tiger.</choiceText>
+<choiceAction>TOKENVENDOR 366</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Black War Tiger.</choiceText>
+<choiceAction>TOKENVENDOR 367</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>White War Tiger.</choiceText>
+<choiceAction>TOKENVENDOR 368</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Quest: Talk to the Animals -->
+
+<!--
+
+<line>
+<lineTag>QUEST_TALK</lineTag>
+<lineText>Ah, [class], did Druid Robena send you to me to discover how to tame your pets?\n\nIf not you can simply trade with me or buy pet food.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>How do I tame pets?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_TALK_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>I just want to trade.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_TALK_2</lineTag>
+<lineText>It is really quite easy. All you need is to examine a selection of creatures with the Natural Divination skill, so you understand more about their very nature.\n\nI'll tell Druid Robena that you have a true heart and I deem you worthy to be taught the Natural Divination skill.\n\nYou should go and talk to her as soon as possible.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks, Sedric.</choiceText>
+<choiceAction>STAGE_COMPLETE 2442 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+-->
+
+
+</xml>

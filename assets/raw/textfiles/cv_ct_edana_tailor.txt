@@ -1,0 +1,74 @@
+<!-- Edana the Tailor -->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 2000</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_NO_MONEY</lineTag>
+<lineText>You would suit the latest Sunlit Fashions well, [class]. Unfortunately you don't seem to have the gold needed to get the latest fashions. Please come back to see me when you have 2000 gold or more and you can enjoy the cool feel of our lovely sunlit clothing. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>Ah, what a delight, a [class] with gold to spare? Please have a look at my very latest Sunlit Fashions. They are much better than that hot and stuffy armour and will keep you cool during these fine months. I can only carry ten items at a time, but every time an item is purchased I'll fetch another from my store.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>I want to shop.</choiceText>
+<choiceAction>SHOP 10019</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<!--<lineText>Thank you for stopping to look through my store, [name]. Let everyone know about our lovely Sunlit Fashions and please feel free to come back anytime.</lineText>-->
+<lineText>Make sure to check back often, I'm always getting in fresh stock and you never know what you might find.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Mens fashions?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MALE_CLOTHES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MALE_CLOTHES</lineTag>
+<lineText>For men's fashions you want to speak to my fine brother, Conway. He's always delighted to meet a [class], and the men's Sunlit Fashion looks every bit as good as the female.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

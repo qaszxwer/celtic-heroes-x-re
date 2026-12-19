@@ -1,0 +1,133 @@
+<xml>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3273</startCondition>
+		<startGoto>POST_QUEST</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3265</startCondition>
+		<startCondition>QUEST_AVAILABLE 3266</startCondition>
+		<startGoto>QUEST_FINISH</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3265</startCondition>
+		<startGoto>POST_QUEST</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_AVAILABLE 3273</startCondition>
+		<startGoto>QUEST_REPEAT</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST CURRENT 3265</startCondition>
+		<startGoto>QUEST_MAIN</startGoto>
+	</start>
+	
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]A particularly gruesome carcass of a slain beast.[/i]\n\n[i]Wounds and maggots abound.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave the carcass be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_MAIN</lineTag>
+		<lineText>[i]A mangled beast lay dead, mutilated and difficult to tell head from tail. Flies buzz about it.[/i]\n\n[i]This thing was dragged from farther away. The trail is still clear enough to follow.[/i]</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3265 1</choiceCondition>
+			<choiceOptions>[I]</choiceOptions>
+			<choiceText>[i]Examine the wounds.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>QUEST_INFO</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3265 1</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Proceed with caution.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3265 1</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3265 3</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Compare the wounds.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3265 3</choiceAction>
+			<choiceGoto>QUEST_FINISH</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave the carcass be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_INFO</lineTag>
+		<lineText>[i]Torn apart by fangs and claws, rent flesh crawling with maggots. It has been dead for a while, and not by human weapons.[/i]\n\n[i]Some wounds bled less than others. More than one beast ate from it.[/i]</lineText>
+		<choice>
+			<choiceOptions>[I]</choiceOptions>
+			<choiceText>[i]Examine the muzzle.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>QUEST_INFO_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_INFO_2</lineTag>
+		<lineText>[i]Its own teeth and claws are caked with pelt and fur. It fought back aggressively.[/i]</lineText>
+		<choice>
+			<choiceOptions></choiceOptions>
+			<choiceText>[i]Nothing else is forthcoming.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>QUEST_MAIN</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_FINISH</lineTag>
+		<lineText>[i]The wounds on the carcass matches the rabid beasts. They're dealt with, and this issue is closed.\n\nOn to the next one.[/i]</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Ichor on the River Bank.</choiceText>
+			<choiceAction>QUEST_ADD 3266</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>POST_QUEST</lineTag>
+		<lineText>[i]The culprit of this mess has been dealt with.[/i]\n\n[i]Scanvagers will take care of the rest.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave the carcass be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_REPEAT</lineTag>
+		<lineText>[i]New carcas. New marks. New rot.[/i]\n\n[i]The rabid beasts are back.[/i]</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Drivelling Teeth.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3273 0</choiceAction>
+			<choiceGoto></choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave the carcass be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

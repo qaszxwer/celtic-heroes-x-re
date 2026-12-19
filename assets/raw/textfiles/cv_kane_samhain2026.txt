@@ -1,0 +1,93 @@
+<xml>
+
+<start>
+		<startCondition>QUEST_COMPLETE 3501</startCondition>
+		<startGoto>ALL_DONE</startGoto>
+</start>
+
+
+<start>
+		<startCondition>QUEST_CURRENT 3501</startCondition>
+		<startGoto>LEGACY_QUEST_IN_PROGRESS</startGoto>
+</start>
+
+
+<start>
+		<startCondition>QUEST_AVAILABLE 3501</startCondition>
+		<startGoto>LEGACY_QUEST</startGoto>
+</start>
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>...You smell of weak. Get back when you are above level 70!</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+<line>
+	<lineTag>LEGACY_QUEST</lineTag>
+	<lineText>You came... good. Name's Kane. I'm a blade-for-hire... though these days, I hunt something far worse than bandits. Beasts, big Samhain Legacy Beasts. You willing to risk your life for some weapon cosmetics? </lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Hmm... I guess.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>LEGACY_QUEST_1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>LEGACY_QUEST_1</lineTag>
+	<lineText>Good, slay 6 Samhain Legacy Bosses and I will rewards you every week for your help with 4 fragments that you can use for the buddy next to me. Gather enough and get yourself something of your liking. </lineText>
+	<choice>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Let's do it!</choiceText>
+		<choiceAction>QUEST_ADD 3501</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>I will think about it.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<line>
+	<lineTag>LEGACY_QUEST_IN_PROGRESS</lineTag>
+	<lineText>Once spawned the bosses will be marked on your map. Keep an eye on Stonevale, Otherworld, Murky Vaults and Carrowmore Tunnels.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+<line>
+	<lineTag>ALL_DONE</lineTag>
+	<lineText>If you are wondering what to do with the keys I gave you, take them towards the castle. Varyn, the mage I work with, should be there speaking magic with the other magicians he can tell you more for what they are used. Come again soon!</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Okay</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+</xml>

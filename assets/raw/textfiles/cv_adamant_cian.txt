@@ -1,0 +1,816 @@
+<xml>
+
+	<stringSub originalString="HANDS_NAME_FORT">
+	<stringSubLine className = "WARRIOR" replacementString="Gauntlets of Fortitude"/>
+	</stringSub>
+	
+	<stringSub originalString="FEET_NAME_FORT">
+	<stringSubLine className = "WARRIOR" replacementString="Boots of Fortitude"/>
+	</stringSub>
+	
+	<stringSub originalString="HELM_NAME_FORT">
+	<stringSubLine className = "WARRIOR" replacementString="Helm of Fortitude"/>
+	</stringSub>
+	
+	<stringSub originalString="LEGS_NAME_FORT">
+	<stringSubLine className = "WARRIOR" replacementString="Greaves of Fortitude"/>
+	</stringSub>
+	
+	<stringSub originalString="TORSO_NAME_FORT">
+	<stringSubLine className = "WARRIOR" replacementString="Breastplate of Fortitude"/>
+	</stringSub>
+	
+	<stringSub originalString="ITEM_1_MULT">
+	<stringSubLine className = "WARRIOR" replacementString="Conflux of Legends"/>
+	</stringSub>
+	
+	<stringSub originalString="ALL_CLASS">
+	<stringSubLine replacementString="Conflux of Pureness"/>
+	</stringSub>
+	
+	<stringSub originalString="ALL_CLASS_2">
+	<stringSubLine replacementString="Flowering Insanity"/>
+	</stringSub>
+	
+	<stringSub originalString="ALL_CLASS_3">
+	<stringSubLine replacementString="Full-Bloomed Insanity"/>
+	</stringSub>
+	
+	<stringSub originalString="NUM_ITEM_1">
+	<stringSubLine replacementString="1"/>
+	</stringSub>
+	
+	<stringSub originalString="NUM_ITEM_2">
+	<stringSubLine replacementString="2"/>
+	</stringSub>
+	
+	<stringSub originalString="NUM_ITEM_3">
+	<stringSubLine replacementString="3"/>
+	</stringSub>
+	
+	<stringSub originalString="NUM_ITEM_4">
+	<stringSubLine replacementString="4"/>
+	</stringSub>
+	
+	<stringSub originalString="NUM_ITEM_5">
+	<stringSubLine replacementString="5"/>
+	</stringSub>
+	
+	<stringSub originalString="MONSTER_1">
+	<stringSubLine replacementString="Gelebron"/>
+	</stringSub>
+	
+	<stringSub originalString="MONSTER_1_DIRECTION">
+	<stringSubLine replacementString="scheming in the deepest chamber of his Arcane Sanctum."/>
+	</stringSub>
+	
+	<stringSub originalString="MONSTER_2">
+	<stringSubLine replacementString="Bloodthorn the Ravenous"/>
+	</stringSub>
+	
+	<stringSub originalString="MONSTER_2_DIRECTION">
+	<stringSubLine replacementString="in the depths of the Corrupted Gardens of Rath Paras."/>
+	</stringSub>
+	
+	<stringSub originalString="MONSTER_3">
+	<stringSubLine replacementString="Bloodthorn's minions, the Chaosroots"/>
+	</stringSub>
+	
+	<stringSub originalString="MONSTER_4">
+	<stringSubLine replacementString="Dhiothu"/>
+	</stringSub>
+	
+	<stringSub originalString="MONSTER_4_DIRECTION">
+	<stringSubLine replacementString="when and where he makes landfall on the northeastern edge of Lir's Reach."/>
+	</stringSub>
+	
+	<stringSub originalString="MONSTER_5">
+	<stringSubLine replacementString="Dhiothu's minions, the Spiritborne Trolls and Wyverns"/>
+	</stringSub>
+	
+	<stringSub originalString="MONSTER_8">
+	<stringSubLine replacementString="the Sentinel-Construct Proteus"/>
+	</stringSub>
+	
+	<stringSub originalString="MONSTER_8_DIRECTION">
+	<stringSubLine replacementString="in the northern wing before Gelebron's chamber"/>
+	</stringSub>
+
+
+
+		<!--Post Quest 3288 "It's all in your head"-->
+		<start>
+			<startCondition>QUEST_COMPLETE 3283</startCondition>
+			<startGoto>EX5_Q11_0_3</startGoto>
+		</start>
+
+		<!--Finishing Quest 3288 "It's all in your head"-->
+		<start>
+			<startCondition>STAGE_AVAILABLE 3283 2</startCondition>
+			<startGoto>EX5_Q10_2</startGoto>
+		</start>
+
+		<!--Finishing Quest 3288 "It's all in your head" Unique open for Warrior Fort-->
+		<start>
+			<startCondition>QUEST_COMPLETE 3264</startCondition>
+			<startCondition>STAGE_AVAILABLE 3283 2</startCondition>
+			<startGoto>EX5_Q10_2_FORT</startGoto>
+		</start>
+
+		<!--Finishing Quest 3288 "It's all in your head" Unique open for Warrior Fort-->
+		<start>
+			<startCondition>QUEST_COMPLETE 3263</startCondition>
+			<startCondition>STAGE_AVAILABLE 3283 2</startCondition>
+			<startGoto>EX5_Q10_2_FORT</startGoto>
+		</start>
+
+		<!--Finishing Quest 3288 "It's all in your head" Unique open for Warrior Fort-->
+		<start>
+			<startCondition>QUEST_COMPLETE 3262</startCondition>
+			<startCondition>STAGE_AVAILABLE 3283 2</startCondition>
+			<startGoto>EX5_Q10_2_FORT</startGoto>
+		</start>
+
+		<!--Finishing Quest 3288 "It's all in your head" Unique open for Warrior Fort-->
+		<start>
+			<startCondition>QUEST_COMPLETE 3261</startCondition>
+			<startCondition>STAGE_AVAILABLE 3283 2</startCondition>
+			<startGoto>EX5_Q10_2_FORT</startGoto>
+		</start>
+	
+		<!--Finishing Quest 3288 "It's all in your head" Unique open for Warrior Fort-->
+		<start>
+			<startCondition>QUEST_COMPLETE 3260</startCondition>
+			<startCondition>STAGE_AVAILABLE 3283 2</startCondition>
+			<startGoto>EX5_Q10_2_FORT</startGoto>
+		</start>
+	
+		<!--Post head warrior fortitude-->
+		<start>
+			<startCondition>QUEST_COMPLETE 3260</startCondition>
+			<startCondition>QUEST_COMPLETE 3261</startCondition>
+			<startCondition>QUEST_COMPLETE 3262</startCondition>
+			<startCondition>QUEST_COMPLETE 3263</startCondition>
+			<startCondition>QUEST_COMPLETE 3264</startCondition>
+			<startGoto>ALL_QUESTS_COMPLETED_1</startGoto>
+		</start>
+
+	<!--Doch Gul Tank Armour-->
+	
+	  <line>
+		<lineTag>OPEN</lineTag>
+		<lineText>Stop there, hero. You're [name], aren't you? The one leaving tales wherever you go?\n\nI have an offer for you. Equipment for heroes who stand unshaken on the frontlines. The 'Tanks', so they're called...provided you've the mettle to help me make it.</lineText>
+		<choice>
+		  <choiceCondition>NOT_CLASS WARRIOR</choiceCondition>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>I'm all ears.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>CLASS_REJECTION</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceCondition>CLASS WARRIOR</choiceCondition>
+		  <choiceCondition>LEVEL_LESS_THAN 200</choiceCondition>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>I'm all ears.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>LEVEL_REJECTION</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceCondition>CLASS WARRIOR</choiceCondition>
+		  <choiceCondition>LEVEL_GREATER_THAN 199</choiceCondition>
+		  <choiceCondition>QUEST_NOT_COMPLETE 1674</choiceCondition>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>I'm all ears.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>QUEST_REJECTION</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceCondition>CLASS WARRIOR</choiceCondition>
+		  <choiceCondition>LEVEL_GREATER_THAN 199</choiceCondition>
+		  <choiceCondition>QUEST_COMPLETE 1674</choiceCondition>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>I'm all ears.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>QUESTS_HUB</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceOptions>[I]</choiceOptions>
+		  <choiceText>Who are you?</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>NPC_INFO</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceOptions>[X]</choiceOptions>
+		  <choiceText>I don't have time right now.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>-1</choiceGoto>
+		</choice>
+	  </line>
+	
+	<!--Finishing Quest 3288 "It's all in your head"-->
+	
+		<line>
+			<lineTag>EX5_Q10_2</lineTag>
+			<lineText>Well, well, who's this then? You're [name], aren't you? The one leaving tales wherever you go?\n\nI'm Cian. Adamant Cian, armour smith extraordinaire, doing things a little differently than Equinox does.</lineText>
+			<choice>
+				<choiceOptions>[P]</choiceOptions>
+				<choiceText>I heard you're a talented artificer.</choiceText>
+				<choiceAction> </choiceAction>
+				<choiceGoto>EX5_Q10_2_1</choiceGoto>
+			</choice>
+			<choice>
+				<choiceOptions>[X]</choiceOptions>
+				<choiceText>I'll come back later.</choiceText>
+				<choiceAction> </choiceAction>
+				<choiceGoto>-1</choiceGoto>
+			</choice>
+		</line>
+	
+		<line>
+			<lineTag>EX5_Q10_2_1</lineTag>
+			<lineText>You heard right! Glad to see my reputation's going somewhere. Actually...Where did you even hear of me from? Bah, doesn't matter.\n\nYou've found who you're looking for. I work off of existing armour. I enchant them with...Unorthodox ingredients, shall we say. I make them strong, make them resilient...Goes a long way to making [i]you[/i] more resilient. We have an understanding here?</lineText>
+			<choice>
+				<choiceOptions>[P]</choiceOptions>
+				<choiceText>The Seer Mirain petitions your aid.</choiceText>
+				<choiceAction> </choiceAction>
+				<choiceGoto>EX5_Q10_2_2</choiceGoto>
+			</choice>
+		</line>
+	
+	<!--Finishing Quest 3288 "It's all in your head" Special Opening for Warrior Fort-->
+	
+		<line>
+			<lineTag>EX5_Q10_2_FORT</lineTag>
+			<lineText>Oh, it's you! I remember you, [class]. Back already? Don't tell me the armour I made you's broken. Can't be right. I made that thing unbreakable, I did!\n\nSo, what's the visit for? Stopping by for a little conversation?</lineText>
+			<choice>
+				<choiceOptions>[P]</choiceOptions>
+				<choiceText>We need help warding against Crom's madness.</choiceText>
+				<choiceAction> </choiceAction>
+				<choiceGoto>EX5_Q10_2_2</choiceGoto>
+			</choice>
+			<choice>
+				<choiceOptions>[X]</choiceOptions>
+				<choiceText>I'll come back later.</choiceText>
+				<choiceAction> </choiceAction>
+				<choiceGoto>-1</choiceGoto>
+			</choice>
+		</line>
+	
+		<line>
+			<lineTag>EX5_Q10_2_2</lineTag>
+			<lineText>Against Crom's madness, you say? That stuff's everywhere. Gelebron's got it. Folks up in Lir's Reach's got it, I heard. You mean that madness? Made a fair few sets for a fair few people to withstand that.\n\nNow, I don't want to come across the demanding, temperamental artist, but I am one. And I need inspiration, [class]. What's in it for me?</lineText>
+			<choice>
+				<choiceOptions>[P]</choiceOptions>
+				<choiceText>Going beyond Rath Paras, to the source.</choiceText>
+				<choiceAction> </choiceAction>
+				<choiceGoto>EX5_Q10_2_3</choiceGoto>
+			</choice>
+		</line>
+	
+		<line>
+			<lineTag>EX5_Q10_2_3</lineTag>
+			<lineText>Beyond Rath Paras? What do you mean? You're suggesting you've gone further than the garden? Malarky!\n\nBut if you're telling the truth...I want to see this. Consider it my personal calling. If you'll let me see what's lurking beyond the Garden's walls, I believe I can expand my repertoire. Give you a little upgrade. You catch my meaning?</lineText>
+			<choice>
+				<choiceOptions>[C]</choiceOptions>
+				<choiceText>[i]Speak of Mirain's proposal.[/i]</choiceText>
+				<choiceAction>STAGE_COMPLETE 3283 2</choiceAction>
+				<choiceGoto>EX5_Q10_2_4</choiceGoto>
+			</choice>
+		</line>
+	
+		<line>
+			<lineTag>EX5_Q10_2_4</lineTag>
+			<lineText>Mirain? The Seer what works about Lir's Reach and beyond? I'm invited [i]and[/i] expected?! Gods be good, [class], should've led with that!\n\nHah! Now, I'm going to see about packing my tools and meet with the Seer. What's her face? Mirain? Yes. Tell her to expect me, will you?</lineText>
+			<choice>
+				<choiceOptions>[Q]</choiceOptions>
+				<choiceText>Ready and Able.</choiceText>
+				<choiceAction>QUEST_ADD 3284</choiceAction>
+				<choiceGoto>EX5_Q11_0_3</choiceGoto>
+			</choice>
+		</line>
+	
+		<line>
+			<lineTag>EX5_Q11_0_3</lineTag>
+			<lineText>Things to do, things to see, new ideas to hatch, [class]. You can't hurry genius.\n\nBetter be a very good reason you're distracting me, unless...you need something crafted?</lineText>		
+			<choice>
+				<choiceOptions>[P]</choiceOptions>
+				<choiceText>Doch Gul Fortitude Armour Set</choiceText>
+				<choiceAction> </choiceAction>
+				<choiceGoto>CLASS_CHECK_FORTITUDE</choiceGoto>
+			</choice>
+			<choice>
+				<choiceOptions>[X]</choiceOptions>
+				<choiceText>I'll leave you be.</choiceText>
+				<choiceAction> </choiceAction>
+				<choiceGoto>-1</choiceGoto>
+			</choice>
+		</line>
+
+		<line>
+			<lineTag>CLASS_CHECK_FORTITUDE</lineTag>
+			<lineText>Now you're speaking my language. I have an offer for you. Equipment for heroes who stand unshaken on the frontlines. The 'Tanks', so they're called...provided you've the mettle to help me make it.</lineText>
+			<choice>
+			  <choiceCondition>NOT_CLASS WARRIOR</choiceCondition>
+			  <choiceOptions>[P]</choiceOptions>
+			  <choiceText>I'm all ears.</choiceText>
+			  <choiceAction> </choiceAction>
+			  <choiceGoto>CLASS_REJECTION</choiceGoto>
+			</choice>
+			<choice>
+			  <choiceCondition>CLASS WARRIOR</choiceCondition>
+			  <choiceCondition>LEVEL_LESS_THAN 200</choiceCondition>
+			  <choiceOptions>[P]</choiceOptions>
+			  <choiceText>I'm all ears.</choiceText>
+			  <choiceAction> </choiceAction>
+			  <choiceGoto>LEVEL_REJECTION</choiceGoto>
+			</choice>
+			<choice>
+			  <choiceCondition>CLASS WARRIOR</choiceCondition>
+			  <choiceCondition>LEVEL_GREATER_THAN 199</choiceCondition>
+			  <choiceCondition>QUEST_NOT_COMPLETE 1674</choiceCondition>
+			  <choiceOptions>[P]</choiceOptions>
+			  <choiceText>I'm all ears.</choiceText>
+			  <choiceAction> </choiceAction>
+			  <choiceGoto>QUEST_REJECTION</choiceGoto>
+			</choice>
+			<choice>
+			  <choiceCondition>CLASS WARRIOR</choiceCondition>
+			  <choiceCondition>LEVEL_GREATER_THAN 199</choiceCondition>
+			  <choiceCondition>QUEST_COMPLETE 1674</choiceCondition>
+			  <choiceOptions>[P]</choiceOptions>
+			  <choiceText>I'm all ears.</choiceText>
+			  <choiceAction> </choiceAction>
+			  <choiceGoto>QUESTS_HUB</choiceGoto>
+			</choice>
+			<choice>
+			  <choiceOptions>[I]</choiceOptions>
+			  <choiceText>Who are you?</choiceText>
+			  <choiceAction> </choiceAction>
+			  <choiceGoto>NPC_INFO_ALT</choiceGoto>
+			</choice>
+			<choice>
+			  <choiceOptions>[X]</choiceOptions>
+			  <choiceText>I don't have time right now.</choiceText>
+			  <choiceAction> </choiceAction>
+			  <choiceGoto>-1</choiceGoto>
+			</choice>
+	  	</line>
+
+	<line>
+	  <lineTag>NPC_INFO</lineTag>
+	  <lineText>Adamant Cian, armourer, artificer, and adventurer, here to...Well. To fulfill a personal quest and to aid others going through the same direction in life.\n\nThe materials gathered in this tower are geared towards a violent polarity. For harm, see? But I know how to twist it towards greater defence and safety.</lineText>
+	  <choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>I see.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN</choiceGoto>
+	  </choice>
+	</line>
+
+	<line>
+	  <lineTag>NPC_INFO_ALT</lineTag>
+	  <lineText>Adamant Cian, armourer, artificer, and adventurer, here to...Well. To fulfill a personal quest and to aid others going through the same direction in life.\n\nThe materials gathered in this tower are geared towards a violent polarity. For harm, see? But I know how to twist it towards greater defence and safety.</lineText>
+	  <choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>I see.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>CLASS_CHECK_FORTITUDE</choiceGoto>
+	  </choice>
+	</line>
+	
+	  <line>
+		<lineTag>QUESTS_HUB</lineTag>
+		<lineText>Brilliant! You won't regret it. And I hope I won't regret supplying you with it, either.\n\nI can forge each piece of armour in a set: greaves, gauntlets, breastplates, you name it. What're we hammering together today?</lineText>
+		<choice>
+		  <choiceCondition>QUEST_AVAILABLE 3260</choiceCondition>
+		  <choiceOptions>[Q]</choiceOptions>
+		  <choiceText>[HANDS_NAME_FORT]</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>OPEN_QUEST_HANDS</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceCondition>QUEST_CURRENT 3260</choiceCondition>
+		  <choiceCondition>STAGE_NOT_AVAILABLE 3260 2</choiceCondition>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>[HANDS_NAME_FORT]</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>OPEN_QUEST_HANDS</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceCondition>STAGE_AVAILABLE 3260 2</choiceCondition>
+		  <choiceOptions>[C]</choiceOptions>
+		  <choiceText>[HANDS_NAME_FORT]</choiceText>
+		  <choiceAction>STAGE_COMPLETE 3260 2</choiceAction>
+		  <choiceGoto>GOT_HANDS</choiceGoto>
+		</choice>
+	   
+		<choice>
+		  <choiceCondition>QUEST_AVAILABLE 3261</choiceCondition>
+		  <choiceOptions>[Q]</choiceOptions>
+		  <choiceText>[FEET_NAME_FORT]</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>OPEN_QUEST_FEET</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceCondition>QUEST_CURRENT 3261</choiceCondition>
+		  <choiceCondition>STAGE_NOT_AVAILABLE 3261 2</choiceCondition>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>[FEET_NAME_FORT]</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>OPEN_QUEST_FEET</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceCondition>STAGE_AVAILABLE 3261 2</choiceCondition>
+		  <choiceOptions>[C]</choiceOptions>
+		  <choiceText>[FEET_NAME_FORT]</choiceText>
+		  <choiceAction>STAGE_COMPLETE 3261 2</choiceAction>
+		  <choiceGoto>GOT_FEET</choiceGoto>
+		</choice>
+	 
+		<choice>
+		  <choiceCondition>QUEST_AVAILABLE 3262</choiceCondition>
+		  <choiceOptions>[Q]</choiceOptions>
+		  <choiceText>[HELM_NAME_FORT]</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>OPEN_QUEST_HEAD</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceCondition>QUEST_CURRENT 3262</choiceCondition>
+		  <choiceCondition>STAGE_NOT_AVAILABLE 3262 2</choiceCondition>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>[HELM_NAME_FORT]</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>OPEN_QUEST_HEAD</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceCondition>STAGE_AVAILABLE 3262 2</choiceCondition>
+		  <choiceOptions>[C]</choiceOptions>
+		  <choiceText>[HELM_NAME_FORT]</choiceText>
+		  <choiceAction>STAGE_COMPLETE 3262 2</choiceAction>
+		  <choiceGoto>GOT_HELM</choiceGoto>
+		</choice>
+	  
+		<choice>
+		  <choiceCondition>QUEST_AVAILABLE 3263</choiceCondition>
+		  <choiceOptions>[Q]</choiceOptions>
+		  <choiceText>[LEGS_NAME_FORT]</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>OPEN_QUEST_LEGS</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceCondition>QUEST_CURRENT 3263</choiceCondition>
+		  <choiceCondition>STAGE_NOT_AVAILABLE 3263 2</choiceCondition>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>[LEGS_NAME_FORT]</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>OPEN_QUEST_LEGS</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceCondition>STAGE_AVAILABLE 3263 2</choiceCondition>
+		  <choiceOptions>[C]</choiceOptions>
+		  <choiceText>[LEGS_NAME_FORT]</choiceText>
+		  <choiceAction>STAGE_COMPLETE 3263 2</choiceAction>
+		  <choiceGoto>GOT_LEGS</choiceGoto>
+		</choice>
+	   
+		<choice>
+		  <choiceCondition>QUEST_AVAILABLE 3264</choiceCondition>
+		  <choiceOptions>[Q]</choiceOptions>
+		  <choiceText>[TORSO_NAME_FORT]</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>OPEN_QUEST_BODY</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceCondition>QUEST_CURRENT 3264</choiceCondition>
+		  <choiceCondition>STAGE_NOT_AVAILABLE 3264 2</choiceCondition>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>[TORSO_NAME_FORT]</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>OPEN_QUEST_BODY</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceCondition>STAGE_AVAILABLE 3264 2</choiceCondition>
+		  <choiceOptions>[C]</choiceOptions>
+		  <choiceText>[TORSO_NAME_FORT]</choiceText>
+		  <choiceAction>STAGE_COMPLETE 3264 2</choiceAction>
+		  <choiceGoto>GOT_BODY</choiceGoto>
+		</choice>
+	  
+		<choice>
+		  <choiceOptions>[X]</choiceOptions>
+		  <choiceText>I'll be back later.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>-1</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>OPEN_QUEST_HANDS</lineTag>
+		<lineText>Good choice. The unbreakable [HANDS_NAME_FORT] for an unbreakable [class]!\n\nYou have the Exalted Dragonlord piece, yes? Then I'll need [NUM_ITEM_2] [ITEM_1_MULT] and [NUM_ITEM_1] [ALL_CLASS].\n\nCome back with those, and we'll work some magic.</lineText>
+		<choice>
+		  <choiceCondition>QUEST_AVAILABLE 3260</choiceCondition>
+		  <choiceOptions>[Y]</choiceOptions>
+		  <choiceText>I'll get them.</choiceText>
+		  <choiceAction>QUEST_ADD 3260</choiceAction>
+		  <choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceOptions>[I]</choiceOptions>
+		  <choiceText>Where can I find those?</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>QUEST_HANDS_INFO</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceOptions>[N]</choiceOptions>
+		  <choiceText>What else can you make?</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>QUEST_HUB</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>QUEST_HANDS_INFO</lineTag>
+		<lineText>The [ITEM_1_MULT] and [ALL_CLASS] can be gathered from [MONSTER_1] [MONSTER_1_DIRECTION].\n\nYou could also try [MONSTER_8] [MONSTER_8_DIRECTION], so I've heard. Mileage may vary.</lineText>
+		<choice>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>Got it.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>OPEN_QUEST_HANDS</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>GOT_HANDS</lineTag>
+		<lineText>Ah-ha! There you are, and with everything I asked for. No point dallying! Give me just a minute.../n/nHere we are! [HANDS_NAME_FORT], as I promised. Wear it well.</lineText>
+		<choice>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>Let's keep going.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>QUEST_HUB</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceOptions>[X]</choiceOptions>
+		  <choiceText>Thanks and goodbye.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>-1</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>OPEN_QUEST_FEET</lineTag>
+		<lineText>Good choice. An unbreakable [FEET_NAME_FORT] for an unbreakable [class]!\n\nYou have the Exalted Dragonlord piece, yes? Then I'll need [NUM_ITEM_3] [ITEM_1_MULT] and [NUM_ITEM_2] [ALL_CLASS].\n\nCome back with those, and we'll work some magic.</lineText>
+		<choice>
+		  <choiceCondition>QUEST_AVAILABLE 3261</choiceCondition>
+		  <choiceOptions>[Y]</choiceOptions>
+		  <choiceText>I'll get them.</choiceText>
+		  <choiceAction>QUEST_ADD 3261</choiceAction>
+		  <choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceOptions>[I]</choiceOptions>
+		  <choiceText>Where can I find those?</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>QUEST_FEET_INFO</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceOptions>[N]</choiceOptions>
+		  <choiceText>What else can you make?</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>QUEST_HUB</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>QUEST_FEET_INFO</lineTag>
+		<lineText>The [ITEM_1_MULT] and [ALL_CLASS] can be gathered from [MONSTER_1] [MONSTER_1_DIRECTION].\n\nYou could also try [MONSTER_8] [MONSTER_8_DIRECTION], so I've heard. Mileage may vary.</lineText>
+		<choice>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>Got it.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>OPEN_QUEST_FEET</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>GOT_FEET</lineTag>
+		<lineText>Ah-ha! There you are, and with everything I asked for. No point dallying! Give me just a minute.../n/nHere we are! [FEET_NAME_FORT], as I promised. Wear it well.</lineText>
+		<choice>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>Let's keep going.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>QUEST_HUB</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceOptions>[X]</choiceOptions>
+		  <choiceText>Thanks and goodbye.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>-1</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>OPEN_QUEST_HEAD</lineTag>
+		<lineText>Good choice. An unbreakable [HELM_NAME_FORT] for an unbreakable [class]!\n\nYou have the Exalted Dragonlord piece, yes? Then I'll need [NUM_ITEM_5] [ITEM_1_MULT] and [NUM_ITEM_4] [ALL_CLASS].\n\nCome back with those, and we'll work some magic.</lineText>
+		<choice>
+		  <choiceCondition>QUEST_AVAILABLE 3262</choiceCondition>    	
+		  <choiceOptions>[Y]</choiceOptions>
+		  <choiceText>I'll get them.</choiceText>
+		  <choiceAction>QUEST_ADD 3262</choiceAction>
+		  <choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceOptions>[I]</choiceOptions>
+		  <choiceText>Where can I find those?</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>QUEST_HEAD_INFO</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceOptions>[N]</choiceOptions>
+		  <choiceText>What else can you make?</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>QUEST_HUB</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>QUEST_HEAD_INFO</lineTag>
+		<lineText>The [ITEM_1_MULT] and [ALL_CLASS] can be gathered from [MONSTER_1] [MONSTER_1_DIRECTION].\n\nYou could also try [MONSTER_8] [MONSTER_8_DIRECTION], so I've heard. Mileage may vary.</lineText>
+		<choice>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>Got it.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>OPEN_QUEST_HEAD</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>GOT_HELM</lineTag>
+		<lineText>Ah-ha! There you are, and with everything I asked for. No point dallying! Give me just a minute.../n/nHere we are! [HELM_NAME_FORT], as I promised. Wear it well.</lineText>
+		<choice>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>Let's keep going.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>QUEST_HUB</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceOptions>[X]</choiceOptions>
+		  <choiceText>Thanks and goodbye.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>-1</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>OPEN_QUEST_LEGS</lineTag>
+		<lineText>Good choice. An unbreakable [LEGS_NAME_FORT] for an unbreakable [class]!\n\nYou have the Exalted Dragonlord piece, yes? Then I'll need [NUM_ITEM_4] [ITEM_1_MULT] and [NUM_ITEM_3] [ALL_CLASS].\n\nCome back with those, and we'll work some magic.</lineText>
+		<choice>
+		  <choiceCondition>QUEST_AVAILABLE 3263</choiceCondition>
+		  <choiceOptions>[Y]</choiceOptions>
+		  <choiceText>I'll get them.</choiceText>
+		  <choiceAction>QUEST_ADD 3263</choiceAction>
+		  <choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceOptions>[I]</choiceOptions>
+		  <choiceText>Where can I find those?</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>QUEST_LEGS_INFO</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceOptions>[N]</choiceOptions>
+		  <choiceText>What else can you make?</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>QUEST_HUB</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>QUEST_LEGS_INFO</lineTag>
+		<lineText>The [ITEM_1_MULT] and [ALL_CLASS] can be gathered from [MONSTER_1] [MONSTER_1_DIRECTION].\n\nYou could also try [MONSTER_8] [MONSTER_8_DIRECTION], so I've heard. Mileage may vary.</lineText>
+		<choice>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>Got it.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>OPEN_QUEST_LEGS</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>GOT_LEGS</lineTag>
+		<lineText>Ah-ha! There you are, and with everything I asked for. No point dallying! Give me just a minute.../n/nHere we are! [LEGS_NAME_FORT], as I promised. Wear it well.</lineText>
+		<choice>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>Let's keep going.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>QUEST_HUB</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceOptions>[X]</choiceOptions>
+		  <choiceText>Thanks and goodbye.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>-1</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>OPEN_QUEST_BODY</lineTag>
+		<lineText>Good choice. An unbreakable [BODY_NAME] for an unbreakable [class]!\n\nYou have the Exalted Dragonlord piece, yes? Then I'll need [NUM_ITEM_5] [ITEM_1_MULT] and [NUM_ITEM_5] [ALL_CLASS].\n\nCome back with those, and we'll work some magic.</lineText>
+		<choice>
+		  <choiceCondition>QUEST_AVAILABLE 3264</choiceCondition>
+		  <choiceOptions>[Y]</choiceOptions>
+		  <choiceText>I'll get them.</choiceText>
+		  <choiceAction>QUEST_ADD 3264</choiceAction>
+		  <choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceOptions>[I]</choiceOptions>
+		  <choiceText>Where can I find those?</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>QUEST_BODY_INFO</choiceGoto>
+		</choice>
+		<choice>
+		  <choiceOptions>[N]</choiceOptions>
+		  <choiceText>What else can you make?</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>QUEST_HUB</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>QUEST_BODY_INFO</lineTag>
+		<lineText>The [ITEM_1_MULT] and [ALL_CLASS] can be gathered from [MONSTER_1] [MONSTER_1_DIRECTION].\n\nYou could also try [MONSTER_8] [MONSTER_8_DIRECTION], so I've heard. Mileage may vary.</lineText>
+		<choice>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>Got it.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>OPEN_QUEST_BODY</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>GOT_TORSO</lineTag>
+		<lineText>Ah-ha! There you are, and with everything I asked for. No point dallying! Give me just a minute.../n/nHere we are! [TORSO_NAME_FORT], as I promised. Wear it well.</lineText>
+		<choice>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>That's everything.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>ALL_QUESTS_COMPLETED_1</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>CLASS_REJECTION</lineTag>
+		<lineText>Wait a minute...Aren't you a [class]?\n\nSorry, friend, but I think whatever gear I have to offer would do you more harm than good. Wouldn't want to hamper your destructive capacity, see?</lineText>
+		<choice>
+		  <choiceOptions>[X]</choiceOptions>
+		  <choiceText>Whatever, then.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>-1</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>LEVEL_REJECTION</lineTag>
+		<lineText>Hmm...Looks to me like you might have the mettle, but not the physique for it.\n\nCome back later when you've grown in strength. Let's say...at level 200. Then we'll talk.</lineText>
+		<choice>
+		  <choiceOptions>[X]</choiceOptions>
+		  <choiceText>Alright...Maybe later.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>-1</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>QUEST_REJECTION</lineTag>
+		<lineText>You've the strength, I can see that. But as good as I am, I can't work with nothing.\n\nCome back to me once you've acquired something suitable. Like a piece from the Exalted Dragonlord set. Let's go with that.</lineText>
+		<choice>
+		  <choiceOptions>[X]</choiceOptions>
+		  <choiceText>I'll come back then.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>-1</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>ALL_QUESTS_COMPLETED_1</lineTag>
+		<lineText>And that's everything I have for you, [name]. I'll be honest, I never thought we'd get to this point.\n\nThe Doch Gul Fortitude set is a piece of work. Wear it well, [class], and don't break it too early.\n\nNow, time for Adamant Cian to continue his own quest.</lineText>
+		<choice>
+		  <choiceOptions>[P]</choiceOptions>
+		  <choiceText>What's next for you?</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>ALL_QUESTS_COMPLETED_2</choiceGoto>
+		</choice>
+	  </line>
+	
+	  <line>
+		<lineTag>ALL_QUESTS_COMPLETED_2</lineTag>
+		<lineText>Oh, nothing much. Just looking for an old friend and colleague. He's oughta be here somewhere.\n\nA master smith, he is, but he's got a streak of getting into service with the wrong people. Gelebron might've been alright once, so I've heard.\n\nWith luck and tenacity, I'll find him here. As you may've noticed, I'm the picture of tenacity.</lineText>
+		<choice>
+		  <choiceOptions>[X]</choiceOptions>
+		  <choiceText>And you'll need luck, so good luck.</choiceText>
+		  <choiceAction> </choiceAction>
+		  <choiceGoto>-1</choiceGoto>
+		</choice>
+	  </line>
+	  
+	</xml>

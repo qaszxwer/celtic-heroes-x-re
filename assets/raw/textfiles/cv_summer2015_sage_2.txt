@@ -1,0 +1,353 @@
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1991 2</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1991</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1991</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1990 3</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1990</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1990</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1994 3</startCondition>
+<startGoto>GOT_ITEMS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1994</startCondition>
+<startGoto>CURRENT_SAGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1994</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail [class]. My name is Sage Padriga, keeper of the library of the Ancient Order of Brath.\n\nYou do not seem powerful enough to help me just yet but I am sure that you will be of help when you reach Level 10.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hail [class]. My name is Sage Padriga, keeper of the Ancient Order of Brath's library.\n\nAeons past we left Ancient Tomes in the hands of powerful families as our temple defences were weakened following the battle of Magh Tuirhead.\n\nNow we have learned they have fallen into the hands of faeries of desolation and must be retrieved before the ancient knowledge within is destroyed forever.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Sage's Shillelagh</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>If the tomes are destroyed the ancient knowledge will be lost forever.\n\nI need you to seize three Ancient Tomes of Wisdom held by Faeries of Dust, three Ancient Tomes of Insight held by Faeries of Grime and three Ancient Tomes of Mystery held by Faeries of Ashes.\n\nIn reward I shall grant you a Sage's Shillelagh.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the tomes.</choiceText>
+<choiceAction>QUEST_ADD 1994</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SAGE</lineTag>
+<lineText>You need a reminder of where to find our enemies?\n\nThe Faeries of Dust, Grime and Ashes appear in the same locations around Lir's Reach, Farcrag Castle, The Tavern, Fingal's Cave, Carrowmore Tunnels and the Arena.\n\nHowever know this [class], the Faeries of Ashes are the rarest, the Faeries of Grime are more common and the Faeries of Dust the most common of their kind.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS</lineTag>
+<lineText>Do you have the tomes?\n\nI would be delighted to add these to the library of the Ancient Order of Brath.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1994 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here they are!</choiceText>
+<choiceAction>STAGE_COMPLETE 1994 3</choiceAction>
+<choiceGoto>COMPLETE_SAGE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_SAGE</lineTag>
+<lineText>You have no idea how valuable the knowledge contained in these tomes is to our order.\n\nI cannot thank you enough, [name] and I hope you will return to assist me again as soon as you are able.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Repeatable Sage's Shillelagh and Shillelagh of Brath -->
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>Ah, [name]. You have returned to learn if there are more powerful Shillelaghs than the simple Sage's one you have earned.\n\nIndeed there are, but to earn a Shillelagh of Brath you will need to gather more Sage's Shillelaghs and a more powerful foe requires to be slain.\n\nWhat are you here to discuss?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1990</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Sage's Shillelagh</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1990</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1990 3</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Sage's Shillelagh</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1990 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here are the tomes</choiceText>
+<choiceAction>STAGE_COMPLETE 1990 3</choiceAction>
+<choiceGoto>COMPLETE_SS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1991</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Shillelagh of Brath</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SB</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1991</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1991 2</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Shillelagh of Brath</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SB</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1991 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated Trasgar of Cinereal.</choiceText>
+<choiceAction>STAGE_COMPLETE 1991 2</choiceAction>
+<choiceGoto>COMPLETE_SB</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now. Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SS</lineTag>
+<lineText>If you find more tomes the Ancient Order of Brath will be most grateful and if you gather four Sage's Shillelaghs you can challenge Trasgar of Cinereal and earn a Shillelagh of Brath.\n\nFor now though I will reward you with a Sage's Shillelagh if you bring me more Ancient Tomes of Wisdom, Insight and Mystery.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where and how many?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the tomes.</choiceText>
+<choiceAction>QUEST_ADD 1990</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SS</lineTag>
+<lineText>The Faeries of Dust, Peons and Banes appear around Lir's Reach, Farcrag Castle, The Tavern, Fingal's Cave, Carrowmore Tunnels and the Arena.\n\nThe Faeries of Ashes are the rarest, the Peons are more common and the Faeries are the most common of their kind.\n\nI need you to seize three Ancient Tomes of Wisdom held by Faeries of Dust, three Ancient Tomes of Insight held by Faeries of Grime and three Ancient Tomes of Mystery held by Faeries of Ashes.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_SS</lineTag>
+<lineText>Once again we are indebted to you, [name].\n\nThe value of these tomes is beyond your comprehension and will help all the people of Dal Riata in the future.\n\nI cannot thank you enough, [name] and I hope you will return to assist me again as soon as you are able.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SB</lineTag>
+<lineText>There is a powerful faerie of desolation named Trasgar of Cinereal, a most malicious daemon who controls the rest.\n\nI need you to crush her where she sits, breaking her control over her forces and seeding panic in their ranks.\n\nI also require four Sage's Shillelagh's and then I will reward you with a Shillelagh of Brath.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Trasgar?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO_BRATH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll slay Trasgar of Cinereal.</choiceText>
+<choiceAction>QUEST_ADD 1991</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SB</lineTag>
+<lineText>Trasgar of Cinereal is bold and controls her forces from a field in front of this very castle.\n\nMake sure she pays for her crimes.\n\nRemember I also require four Sage's Shillelagh's before I can grant you a Shillelagh of Brath.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_SB</lineTag>
+<lineText>You defeated Trasgar of Cinereal! Oh glorious day, [name]. Look how the sun shines ever so more warmly, bathing you in the blessings of the gods themselves.\n\nPlease draw one of these Shillelaghs of Brath from my bag. I'm afraid they got a little mixed up on the journey so you may get a normal one or one of the rarer glistening varieties.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO</lineTag>
+<lineText>The Faeries of Dust, Grime and Ashes appear around Lir's Reach, Farcrag Castle, The Tavern, Fingal's Cave, Carrowmore Tunnels and the Arena.\n\nThe Faeries of Ashes are the rarest, the Faeries of Grime more common and the Faeries of Dust the most common.\n\nI need you to seize three Ancient Tomes of Wisdom held by Faeries of Dust, three Ancient Tomes of Insight held by Faeries of Grime and three Ancient Tomes of Mystery held by Faeries of Ashes.</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 1990</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1990</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1994</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1994</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO_BRATH</lineTag>
+<lineText>Trasgar of Cinereal is bold and controls her forces from a field in front of this very castle.\n\nMake sure she pays for her crimes.\n\nRemember I also require four Sage's Shillelagh's before I can grant you a Shillelagh of Brath.</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 1991</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SB</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1991</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SB</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

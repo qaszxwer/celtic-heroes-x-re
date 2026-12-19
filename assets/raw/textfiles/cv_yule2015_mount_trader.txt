@@ -1,0 +1,103 @@
+<!-- Spring2015 Mount Trader -->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 10000</startCondition>
+<startGoto>OPEN_ENOUGH</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I am Rorak Falstaff.\n\nAlas, you do not have enough coin to purchase anything I sell - return to me when you have at least [FFFF33]10,000 gold[-], and I will be happy to show you all I have to offer.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ENOUGH</lineTag>
+<lineText>I am Rorak Falstaff.\n\nPlease take a look at the masterworks of my people, the [00CC00]Grovehawks[-] and the set of [00CC00]Windgliders[-] I sell.\n\nEach is carefully crated by my people and uses the mystical energies of the Dor-Keln Mountains.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me.</choiceText>
+<choiceAction>SHOP 1095</choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Grovehawks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_STAFF</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Cascade Windgliders.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_WINGS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- INFO -->
+
+<line>
+<lineTag>INFO_STAFF</lineTag>
+<lineText>My carvers and I have whittled the [00CC00]Grovehawks[-] from a mystical branch of the great tree of the Cranfir.\n\nThe mystical energies allow you to glide like a winter hawk of the Dor-Keln Mountains, not only enhancing your movement, regeneration and armour but also using their [00CC00]Ice Beam[-] glare that does piercing cold damage to your foes.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_WINGS</lineTag>
+<lineText>The [00CC00]Ascendant Cascade Windgliders[-] are the most powerful [00CC00]Cascade Windgliders[-] that have been created by the Cranfir Tribe of the Dor-Keln Mountains and whose wings can take those wearing them aloft to view the rainbow cascade as it falls from the sky.\n\nThey not only enhance your movement, regeneration and armour but also using their [00CC00]Ice Beam[-] glare that does piercing cold damage to your foes and [00CC00]Soar[-], granting a speed boost to your movement.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

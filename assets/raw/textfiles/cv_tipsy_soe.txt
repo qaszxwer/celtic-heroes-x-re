@@ -1,0 +1,194 @@
+<xml>
+
+	<!--Repetable Quest "The Creation of Fish Stale Ale"-->
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3306</startCondition>
+		<startGoto>QUEST_ALE_DONE</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3306 5</startCondition>
+		<startGoto>HAND_IN_ITEMS</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_CURRENT 3306</startCondition>
+		<startGoto>QUEST_ALE_CONVO_2</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_AVAILABLE 3306</startCondition>
+		<startCondition>STAGE_AVAILABLE 3305 0</startCondition>
+		<startGoto>QUEST_ALE</startGoto>
+	</start>
+
+
+	<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Move along, stranger! Don't you see I am trying to lure some fish?\n\nThe Fish Stale Ale won't brew itself!</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>[i]Leave.[/i]</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_ALE</lineTag>
+		<lineText>Greetings, stranger. You are in the presence of a Mighty Brewmaster, the protector of the secret ale recipes, the one and only...Tipsy Soe.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Yes, I think I found the right person.I am searching for a Fish Stale Ale. You might have it in your stock?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>QUEST_ALE_CONV_1</choiceGoto>
+		</choice>
+	</line>
+
+
+	<line>
+		<lineTag>QUEST_ALE_CONV_1</lineTag>
+		<lineText>Ha! I do, I am the master of the Fish Stale Ale. It is made out of secret ingredients from all over the lands, and fish, fermented for years, decades, centuries even! A drink so deadly but [i]so good[/i] that everyone wants to give it a go.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Okay, can I have some?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>QUEST_ALE_CONVO_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_ALE_CONVO_2</lineTag>
+		<lineText>I choose who gets to grace their taste buds with my masterpiece. If you want to have it, you must...\n\n...Gather me some [i]stuff[/i]. Yes. I am running low on supplies and as you can see, I am kind of occupied with fishing here.</lineText>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3306</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>The creation of Fish Stale Ale.</choiceText>
+			<choiceAction>QUEST_ADD 3306</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>HAND_IN_ITEMS</lineTag>
+		<lineText>Oh, you're back. Good, good, you have everything. Alright! I grant you the privilege of perusing my shop.\n\nBut be warned! The Fish Stale Ale is only for the strongest, the toughest; the not-so-strong...well, they die.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Like, really die?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>HAND_IN_ITEMS_CONVO_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>HAND_IN_ITEMS_CONVO_1</lineTag>
+		<lineText>Yes, you silly goose! Don't you see the fella next to me? How do you think I got so fashionalble? You fancy my crown, by the way?\n\nNow go on, get the Ale and if you choose to drink it, do it infront of me. I do really like some stuff you are wearing.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Ale Shop</choiceText>
+			<choiceAction>STAGE_COMPLETE 3306 5</choiceAction>
+			<choiceAction>TOKENVENDOR 507</choiceAction>
+			<choiceGoto>QUEST_THIRSTY_CONVO_4</choiceGoto>
+		</choice>
+
+	</line>
+
+	<line>
+		<lineTag>QUEST_ALE_DONE</lineTag>
+		<lineText>Come for another sip? Or is there something else the Mighty Brewmaster can do for you?</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3327 0</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Eilish the Knowing has a task for you.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_FACTION_DAILY_3</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3327 3</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I brought the 'stuff' you wanted.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_FACTION_DAILY_3_TURN_IN</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Ale Shop</choiceText>
+			<choiceAction>TOKENVENDOR 507</choiceAction>
+			<choiceGoto></choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_FACTION_DAILY_3</lineTag>
+		<lineText>A drink that's safe to consume for the Villagers? Weird! Eilish has lost her mind, no doubt.\n\nShe of all people should know, I don't make anything not dangerous anymore. What's the point? And even if I wanted to, I cannot. I've forgotten.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>What do you mean you've forgotten?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_FACTION_DAILY_3_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_FACTION_DAILY_3_1</lineTag>
+		<lineText>I mean what I said, plain and true. I've experimented so much, had so much fun, and I've decided to purge the boring recipes from my head. I've got challenge in my head. I've got fun in my head!</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Do you know how to un-poison the Fish Stale Ale?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_FACTION_DAILY_3_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_FACTION_DAILY_3_2</lineTag>
+		<lineText>Now that's a challenge. For me, clearly, but you've given me an idea. If you want to have it, you must...\n\n...Gather me some [i]stuff[/i]. You see those dryads and dragons yonder, uncorrupted by the cultists? The one that remains pure?\n\nBring me their skin.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Their skin??</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_FACTION_DAILY_3_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_FACTION_DAILY_3_3</lineTag>
+		<lineText>Yes! They're free and wild and pure, their bark and scales should still retain purifying properties. It won't clean out everything harmful, but what's alcohol without a little harm, eh? Now get!</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>I'll get.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3327 0</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_FACTION_DAILY_3_TURN_IN</lineTag>
+		<lineText>[i]You return to find Tipsy Seo has prepared a caustic round of Fish Stale Ale. They all smell caustic.[/i]\n\nThere you are, and not a moment too soon, or too late. Quick, hand me the bark and the scales.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Give him the materials.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_FACTION_DAILY_3_TURN_IN_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_FACTION_DAILY_3_TURN_IN_1</lineTag>
+		<lineText>[i]Tipsy Seo drops a clump of each into the tankards.[/i]\n\nThere we go. This should work. The smell of un-poisoned brews? Ghastly! But if it satisfies the Villagers...So be it. I will endure the shame.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Report back to Eilish.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3327 3</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

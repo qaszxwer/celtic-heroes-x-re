@@ -1,0 +1,140 @@
+<!-- Deirlys -->
+
+<xml>
+    
+<start>
+<startCondition>QUEST_AVAILABLE</startCondition>
+<startGoto></startGoto>
+</start>
+    
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hello, [class]. Are you new to Lir's Reach? I am too. I'm here with my grandfather Gwythyr - he's the only one left to look after me now... We're staying in the Farcrag Inn, but I don't know how long for. He said we're coming here because it's safer than Dyfed where we used to live, but I don't know - it looks like an awfully dangerous place to me!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>I was out walking with my grandfather today. We were just on our way back to the inn where we're staying, when he notices his ring is missing. "It's my lucky ring" he kept saying, "Of all days, I can't lose it today!". I've never seen him so agitated - I wonder what was wrong? Why is today so important?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Gwythyr's Ring</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I have to go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>We didn't walk far this morning, so my grandfather must have dropped his lucky ring around here somewhere. Would you help me look for it? I know it would mean the world to him if we found it. I'm sure it's somewhere on this headland.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RING_FOUND</lineTag>
+<lineText>Have you found the ring, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have it here.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RING_FOUND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RING_FOUND_2</lineTag>
+<lineText>That's brilliant, let me take it... no actually, you found it, you should be the one to take it to my grandfather. I know he'll be very grateful. He'll be in Farcrag Castle, probably near the inn where we're staying.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll take it to him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>My grandfather's lucky ring must be around here somewhere... have you had any luck finding it yet?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thank you for finding grandfather Gwythyr's lucky ring, [class]. I know he'll be so much happier now he has it!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

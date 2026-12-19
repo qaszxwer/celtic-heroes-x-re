@@ -1,0 +1,103 @@
+<!-- Corporal Catriona -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 57 3</startCondition>
+<startGoto>SUPPLIES</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Halt, [class]. You don't bear the colours of Connacht, but neither do I see the tartan of Clan MacCroin - tell me, what brings you this way?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Just exploring.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Well I can see you bear us no ill will, so you are welcome here. We're soldiers of Clan MacCroin, but there are injured among us, and we cannot get back to the MacCroin encampment in the north. I can see you're as capable as any [class] I've met though - I look forward to seeing you take the fight to our enemies!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What's through the pass?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STONEVALE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SUPPLIES</lineTag>
+<lineText>Halt, [class]. You don't bear the colours of Connacht, but neither do I see the tartan of Clan MacCroin - tell me, what brings you this way?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I bring Medical Supplies.</choiceText>
+<choiceAction>STAGE_COMPLETE 57 3</choiceAction>
+<choiceGoto>SUPPLIES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SUPPLIES_2</lineTag>
+<lineText>Then you are truly a friend of our Clan, and are welcome here. There are sick and injured among us, and we cannot get back to the MacCroin Encampment in the north. These supplies, as well as the courage of their courier, will bring relief and resolve to all of us. I wish you well on your return journey.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What's through the pass?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STONEVALE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>STONEVALE</lineTag>
+<lineText>The pass below us? That leads to Stonevale. We sent a scouting party into there to see if they could find a way through to the pass in the north. Only poor Gregory came back, and he was... different. We're not going to try that again. Stonevale is a place of ancient magic best left alone. I'd rather face the whole Connacht army than go through that pass.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,61 @@
+<!-- Rat->Snake Warning Miner -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_CURRENT 1625</startCondition>
+<startGoto>FALL2014_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 69</startCondition>
+<startGoto>OPEN_FINE</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN_TOO_LOW</lineTag>
+<lineText>Slow down there, [race] - where are you off to? Don't you know that there are dangerous serpents dwelling just upstream of here?\n\nThey're powerful creatures, with great fangs dripping with venom - you'd be wise to wait until you're at least level 70 before facing such foes.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FINE</lineTag>
+<lineText>There are dangerous serpents dwelling just upstream of here, but I expect that a powerful [class] like you will have little trouble defeating such foes.\n\nMe? I'm happy to leave the adventuring to [race]s like you. I'll keep swinging my pickaxe 'til my shift is over, then it's off to the Smuggler's Rest for a flagon of ale. Goodbye, [class], and good luck on your travels.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FALL2014_QUEST</lineTag>
+<lineText>Ooh... that was very strange. I remember being bitten by a spider, then everything is a blur.\n\nAll I can recall after that is a swimming sensation in my head, and the sound of hundreds of tiny legs all scuttling together... then suddenly, you're standing in front of me with some sort of talisman.\n\nI don't know what you did, but I'm certainly feeling better.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm glad you're better.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,213 @@
+<xml>
+
+
+<!-- Fish Quest -->
+<start>
+<startCondition>QUEST_CURRENT 2619</startCondition>
+<startCondition>STAGE_AVAILABLE 2619 1</startCondition>
+<startGoto>DELIVER_FISH</startGoto>
+</start>
+
+
+<!-- Fingal's Tour Quest Overseer -->
+
+<start>
+<startCondition>STAGE_COMPLETE 452 4</startCondition>
+<startGoto>CURRENT_TOUR_STEWARD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 452 4</startCondition>
+<startGoto>RETURNING</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 452 2</startCondition>
+<startGoto>CURRENT_TOUR_PIRATE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 452 1</startCondition>
+<startGoto>CURRENT_TOUR_RAT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 452 1</startCondition>
+<startGoto>OPEN_TOUR</startGoto>
+</start>
+
+<!--
+<stringSub originalString="">
+<stringSubLine replacementString=""/>
+</stringSub>
+
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>You're safe in this camp, [class], but take care if you wander further afield. Fingal's Cave can be a dangerous place.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TOUR</lineTag>
+<!--<lineText>I'm the overseer in charge of this mining operation. What do you want?</lineText>-->
+<lineText>Greetings, [race]. You don't look like a miner, nor do you look like one of our clan's guards. Wait, you're a [class], aren't you? What can I do for you?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What's going on here?</choiceText>
+<choiceAction>STAGE_COMPLETE 452 1</choiceAction>
+<choiceGoto>OPEN_TOUR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TOUR_2</lineTag>
+<!--<lineText>To find that out, you'll have to talk to my subordinates. Start with the Rat Miner, then go and talk to Fyfe the Guard. When you've talked to them, come back to me.</lineText>-->
+<lineText>Well I'll tell you, I've been in charge of a few mining crews in my time, but never in anywhere the size of this cavern! If you want to find out what's going on around here, you should talk to Cormack, he's one of the most senior miners in my crew. You can find him in the southeastof this cavern. Now, is there anything else I can help you with?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Fingal's Cave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_TOUR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>That's all I need.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_TOUR</lineTag>
+<lineText pageNext="Next.">I'm told that this may be Fingal's Cave - a place of legend. Fingal was a hero of old, who is said to have fought a dragon and driven it back beneath the ground. I'll leave that to the scholars though, what interests me is the iron ore in these walls - there's enough here to make swords and mail to outfit a whole army!</lineText>
+
+<lineText>Of course, we don't want the Connacht to get wind of this place and force us out of here. If that happens, I fear this great asset we've found will become an even greater problem.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TOUR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNING</lineTag>
+<lineText>Hello again, [name]. Have you talked to both Cormack the Miner and Sergeant Fyfe?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 452 4</choiceAction>
+<choiceGoto>RETURNING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNING_2</lineTag>
+<lineText>I'm glad. Now listen well, [class], for there's one more thing I have to tell you. A group of adventurers arrived a little while ago. They said they were the 'Fianna', and the guards let them come into the cave, put up a bridge, and disappear across the rift into Carrowmore Tunnels! Steward Aldwin will want to know about this, so you should tell him when you have the chance. Farewell, [class].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Fianna.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FIANNA_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FIANNA_INFO</lineTag>
+<lineText>The Fianna are a clan of adventurers who wander the Celtic lands. I don't blame the soldiers guarding the entrances to this cave for being impressed by their arrival - after all, the Fianna are legends - but how do we know they really are who they claim? Even if they are the Fianna, they have no ties to the land the way we MacLirs do, so what would stop them turning on us if they so wished? Their presence here leaves me uneasy, and I'm glad they're on the other side of the rift.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RETURNING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TOUR_RAT</lineTag>
+<lineText>If you want to find out what's going on around this cave, you should talk to Cormack the Miner, he's one of the senior miners here. You can find him in the southeastof this cavern.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TOUR_PIRATE</lineTag>
+<lineText>So, you've talked to Cormack the Miner. You should go and talk to Sergeant Fyfe now. You can find him in the southeastof this cavern.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TOUR_STEWARD</lineTag>
+<lineText>You should head on back to Farcrag Castle and tell Steward Aldwin about the Fianna when you have the chance. Farewell, [class].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Right Time, Right Plaice -->
+
+<line>
+<lineTag>DELIVER_FISH</lineTag>
+<lineText>Hmm? Is that some Plaice Fillet I can smell?\n\nI assume Baird sent you down here to deliver my usual?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>He did indeed!</choiceText>
+<choiceAction>STAGE_COMPLETE 2619 1</choiceAction>
+<choiceGoto>DELIVER_FISH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DELIVER_FISH_2</lineTag>
+<lineText>Wonderful! I'll take it off your hands now then [class] if that's quite alright?\n\nHead on back to Baird and he'll reimburse you, we've got a standing arrangement.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Will do!</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

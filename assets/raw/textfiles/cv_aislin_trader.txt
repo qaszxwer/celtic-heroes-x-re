@@ -1,0 +1,276 @@
+<!-- Aislin the Trader -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 74</startCondition>
+<startGoto>OPEN_QUEST_2</startGoto>
+</start>
+
+
+<start>
+<startCondition>STAGE_AVAILABLE 159 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>A [race] with gold to spare? Welcome, welcome!\n\nWould you like to cast your eye over my wares?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 2027</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>I'm normally a travelling merchant, but with the rumours of war to the south, I'm just going to stay here for the time being. My shop is always open for business though - I hear you're looking for a Bandage Wounds Training Manual, is that right?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Rumours of War?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WAR_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Merchants.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SHOP_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Training Manual</choiceText>
+<choiceAction>SHOP 11006</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>I heard through the grapevine that you helped clear out Shalemont Ravine. You are becoming quite the hero, [name].\n\nI don't expect you'll want to buy any of my wares, but just in case.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>I'll have a look.</choiceText>
+<choiceAction>SHOP 11006</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>WAR_INFO_QUEST</lineTag>
+<lineText>The kingdom of Connacht has been at war with its neighbours for many years, but lately there have been stories of Connacht soldiers on the march, and there are fears of an invasion coming to Shalemont Ravine, the land that lies to the south of Lir's Reach.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Anything else?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WAR_INFO_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WAR_INFO_QUEST_2</lineTag>
+<lineText>There is one other thing. I've heard tales of strange black-robed men glimpsed on the Southern Road, here in Lir's Reach. I've travelled all over Dal Riata, through Lir's Reach and Shalemont Ravine, and even to far-flung Stonevale, and never heard of men like these before. I wonder who they are?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SHOP_INFO_QUEST</lineTag>
+<lineText>You will encounter many merchants on your adventures. You can buy items from merchants for gold, and merchants will also pay you gold for any items you wish to sell to them. You can view the items a merchant is selling by choosing the conversation option with a coin symbol next to it. This will take you to the Shop Page associated with that merchant.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Buying and selling.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SHOP_INFO_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SHOP_INFO_QUEST_2</lineTag>
+<lineText>Once you are in the Shop Page, you can buy and sell items. Everything the merchant has in stock will be displayed on the left of the page, and everything you have in your inventory will be displayed on the right. To buy something from a merchant, touch the item you want and drag it to your inventory. If you want to sell something, just drag the item from your inventory to the merchant's shop stock.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Always a pleasure to serve a [class]. They're my favourite kind of customers, after all.\n\nMake sure you come back soon!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Good day, [race]. Would you like to cast your eye over my wares?</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 158</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 7</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 158</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 2027</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>A [race] with gold to spare? Welcome, welcome! I was travelling to Shalemont Ravine in the south in the hope of doing some trading with Clan MacCroin, but with the rumours of war, I'm just going to stay here for the time being.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>War?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>The kingdom of Connacht has been at war with its neighbours for many years, but lately there have been stories of Connacht soldiers on the march, and there are fears of an invasion coming to Shalemont Ravine.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>One other thing. I've heard tales of strange black-robed men glimpsed on the Southern Road. I've travelled all over Dal Riata, through Lir's Reach and Shalemont Ravine, and even to far-flung Stonevale, and never heard of men like these before.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>But whatever happens, the blood of a merchant family runs through me, and my shop is always open for business  - are you looking for anything in particular?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Bandage Wounds.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_5</lineTag>
+<lineText>A Bandage Wounds training manual? Yes, I have one in stock, a lovely leather-bound edition, no less, and at a very reasonable price. You look like you haven't done much trading with merchants, [class]. Let me give you some advice...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What advice?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_6</lineTag>
+<lineText>When you ask to look at a merchant's stock, you'll be taken to the Shop Screen. Here, you can see everything I have in stock on the left, and everything in your inventory on the right.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_7</lineTag>
+<lineText>To buy something from me, touch the item you want and drag it to your inventory. If you want to sell something, just drag the item from your inventory to my shop stock. Would you like to see what I have in stock now?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 7</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Always a pleasure to serve a [class]. They're my favourite kind of customers, after all. Make sure you come back soon!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

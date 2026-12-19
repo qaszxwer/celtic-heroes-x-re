@@ -1,0 +1,203 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 414</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 8</startCondition>
+<startGoto>DONE_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 414 4</startCondition>
+<startGoto>CURRENT_NPC_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 414 1</startCondition>
+<startGoto>CURRENT_NPC_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 1</startCondition>
+<startGoto>RATS_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 0</startCondition>
+<startGoto>CURRENT_RATS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 414</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Curse these rats! There's been an outbreak of the foul beasts here in Farcrag Castle, and I hear that they're in the village and the tavern as well.\n\nYou look like you might make a good rat-catcher yourself, [class], but you're still too inexperienced.\n\n[FFFF33]Come back to me when you're [00CCFF]Level 10[-] and maybe we can help one another.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Curse these rats! There's been an outbreak of the foul beasts here in Farcrag Castle, and I hear that they're in the village and the tavern as well.\n\nWe need a rat-catcher, and quickly, or our supplies will be utterly destroyed!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Daily: A Plague of Rats</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>You're interested in dealing with our rodent problem? Wonderful!\n\nIf you drive the rats away from Lir's Reach, I will reward you with a [FFFF33]Random Potion[-] from the Clan MacLir stores.\n\nYour first job is to [FFFF33]get rid of Three Street Rats[-] which can be found in the castle.\n\nThey have a nasty bite but a couple of whacks with your weapon will be enough to drive them off and then return to me.</lineText>
+
+<lineText></lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll bash the rats.</choiceText>
+<choiceAction>QUEST_ADD 414</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RATS_DEAD</lineTag>
+<lineText>You're back.\n\nHave you driven off the Street Rats?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 414 1</choiceAction>
+<choiceGoto>RATS_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RATS_DEAD_2</lineTag>
+<lineText>Good work, [name]! There are still rats in the rest of Lir's Reach to deal with, though.\n\nMy sons, Hamish and Baird, have told me about infestations of rats in Highshore Village and the Smugglers Rest Tavern.\n\nSeek out my eldest son, [00CC00]Hamish the Miller[-], first. He's in [FFFF33]Highshore Village[-] and can show you where the [FFFF33]Village Rats[-] are.\n\nGood luck, my friend.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to Hamish</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_ALL</lineTag>
+<lineText>Ah, our rat-catcher has returned.\n\nHave you driven off the rats in Highshore Village and the Tavern?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 414 8</choiceAction>
+<choiceGoto>DONE_ALL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_ALL_2</lineTag>
+<lineText pageNext="Thank you.">Good job, [name]! With those rodents driven back, our supplies should be safe until tomorrow. Here is your payment, a random potion.\n\nUnfortunately all the labels got damaged in a recent flood so I don't know what's in it exactly, but it's sure to be a powerful draught, which should come in useful in your adventures.</lineText>
+
+<lineText>Do not let your rat-catching talents wane, my friend.\n\nThey're a constant menace, and their numbers will be replenished soon enough.\n\nI will have some more rat-catching work for you tomorrow, so if you are interested in earning another potion come back and talk to me then.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RATS</lineTag>
+<lineText>The [FFFF33]Street Rats[-] are found across the castle.\n\nThey can give a nasty bite but just a few whacks with your weapon will stun the beasts.\n\n[FFFF33]I need you to bash three Street Rats and return to me.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll bash the rats.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_NPC_2</lineTag>
+<lineText>You were going to help my eldest son, [00CC00]Hamish[-], with his rat problem. You can find [00CC00]Hamish the Miller[-] in [FFFF33]Highshore Village[-], in the middle of Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Hamish.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_NPC_3</lineTag>
+<lineText>My faith in you as a rat-catcher is well-placed, Hamish tells me it took mere seconds for you to eliminate his rat problem.\n\nMy youngest son, [00CC00]Baird the Baker[-], is still in need of your help.\n\nYou can find him in the [FFFF33]Smugglers Rest Tavern[-] in the east of Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Baird.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>If you are interested in earning another [FFFF33]Random Potion[-] come back and [FFFF33]talk to me tomorrow[-], when the rats will have come out of hiding again.\n\nI hope to see you again, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,51 @@
+<xml>
+
+<!-- Alva the Druid -->
+
+<start>
+<startCondition>QUEST_COMPLETE 1431</startCondition>
+<startCondition>QUEST_COMPLETE 1432</startCondition>
+<startCondition>QUEST_COMPLETE 1433</startCondition>
+<startCondition>QUEST_COMPLETE 1434</startCondition>
+<startCondition>QUEST_COMPLETE 1435</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText pageNext="Next.">Phelan here was attacked by the Skullcrushers. He managed to drag himself here before he collapsed, but even now his spirit lingers on the border between life and death.\n\nHis wife, Heather, sits beside him. I could not heal her husband, but I have sent her spirit into the Otherworld, in the hope that she can appeal to Branwen, the goddess of love, to alter her husband's fate, and allow his spirit to return to his beloved.</lineText>
+
+<lineText>I know not how Heather fares, though. Her quest will be a trial, no doubt - I hope she can find the strength to succeed.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I feel that Heather has succeeded in her quest, and although it will take some time for my spell to fade and her spirit to return to her body, I am happy for her.\n\nAlready Phelan looks better - Branwen must have smiled upon him.\n\nI can sense you helped her achieve her goals, [class]. May Branwen's blessing go with you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,164 @@
+<!-- Quigley the Luxury Merchant -->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 20000</startCondition>
+<startGoto>OPEN_ENOUGH</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!-- CHRISTMAS LINE
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Merry Yuletide, [class]! I have some very powerful new items in stock, but I'm only going to show them to people who have the gold to actually make a purchase. Come back with at least 20,000 gold and maybe we can do business. Now, shoo!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Oh... you're one of those [class]s, aren't you? This is a exclusive shop for exclusive customers and that, my friend, excludes you.\n\nI've traveled across the land to acquire the most prized, ancient and expensive items, so I'm only going to show them to people who have the gold to actually make a purchase.\n\nCome back with at least 20,000 gold and maybe we can do business. Now, shoo!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- HALLOWEEN LINE
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Oh... you're one of those [class]s, aren't you? This is a exclusive shop for exclusive customers and that, my friend, excludes you. I currently have some very rare and powerful items for sale that are only available during this Halloween, but I'm only going to show them to people who have the gold to actually make a purchase. Come back with at least 20,000 gold and maybe we can do business. Now, shoo!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<!-- CHRISTMAS LINE
+<line>
+<lineTag>OPEN_ENOUGH</lineTag>
+<lineText>Well hello there, [name], and may I wish you a very Merry Yuletide! Clearly you have gold in your purse, and I just happen to have obtained a number of powerful and exclusive new items that would be perfect for a [class] such as yourself. Tell me, would a mighty hero like you be interested in my humble wares?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>OPEN_ENOUGH</lineTag>
+<lineText>Well hello, my dear [class]... or... may I call you [name]? I hope so. I like to be on first name terms with all my customers. Clearly you have gold in your purse. I can see that just from the... ah... the regality, the sheer nobility of your bearing.\n\nTell me, would a mighty hero like you be interested in my humble wares?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Offhand Weapons</choiceText>
+<choiceAction>SHOP 3</choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Shields and Armour</choiceText>
+<choiceAction>SHOP 1077</choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Jewellery</choiceText>
+<choiceAction>SHOP 1078</choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+</line>
+
+<!-- HALLOWEEN LINE
+<line>
+<lineTag>OPEN_ENOUGH</lineTag>
+<lineText>I have a great investment opportunity for you, [name]. In stock right now are some exlusive limited edition items that are so powerful I can only sell them this Halloween. After Halloween, I'll likely never get any more in stock again, so the value of these items will only go up! Tell me, would a mighty hero like you be interested in this once in a lifetime opportunity?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Always a pleasure doing business with such a fine member of society... do come again if ever your purse becomes too heavy to bear, for I am always at your service, [name], and willing to help lighten that particular load.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Always a pleasure doing business with such a fine member of society... don't forget that I only have these exclusive and powerful items for a very limited period of time. So if you do wish to make another investment, don't delay - come and see me straight away!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,43 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1305</startCondition>
+<startGoto>FLAMEBRINGERS_DEFEATED</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>You must be a [race]! I'd never seen one of your kind on our shores until you answered our call for aid.\n\nI've moved my animals closer to the lighthouse so the guards may help protect them, but those Flamebringers are terribly close. If you can drive them back a little, I'd feel much safer.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do my best.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FLAMEBRINGERS_DEFEATED</lineTag>
+<lineText>I knew you [class]s could fight, [race], but by the Daghda... I doubt the Flamebringers will have much stomach for fighting after what you did to them!\n\nYou have my thanks, friend, and if my animals could speak, I'm sure they'd thank you too.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

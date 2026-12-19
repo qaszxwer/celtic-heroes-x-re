@@ -1,0 +1,1676 @@
+<!-- Party Inviter -->
+
+<xml>
+
+<!--
+<start>
+<startCondition>QUEST_NOT_COMPLETE 146</startCondition>Not completed quest 'A Hero Rises'
+<startGoto>NOT_DONE_HERO_RISES</startGoto>
+</start>
+-->
+
+
+<line>
+<lineTag>OPEN_1</lineTag>
+<lineText>The Ostara has begun, celebrating the melting snows and the arrival of spring, new life and a chest full of new delights. With it have come Herne's Hunters, seeking to drive back the snakes plaguing the lands.\n\nI'm forgetting myself, my name is Finna, a town crier by trade. Welcome to Highshore Village, what interests you, [class]?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Springleaf Mystery Chest</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SPRING2015_CHEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Phrygian Hats.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SPRING2015_HATS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Herne's Hunters have arrived for the Great Hunt and to warn of the Connacht's Dragons of Eirinn - what interests you, [class]?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Great Hunt</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SPRING2015_GOLD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Dragons of Eirinn.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SPRING2015_BOSSES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_3</lineTag>
+<lineText>The winter snows have melted so it is time to celebrate the Ostara, the arrival of spring.\n\nHerne's Hunters have arrived in Farcrag Castle with exciting new mounts and luxury crafts.\n\nWhat interests you, [class]?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Eagle Mounts</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SPRING2015_MOUNTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Luxury Items</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SPRING2015_LUX</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_4</lineTag>
+<lineText>As the winter snows melt it is time to celebrate the Ostara, the arrival of spring. Unfortunately with the melting snows some powerful hags have arrived in the lands of Dal Riata - what interests you, [class]?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Evil Hags</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SPRING2015_HAGS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SPRING2015_CHEST</lineTag>
+<lineText>You can get the Springleaf Mystery Chest from the Item Shop, [name], containing an exciting new Heroic Combo Elixir as well as an array of other new enticing items. These include bagpipes, drums, Wyldwood fashion, Ostara wigs, Soaring Eagle Mounts, Gelebron's Guard charms, heroic elixir bundles, up to 4000 platinum, and a grand prize of two million gold!\n\nDon't wait around though, the Springleaf Mystery Chest is only available during the Ostara 2015 event!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SPRING2015_HATS</lineTag>
+<lineText>As the Connacht forces landed they brought dangerous Death Adders to Dal Riata as stowaways on their ships.\n\nThese snakes had been driven from their lands by a great mystic called Patrick, but I know he had no intention for them to end up here.\n\nHowever Afallon, of Herne's Hunters, is interested in their skins and will grant those who bring enough Snakeskin to Farcrag Castle with a valuable Phrygian Hat. I hear there are radiant hats to collect too!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SPRING2015_GOLD</lineTag>
+<lineText>The god of hunting, Herne, has released stags, boars and bears who can be hunted and vanquished for golden tokens.\n\nSeda the Hunter values these tokens highly and will pay good gold for their return. However beware, [class], as the Connacht Queen Medb has sent Knights from her Dark Order to slay these beasts so the tokens can be used in occult rituals.\n\nThese rituals to the evil gods will aid her forces, granting them wealth and power as they prepare for invasion.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SPRING2015_BOSSES</lineTag>
+<lineText>Queen Medb, the Connacht matriarch, has summoned the great Eirinn Dragons from the Mountains of Tuthail to aid her plans to drive back the fresh life of the Ostara and bring misery to our people.\n\nEach dragon is protected by mighty wyverns but I have heard that if the dragons are defeated many great treasures can be found on their remains.\n\nBrave heroes can seek them out in Lir's Reach, Fingal's Cave and the Carrowmore Tunnels.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SPRING2015_MOUNTS</lineTag>
+<lineText>Raghnall the Hunter is a mage of great ability, crafting mounts in the image of eagles so that Herne's Hunters can dispatch their prey with haste, some utilising camouflage to hide their approach.\n\nWhilst he is in Farcrag Castle you can purchase one of these rare mounts from him, whilst others can be found in the Springleaf Mystery Chest.\n\nRaghnall will depart once the Ostara has ended, [name], so you must catch him afore he leaves.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SPRING2015_LUX</lineTag>
+<lineText>Gayle has journeyed with Herne's Hunters to provide them with amazing jewellery, crafted to aid them in The Great Hunt.\n\nEach piece is imbibed with powerful magic and the luxury items she sells are among the most powerful seen in the lands of Dal Riata.\n\nGayle the Hunter will only stay in Farcrag Castle during the Ostara, so you should visit her soon!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SPRING2015_HAGS</lineTag>
+<lineText>As the snows receded the evil hags are drawn out of their hovels as they loathe the bright tunes played on the Ostara instruments and seek to destroy them with their sharp fingernails.\n\nLord MacLir's forces usually suppress them but, due to the Connacht threat, we need a few good heroes to drive them back. I've heard that defeating one is a valuable experience, if you get my meaning, [name].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_4</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<start>
+<startCondition>QUEST_NOT_COMPLETE 146</startCondition>Not completed quest 'A Hero Rises'
+<startGoto>NOT_DONE_HERO_RISES</startGoto>
+</start>
+-->
+
+<!-- Winter Event 2014
+<line>
+<lineTag>OPEN_1</lineTag>
+<lineText>Welcome to Lir's Reach, [race].\n\nIt's Yule, the festival of winter, but we're under attack by the minons of Taranis, the thunder god, who seeks to create a neverending winter!\n\nThere's lots to do this Yule - what would you like to know about?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Top Hats.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WINTER2014_HATS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Monoliths of Taranis.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WINTER2014_BOSSES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Welcome to Lir's Reach, [race].\n\nIt's Yule, the festival of winter, but we're under attack by the minons of Taranis, the thunder god, who seeks to create a neverending winter!\n\nThere's lots to do this Yule - what would you like to know about?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Frostbound Mystery Chest</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WINTER2014_CHEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Taranis' Minions</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WINTER2014_XP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_3</lineTag>
+<lineText>Welcome to Lir's Reach, [race].\n\nIt's Yule, the festival of winter, but we're under attack by the minons of Taranis, the thunder god, who seeks to create a neverending winter!\n\nThere's lots to do this Yule - what would you like to know about?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>New Mounts</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WINTER2014_MOUNTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Luxury Items</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WINTER2014_LUX</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_4</lineTag>
+<lineText>Welcome to Lir's Reach, [race].\n\nIt's Yule, the festival of winter, but we're under attack by the minons of Taranis, the thunder god, who seeks to create a neverending winter!\n\nThere's lots to do this Yule - what would you like to know about?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Winterstaves</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WINTER2014_NOVELTY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WINTER2014_HATS</lineTag>
+<lineText>Ancient spirits of winter, led by Jack Frost, have arrived in Farcrag Castle to help with the defence of the land against Taranis and his servants.\n\nOne such spirit, Kennis of the Snow, is looking for assistance from brave [class]s like you, and will reward any who help her with a festive Top Hat! You can find Kennis in Farcrag Castle courtyard.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WINTER2014_BOSSES</lineTag>
+<lineText>Taranis has hurled great Monoliths into the ground of Lir's Reach. These great shards of stone are possessed of a strange sentience all of their own, and will lash out with bolts of lightning at any who come near.\n\nI've hear it said that these Monoliths are made of Frostiron, and that when one of them is destroyed, the pieces of Frostiron left behind can be used as weapons... I wonder if that's true?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WINTER2014_CHEST</lineTag>
+<lineText>There's a new mystery chest in the Item Shop - the Frostbound Mystery Chest contains an array of new and exciting items including new Glenmor fashion items and wigs, Winterwings, Arctic Wings, new Yule Instruments, Frost Faerie charms, heroic elixir bundles, Cloudburst Rods, up to 4000 platinum, and a grand prize of two million gold!\n\nDon't wait around though, the Frostbound Mystery Chest is only available during the Yule 2014 event!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WINTER2014_XP</lineTag>
+<lineText>Ancient spirits of winter, led by Jack Frost, have arrived in Farcrag Castle to help with the defence of the land against Taranis and his servants.\n\nJack Frost himself is seeking the help of adventurers like you to rid Dal Riata of some of the thunder god's most powerful servants. If you want to help, seek him out in Farcrag Castle courtyard.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WINTER2014_MOUNTS</lineTag>
+<lineText>Dolina of Glenmor has journed from the northern lands with her Polar Wings and rare Arctic Wings - powerful mounts for adventurers like you to use in the defence of Dal Riata.\n\nIf you wish to buy such items from Dolina, seek her out in Farcrag Castle, and hurry - when Yule draws to a close, she, too, will take her leave.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WINTER2014_LUX</lineTag>
+<lineText>Ansgar of Glenmor has journeyed from the northern lands carrying jewellery and other items blessed with potent magic.\n\nThe luxury items he sells are among the most powerful seen in the Celtic lands, but do not tarry if you want to see what Ansgar has to sell - he will only be in Farcrag Castle during Yule!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WINTER2014_NOVELTY</lineTag>
+<lineText>Ancient spirits of winter, led by Jack Frost, have arrived in Farcrag Castle to help with the defence of the land against Taranis and his servants.\n\nOne such spirit, Serena of the Ice, is seeking brave adventurers to defeat the Grim Wisps that wander Lir's Reach, bringing sorrow and misery to all. Any who help her will be rewarded with a special Winterstave weapon!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_4</choiceGoto>
+</choice>
+</line>
+
+-->
+
+
+<!-- Halloween Event 2014
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome to Lir's Reach, [race]. It's Samhain, the Celtic festival of Autumn, but our land has been infested by Urchaid and her spiders! There's lots to do this Samhain - what would you like to know about?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Wayfarer's Headdresses.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FALL2014_HATS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Urchaid's Brood.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FALL2014_BOSSES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Welcome to Lir's Reach, [race]. It's Samhain, the Celtic festival of Autumn, but our land has been infested by Urchaid and her spiders! There's lots to do this Samhain - what would you like to know about?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Arachnid Mystery Chest</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FALL2014_CHEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Spider Lords</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FALL2014_SPIDERLORDS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_3</lineTag>
+<lineText>Welcome to Lir's Reach, [race]. It's Samhain, the Celtic festival of Autumn, but our land has been infested by Urchaid and her spiders! There's lots to do this Samhain - what would you like to know about?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Nightflyers</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FALL2014_MOUNT_TRADER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Luxury Items</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FALL2014_LUX_TRADER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_4</lineTag>
+<lineText>Welcome to Lir's Reach, [race]. It's Samhain, the Celtic festival of Autumn, but our land has been infested by Urchaid and her spiders! There's lots to do this Samhain - what would you like to know about?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Urchaid's Infection</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FALL2014_INFECTION</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Samhain Witches</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FALL2014_WITCHES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FALL2014_HATS</lineTag>
+<lineText>Several druids of the Fianna have come to Lir's Reach to help defend us from the arachnid invasion. Rhyanne the Druid is looking for assistance from brave [class]s like you, and will reward any who help her with a Wayfarer's Headdress! You can find Ryanne in Farcrag Castle.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FALL2014_BOSSES</lineTag>
+<lineText>Urchaid is a monstrous spider who dwells deep beneath the earth. At the behest of Donn, the dark god of undeath, she has ventured to Lir's Reach with her terrible brood in an effort to claim our lands in the name of spiderkind! Urchaid and her kin can be found throughout Lir's Reach, and legend has it that they harbour many treasures taken from their former victims.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FALL2014_CHEST</lineTag>
+<lineText>There's a new mystery chest in the Item Shop - the Arachnid Mystery Chest contains an array of new and exciting items including new Spidersilk fashion items, Samhain Masks, new Spider Instruments, Samhain Mounts, heroic elixir bundles, up to 4000 platinum, and a grand prize of two million gold! Don't wait around though, the Arachnid Mystery Chest is only available during the Samhain 2014 event!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FALL2014_SPIDERLORDS</lineTag>
+<lineText>Urchaid's brood can infect people through a bite which implants the victim with a clutch of spider eggs, at the same time binding them to the spiders' will and investing them with terrible strength and endurance. Phelan the Druid is looking for powerful [class]s to help rid Lir's Reach of these Spider Lords - you can find him in Farcrag Castle.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FALL2014_MOUNT_TRADER</lineTag>
+<lineText>Cornel of the Karpati has travelled to Farcrag Castle from the mountainous lands over the sea. He has dedicated his life to crafting the exquisite Nightflyers - great wooden constructs that can be ridden through the sky! I urge you to visit Cornel quickly if you wish to buy one of these wonders, for he surely won't be around for long!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FALL2014_LUX_TRADER</lineTag>
+<lineText>Miruna has travelled to Farcrag Castle from the Karpati lands over the sea. This gifted artisan has spent many years in her mountain home perfecting her craft - that of making jewellery and other items blessed with potent magic. The luxury items she sells are among the most powerful seen in the Celtic lands, but hurry if you want to see what Miruna has to sell - she surely won't be around for long! </lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FALL2014_INFECTION</lineTag>
+<lineText>Several people around Dal Riata are said to be displaying the early stages of the arachnid infection that has created the Spider Lords. Siofra the Druid is looking for an adventurous [class] to brave the wilder part of our land and cure the victims of this blight. If you want to help, you can find Siofra in Farcrag Castle.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FALL2014_WITCHES</lineTag>
+<lineText>Samhain has once again seen the arrival of witches, bent on sowing chaos and disruption. I've heard tell that this year the witches are wielding experimental Pumpkin Bombs, ready to throw at their enemies. Maybe if you do battle with these witches, you could earn some of these Pumpkin Bombs for yourself?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_4</choiceGoto>
+</choice>
+</line>
+-->
+
+<!-- Summer Event 2014
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>It's Beltane, the Celtic festival of summer, and we're celebrating in style! My job is to spread the news about the festivities to anyone arriving in Lir's Reach. What would you like to know about?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Green Man.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GREEN_MAN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Warlocks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WARLOCKS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Luxury Chest.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GREEN_MAN</lineTag>
+<lineText pageNext="Next.">A strange being has appeared in Lir's Reach - a Warrior of Nature who calls himself the Green Man and claims to have been sent by Danu and Cernunnos, the gods of nature.\n\nHe says that Donn, the god of death, is seeking to ruin the Beltane festival by turning Lir's Reach into a lifeless wasteland, and seeks the help of able [class]s to save us from this terrible fate.</lineText>
+
+<lineText>The Green Man says he can reward adventurers who help him with valuable experience or with a coloured Nature Mask. If you're interested, you should seek him out in Farcrag Castle right away.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WARLOCKS</lineTag>
+<lineText pageNext="Next.">Summer sees dog-roses and wild poppies sprout from the ground, and swallows appear in the sky. The creatures that have been sighted in Lir's Reach of late, however, are not welcome visitors to this land. I have heard tell of creatures whose skin is made of stone roaming the land, and even of tall gaunt figures dressed in robes.</lineText>
+
+<lineText>Whoever these robed figures are, they can only bring bad tidings for Lir's Reach. They look powerful though, [class], so be on your guard if you seek to confront these beings.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHEST</lineTag>
+<lineText>There's a new mystery chest in the Item Shop - the Suncrest Mystery Chest contains an array of new and exciting items including new Ardmair fashion items, Dryad Charms, Beltane Harps, heroic elixir bundles, up to 4000 platinum, and a grand prize of two million gold! Don't wait around though, the Suncrest Mystery Chest is only available during the Beltane 2014 event!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome to Highshore Village, [race]. I am Finna, a town crier, and I'm here to inform adventurers what is happening in Dal Riata. What would you like to know about?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Seasonal Events</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>EVENTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Lir's Reach</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>THIS_LAND</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Other Lands</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OTHER_LANDS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 153</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What should I do now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WHAT_TO_DO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 153</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What should I do now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WHAT_TO_DO_NO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Getting new equipment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>EQUIPMENT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>EVENTS</lineTag>
+<lineText>One of my main duties is to help adventurers during the grand seasonal events we Celts celebrate throughout the year. At the moment we have three big events. There's Beltane in the Summer, Samhain in Autumn, and then there's Yule in Winter. There is always lots to do during an event, with exclusive items to win and to buy, along with plenty of new enemies to defeat!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>THIS_LAND</lineTag>
+<lineText pageNext="Next.">Highshore Village, where we now stand, lies in Lir's Reach, the homeland of the noble Clan MacLir. Of late, many of clan MacLir's finest fighters have been struck down with a strange illness - some say a curse - and our old enemies have been allowed to muster their strength. So, a great call has been put out for heroes to come to our aid. Heroes like you, [name].</lineText>
+
+<lineText pageNext="Next.">There are other areas to explore too - southwest of here lies the entrance to the old caverns of Crookback Hollow, which once used to be a busy mine, but now it is the home of the terrible Crookback hobgoblins. In the southeast of Lir's Reach lies the Smuggler's Rest Tavern, a good place to take shelter from the wilder lands of Lir's Reach when adventuring.</lineText>
+
+<lineText>Also in Lir's Reach is Dustwither Catacombs, an ancient labyrinth of tunnels that was once home to the cult of Donn, the god of death. I have never been there myself, of course, but I've walked past it on many a cold night, and I swear I've heard the sound of chanting coming from beneath the earth...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OTHER_LANDS</lineTag>
+<lineText pageNext="Next.">There are other lands that lie beyond the borders of Lir's Reach and make up the ancient Celtic kingdom of Dal Riata. Alas, be it through the forces of nature or the threat of our enemies, we find ourselves confined - at the moment at least - to the lands I have already mentioned.</lineText>
+
+<lineText>Fear not, though, for soon the way will be clear and you will be able to adventure in the war-torn Shalemont Ravine, the mystical Otherworld, the underground caverns of Fingal's Cave, and many more areas as well.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WHAT_TO_DO_QUEST</lineTag>
+<lineText>At the moment, you should concentrate on aiding Clan MacLir in ending the curse that blights our land. If you're not sure what you're meant to be doing, check your Quest Log by tapping the Menu button in the top right of the game screen, then tapping the 'Quests' button.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WHAT_TO_DO_NO_QUEST</lineTag>
+<lineText pageNext="Next.">I've heard about your adventures ending the curse that hung over our lands for so long. Thank you, [name], from myself and from all who call Lir's Reach their home! There are plenty of other quests that you can do too though, and most of them will offer a good reward for your aid.</lineText>
+
+<lineText>Just look for anyone with a '!' symbol over their heads - this means that they have a quest for you. While some quests can only be completed once, others can be taken every day, while some can even be repeated as soon as you complete them.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>EQUIPMENT</lineTag>
+<lineText>You can buy new equipment - weapons, armour and other items - from traders all over the Celtic lands. If you're looking for some basic equipement, try talking to Fergus the Blacksmith here in Farcrag Castle. Traders will also offer gold for most items on your travels and some will give you a better price than others for certain items, so it always pays to check with a few traders before you make a sale.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+-->
+
+<!-- Halloween 2013
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome to Highshore Village, [race]. It's Samhain, the Celtic festival of Autumn - a time of dark spirits, magic, and adventure! There's lots to do this Samhain - what would you like to know about?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Spooky Mystery Chest</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MYSTERY_CHEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Huntsman Masks</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>Huntsman_MASK_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Welcome to Highshore Village, [race]. It's Samhain, the Celtic festival of Autumn - a time of dark spirits, magic, and adventure! There's lots to do this Samhain - what would you like to know about?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Samhain Vendor</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>Fellspine_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Samhain Bosses</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MINI_BOSSES_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_3</lineTag>
+<lineText>Welcome to Highshore Village, [race]. It's Samhain, the Celtic festival of Autumn - a time of dark spirits, magic, and adventure! There's lots to do this Samhain - what would you like to know about?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Wandering Witches</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WANDERING_WITCH_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Necromancer Encounter</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NECROMANCER_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MYSTERY_CHEST_INFO</lineTag>
+<lineText>There's a new mystery chest in the Item Shop - the Spooky Mystery Chest! It contains lots of items, including the brand new Witch Hunter fashion, Fellspine mounts, special Samhain flutes and lutes, a Samhain harp, Ghost Charms and even a rare Necromancer Charm! Don't wait around though, the Spooky Mystery Chest is only available during the Samhain 2013 event!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>Huntsman_MASK_INFO</lineTag>
+<lineText>There's a spooky new arrival in Farcrag Castle - the Huntsman, a servant of the death god Arawn. He's here to capture Wandering Spirits who have escaped from Annwyn, the land of the dead, and is giving out special Huntsman Masks to any who help him in his mission. Why not help him and get a Huntsman Mask for yourself? You can find the Huntsman in the courtyard of Farcrag Castle.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>Fellspine_INFO</lineTag>
+<lineText>Malazor the Warlock has arrived in Farcrag Castle, claiming to have traveled to worlds beyond our own. I don't know how true that is, but he certainly has some strange treasures with him - great horned Fellspines, that carry their bearer through the sky as well as rare and valuable luxury items! He has a number of Fellspines and luxury items for sale, but he's only here during Samhain. Go and buy one before it's too late!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MINI_BOSSES_INFO</lineTag>
+<lineText>Samhain is a time when strange creatures roam the land, and I've seen some things this year the like of which I've never set eyes on before. Giant Spectres and powerful witches haunt Lir's Reach, while great bats lurk below the ground, in Fingal's Cave. Why, I've even heard tell of fearsome witch hunters lurking in Dunskeig Sewers!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WANDERING_WITCH_INFO</lineTag>
+<lineText>Witches are often seen during Samhain, and they're always trouble, like as not. This year, a group of them has descended on Lir's Reach to work their mischief. I hear that they carry powerful magic scrolls with them, as well as rare Fellspine Mounts and unique instruments - maybe you can get one?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NECROMANCER_INFO</lineTag>
+<lineText>I've heard many dark rumours surfacing of late - rumours of the dead coming back to life in Dunskeig Sewers. Now the source of the undead incursion has been revealed - the dreaded Necromancer, Efinisien, has returned to the Celtic lands at the head of a ghostly horde! He is a dire threat to us all, [class], and I fear that none will be able to vanquish him, save perhaps the most powerful heroes! Do you have what it takes?</lineText>
+<lineText>I've heard many dark rumours surfacing of late - rumours of the dead coming back to life in Dunskeig Sewers. Now the source of the undead incursion has been revealed - the dreaded Necromancer, Efinisien, is returning to the Celtic lands! He is a dire threat to us all, [class], and I fear that none will be able to stand against him when he finally appears!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+-->
+
+<!--
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ah, it's wonderful to see you here, [race]! It's Beltane, the Celtic festival of summer, and we're celebrating in style! My job is to spread the news about the festivities to anyone arriving in Lir's Reach.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>There's plenty to do during the celebrations - would you like me to tell you a little bit about the event?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Dragonstaffs</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DRAGONSTAFF_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Pyre of Belenus</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BONFIRE_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Sunlit Fashions</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FASHION_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Summer Garlands</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GARLAND_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Summer event.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SUMMER_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_3</lineTag>
+<lineText>There's plenty to do during the celebrations - what would you like to know about?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Party Crowns.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CROWN_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Festive Cakes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAKE_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Party Balloons.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BALLOON_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SUMMER_INFO</lineTag>
+<lineText>While there's plenty to do for the Anniversary event, the true festivities haven't even begun! Beltane, the Celtic festival of summer, is just around the corner - soon there will be even more exciting things to take part in, from new quests to new items and fashions. Make sure you come back soon, [class], because here in Lir's Reach we're going to show you a true Celtic celebration!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CROWN_INFO</lineTag>
+<lineText>Well, you'll see I'm wearing a nice Red Party Crown. Hamish the Hatter has made them specially for this event and is giving them out to anyone who helps him. He's up in Farcrag Castle, just south of here. Why don't you seek him out and ask him if you can have one?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CAKE_INFO</lineTag>
+<lineText pageNext="Where are they?">Well, there's a thorn in our side as well. The Black Crown Gang are a group of evildoers who hate celebrations of any kind so much that they go out of their way to spoil ours. They've been stealing presents, and rumour has it that they've baked some strange cakes that they're going to try to give to our unsuspecting clansmen! The sooner these wicked foes are stamped out, the better.</lineText>
+
+<lineText>The Black Crown Gang hide among normal enemies all across Lir's Reach - you'll have to keep your eyes open if you're looking for them, for the only way to identify a member of the Black Crown Gang is by the black crown perched atop their head.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BALLOON_INFO</lineTag>
+<lineText>It wouldn't be a celebration without balloons! There are lots of balloons placed around Lir's Reach and Farcrag Castle. You can pick the ballons up and release them into the sky by equipping them to your hotbar and using them just like you would a skill or a potion.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DRAGONSTAFF_INFO</lineTag>
+<lineText>Samrad the Wizard has come from the lands of Kernow to sell her famous carved Dragonstaffs. These rare and exquisite items are inlaid with the scales of a real dragon, and contain a portion of the great beast's mythic power. If you can afford it, why not treat yourself to one? Tarry not, though, for Samrand will be leaving once Beltane is over, and will be taking her Dragonstaffs with her!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BONFIRE_INFO</lineTag>
+<lineText>Beltane is the festival of the sun god Belenus, so it is a very busy time for the Druids of Belenus, whose temple is located right here in Lir's Reach. Creggar the Druid is responsible for building the great Pyre of Belenus near the graveyard - a bonfire into which all the remnants of winter are cast to usher in the summer months. It's a big job though, and I'm sure that Creggar would reward you handsomely for any help you can offer him.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FASHION_INFO</lineTag>
+<lineText>Tailors and Wigmakers have arrived in Farcrag Castle, selling special 'Sunlit' fashion items to help celebrate the joys of summer. Why not look the part this season with the latest summer fashions?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GARLAND_INFO</lineTag>
+<lineText>It's the time of year when the meadows of Lir's Reach are alive with wildflowers. Poppies and Foxgloves seem to be particularly abundant this summer, and I hear that Talwen the Weaver is looking for adventurers to bring her some flowers so she can make them into special festive garlands. You can find Talwen in Highshore Village, southeast of here. Maybe she'll make a garland for you?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText pageNext="What else?">Well, you'll see I'm wearing a nice Pink Party Hat. Hamish the Hatter is giving them out to anyone who helps him. He's standing right next to me, why don't you ask him if you can have one?</lineText>
+
+<lineText pageNext="What else?">There are lots of balloons placed around Lir's Reach and Farcrag Castle. You can pick the ballons up and release them into the sky by equipping them to your hotbar and using them just like you would with a skill or a potion.</lineText>
+
+<lineText pageNext="Black Hat Gang?">Well, there's a thorn in our side as well. The Black Hat Gang are a group of enemies whose birthdays are on the same date as Celtic Heroes' birthday. They hate that their own celebrations are overshadowed, so they go out to spoil ours. They've been stealing presents, and rumour has it that they've baked some strange cakes that they're going to try to swap with our own birthday cake!</lineText>
+
+<lineText pageNext="Next.">They're called the Black Hat Gang because of the black party hats they wear. That's the only way you can tell them apart from a normal enemy, so keep your eyes peeled for anyone wearing a black party hat - if you defeat them, you can get their cake and eat it to experience a unique effect!</lineText>
+
+<lineText>Have fun during the celebrations, [name]!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<!-- UPDATE 4
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome to Lir's reach, noble [class]. My name is Fergal, and my role is to announce the latest news from this corner of the Celtic lands. How can I help you today?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Tell me the news.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Of late, our land has been beset by a series of strange tremors. The ground groaned and shook, and smoke rose from the earth. Eventually the tremors died down, and three new areas were uncovered that has been lost to us for many a generation.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What caused the tremors?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_QUAKE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>New areas?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_AREAS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_QUAKE</lineTag>
+<lineText>Some say the tremors are the work of the gods -  perhaps the Daghda, striking the earth with his mighty club. Others claim that it was some great beast below the ground, shaking the land with its fury. Finding the cause of the tremors is not a job for us common folk though - that's best left to adventurers like you.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_AREAS</lineTag>
+<lineText>Three new areas were uncovered by the tremors in the earth: Dunskeig Sewers, Fingal's Cave and Carrowmore Tunnels. Which would you like to know about?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Dunskeig Sewers</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SEWERS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Fingal's Cave</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_FINGALS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Carrowmore Tunnels</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_TUNNELS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_SEWERS</lineTag>
+<lineText>Dunskeig Sewers is an ancient network of sewers below Farcrag Castle that was built in ancient times, when the Firbolg fort of Dunskeig sat atop the outcrop where Farcrag Castle now stands. The Firbolg were ancient enemies of our people, and though they are long gone now, it's quite exciting to know that part of their legacy still remains in the form of these sewers. The entrance to Dunskeig Sewers lies in the east of Farcrag Castle.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_AREAS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_FINGALS</lineTag>
+<lineText>Fingal's Cave is a great cavern that lies below Lir's Reach. It is named after the hero Fingal, who, in times of legend, fought alongside the gods to defeat the enemies of the Celtic people. These enemies were driven underground, and the legend states that Fingal stood watch beneath the ground to ensure that those enemies did not return. The entrance to Fingal's Cave lies in the southwest of Shalemont Ravine.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_AREAS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_TUNNELS</lineTag>
+<lineText>Beyond Fingal's Cave lies a great rift, and beyond that is the twisting darkness of Carrowmore Tunnels. I know little more than that though, [class], for none of our clan have ever dared to go there. If you truly want to go to Carrowmore Tunnels, first travel to Fingal's Cave, then head west, across the rift. If you do venture that way though, [race]... well, may the gods protect you.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_AREAS</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>NOT_DONE_HERO_RISES</lineTag>
+<lineText>You have strayed from your path, brave [class]. You should head back to the beach where you first landed and talk to Brennan the Mighty.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- BUILD UP TO SAMHAIN
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome to Lir's Reach, [race]. The festival of Samhain draws near, when we acknowledge that the wheel of the seasons must bring Autumn and Winter before Spring once again warms our bones. During Samhain, the barriers between the world of the living and the world of the dead grow thin, and dark spirits walk the land. It is a dangerous time, [class], but also a time of magic and adventure!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<!--
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome to Lir's Reach, [race]. It's Yuletide, the festival of winter, where we give thanks to the gods for the year that lies behind us, and make offerings to ensure a good year ahead. What can I help you with?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Yulefather</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>YULEFATHER_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Cloud Spirits</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CLOUD_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Welcome to Lir's Reach, [race]. It's Yuletide, the festival of winter, where we give thanks to the gods for the year that lies behind us, and make offerings to ensure a good year ahead. What can I help you with?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Snowstorm Spirits</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SNOW_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Jotun Kings</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>JOTUN_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_HERO_RISES</lineTag>
+<lineText>You have strayed from your path, brave [class]. You should head back to the beach where you first landed and talk to Brennan the Mighty.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>YULEFATHER_INFO</lineTag>
+<lineText>The Yulefather comes to Lir's Reach each year to spread festive cheer! From what I hear though, he's lost his presents, and they've been scattered all over Lir's Reach! He's offering special Yuletide Hats to whoever can help him find them - maybe that could be you, [class]? You can find the Yulefather here in Farcrag Castle, on the opposite side of the courtyard from me.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CLOUD_INFO</lineTag>
+<lineText>Skorvan Skycaller is an expert in taming the Cloud Spirits that appear in the skies of Dal Riata during Yuletide. He's near the waterfall just west of the Tavern in Lir's Reach, where he sells bound Cloud Spirits that you can ride. If you have the coin, maybe you can get one?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SNOW_INFO</lineTag>
+<lineText>The Snowstorm Spirits are a type of Cloud Spirit that cannot be tamed. When defeated, Snowstorm Spirits usually drop snowballs that you can throw at enemies, though I've heard that some of them carry rare treasures! You can find Snowstorm Spirits all over Lir's Reach at the moment. Maybe you can defeat some Snowstorm Spirits and get a few snowballs - or treasures - of your own?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JOTUN_INFO</lineTag>
+<lineText>I've heard that the three fearsome Jotun lords - Ymir, Askold and Grimling - have arrived in the east of Lir's Reach to join their allies, the Skullcrushers. These Jotun lords are said to carry huge and powerful weapons. If a brave adventurer like you could defeat one of these lords, maybe you could take their weapon for yourself?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+-->
+
+<!--
+
+SAMHAIN 2012
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome to Lir's Reach, [race]. It's Samhain, the Celtic festival of Autumn - a time of dark spirits, magic, and adventure! There's lots to do this Samhain - what would you like to know about?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Samhain Traders.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TRADERS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thorn Coven Witches.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>WITCHES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Welcome to Lir's Reach, [race]. It's Samhain, the Celtic festival of Autumn - a time of dark spirits, magic, and adventure! There's lots to do this Samhain - what would you like to know about?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Order of Dis Pater.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SHADOW_ARMOUR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Festus the Mad.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>FESTUS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_3</lineTag>
+<lineText>Welcome to Lir's Reach, [race]. It's Samhain, the Celtic festival of Autumn - a time of dark spirits, magic, and adventure! There's lots to do this Samhain - what would you like to know about?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Pumpkinhead Invaders.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PUMPKINHEADS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More options.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TRADERS</lineTag>
+<lineText pageNext="Next.">There are lots of traders visiting Farcrag Castle at the moment. Velkira the Witch is selling magical flying brooms in the courtyard, while Orla the Witch is selling women's fashion next to the other clothing traders. There are even two traders from the world of the dead in the northeast of the castle, who are selling charms that can make you look like a terrifying skeleton, ghoul or wraith!</lineText>
+
+<lineText>Samhain is traditionally a time for dressing up in costumes, so Grumpit the Crookback and Sunbranch the Faerie have returned to Farcrag Castle to sell their transformation charms! You can find them in the northeast of the castle, next to the other charm traders.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WITCHES</lineTag>
+<lineText>The Thorn Coven are a group of witches who venture out into the world during Samhain to practice their transformation magic. They need help practicing their spells, and offer special hats to any who can assist them. I tell you, [class], those hats are beautful pieces of work - if you get one of those you'll really look the part this Samhain! If you want to earn a hat of your own, you should start by talking to Anika the Witch in the Farcrag Castle Courtyard.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FESTUS</lineTag>
+<lineText>The insane sorcerer known as Festus the Mad is staying in the Tavern this Samhain. He's making a new sort of weapon called a Cane of Bats that can fire bats at one's foes. He's offering one of these canes to anyone who helps him realise his macabre vision.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SHADOW_ARMOUR</lineTag>
+<lineText>Mysterious figures from the Order of Dis Pater have arrived in Lir's Reach, Stonevale and the Otherworld. They need the help of adventurers like you to defeat tough new enemies, and have powerful armour to offer as a reward for those who aid them!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PUMPKINHEADS</lineTag>
+<lineText>The terrifying Pumpkinheads have appeared in front of the castle, striking fear into any who come near the gates. Only one of their number, Morven Pumpkinhead, stands against them. He needs help though, and will offer a fearsome Pumpkin Hat to any who'll help him! You can find Morven near the Crossroads in Lir's Reach.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+-->
+
+
+<!--
+<line>
+<lineTag>SAMHAIN_INFO</lineTag>
+<lineText pageNext="Next.">There's lots to do this Samhain - for a start there are lots of new vendors in Farcrag Castle selling their wares. There are magical charms that give you the appearance of a skeleton or a ghoul, lots of Samhain outfits for the ladies... I've even seen people who have been turned into wraiths!</lineText>
+
+<lineText pageNext="Next.">It's not all dressing up though - some mysterious men have arrived in Dal Riata who claim to serve Dis Pater, the god of the underworld. They are looking for help banishing spirits back to the realm of the dead, and are willing to offer powerful armour as a reward for any adventurers who help them.</lineText>
+
+<lineText pageNext="Next.">Then there are the witches of the Thorn Coven. They're normally secretive but now, at Samhain, they've ventured out into the world to practice their transformation magic. They are offering special hats to wear for those who help them with their spells. I tell you, [class], if you get one of those you'll really look the part this Samhain!</lineText>
+
+<lineText pageNext="Next.">Of course, that's not all. There's a very peculiar man staying in the Smuggler's Rest Tavern at the moment. Keeps ranting about some sort of new weapon he's making - he's willing to give this weapon away to any who help him, too. Festus, his name is. Perhaps you should seek him out?</lineText>
+
+<lineText>If you're looking for something closer to home though, there's a fellow just outside the castle, down by the crossroads. Nice enough sort, but funny-looking - he has a pumpkin for a head! He's looking for adventurers to help him as well, and he's giving away pumpkin hats as a reward. Perhaps that would be a good place to start, eh [class]?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Tell me again.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>SAMHAIN_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<!-- BUILD UP TO SAMHAIN
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome to Lir's Reach, [race]. The festival of Samhain draws near, when we acknowledge that the wheel of the seasons must bring Autumn and Winter before Spring once again warms our bones. During Samhain, the barriers between the world of the living and the world of the dead grow thin, and dark spirits walk the land. It is a dangerous time, [class], but also a time of magic and adventure!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<!-- SUMMER EVENT
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ah, it's wonderful to see you here, [race]! It's Lunastal, the Celtic festival of midsummer, where we celebrate the wonderful summer and give offerings to the gods for a prosperous harvest ahead. There's plenty to do during the celebrations - would you like me to tell you a little bit about what's on?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText pageNext="What else?">I got this mask I'm wearing from Bragen the Druid. He's in charge of making offerings to Lugh, to ensure that we have a long and prosperous summer, and that the cold and rain that autumn and winter bring are kept far from our door. Bragen is offering masks to anyone who helps him in his duties - you can find him just outside the main gate of Farcrag Castle, if you'd like to help.</lineText>
+
+<lineText pageNext="What else?">There's a woman in Highshore Village who claims she can make magic wands from sunflowers. Certainly the sunflower she is carrying is a prize specimen - maybe she'd make a wand for you?</lineText>
+
+<lineText pageNext="Anything else?">Well, the great Solstice Dragon known as Ythair Sunscale and his brood have descended upon Lir's Reach. The warm weather brings them out of their hiding places, and they descend upon the land to cause chaos. Supposedly they come to challenge Lugh to see who is the true lord of summer. Legend has it that Ythair Sunscale makes his home in a great horde of ancient treasures - who knows what might be found on him?</lineText>
+
+<lineText pageNext="I will.">There are a number of evil beings at large who are part of the dreaded Cult of the Moon. They plan to disrupt the Lunastal festival and ruin summer for all of us! The masks they wear are enchanted with magic, some of it very powerful. The moon cultists can be hard to spot, but if you can defeat one you can claim his mask for yourself!</lineText>
+
+<lineText>Have fun during the celebrations, [name]!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<!-- BIRTHDAY EVENT
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ah, it's wonderful to see you here, [race]! It's Lunastal, the Celtic festival of midsummer, and we're starting the festivities by celebrating Celtic Heroes' first birthday! That's right, it's been one year since the first heroes stepped off the boat and began their adventures in these lands. My job is to spread the news to anyone arriving in Farcrag Castle. There's plenty to do during the celebrations - would you like me to tell you a little bit about what's on?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText pageNext="What else?">Well, you'll see I'm wearing a nice Red Party Hat. Hamish the Hatter is giving them out to anyone who helps him. He's standing right next to me, why don't you ask him if you can have one?</lineText>
+
+<lineText pageNext="What else?">There are lots of balloons placed around Lir's Reach and Farcrag Castle. You can pick the ballons up and release them into the sky by equipping them to your hotbar and using them just like you would with a skill or a potion.</lineText>
+
+<lineText pageNext="Black Hat Gang?">Well, there's a thorn in our side as well. The Black Hat Gang are a group of enemies whose birthdays are on the same date as Celtic Heroes' birthday. They hate that their own celebrations are overshadowed, so they go out to spoil ours. They've been stealing presents, and rumour has it that they've baked some strange cakes that they're going to try to swap with our own birthday cake!</lineText>
+
+<lineText pageNext="Next.">They're called the Black Hat Gang because of the black party hats they wear. That's the only way you can tell them apart from a normal enemy, so keep your eyes peeled for anyone wearing a black party hat - if you defeat them, you can get their cake and eat it to experience a unique effect!</lineText>
+
+<lineText>Have fun during the celebrations, [name]!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

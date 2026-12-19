@@ -1,0 +1,961 @@
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 775 1</startCondition>
+<startGoto>TURN_IN_HIGH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 774 1</startCondition>
+<startGoto>TURN_IN_MID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 773 1</startCondition>
+<startGoto>TURN_IN_LOW</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 772 1</startCondition>
+<startGoto>TURN_IN_HIGH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 771 1</startCondition>
+<startGoto>TURN_IN_MID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 770 1</startCondition>
+<startGoto>TURN_IN_LOW</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 775</startCondition>
+<startGoto>CURRENT_HIGH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 774</startCondition>
+<startGoto>CURRENT_MID</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 773</startCondition>
+<startGoto>CURRENT_LOW</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 772</startCondition>
+<startGoto>CURRENT_HIGH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 771</startCondition>
+<startGoto>CURRENT_MID</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 770</startCondition>
+<startGoto>CURRENT_LOW</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!--
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Begone, nub.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<!--<lineText>Greetings, [race]. I can give you a Stag Mask.</lineText>-->
+<!--<lineText>Hail, [race]. I am a servant of Arawn, the god of death. The barrier between your realm and ours has grown thin, and many spirits have escaped into this world. I seek a mortal to aid the Huntsmen of Annwyn and help to banish these spirits back to the land of the dead.</lineText>-->
+<lineText>Hail, [race]. I am a servant of Arawn, the god of death. Many spirits have escaped into this world from Annwyn, the realm of the dead, and I have a number of valuable masks to give to any who aid me in banishing them. Which mask are you interested in?</lineText>
+<!--
+<choice>
+<choiceCondition>QUEST_AVAILABLE 770</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Stag Masks</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STAG_MASK_INFO_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 773</choiceCondition>
+<choiceCondition>QUEST_NOT_AVAILABLE 774</choiceCondition>
+<choiceCondition>QUEST_NOT_AVAILABLE 775</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Stag Masks</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STAG_MASK_INFO_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 771</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Stag Masks</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STAG_MASK_INFO_MID</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 774</choiceCondition>
+<choiceCondition>QUEST_NOT_AVAILABLE 775</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Stag Masks</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STAG_MASK_INFO_MID</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 772</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Stag Masks</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STAG_MASK_INFO_HIGH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 775</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Stag Masks</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STAG_MASK_INFO_HIGH</choiceGoto>
+</choice>
+-->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 770</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Mask of the Huntsman</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 773</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Mask of the Huntsman</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 770</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 770 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Mask of the Huntsman</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 773</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 773 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Mask of the Huntsman</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 770 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Mask of the Huntsman</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 773 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Mask of the Huntsman</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 771</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Mask of the Stalker</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MID</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 774</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Mask of the Stalker</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MID</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 771</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 771 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Mask of the Stalker</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_MID</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 774</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 774 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Mask of the Stalker</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_MID</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 771 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Mask of the Stalker</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_MID</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 774 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Mask of the Stalker</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_MID</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 772</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Mask of the Huntmaster</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_HIGH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 775</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Mask of the Huntmaster</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_HIGH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 772</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 772 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Mask of the Huntmaster</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_HIGH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 775</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 775 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Mask of the Huntmaster</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_HIGH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 772 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Mask of the Huntmaster</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_HIGH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 775 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Mask of the Huntmaster</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_HIGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_LOW</lineTag>
+<!--<lineText>There are a number of Spirits around Lir's Reach. When you defeat a Spirit, it will drop some Spirit Dust. Bring me 10 pieces of Spirit Dust and I will give you a Red, Pink or Orange Stag Mask, chosen at random from my selection. Will you get the Spirit Dust for me?</lineText>-->
+<lineText>Wandering Spirits can be found all over Lir's Reach, but a single strike of your weapon will send them back to Annwyn. When you vanquish a spirit, it will drop one to three pieces of Spirit Dust. If you bring me ten of these, you will have proven yourself a Huntsman, and I will reward you with a Huntsman's Mask. Will you aid me?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Huntsman's Masks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_LOW_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 770</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Spirit Dust.</choiceText>
+<choiceAction>QUEST_ADD 770</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 773</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Spirit Dust.</choiceText>
+<choiceAction>QUEST_ADD 773</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_MID</lineTag>
+<!--<lineText>There are a number of Spirits around Lir's Reach. When you defeat a Spirit, it will drop some Spirit Dust. Bring me 25 pieces of Spirit Dust and I will give you a Yellow, Green or Turquoise Stag Mask, chosen at random from my selection. Will you get the Spirit Dust for me?</lineText>-->
+<lineText>Wandering Spirits can be found all over Lir's Reach, but a single strike of your weapon will send them back to Annwyn. When you vanquish a spirit, it will drop one to three pieces of Spirit Dust. If you bring me twenty-five of these, you will have done a great service to me, and I will reward you with a Stalker's Mask. Will you aid me?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Stalker's Masks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_MID_MID</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 771</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Spirit Dust.</choiceText>
+<choiceAction>QUEST_ADD 771</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 774</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Spirit Dust.</choiceText>
+<choiceAction>QUEST_ADD 774</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_HIGH</lineTag>
+<!--<lineText>There are a number of Spirits around Lir's Reach. When you defeat a Spirit, it will drop some Spirit Dust. Bring me 100 pieces of Spirit Dust and I will give you a Blue, Purple, Black or White Stag Mask, chosen at random from my selection. Will you get the Spirit Dust for me?</lineText>-->
+<lineText>Wandering Spirits can be found all over Lir's Reach, but a single strike of your weapon will send them back to Annwyn. When you vanquish a spirit, it will drop one to three pieces of Spirit Dust. If you bring me one hundred of these, you will have proven your worth to Arawn himself, and I will reward you with a Huntmaster's Mask. Will you aid me?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Huntmaster's Masks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_HIGH_HIGH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 772</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Spirit Dust.</choiceText>
+<choiceAction>QUEST_ADD 772</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 775</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Spirit Dust.</choiceText>
+<choiceAction>QUEST_ADD 775</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>TURN_IN_LOW</lineTag>
+<lineText>Welcome back, [name]. Do you have the Spirit Dust?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 770 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here's the Spirit Dust.</choiceText>
+<choiceAction>STAGE_COMPLETE 770 1</choiceAction>
+<choiceGoto>TURN_IN_LOW_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 773 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here's the Spirit Dust.</choiceText>
+<choiceAction>STAGE_COMPLETE 773 1</choiceAction>
+<choiceGoto>TURN_IN_LOW_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_MID</lineTag>
+<lineText>Welcome back, [name]. Do you have the Spirit Dust?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 771 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here's the Spirit Dust.</choiceText>
+<choiceAction>STAGE_COMPLETE 771 1</choiceAction>
+<choiceGoto>TURN_IN_MID_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 774 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here's the Spirit Dust.</choiceText>
+<choiceAction>STAGE_COMPLETE 774 1</choiceAction>
+<choiceGoto>TURN_IN_MID_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_HIGH</lineTag>
+<lineText>Welcome back, [name]. Do you have the Spirit Dust?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 772 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here's the Spirit Dust.</choiceText>
+<choiceAction>STAGE_COMPLETE 772 1</choiceAction>
+<choiceGoto>TURN_IN_HIGH_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 775 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here's the Spirit Dust.</choiceText>
+<choiceAction>STAGE_COMPLETE 775 1</choiceAction>
+<choiceGoto>TURN_IN_HIGH_2</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>TURN_IN_LOW</lineTag>
+<!--<lineText>Are you certain you want to exchange 10 Spirit Dust for a Stag Mask?</lineText>-->
+<lineText>I see that the winds of death have brought you back to me, [name]. Have you the ten pieces of Spirit Dust, as proof of your efforts?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 770 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, take the Spirit Dust.</choiceText>
+<choiceAction>STAGE_COMPLETE 770 1</choiceAction>
+<choiceGoto>TURN_IN_LOW_2_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 773 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, take the Spirit Dust.</choiceText>
+<choiceAction>STAGE_COMPLETE 773 1</choiceAction>
+<choiceGoto>TURN_IN_LOW_2</choiceGoto>
+</choice>
+<!--
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>No, I'm not.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+-->
+</line>
+
+<line>
+<lineTag>TURN_IN_MID</lineTag>
+<!--<lineText>Are you certain you want to exchange 25 Spirit Dust for a Stag Mask?</lineText>-->
+<lineText>I see that the winds of death have brought you back to me, [name]. Have you the twenty-five pieces of Spirit Dust, as proof of your efforts?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 771 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, take the Spirit Dust.</choiceText>
+<choiceAction>STAGE_COMPLETE 771 1</choiceAction>
+<choiceGoto>TURN_IN_MID_2_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 774 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, take the Spirit Dust.</choiceText>
+<choiceAction>STAGE_COMPLETE 774 1</choiceAction>
+<choiceGoto>TURN_IN_MID_2</choiceGoto>
+</choice>
+<!--
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>No, I'm not.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+-->
+</line>
+
+<line>
+<lineTag>TURN_IN_HIGH</lineTag>
+<!--<lineText>Are you certain you want to exchange 100 Spirit Dust for a Stag Mask?</lineText>-->
+<lineText>I see that the winds of death have brought you back to me, [name]. Have you the hundred pieces of Spirit Dust, as proof of your efforts?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 772 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, take the Spirit Dust.</choiceText>
+<choiceAction>STAGE_COMPLETE 772 1</choiceAction>
+<choiceGoto>TURN_IN_HIGH_2_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 775 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, take the Spirit Dust.</choiceText>
+<choiceAction>STAGE_COMPLETE 775 1</choiceAction>
+<choiceGoto>TURN_IN_HIGH_2</choiceGoto>
+</choice>
+<!--
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>No, I'm not.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+-->
+</line>
+
+<line>
+<lineTag>TURN_IN_LOW_2_FIRST</lineTag>
+<!--<lineText>Well done, [class]. Here is your Stag Mask. You are now able to earn a better kind of Stag Mask, and you can also earn another of this kind of Stag Mask should you wish. Speak to me again when you want to earn another Stag Mask. Farewell, [name].</lineText>-->
+<lineText>You have done well, for a mortal - there may even be a place for you amonst our number once you have passed from this world. Here is the Huntsman's Mask I promised you as a reward. You may now seek to earn a Stalker's Mask, should you wish, or another Huntsman's Mask if this one is not to your liking. Return to me soon though, [class], for I can only remain here until Samhain's end.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_LOW_2</lineTag>
+<!--<lineText>Well done, [class]. Here is your Stag Mask. Speak to me again when you want to earn another Stag Mask. Farewell, [name].</lineText>-->
+<lineText>You have done well, for a mortal - there may even be a place for you amonst our number once you have passed from this world. Here is the Huntsman's Mask I promised you as a reward. Come and speak to me again if you wish to earn another Huntsman's Mask - I will never turn down aid from a skilled [class]. Return to me soon though, [name], for I can only remain here until Samhain's end.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_MID_2_FIRST</lineTag>
+<!--<lineText>Well done, [class]. Here is your Stag Mask. You are now able to earn a better kind of Stag Mask, and you can also earn another of this kind of Stag Mask should you wish. Speak to me again when you want to earn another Stag Mask. Farewell, [name].</lineText>-->
+<lineText>You have done well, for a mortal - there may even be a place for you amonst our number once you have passed from this world. Here is the Stalker's Mask I promised you as a reward. You may now seek to earn a Huntmaster's Mask, should you wish, or another Stalker's Mask if this one is not to your liking. Return to me soon though, [class], for I can only remain here until Samhain's end.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_MID_2</lineTag>
+<!--<lineText>Well done, [class]. Here is your Stag Mask. Speak to me again when you want to earn another Stag Mask. Farewell, [name].</lineText>-->
+<lineText>You have done well, for a mortal - there may even be a place for you amonst our number once you have passed from this world. Here is the Stalker's Mask I promised you as a reward. Come and speak to me again if you wish to earn another Stalker's Mask - I will never turn down aid from a skilled [class]. Return to me soon though, [name], for I can only remain here until Samhain's end.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_HIGH_2_FIRST</lineTag>
+<!--<lineText>Well done, [class]. Here is your Stag Mask. You have now earned the best kind of Stag Mask, but can try again to earn more of this kind of Stag Mask should you wish. Speak to me again when you want to earn another Stag Mask. Farewell, [name].</lineText>-->
+<lineText>You have done well, for a mortal - there may even be a place for you amonst our number once you have passed from this world. Here is the Huntmaster's Mask I promised you as a reward. Come and speak to me again if you wish to earn another Huntmaster's Mask - I will never turn down aid from a skilled [class]. Return to me soon though, [name], for I can only remain here until Samhain's end.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_HIGH_2</lineTag>
+<!--<lineText>Well done, [class]. Here is your Stag Mask. Speak to me again when you want to earn another Stag Mask. Farewell, [name].</lineText>-->
+<lineText>You have done well, for a mortal - there may even be a place for you amonst our number once you have passed from this world. Here is the Huntmaster's Mask I promised you as a reward. Come and speak to me again if you wish to earn another Huntmaster's Mask - I will never turn down aid from a skilled [class]. Return to me soon though, [name], for I can only remain here until Samhain's end.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LOW</lineTag>
+<!--<lineText>You need to bring me 10 pieces of Spirit Dust from the Spirits around Lir's Reach.</lineText>-->
+<lineText>You must bring me ten pieces of Spirit Dust, that you can loot from the Wandering Spirits found across Lir's Reach. Do this, and I will reward you with a Huntsman's Mask.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Spirit Dust.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<!--
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+-->
+</line>
+
+<line>
+<lineTag>CURRENT_MID</lineTag>
+<!--<lineText>You need to bring me 25 pieces of Spirit Dust from the Spirits around Lir's Reach.</lineText>-->
+<lineText>You must bring me twenty-five pieces of Spirit Dust, that you can loot from the Wandering Spirits found across Lir's Reach. Do this, and I will reward you with a Stalker's Mask.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Spirit Dust.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<!--
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+-->
+</line>
+
+<line>
+<lineTag>CURRENT_HIGH</lineTag>
+<!--<lineText>You need to bring me 100 pieces of Spirit Dust from the Spirits around Lir's Reach.</lineText>-->
+<lineText>You must bring me one hundred pieces of Spirit Dust, that you can loot from the Wandering Spirits found across Lir's Reach. Do this, and I will reward you with a Huntmaster's Mask.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Spirit Dust.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<!--
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+-->
+</line>
+
+<line>
+<lineTag>RARITY_LOW_LOW</lineTag>
+<!--<lineText>Of the Low Stag Masks, the Red Stag Masks are the most common, followed by the Pink, and finally the Orange Stag Masks, which are the rarest of the three. If you're lucky, you may get a Spooky Low Stag Mask, which are even rarer.</lineText>-->
+<lineText>Huntsman's Masks are worn by those who have recently joined our number in the land of the dead. Of the Huntsman's Masks, the red masks are the most common, followed by the pink, and finally the orange masks. If you're lucky, you may get one of the Spooky Huntsman's Masks, which are even rarer.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Other colours.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OTHER_COLOURS_LOW</choiceGoto>
+</choice>
+<!--
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Stalker's Masks</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_LOW_MID</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Huntmaster's Masks</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_LOW_HIGH</choiceGoto>
+</choice>
+-->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 770</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 773</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_LOW</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RARITY_LOW_MID</lineTag>
+<!--<lineText>Mid Stag Masks are unlocked after you have earned a Low Stag Mask. Of the Mid Stag Masks, the Yellow Masks are the most common, followed by the Green, and finally the Turquoise Stag Masks, which are the rarest of the three. If you're lucky, you may get a Spooky Stag Mask, which are even rarer.</lineText>-->
+<lineText>Stalker's Masks are worn by those experienced Huntsmen who patrol the deep paths of Annwyn. Of the Stalker's Masks, the yellow masks are the most common, followed by the green, and finally the turquoise masks. A fortunate few may even get one of the Spooky Stalker's Masks, which are especially rare.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 770</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_LOW_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 773</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_LOW_LOW</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RARITY_LOW_HIGH</lineTag>
+<!--<lineText>High Stag Masks are unlocked after you have earned a Mid Stag Mask. Of the High Stag Masks, the Blue Stag Masks are the most common, followed by the Purple, the Black, and finally the White Stag Masks, which are the rarest of the four. If you're lucky, you may get a Spooky High Stag Mask, which are even rarer.</lineText>-->
+<lineText>Huntmaster's Masks are worn only by those who are favoured by our lord Arawn himself. Of the Huntmaster's Masks, the blue masks are the most common, followed by the purple, the black, and finally the white masks. You may even be lucky enough to get one of the Spooky Huntmaster's Masks, which are exceptionally rare and mark their wearer out as one blessed by the god of death.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 770</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_LOW_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 773</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_LOW_LOW</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RARITY_MID_LOW</lineTag>
+<lineText>Huntsman's Masks are worn by those who have recently joined our number in the land of the dead. Of the Huntsman's Masks, the red masks are the most common, followed by the pink, and finally the orange masks. If you're lucky, you may get one of the Spooky Huntsman's Masks, which are even rarer.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 771</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_MID_MID</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 774</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_MID_MID</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RARITY_MID_MID</lineTag>
+<lineText>Stalker's Masks are worn by those experienced Huntsmen who patrol the deep paths of Annwyn. Of the Stalker's Masks, the yellow masks are the most common, followed by the green, and finally the turquoise masks. A fortunate few may even get one of the Spooky Stalker's Masks, which are especially rare.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Other colours.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OTHER_COLOURS_MID</choiceGoto>
+</choice>
+<!--
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Huntsman's Masks</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_MID_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Huntmaster's Masks</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_MID_HIGH</choiceGoto>
+</choice>
+-->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 771</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MID</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 774</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MID</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RARITY_MID_HIGH</lineTag>
+<lineText>Huntmaster's Masks are worn only by those who are favoured by our lord Arawn himself. Of the Huntmaster's Masks, the blue masks are the most common, followed by the purple, the black, and finally the white masks. You may even be lucky enough to get one of the Spooky Huntmaster's Masks, which are exceptionally rare and mark their wearer out as one blessed by the god of death.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 771</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_MID_MID</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 774</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_MID_MID</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RARITY_HIGH_LOW</lineTag>
+<lineText>Huntsman's Masks are worn by those who have recently joined our number in the land of the dead. Of the Huntsman's Masks, the red masks are the most common, followed by the pink, and finally the orange masks. If you're lucky, you may get one of the Spooky Huntsman's Masks, which are even rarer.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 772</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_HIGH_HIGH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 775</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_HIGH_HIGH</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RARITY_HIGH_MID</lineTag>
+<lineText>Stalker's Masks are worn by those experienced Huntsmen who patrol the deep paths of Annwyn. Of the Stalker's Masks, the yellow masks are the most common, followed by the green, and finally the turquoise masks. A fortunate few may even get one of the Spooky Stalker's Masks, which are especially rare.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 772</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_HIGH_HIGH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 775</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_HIGH_HIGH</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RARITY_HIGH_HIGH</lineTag>
+<lineText>Huntmaster's Masks are worn only by those who are favoured by our lord Arawn himself. Of the Huntmaster's Masks, the blue masks are the most common, followed by the purple, the black, and finally the white masks. You may even be lucky enough to get one of the exceptionally rare Spooky Huntmaster's Masks.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Other colours.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OTHER_COLOURS_HIGH</choiceGoto>
+</choice>
+<!--
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Huntsman's Masks</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_HIGH_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Stalker's Masks</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_HIGH_MID</choiceGoto>
+</choice>
+-->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 772</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_HIGH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 775</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_HIGH</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OTHER_COLOURS_LOW</lineTag>
+<lineText>Once you have gained a Huntsman's Mask, you may seek to earn a Stalker's Mask, which are available in yellow, green and turquoise. If you gain a Stalker's Mask, you can then earn a Huntmaster's Mask, which are available in blue, purple, black and white.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_LOW_LOW</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OTHER_COLOURS_MID</lineTag>
+<lineText>You can already earn a Huntsman's Mask, which are available in red, pink and orange. Once you have gained a Stalker's Mask, though, you can earn a Huntmaster's Mask, which are available in blue, purple, black and white.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_MID_MID</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OTHER_COLOURS_HIGH</lineTag>
+<lineText>You can already earn a Huntsman's Mask, which are available in red, pink and orange, and a Stalker's Mask, which are available in yellow, green and turquoise.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RARITY_HIGH_HIGH</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>STAG_MASK_INFO_LOW</lineTag>
+<lineText>Low Stag Masks are worn by the Huntsmen of Annwyn, servants of the death god Arawn. They come in three colours: Red Stag Masks are the most common, followed by the Pink, and finally the Orange Stag Masks, which are the rarest of the three. There are also rare Spooky version of all these colours. Once you earn your first Low Stag Mask, you will be able to earn Mid Stag Masks.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>STAG_MASK_INFO_MID</lineTag>
+<lineText>Mid Stag Masks are worn by Experienced Huntsmen of Annwyn, servants of the death god Arawn. They come in three colours: Yellow Stag Masks are the most common, followed by the Green, and finally the Turquoise Stag Masks, which are the rarest of the three. There are also rare Spooky version of all these colours. Once you earn your first Mid Stag Mask, you will be able to earn High Stag Masks.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>STAG_MASK_INFO_HIGH</lineTag>
+<lineText>High Stag Masks are worn by Expert Huntsmen of Annwyn, servants of the death god Arawn. They come in four colours: Blue Stag Masks are the most common, followed by the Purple, the Black, and finally the White Stag Masks, which are the rarest of the four. There are also rare Spooky version of all these colours.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+-->
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

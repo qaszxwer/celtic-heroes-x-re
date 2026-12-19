@@ -1,0 +1,2019 @@
+<!-- Fishing NPC for Lir's Reach -->
+<xml>
+
+<!--===================== DECLARATION SECTION ======================-->
+<stringSub originalString="REPEAT_QUEST_1">
+<stringSubLine replacementString="Bulk Order: Broth!"/>
+</stringSub>
+
+<stringSub originalString="QUEST_1_FOOD">
+<stringSubLine replacementString="five portions of Broth"/>
+</stringSub>
+
+<stringSub originalString="REPEAT_QUEST_2">
+<stringSubLine replacementString="Bulk Order: Bread!"/>
+</stringSub>
+
+<stringSub originalString="QUEST_2_FOOD">
+<stringSubLine replacementString="five portions of Bread"/>
+</stringSub>
+
+<stringSub originalString="REPEAT_QUEST_3">
+<stringSubLine replacementString="Bulk Order: Lentil Soup!"/>
+</stringSub>
+
+<stringSub originalString="QUEST_3_FOOD">
+<stringSubLine replacementString="five portions of Lentil Soup"/>
+</stringSub>
+
+<stringSub originalString="REPEAT_QUEST_4">
+<stringSubLine replacementString="Bulk Order: Oatcakes!"/>
+</stringSub>
+
+<stringSub originalString="QUEST_4_FOOD">
+<stringSubLine replacementString="five portions of Oatcakes"/>
+</stringSub>
+
+<stringSub originalString="REPEAT_QUEST_5">
+<stringSubLine replacementString="Bulk Order: Pea Soup!"/>
+</stringSub>
+
+<stringSub originalString="QUEST_5_FOOD">
+<stringSubLine replacementString="five portions of Pea Soup"/>
+</stringSub>
+
+<stringSub originalString="REPEAT_QUEST_6">
+<stringSubLine replacementString="Bulk Order: Scones!"/>
+</stringSub>
+
+<stringSub originalString="QUEST_6_FOOD">
+<stringSubLine replacementString="five portions of Scone"/>
+</stringSub>
+
+<stringSub originalString="REPEAT_QUEST_7">
+<stringSubLine replacementString="Bulk Order: Pottage!"/>
+</stringSub>
+
+<stringSub originalString="QUEST_7_FOOD">
+<stringSubLine replacementString="five portions of Pottage"/>
+</stringSub>
+
+<stringSub originalString="REPEAT_QUEST_8">
+<stringSubLine replacementString="Bulk Order: Ginger Bread!"/>
+</stringSub>
+
+<stringSub originalString="QUEST_8_FOOD">
+<stringSubLine replacementString="five portions of Ginger Bread"/>
+</stringSub>
+
+<stringSub originalString="REPEAT_QUEST_9">
+<stringSubLine replacementString="Bulk Order: Scotch Broth!"/>
+</stringSub>
+
+<stringSub originalString="QUEST_9_FOOD">
+<stringSubLine replacementString="five portions of Scotch Broth"/>
+</stringSub>
+
+<stringSub originalString="REPEAT_QUEST_10">
+<stringSubLine replacementString="Bulk Order: Shortbread!"/>
+</stringSub>
+
+<stringSub originalString="QUEST_10_FOOD">
+<stringSubLine replacementString="five portions of Shortbread"/>
+</stringSub>
+
+<stringSub originalString="REPEAT_QUEST_11">
+<stringSubLine replacementString="Bulk Order: Carrot Soup!"/>
+</stringSub>
+
+<stringSub originalString="QUEST_11_FOOD">
+<stringSubLine replacementString="five portions of Carrot Soup"/>
+</stringSub>
+
+<stringSub originalString="REPEAT_QUEST_12">
+<stringSubLine replacementString="Bulk Order: Pancakes!"/>
+</stringSub>
+
+<stringSub originalString="QUEST_12_FOOD">
+<stringSubLine replacementString="five portions of Pancakes"/>
+</stringSub>
+
+<stringSub originalString="REPEAT_QUEST_13">
+<stringSubLine replacementString="Bulk Order: Frumenty!"/>
+</stringSub>
+
+<stringSub originalString="QUEST_13_FOOD">
+<stringSubLine replacementString="five portions of Frumenty"/>
+</stringSub>
+
+<stringSub originalString="REPEAT_QUEST_14">
+<stringSubLine replacementString="Bulk Order: Flapjacks!"/>
+</stringSub>
+
+<stringSub originalString="QUEST_14_FOOD">
+<stringSubLine replacementString="five portions of Flapjacks"/>
+</stringSub>
+
+<stringSub originalString="REPEAT_QUEST_15">
+<stringSubLine replacementString="Bulk Order: Sweet Porridge!"/>
+</stringSub>
+
+<stringSub originalString="QUEST_15_FOOD">
+<stringSubLine replacementString="five portions of Sweet Porridge"/>
+</stringSub>
+
+<stringSub originalString="REPEAT_QUEST_16">
+<stringSubLine replacementString="Bulk Order: Bannocks!"/>
+</stringSub>
+
+<stringSub originalString="QUEST_16_FOOD">
+<stringSubLine replacementString="five portions of Bannocks"/>
+</stringSub>
+
+<stringSub originalString="REPEAT_QUEST_17">
+<stringSubLine replacementString="Bulk Order: Mushroom Casserole!"/>
+</stringSub>
+
+<stringSub originalString="QUEST_17_FOOD">
+<stringSubLine replacementString="five portions of Mushroom Casserole"/>
+</stringSub>
+
+<stringSub originalString="REPEAT_QUEST_18">
+<stringSubLine replacementString="Bulk Order: Fruit Cake!"/>
+</stringSub>
+
+<stringSub originalString="QUEST_18_FOOD">
+<stringSubLine replacementString="five portions of Fruit Cake"/>
+</stringSub>
+
+<!--
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 2594</startCondition>
+<startGoto>START_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2594</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2594 0</startCondition>
+<startGoto>START_QUEST</startGoto>
+</start>
+
+-->
+
+<start>
+<startCondition>LEVEL_COOKING_LESS_THAN 5</startCondition>
+<startGoto>LEVEL_TOO_LOW</startGoto>
+</start>
+
+<!--===================== OPENING SECTION ======================-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!</lineText>
+
+<!--===================== REPEAT QUEST SECTION ======================-->
+
+<!-- REPEAT Quest 1 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2962</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 4</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 20</choiceCondition>
+
+<!--
+
+<choiceCondition>QUEST_NOT_CURRENT 2962</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2963</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2964</choiceCondition>
+
+-->
+
+<choiceCondition>QUEST_NOT_CURRENT 2965</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2966</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2967</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2968</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2969</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2970</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2971</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2972</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2973</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2974</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2975</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2976</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2977</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2999</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3000</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[REPEAT_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_ADD_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2962</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2962 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[REPEAT_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_CURRENT_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2962 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[REPEAT_QUEST_1]</choiceText>
+<choiceAction>STAGE_COMPLETE 2962 1</choiceAction>
+<choiceGoto>REPEAT_QUEST_COMPLETE_1</choiceGoto>
+</choice>
+
+<!-- REPEAT Quest 2 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2963</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 9</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 30</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2962</choiceCondition>
+
+<!--
+
+<choiceCondition>QUEST_NOT_CURRENT 2963</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2964</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2965</choiceCondition>
+
+-->
+
+<choiceCondition>QUEST_NOT_CURRENT 2966</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2967</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2968</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2969</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2970</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2971</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2972</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2973</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2974</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2975</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2976</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2977</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2999</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3000</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[REPEAT_QUEST_2]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_ADD_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2963</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2963 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[REPEAT_QUEST_2]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_CURRENT_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2963 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[REPEAT_QUEST_2]</choiceText>
+<choiceAction>STAGE_COMPLETE 2963 1</choiceAction>
+<choiceGoto>REPEAT_QUEST_COMPLETE_2</choiceGoto>
+</choice>
+
+<!-- REPEAT Quest 3 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2964</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 14</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 40</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2962</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2963</choiceCondition>
+
+<!--
+
+<choiceCondition>QUEST_NOT_CURRENT 2964</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2965</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2966</choiceCondition>
+
+-->
+
+<choiceCondition>QUEST_NOT_CURRENT 2967</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2968</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2969</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2970</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2971</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2972</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2973</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2974</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2975</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2976</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2977</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2999</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3000</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[REPEAT_QUEST_3]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_ADD_3</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2964</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2964 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[REPEAT_QUEST_3]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_CURRENT_3</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2964 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[REPEAT_QUEST_3]</choiceText>
+<choiceAction>STAGE_COMPLETE 2964 1</choiceAction>
+<choiceGoto>REPEAT_QUEST_COMPLETE_3</choiceGoto>
+</choice>
+
+
+<!-- REPEAT Quest 4 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2965</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 19</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 50</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2962</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2963</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2964</choiceCondition>
+
+<!--
+
+<choiceCondition>QUEST_NOT_CURRENT 2965</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2966</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2967</choiceCondition>
+
+-->
+
+<choiceCondition>QUEST_NOT_CURRENT 2968</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2969</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2970</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2971</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2972</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2973</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2974</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2975</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2976</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2977</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2999</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3000</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[REPEAT_QUEST_4]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_ADD_4</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2965</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2965 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[REPEAT_QUEST_4]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_CURRENT_4</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2965 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[REPEAT_QUEST_4]</choiceText>
+<choiceAction>STAGE_COMPLETE 2965 1</choiceAction>
+<choiceGoto>REPEAT_QUEST_COMPLETE_4</choiceGoto>
+</choice>
+
+
+<!-- REPEAT Quest 5 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2966</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 29</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 60</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2962</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2963</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2964</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2965</choiceCondition>
+
+<!--
+
+<choiceCondition>QUEST_NOT_CURRENT 2966</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2967</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2968</choiceCondition>
+
+-->
+
+<choiceCondition>QUEST_NOT_CURRENT 2969</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2970</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2971</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2972</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2973</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2974</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2975</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2976</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2977</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2999</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3000</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[REPEAT_QUEST_5]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_ADD_5</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2966</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2966 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[REPEAT_QUEST_5]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_CURRENT_5</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2966 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[REPEAT_QUEST_5]</choiceText>
+<choiceAction>STAGE_COMPLETE 2966 1</choiceAction>
+<choiceGoto>REPEAT_QUEST_COMPLETE_5</choiceGoto>
+</choice>
+
+
+<!-- REPEAT Quest 6 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2967</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 39</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 70</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2962</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2963</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2964</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2965</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2966</choiceCondition>
+
+<!--
+
+<choiceCondition>QUEST_NOT_CURRENT 2967</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2968</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2969</choiceCondition>
+
+-->
+
+<choiceCondition>QUEST_NOT_CURRENT 2970</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2971</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2972</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2973</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2974</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2975</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2976</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2977</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2999</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3000</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[REPEAT_QUEST_6]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_ADD_6</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2967</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2967 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[REPEAT_QUEST_6]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_CURRENT_6</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2967 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[REPEAT_QUEST_6]</choiceText>
+<choiceAction>STAGE_COMPLETE 2967 1</choiceAction>
+<choiceGoto>REPEAT_QUEST_COMPLETE_6</choiceGoto>
+</choice>
+
+<!-- REPEAT Quest 7 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2968</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 49</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 80</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2962</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2963</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2964</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2965</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2966</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2967</choiceCondition>
+
+<!--
+
+<choiceCondition>QUEST_NOT_CURRENT 2968</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2969</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2970</choiceCondition>
+
+-->
+
+<choiceCondition>QUEST_NOT_CURRENT 2971</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2972</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2973</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2974</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2975</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2976</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2977</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2999</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3000</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[REPEAT_QUEST_7]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_ADD_7</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2968</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2968 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[REPEAT_QUEST_7]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_CURRENT_7</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2968 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[REPEAT_QUEST_7]</choiceText>
+<choiceAction>STAGE_COMPLETE 2968 1</choiceAction>
+<choiceGoto>REPEAT_QUEST_COMPLETE_7</choiceGoto>
+</choice>
+
+<!-- REPEAT Quest 8 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2969</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 59</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 90</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2962</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2963</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2964</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2965</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2966</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2967</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2968</choiceCondition>
+
+<!--
+
+<choiceCondition>QUEST_NOT_CURRENT 2969</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2970</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2971</choiceCondition>
+
+-->
+
+<choiceCondition>QUEST_NOT_CURRENT 2972</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2973</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2974</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2975</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2976</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2977</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2999</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3000</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[REPEAT_QUEST_8]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_ADD_8</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2969</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2969 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[REPEAT_QUEST_8]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_CURRENT_8</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2969 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[REPEAT_QUEST_8]</choiceText>
+<choiceAction>STAGE_COMPLETE 2969 1</choiceAction>
+<choiceGoto>REPEAT_QUEST_COMPLETE_8</choiceGoto>
+</choice>
+
+<!-- REPEAT Quest 9 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2970</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 69</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 100</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2962</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2963</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2964</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2965</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2966</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2967</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2968</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2969</choiceCondition>
+
+<!--
+
+<choiceCondition>QUEST_NOT_CURRENT 2970</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2971</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2972</choiceCondition>
+
+-->
+
+<choiceCondition>QUEST_NOT_CURRENT 2973</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2974</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2975</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2976</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2977</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2999</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3000</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[REPEAT_QUEST_9]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_ADD_9</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2970</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2970 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[REPEAT_QUEST_9]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_CURRENT_9</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2970 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[REPEAT_QUEST_9]</choiceText>
+<choiceAction>STAGE_COMPLETE 2970 1</choiceAction>
+<choiceGoto>REPEAT_QUEST_COMPLETE_9</choiceGoto>
+</choice>
+
+<!-- REPEAT Quest 10 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2971</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 79</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 110</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2962</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2963</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2964</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2965</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2966</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2967</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2968</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2969</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2970</choiceCondition>
+
+<!--
+
+<choiceCondition>QUEST_NOT_CURRENT 2971</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2972</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2973</choiceCondition>
+
+-->
+
+<choiceCondition>QUEST_NOT_CURRENT 2974</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2975</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2976</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2977</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2999</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3000</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[REPEAT_QUEST_10]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_ADD_10</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2971</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2971 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[REPEAT_QUEST_10]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_CURRENT_10</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2971 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[REPEAT_QUEST_10]</choiceText>
+<choiceAction>STAGE_COMPLETE 2971 1</choiceAction>
+<choiceGoto>REPEAT_QUEST_COMPLETE_10</choiceGoto>
+</choice>
+
+<!-- REPEAT Quest 11 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2972</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 89</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 120</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2962</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2963</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2964</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2965</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2966</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2967</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2968</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2969</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2970</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2971</choiceCondition>
+
+<!--
+
+<choiceCondition>QUEST_NOT_CURRENT 2972</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2973</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2974</choiceCondition>
+
+-->
+
+<choiceCondition>QUEST_NOT_CURRENT 2975</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2976</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2977</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2999</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3000</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[REPEAT_QUEST_11]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_ADD_11</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2972</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2972 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[REPEAT_QUEST_11]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_CURRENT_11</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2972 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[REPEAT_QUEST_11]</choiceText>
+<choiceAction>STAGE_COMPLETE 2972 1</choiceAction>
+<choiceGoto>REPEAT_QUEST_COMPLETE_11</choiceGoto>
+</choice>
+
+<!-- REPEAT Quest 12 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2973</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 99</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 130</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2962</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2963</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2964</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2965</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2966</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2967</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2968</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2969</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2970</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2971</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2972</choiceCondition>
+
+<!--
+
+<choiceCondition>QUEST_NOT_CURRENT 2973</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2974</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2975</choiceCondition>
+
+-->
+
+<choiceCondition>QUEST_NOT_CURRENT 2976</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2977</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2999</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3000</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[REPEAT_QUEST_12]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_ADD_12</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2973</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2973 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[REPEAT_QUEST_12]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_CURRENT_12</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2973 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[REPEAT_QUEST_12]</choiceText>
+<choiceAction>STAGE_COMPLETE 2973 1</choiceAction>
+<choiceGoto>REPEAT_QUEST_COMPLETE_12</choiceGoto>
+</choice>
+
+<!-- REPEAT Quest 13 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2974</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 109</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 140</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2962</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2963</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2964</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2965</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2966</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2967</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2968</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2969</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2970</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2971</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2972</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2973</choiceCondition>
+
+<!--
+<choiceCondition>QUEST_NOT_CURRENT 2974</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2975</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2976</choiceCondition>
+
+-->
+
+<choiceCondition>QUEST_NOT_CURRENT 2977</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2999</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3000</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[REPEAT_QUEST_13]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_ADD_13</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2974</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2974 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[REPEAT_QUEST_13]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_CURRENT_13</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2974 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[REPEAT_QUEST_13]</choiceText>
+<choiceAction>STAGE_COMPLETE 2974 1</choiceAction>
+<choiceGoto>REPEAT_QUEST_COMPLETE_13</choiceGoto>
+</choice>
+
+<!-- REPEAT Quest 14 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2975</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 119</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 150</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2962</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2963</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2964</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2965</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2966</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2967</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2968</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2969</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2970</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2971</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2972</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2973</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2974</choiceCondition>
+
+<!--
+
+<choiceCondition>QUEST_NOT_CURRENT 2975</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2976</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2977</choiceCondition>
+
+-->
+
+<choiceCondition>QUEST_NOT_CURRENT 2999</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3000</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[REPEAT_QUEST_14]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_ADD_14</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2975</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2975 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[REPEAT_QUEST_14]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_CURRENT_14</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2975 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[REPEAT_QUEST_14]</choiceText>
+<choiceAction>STAGE_COMPLETE 2975 1</choiceAction>
+<choiceGoto>REPEAT_QUEST_COMPLETE_14</choiceGoto>
+</choice>
+
+<!-- REPEAT Quest 15 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2976</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 129</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 160</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2962</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2963</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2964</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2965</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2966</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2967</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2968</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2969</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2970</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2971</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2972</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2973</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2974</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2975</choiceCondition>
+
+<!--
+
+<choiceCondition>QUEST_NOT_CURRENT 2976</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2977</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2999</choiceCondition>
+
+-->
+
+<choiceCondition>QUEST_NOT_CURRENT 3000</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[REPEAT_QUEST_15]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_ADD_15</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2976</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2976 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[REPEAT_QUEST_15]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_CURRENT_15</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2976 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[REPEAT_QUEST_15]</choiceText>
+<choiceAction>STAGE_COMPLETE 2976 1</choiceAction>
+<choiceGoto>REPEAT_QUEST_COMPLETE_15</choiceGoto>
+</choice>
+
+<!-- REPEAT Quest 16 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2977</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 139</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2962</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2963</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2964</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2965</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2966</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2967</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2968</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2969</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2970</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2971</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2972</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2973</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2974</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2975</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2976</choiceCondition>
+
+<!--
+
+<choiceCondition>QUEST_NOT_CURRENT 2977</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2999</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3000</choiceCondition>
+
+-->
+
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[REPEAT_QUEST_16]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_ADD_16</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2977</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2977 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[REPEAT_QUEST_16]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_CURRENT_16</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2977 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[REPEAT_QUEST_16]</choiceText>
+<choiceAction>STAGE_COMPLETE 2977 1</choiceAction>
+<choiceGoto>REPEAT_QUEST_COMPLETE_16</choiceGoto>
+</choice>
+
+<!-- REPEAT Quest 17 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2999</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 149</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2962</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2963</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2964</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2965</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2966</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2967</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2968</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2969</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2970</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2971</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2972</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2973</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2974</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2975</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2976</choiceCondition>
+
+<!--
+
+<choiceCondition>QUEST_NOT_CURRENT 2977</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2999</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3000</choiceCondition>
+
+-->
+
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[REPEAT_QUEST_17]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_ADD_17</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2999</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2999 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[REPEAT_QUEST_17]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_CURRENT_17</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2999 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[REPEAT_QUEST_17]</choiceText>
+<choiceAction>STAGE_COMPLETE 2999 1</choiceAction>
+<choiceGoto>REPEAT_QUEST_COMPLETE_17</choiceGoto>
+</choice>
+
+<!-- REPEAT Quest 18 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3000</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 159</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2962</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2963</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2964</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2965</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2966</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2967</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2968</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2969</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2970</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2971</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2972</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2973</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2974</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2975</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2976</choiceCondition>
+
+<!--
+
+<choiceCondition>QUEST_NOT_CURRENT 2977</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2999</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3000</choiceCondition>
+
+-->
+
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[REPEAT_QUEST_18]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_ADD_18</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 3000</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3000 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[REPEAT_QUEST_18]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEAT_QUEST_CURRENT_18</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3000 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[REPEAT_QUEST_18]</choiceText>
+<choiceAction>STAGE_COMPLETE 3000 1</choiceAction>
+<choiceGoto>REPEAT_QUEST_COMPLETE_18</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+</line>
+
+<!-- REPEAT Quest 1 -->
+<line>
+<lineTag>REPEAT_QUEST_ADD_1</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me [FFFF33][QUEST_1_FOOD][-] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2962</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_CURRENT_1</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me [QUEST_1_FOOD]![-]\n\nOnce you have managed that, bring them here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_COMPLETE_1</lineTag>
+<lineText>Ah, fantastic job [name]!\n\nI'm more than happy to pass on a bit of culinary wisdom as well as a little something extra for you going to all this trouble. They're absolutely flying out of the kitchen, so more portions would always be appreciated if you have the time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- REPEAT Quest 2 -->
+<line>
+<lineTag>REPEAT_QUEST_ADD_2</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me [FFFF33][QUEST_2_FOOD][-] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2963</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_CURRENT_2</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me [QUEST_2_FOOD]![-]\n\nOnce you have managed that, bring them here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_COMPLETE_2</lineTag>
+<lineText>Ah, fantastic job [name]!\n\nI'm more than happy to pass on a bit of culinary wisdom as well as a little something extra for you going to all this trouble. They're absolutely flying out of the kitchen, so more portions would always be appreciated if you have the time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- REPEAT Quest 3 -->
+<line>
+<lineTag>REPEAT_QUEST_ADD_3</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me [FFFF33][QUEST_3_FOOD][-] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2964</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_CURRENT_3</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me [QUEST_3_FOOD]![-]\n\nOnce you have managed that, bring them here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_COMPLETE_3</lineTag>
+<lineText>Ah, fantastic job [name]!\n\nI'm more than happy to pass on a bit of culinary wisdom as well as a little something extra for you going to all this trouble. They're absolutely flying out of the kitchen, so more portions would always be appreciated if you have the time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- REPEAT Quest 4 -->
+<line>
+<lineTag>REPEAT_QUEST_ADD_4</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me [FFFF33][QUEST_4_FOOD][-] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2965</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_CURRENT_4</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me [QUEST_4_FOOD]![-]\n\nOnce you have managed that, bring them here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_COMPLETE_4</lineTag>
+<lineText>Ah, fantastic job [name]!\n\nI'm more than happy to pass on a bit of culinary wisdom as well as a little something extra for you going to all this trouble. They're absolutely flying out of the kitchen, so more portions would always be appreciated if you have the time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- REPEAT Quest 5 -->
+<line>
+<lineTag>REPEAT_QUEST_ADD_5</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me [FFFF33][QUEST_5_FOOD][-] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2966</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_CURRENT_5</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me [QUEST_5_FOOD]![-]\n\nOnce you have managed that, bring them here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_COMPLETE_5</lineTag>
+<lineText>Ah, fantastic job [name]!\n\nI'm more than happy to pass on a bit of culinary wisdom as well as a little something extra for you going to all this trouble. They're absolutely flying out of the kitchen, so more portions would always be appreciated if you have the time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- REPEAT Quest 6 -->
+<line>
+<lineTag>REPEAT_QUEST_ADD_6</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me [FFFF33][QUEST_6_FOOD][-] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2967</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_CURRENT_6</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me [QUEST_6_FOOD]![-]\n\nOnce you have managed that, bring them here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_COMPLETE_6</lineTag>
+<lineText>Ah, fantastic job [name]!\n\nI'm more than happy to pass on a bit of culinary wisdom as well as a little something extra for you going to all this trouble. They're absolutely flying out of the kitchen, so more portions would always be appreciated if you have the time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- REPEAT Quest 7 -->
+<line>
+<lineTag>REPEAT_QUEST_ADD_7</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me [FFFF33][QUEST_7_FOOD][-] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2968</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_CURRENT_7</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me [QUEST_7_FOOD]![-]\n\nOnce you have managed that, bring them here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_COMPLETE_7</lineTag>
+<lineText>Ah, fantastic job [name]!\n\nI'm more than happy to pass on a bit of culinary wisdom as well as a little something extra for you going to all this trouble. They're absolutely flying out of the kitchen, so more portions would always be appreciated if you have the time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- REPEAT Quest 8 -->
+<line>
+<lineTag>REPEAT_QUEST_ADD_8</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me [FFFF33][QUEST_8_FOOD][-] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2969</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_CURRENT_8</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me [QUEST_8_FOOD]![-]\n\nOnce you have managed that, bring them here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_COMPLETE_8</lineTag>
+<lineText>Ah, fantastic job [name]!\n\nI'm more than happy to pass on a bit of culinary wisdom as well as a little something extra for you going to all this trouble. They're absolutely flying out of the kitchen, so more portions would always be appreciated if you have the time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- REPEAT Quest 9 -->
+<line>
+<lineTag>REPEAT_QUEST_ADD_9</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me [FFFF33][QUEST_9_FOOD][-] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2970</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_CURRENT_9</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me [QUEST_9_FOOD]![-]\n\nOnce you have managed that, bring them here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_COMPLETE_9</lineTag>
+<lineText>Ah, fantastic job [name]!\n\nI'm more than happy to pass on a bit of culinary wisdom as well as a little something extra for you going to all this trouble. They're absolutely flying out of the kitchen, so more portions would always be appreciated if you have the time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- REPEAT Quest 10 -->
+<line>
+<lineTag>REPEAT_QUEST_ADD_10</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me [FFFF33][QUEST_10_FOOD][-] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2971</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_CURRENT_10</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me [QUEST_10_FOOD]![-]\n\nOnce you have managed that, bring them here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_COMPLETE_10</lineTag>
+<lineText>Ah, fantastic job [name]!\n\nI'm more than happy to pass on a bit of culinary wisdom as well as a little something extra for you going to all this trouble. They're absolutely flying out of the kitchen, so more portions would always be appreciated if you have the time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- REPEAT Quest 11 -->
+<line>
+<lineTag>REPEAT_QUEST_ADD_11</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me [FFFF33][QUEST_11_FOOD][-] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2972</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_CURRENT_11</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me [QUEST_11_FOOD]![-]\n\nOnce you have managed that, bring them here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_COMPLETE_11</lineTag>
+<lineText>Ah, fantastic job [name]!\n\nI'm more than happy to pass on a bit of culinary wisdom as well as a little something extra for you going to all this trouble. They're absolutely flying out of the kitchen, so more portions would always be appreciated if you have the time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- REPEAT Quest 12 -->
+<line>
+<lineTag>REPEAT_QUEST_ADD_12</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me [FFFF33][QUEST_12_FOOD][-] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2973</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_CURRENT_12</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me [QUEST_12_FOOD]![-]\n\nOnce you have managed that, bring them here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_COMPLETE_12</lineTag>
+<lineText>Ah, fantastic job [name]!\n\nI'm more than happy to pass on a bit of culinary wisdom as well as a little something extra for you going to all this trouble. They're absolutely flying out of the kitchen, so more portions would always be appreciated if you have the time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- REPEAT Quest 13 -->
+<line>
+<lineTag>REPEAT_QUEST_ADD_13</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me [FFFF33][QUEST_13_FOOD][-] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2974</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_CURRENT_13</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me [QUEST_13_FOOD]![-]\n\nOnce you have managed that, bring them here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_COMPLETE_13</lineTag>
+<lineText>Ah, fantastic job [name]!\n\nI'm more than happy to pass on a bit of culinary wisdom as well as a little something extra for you going to all this trouble. They're absolutely flying out of the kitchen, so more portions would always be appreciated if you have the time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- REPEAT Quest 14 -->
+<line>
+<lineTag>REPEAT_QUEST_ADD_14</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me [FFFF33][QUEST_14_FOOD][-] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2975</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_CURRENT_14</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me [QUEST_14_FOOD]![-]\n\nOnce you have managed that, bring them here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_COMPLETE_14</lineTag>
+<lineText>Ah, fantastic job [name]!\n\nI'm more than happy to pass on a bit of culinary wisdom as well as a little something extra for you going to all this trouble. They're absolutely flying out of the kitchen, so more portions would always be appreciated if you have the time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- REPEAT Quest 15 -->
+<line>
+<lineTag>REPEAT_QUEST_ADD_15</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me [FFFF33][QUEST_15_FOOD][-] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2976</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_CURRENT_15</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me [QUEST_15_FOOD]![-]\n\nOnce you have managed that, bring them here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_COMPLETE_15</lineTag>
+<lineText>Ah, fantastic job [name]!\n\nI'm more than happy to pass on a bit of culinary wisdom as well as a little something extra for you going to all this trouble. They're absolutely flying out of the kitchen, so more portions would always be appreciated if you have the time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- REPEAT Quest 16 -->
+<line>
+<lineTag>REPEAT_QUEST_ADD_16</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me [FFFF33][QUEST_16_FOOD][-] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2977</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_CURRENT_16</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me [QUEST_16_FOOD]![-]\n\nOnce you have managed that, bring them here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_COMPLETE_16</lineTag>
+<lineText>Ah, fantastic job [name]!\n\nI'm more than happy to pass on a bit of culinary wisdom as well as a little something extra for you going to all this trouble. They're absolutely flying out of the kitchen, so more portions would always be appreciated if you have the time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- REPEAT Quest 17 -->
+<line>
+<lineTag>REPEAT_QUEST_ADD_17</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me [FFFF33][QUEST_17_FOOD][-] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2999</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_CURRENT_17</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me [QUEST_17_FOOD]![-]\n\nOnce you have managed that, bring them here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_COMPLETE_17</lineTag>
+<lineText>Ah, fantastic job [name]!\n\nI'm more than happy to pass on a bit of culinary wisdom as well as a little something extra for you going to all this trouble. They're absolutely flying out of the kitchen, so more portions would always be appreciated if you have the time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- REPEAT Quest 18 -->
+<line>
+<lineTag>REPEAT_QUEST_ADD_18</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me [FFFF33][QUEST_18_FOOD][-] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 3000</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_CURRENT_18</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me [QUEST_18_FOOD]![-]\n\nOnce you have managed that, bring them here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REPEAT_QUEST_COMPLETE_18</lineTag>
+<lineText>Ah, fantastic job [name]!\n\nI'm more than happy to pass on a bit of culinary wisdom as well as a little something extra for you going to all this trouble. They're absolutely flying out of the kitchen, so more portions would always be appreciated if you have the time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Cooking Info -->
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>I'm happy to run you through any of the basics if you need assistance! Simply approach the oven in the kitchen and [00CCFF]target it, then interact with it to open the cooking window.[-]\n\nIf you're still struggling, I'm happy to show you over personally, if you'd like?</lineText>
+<choice>
+<choiceOptions>[CS]</choiceOptions>
+<choiceText>Show me where to cook!</choiceText>
+<choiceAction>COOKING 221</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do I cook?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_COOKING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Cooking Abilities.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ABILITY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Ingredients and Extracts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_INGREDIENTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks for the help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_COOKING</lineTag>
+<lineText>Cooking itself is a relatively simple task, at least on the surface!\n\nOnce you know at least one recipe, [00CCFF]Simply approach the oven here in the tavern kitchen, target it, then interact with it to open the cooking window.[-] You'll see recipes you can make as well as the required ingredients, and it's a simple matter of selecting what you want to make and then doing it!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Cooking Abilities.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ABILITY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Ingredients and Extracts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_INGREDIENTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks for the help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_ABILITY</lineTag>
+<lineText>Alongside your [00CCFF]Cooking Level[-] are your [00CCFF]Cooking Proficiency and Mastery[-], both important aspects of your progression to a skilled chef.\n\nA higher [00CCFF]Cooking Proficiency[-] means a lower chance to burn food when you aren't using extracts, and a higher [00CCFF]Cooking Mastery[-] increases your chance of a critical success while cooking!\n\nBoth Cooking Mastery and Proficiency increase as you cook more food.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do I cook?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_COOKING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Ingredients and Extracts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_INGREDIENTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks for the help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_INGREDIENTS</lineTag>
+<lineText>[FFFF33]Ingredients[-] come from many different places. More common ingredients can be found in the [FFFF33]fields surrounding Highshore Village[-], while uncommon ingredients can be found growing elsewhere, or purchased from merchants found around [FFFF33]Lir's Reach and Farcrag Castle![-]\n\nTo learn more about [FFFF33]Extracts[-], you should speak with [00CC00]Delia Dermont[-] behind the bar in the Tavern.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do I cook?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_COOKING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Cooking Abilities.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ABILITY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks for the help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!--===================== END SECTION ======================-->
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Goodbye [name]. I look forward to your next visit. \n\nGood luck with your Cooking!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEVEL_TOO_LOW</lineTag>
+<lineText>Apologies [name], but I don't feel you've quite got enough of a handle on the culinary arts to undertake the tasks I can offer.\n\nReturn to me when you reach [00CCFF]Cooking Level 5[-] and I'll be able to offer you another way to hone your skills!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

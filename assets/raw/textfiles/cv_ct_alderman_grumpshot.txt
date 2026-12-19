@@ -1,0 +1,218 @@
+<!-- Sergeant Grumpshot -->
+
+<xml>
+
+<stringSub originalString="class_legs">
+<stringSubLine className="WARRIOR"  replacementString="these Dauntless Greaves"/>
+<stringSubLine className="RANGER" replacementString="these Meadowsun Leggings"/>
+<stringSubLine className="DRUID" replacementString="these Crestseeker Greaves"/>
+<stringSubLine className="MAGE" replacementString="this Spellbound Skirt"/>
+<stringSubLine className="ROGUE" replacementString="these Dusklight Breeches"/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 1839</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1839</startCondition>
+<startGoto>CURRENT_DOCK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1839</startCondition>
+<startGoto>GOT_SUPPLIES_4</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1840 0</startCondition>
+<startCondition>HAVE_ITEM 15058 4</startCondition>
+<startGoto>GOT_SUPPLIES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1840</startCondition>
+<startGoto>CURRENT_SUPPLIES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1822 0</startCondition>
+<startCondition>QUEST_AVAILABLE 1840</startCondition>
+<startGoto>OPEN_QUEST_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1822 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>These are dangerous times, [race], but we MacLir Guards do our best to make sure that the settlements of Lir's Reach remain safe.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Are you a [class]? By Nuada I'm glad you're here! The devious Flintblade Bandits have just attacked and robbed a supply caravan bound for our troops at the Eastern Dock. With the curse weakening our guards, there are not enough of us to look for the stolen supplies.\n\nWe could surely use your assistance, [race]. Are you able to help us?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'll help you.</choiceText>
+<choiceAction>STAGE_COMPLETE 1822 0</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText pageNext="Next.">My thanks, friend. Perhaps you haven't heard of the Flintblade Bandits before.\n\nThey are led by a man named Harry Flint. He used to be a MacLir guard before he turned traitor, and started robbing the travellers and merchants on the road rather than protecting them.</lineText>
+
+<lineText>Now he and his cronies hide in the hills somewhere to the south. Many reckless vigilantes have tried to find the Flintblade Bandit Camp and put an end to their thieving ways, but few have returned, and none with any success.\n\nThat, though, is just what I am going to have to ask you to do, [name].</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Bandit Camp.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>We need to recover the Military Supplies that were stolen so that we can deliver them to our troops at the Eastern Dock.\n\nI need you to travel into the hills, locate the Flintblade Bandit Camp, and recover the supplies. It won't be easy, but I'd rather trust a [class] for the task than anyone else.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the supplies.</choiceText>
+<choiceAction>QUEST_ADD 1840</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SUPPLIES</lineTag>
+<lineText>Ah, [class] - have you recovered our Military Supplies?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1840 2</choiceAction>
+<choiceGoto>GOT_SUPPLIES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SUPPLIES_2</lineTag>
+<lineText>Good work, [name]. I'm sure I can find a fitting reward for you amongst these supplies too, let's see... ah yes, [class_legs] will stop the blows of mace and blade alike.\n\nAll these items are destined for our men down at the Eastern Dock, but I fear they may already be overrun by the our enemies - the powerful Norse clan known as the Skullcrushers!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Skullcrushers?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_SUPPLIES_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Let's skip this for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_SUPPLIES_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SUPPLIES_3</lineTag>
+<lineText pageNext="So they're back?">Truly, there's nary a meaner, more loathsome bunch of dogs as has ever set foot on our fair shores, and there's bad blood between us that goes way back.\n\nMany generations ago our Clan defeated the Skullcrushers in a great battle. It's said that Brom MacLir slew a hundred men, and sank his blade into the chest of Magnus the Mad, the Skullcrusher Chieftain.</lineText>
+
+<lineText pageNext="Next.">Aye, back for vengeance. Back to kill every last one of us and take this land as their own. They've launched many raids in the past and have always been repelled by our soldiers, but now they must have heard of the Curse upon us, and arrive to catch us at our weakest.\n\nThey came ashore on the Northern Peninsula this morning, and now they're making their way down to the Eastern Dock.</lineText>
+
+<lineText pageNext="Why is that?">The leader of the MacLir Guards, Faolan MacLir, has taken those who can fight out to the Smuggler's Rest Tavern near the Eastern Dock, to try to defend it and get any civilians there to safety... but I fear for their lives.\n\nWithout help, the Skullcrushers will surely massacre them all!</lineText>
+
+<lineText pageNext="Next.">The Skullcrushers are bigger, stronger and tougher than we are, but in the past we've always beaten them due to our advantages - we are more skilled, more disciplined, and we have a better grasp of tactics on the field.\n\nAlas, the entirety of Lir's Reach could still be undone!</lineText>
+
+<lineText>The Curse has sapped our men of the will to fight. The discipline instilled in them through years of training has fallen from them like an apple from a tree.\n\nWorse though, the Skullcrushers now anticipate our every move!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What do you mean?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_SUPPLIES_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SUPPLIES_4</lineTag>
+<lineText>Whenever we try to get reinforcements down to the Smuggler's Rest to help Faolan MacLir and our men, the Skullcrushers intercept us.\n\nA resourceful [class] like you may be able to sneak around their patrols.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Eastern Dock</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_SUPPLIES_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SUPPLIES_5</lineTag>
+<lineText>I've heard about you, [name]. They say you're indeed a powerful [class] - a true hero straight out of the old legends! Well those people need your help now more than ever.\n\nI'm asking you, please go to the Eastern Dock and help our men!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help them.</choiceText>
+<choiceAction>QUEST_ADD 1839</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SUPPLIES</lineTag>
+<lineText>We need to recover the Military Supplies that were stolen so that we can deliver them to our troops at the Eastern Dock.\n\nI need you to travel into the hills, locate the Flintblade Bandit Camp, and recover the supplies. It won't be easy, but I'd rather trust a [class] for the task than anyone else.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the supplies.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DOCK</lineTag>
+<lineText>I've heard about you, [name]. They say you're indeed a powerful [class] - a true hero straight out of the old legends! Well those people need your help now more than ever.\n\nI'm asking you, please go to the Eastern Dock and help our men!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll help them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I'm sure I speak for all the Clan MacLir guards when I say I'm glad that you came along when you did. Lir's Reach is much safer now thanks to you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

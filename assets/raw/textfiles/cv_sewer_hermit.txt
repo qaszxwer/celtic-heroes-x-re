@@ -1,0 +1,210 @@
+<xml>
+
+<stringSub originalString="CLASS_WEAPON">
+<stringSubLine className = "WARRIOR" replacementString="blade"/>
+<stringSubLine className = "DRUID" replacementString="magic"/>
+<stringSubLine className = "RANGER" replacementString="arrows"/>
+<stringSubLine className = "MAGE" replacementString="magic"/>
+<stringSubLine className = "ROGUE" replacementString="blade"/>
+</stringSub>
+
+<stringSub originalString="DIRECTION_A">
+<stringSubLine replacementString="head west"/>
+</stringSub>
+
+<stringSub originalString="DIRECTION_B">
+<stringSubLine replacementString="head south"/>
+</stringSub>
+
+<stringSub originalString="DIRECTION_C">
+<stringSubLine replacementString="head south"/>
+</stringSub>
+
+<stringSub originalString="DIRECTION_D">
+<stringSubLine replacementString="head north"/>
+</stringSub>
+
+<stringSub originalString="DIRECTION_E">
+<stringSubLine replacementString="head north"/>
+</stringSub>
+
+<stringSub originalString="MOB_A">
+<stringSubLine replacementString="Sewer Rats"/>
+</stringSub>
+
+<stringSub originalString="MOB_B">
+<stringSubLine replacementString="Outcasts"/>
+</stringSub>
+
+<stringSub originalString="MOB_C">
+<stringSubLine replacementString="Bile Toads"/>
+</stringSub>
+
+<stringSub originalString="MOB_D">
+<stringSubLine replacementString="Sewercrawlers"/>
+</stringSub>
+
+<stringSub originalString="MOB_E">
+<stringSubLine replacementString="Hawkhurst Smugglers"/>
+</stringSub>
+
+<stringSub originalString="MOB_F">
+<stringSubLine replacementString="Raised Dead"/>
+</stringSub>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Well now, if it isn't another [race] come down to my sewers. Grubbs is the name, and it's nice to meet a [class] like you. Been living down 'ere for years, I have, and I know the place like the back of my hand, except for those times I get lost. Speaking of lost, you look a little lost yourself - anything I can help you with?</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 10</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Where should I go?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DIRECTION_A</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 9</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 65</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Where should I go?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DIRECTION_B</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 64</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 75</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Where should I go?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DIRECTION_C</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 74</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 85</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Where should I go?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DIRECTION_D</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 84</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 95</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Where should I go?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DIRECTION_E</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 94</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 105</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Where should I go?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DIRECTION_F</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 104</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Where should I go?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DIRECTION_G</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DIRECTION_A</lineTag>
+<lineText>STOP! If you seek adventure down here, [class], you'll find nothing but your own death! Turn back now, and do not venture back here until you are at least level 10.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DIRECTION_B</lineTag>
+<lineText>Be careful in these sewers, [class]. If you seek adventure, you should travel south, where you will find the hideout of the [MOB_B]. They are dangerous opponents, and should be ample challenge for you.\n\nHowever, do not venture north to the Murky Vaults, for there dwell powerful creatures far beyond your current abilities.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DIRECTION_C</lineTag>
+<lineText>Talk of your deeds has reached even my ears, [name]. If you seek adventure in these sewers, you should head north to the Murky Vaults.\n\nThe [MOB_C] should be a good challenge for you, but you would do well to avoid the [MOB_D], [MOB_E] and [MOB_F], for these foes will be beyond your current abilities.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DIRECTION_D</lineTag>
+<lineText>Talk of your deeds has reached even my ears, [name]. If you seek adventure in these sewers, you should head north to the Murky Vaults.\n\nThe [MOB_D] should be a good challenge for you, but you would do well to avoid the [MOB_E] and [MOB_F], for these foes will be beyond your current abilities.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DIRECTION_E</lineTag>
+<lineText>Talk of your deeds has reached even my ears, [name]. If you seek adventure in these sewers, you should head north to the Murky Vaults.\n\nThe [MOB_E] should be a good challenge for you, but you would do well to avoid the [MOB_F], for these foes will be beyond your current abilities.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DIRECTION_F</lineTag>
+<lineText>Talk of your deeds has reached even my ears, [name]. If you seek adventure in these sewers, you should head north to the Murky Vaults.\n\nI imagine most enemies in that direction will fall before your [CLASS_WEAPON], but the [MOB_F] should be a good challenge for you.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DIRECTION_G</lineTag>
+<lineText>Are you joking with Grubbs, [class]? You could slay most things in here with a cold stare, let alone a weapon.\n\nUnless you're here for a special reason I don't know about, I'd say you should head out of these sewers and explore elsewhere.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,279 @@
+<xml>
+
+<!--
+<stringSub originalString "">
+<stringSubLine replacementString ""/>
+</stringSub>
+-->
+
+<stringSub originalString = "TASK_MINE">
+<stringSubLine replacementString = "recover the five Magic Arrowheads of Vela from certain foes on this floor"/>
+</stringSub>
+
+<stringSub originalString = "TASK_OTHER_A">
+<stringSubLine replacementString = "seek out Sentinel Alpha, who has other challenges for you"/>
+</stringSub>
+
+<stringSub originalString = "TASK_OTHER_B">
+<stringSubLine replacementString = "complete the three challenges set for you by Sentinel Alpha"/>
+</stringSub>
+
+<stringSub originalString = "TURN_IN_TEXT_NPC">
+<stringSubLine replacementString = "Did you recover the arrowheads"/>
+</stringSub>
+
+<stringSub originalString = "TURN_IN_TEXT_PLAYER">
+<stringSubLine replacementString = "I have them"/>
+</stringSub>
+
+<stringSub originalString = "NEXT_FLOOR">
+<stringSubLine replacementString = "Arcane Sanctum"/>
+</stringSub>
+
+<stringSub originalString = "CHALLENGE_NPC">
+<stringSubLine replacementString = "Sentinel Alpha"/>
+</stringSub>
+
+<stringSub originalString = "LEVEL">
+<stringSubLine replacementString = "210"/>
+</stringSub>
+
+<stringSub originalString = "TOWER_NAME">
+<stringSubLine replacementString = "Tower of Gallan Marrak"/>
+</stringSub>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 1725</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1725 5</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1725</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1725</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome, [class]. My name is Vale, and along with [CHALLENGE_NPC] I guard the way to the [NEXT_FLOOR].\n\nAlas, you are not ready for our challenges quite yet. Return to me when you reach level [LEVEL] and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>My name is Vale, [class] and I know a great archer died on this floor when she tried to defeat Gelebron.\n\nIt is said she could have injured the evil wizard but for the eyes that float about these corridors and can strike their targets from range.\n\nIf you help me retrieve the five arrow heads she used I will reward you.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gelebron</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Lost Arrowheads</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>Evil always watches, waiting for an opportunity to strike and Abominax are its eyes, seeking places where corruption has taken hold.\n\nHere they do their masters bidding, protecting this tower from invaders as, it is said, Gelebron has discerned a way to release Crom by breaking open the prison of Rath Parras and we fear that day may yet come to pass.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Ironghasts and Steelsouls.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ENCH_ARMOUR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Tower of Gallan Marrak</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GALLAN_MARRAK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 1725</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1725</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ENCH_ARMOUR</lineTag>
+<lineText>Vast in size and swift to anger these armoured phantoms haunt the upper levels of Gallan Marrak.\n\nTheir platemail protects their corrupted souls whilst they use their single eyes to peer into the gloom, seeking miscreants trying to gain access to Gelebron's Arcane Sanctum and the secrets it contains.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gelebron.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Tower of Gallan Marrak</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GALLAN_MARRAK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 1725</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1725</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GALLAN_MARRAK</lineTag>
+<lineText>You are within the tower of Gallan Marrak, crafted from enchanted spyrestone and flowing with its power.\n\nIt is said that Gelebron found golems building the foundations and enslaved them to his will, making them build the tower to his own design and naming it Gallan Marrak, each floor telling the tale of his fall to evil.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gelebron</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Ironghasts and Steelsouls</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ENCH_ARMOUR</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 1725</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1725</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>A great archer, Vela, once came to the tower to destroy Gelebron in the name of the gods but fell to the ravages of the Abominax that wander these halls. Her fletching skills were legendary and if you can retrieve the five types of arrow head she used in the attack we can learn from her artistry and attain some level of her skill.\n\nI need you to [TASK_MINE]. Will you help me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the arrowheads.</choiceText>
+<choiceAction>QUEST_ADD 1725</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help you now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I need you to [TASK_MINE]. I've written the details of the various arrowheads in your quest log.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN</lineTag>
+<lineText>Ah, you're back. Have you found the arrowheads?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here they are.</choiceText>
+<choiceAction>STAGE_COMPLETE 1725 5</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_2</lineTag>
+<lineText>Good work, [name]. I thank you for your help in wresting these treasures from the evil clutches of these creatures.\n\nGood luck in whatever lies in store for you further up this tower. Farewell, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Few beings have ever entered Gelebron's sanctum. I do not know what awaits you there, but I bid you be careful. Good luck.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gelebron</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

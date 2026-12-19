@@ -1,0 +1,80 @@
+<!-- Wotsit the Guard -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 179 0</startCondition>
+<startCondition>HAVE_ITEM 17991 1</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 179 0</startCondition>
+<startGoto>NO_BRIBE</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Are you spyin' on us, [race]? Git outta here or we'll stick you in the cooking pot!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NO_BRIBE</lineTag>
+<lineText>Where's my loot, [race]?\n\nGo back and fetch me Morden's Bribe.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Who are you? Morden sent you did he? Eh? Eh? He didn't say anyone else would be coming. Who are you anyway, eh? Look like a nasty stinky [race] to me. Nah, don't much care for your type. Not much at all.\n\nDat my payment you got there is it? Not poisoned is it? Not got any sharp edges? You not trying to kill Wotsit are you? Eh? Eh? No? Well give it 'ere then, and keep your 'ands where I can see 'em!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 179 0</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Yeah, don't look too bad, does 'dis lot, but don't think we're mates or nuffin now right?\n\nJust back away slowly, that's the way.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

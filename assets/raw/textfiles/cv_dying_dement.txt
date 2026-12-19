@@ -1,0 +1,177 @@
+<xml>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3268</startCondition>
+		<startGoto>POST_MAIN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3268 2</startCondition>
+		<startGoto>POST_MAIN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_CURRENT 3268</startCondition>
+		<startGoto>OPEN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3267</startCondition>
+		<startGoto>OPEN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3267 2</startCondition>
+		<startGoto>OPEN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_CURRENT 3267</startCondition>
+		<startGoto>OPEN</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]She looks to be in her prime, but her breathing is ragged, and she carries herself like an elderly gran.[/i]\n\nSoon. It'll be over very soon. Any day now.</lineText>
+		<choice>
+			<choiceOptions></choiceOptions>
+			<choiceText>What do you mean?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>OPEN_2</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3268 2</choiceCondition>
+			<choiceOptions></choiceOptions>
+			<choiceText>[i]Bring Mirain's pastries close.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>MAIN_QUEST</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>OPEN_2</lineTag>
+		<lineText>I'm dying, friend. Can't you see? I'm wasting away, a little bit at a time. It hurts.</lineText>
+		<choice>
+			<choiceOptions></choiceOptions>
+			<choiceText>You look healthy enough.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>OPEN_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>OPEN_3</lineTag>
+		<lineText>No need for such flattery...A girl knows when her time is near. No one is exempt...No one escapes.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Nothing I can do to help.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3267 2</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+
+	<line>
+		<lineTag>MAIN_QUEST</lineTag>
+		<lineText>[i]Her eyes sparkle, and she eats it like a life-saving medicine. Colour returns to her face.[/i]\n\nOh. Oh, that is much better. How could this be? I was so close, so cold, and...</lineText>
+		<choice>
+			<choiceOptions></choiceOptions>
+			<choiceText>You weren't dying. It was a delusion.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>MAIN_QUEST_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>MAIN_QUEST_2</lineTag>
+		<lineText>I - I suppose you're right. But I saw them so vividly. The gods, they were just across an abyss, beckoning. I was ready.
+		\n\nThe others must think I was mocking the old folks, that's...Not proper. Not at all...\n\n[i]She takes a step forward, then back, then forward again, as if trying to cross that abyss she saw.[/i]</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Leave her be.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3268 2</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>POST_MAIN</lineTag>
+		<lineText>[i]She takes a step forward, then back, then forward again, as if trying to cross that abyss she saw.[/i]</lineText>
+		<choice>
+			<choiceOptions></choiceOptions>
+			<choiceText>[i]Leave her be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!-- Unused conditions
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3271</startCondition>
+		<startGoto>POST_OP</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3271 4</startCondition>
+		<startGoto>QUEST_OP_2</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_AVAILABLE 3271</startCondition>
+		<startGoto>POST_MAIN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_NOT_AVAILABLE 3271</startCondition>
+		<startGoto>POST_MAIN</startGoto>
+	</start>
+
+-->
+
+<!-- Cut Quest
+
+	<line>
+		<lineTag>QUEST_OP_2</lineTag>
+		<lineText>[i]She stares wistfully at her feet, ready to step through any abyss that might open up before her.[/i]\n\nAh, it's you, [class]. Sorry, can't talk. I'm concentrating. I don't want to miss this.</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3271 4</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Bring the food close.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>QUEST_OP_3</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Take care.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>QUEST_OP_3</lineTag>
+		<lineText>[i]She is hesitant to reach out. But finally she does, with long pauses between each bite.[/i]\n\nI don't mind it so much, you know? It's...calming amidst all the whirlwind of life\n\nIf only I could hang on to this feeling.</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>I don't know what to say except 'good luck'.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3271 4</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>POST_OP</lineTag>
+		<lineText>You don't look so frightening anymore, [class]. Do you think it's all in my head? Do you?</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>I can't say.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+-->
+
+</xml>

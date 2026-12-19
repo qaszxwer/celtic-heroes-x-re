@@ -1,0 +1,188 @@
+<xml>
+
+<stringSub originalString="LOREMASTER">
+<stringSubLine replacementString="Tyren"/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 458</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 458</startCondition>
+<startGoto>CURRENT_OTHER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 457 3</startCondition>
+<startGoto>CURRENT_LOREMASTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 457 2</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<!--<lineText>Hello, [race]. I can't help you right now.</lineText>-->
+<lineText>Ah, [race], have you taken a wrong turn somewhere? These tunnels are dangerous indeed - even now we are trapped in this room by the Firbolg. We can fend them off for the moment, but it is only a matter of time before they launch another assault.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<!--<lineText>Hello, [race]. What are you doing here?</lineText>-->
+<lineText>Ah, [race], have you taken a wrong turn somewhere? These tunnels are dangerous indeed - even now we are trapped in this room by the Firbolg. We can fend them off for the moment, but it is only a matter of time before they launch another assault. Why have you come to this place, good [class]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>MacBonnar sent me.</choiceText>
+<choiceAction>STAGE_COMPLETE 457 2</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<!--<lineText>Good. We didn't get very far. We're pinned down by the Firbolg, and some of the men are sick with this plague. We're afraid it'll spread to the rest of us if it's not stopped. [LOREMASTER] might know how to stop it, you should talk to him.</lineText>-->
+<lineText>He did? Ha! The old man still has faith in us to stay alive, then. Well we are alive, but we're in a dire situation. We're pinned down by the Firbolg who inhabit these tunnels, and some of my men are sick with this terrible plague. It's only a matter of time before it spreads to the rest of us. If you're here to help, talk to [LOREMASTER]. He knows more than I do.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Tell me more.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>EXPO_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to [LOREMASTER]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>EXPO_INFO</lineTag>
+<!--<lineText>We came looking for the source of the plague, but we were ambushed by the Firbolg.</lineText>-->
+<lineText>I'm in charge of one of the parties of miners sent into these tunnels to look for Thunderstone Ore. We're accompanied by some of the Fianna MacMorna - mercenaries hired to protect us - and a scholar by the name of [LOREMASTER], who can identify the ore.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Plague.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>EXPO_INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>EXPO_INFO_2</lineTag>
+<lineText>A few days ago, one of my miners, Neils, said he'd seen some kind of creature in the tunnels. He disappeared, and two others from my party who went to look for him also went missing. The next day, they returned, but they were sick - stricken with this strange disease. I took a group of volunteers into the tunnels to see if I could find the source of the plague. That was when we ran into the Firbolg.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Firbolg.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>EXPO_INFO_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>EXPO_INFO_3</lineTag>
+<lineText>That's what [LOREMASTER] says they're called. All I know is that they're as ferocious as they are ugly. If we were all strong enough to fight we could get out of here, but with so many among us sick with the plague, I fear it's only a matter of time before those who are infected turn on us, or the Firbolg overrun us.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>[LOREMASTER]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>EXPO_INFO_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>EXPO_INFO_4</lineTag>
+<lineText>[LOREMASTER] might not be a fighter, but he's smarter than any I've seen for a long time. He has some ideas about where the plague is coming from, and how we can counter it. You should go and talk to him.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LOREMASTER</lineTag>
+<!--<lineText>You should talk to the Loremaster.</lineText>-->
+<lineText>You should talk to [LOREMASTER]. He has some ideas about the plague and how to cure it.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_OTHER</lineTag>
+<!--<lineText>Thanks for helping us out, [name]. Looks like there's still work to be done though!</lineText>-->
+<lineText>I'm glad we've got you on our side, [name], but some among us are still sick with the plague. If we leave it too long, the plague will spread to us, but we may not even get that far. Soon, those who are already infected will turn on us, or the Firbolg will overrun what is left of our defences. Please, [class], we look to your for our salvation.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Don't worry, I'll help.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<!--<lineText>Thanks for saving us, [name].</lineText>-->
+<lineText>I speak for all my party when I say that you have our thanks. With your help, our lives have been saved. Those who are able will hold our ground here until we are all recovered, then we will break through the Firbolg's lines and make our way back to the Expedition Encampment. You've done all that was asked of you here, [name]. Farewell, and may we meet again someday.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

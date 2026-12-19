@@ -1,0 +1,87 @@
+<xml>
+
+
+<start>
+	<startCondition>QUEST_COMPLETE 3359</startCondition>
+	<startGoto>QUEST_ANN_POST</startGoto>
+</start>
+
+
+<start>
+		<startCondition>STAGE_AVAILABLE 3359 0</startCondition>
+		<startGoto>QUEST_ANN_1</startGoto>
+</start>
+
+
+
+
+	<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Her dreams are never just a dream... </lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+	<lineTag>QUEST_ANN_1</lineTag>
+	<lineText>Ah... for a moment you scared me there. What sends you to me?</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>The Knight send by the Crown, I would like to understand the reasoning of your visit.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_ANN_2</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+	<lineTag>QUEST_ANN_2</lineTag>
+	<lineText>I can't say much... but I know who can!</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Who?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_ANN_3</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+	<lineTag>QUEST_ANN_3</lineTag>
+	<lineText>Lady Eira! She can give you the full story but first you will have to do something for me before you go.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Hm?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_ANN_4</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+	<lineTag>QUEST_ANN_4</lineTag>
+	<lineText>I have been drained from my Crowsight powers while fighting the monster lurking in the shadows. I must get back to the castle so I need you to clean some Dream Echo Wraiths, hopefully you will open up a path for me to get to safety.\n\n My chances are low but even if I don't make it you will have to report to her what you have seen and learned! </lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>I will!</choiceText>
+		<choiceAction>STAGE_COMPLETE 3359 0 </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	</line>
+
+<line>
+	<lineTag>QUEST_ANN_POST</lineTag>
+	<lineText>I am better off here hiding! Shoo now, you will blow my cover! </lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave.</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	</line>
+
+
+
+
+</xml>

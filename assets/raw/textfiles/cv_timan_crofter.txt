@@ -1,0 +1,128 @@
+<!-- Timan the Crofter -->
+
+<xml>
+
+<!-- 'Tam Lin's Sword', looking for the sword -->
+<start>
+<startCondition>STAGE_AVAILABLE 84 0</startCondition>
+<startGoto>GOT_CHICKEN</startGoto>
+</start>
+
+<!-- 'Tam Lin's Brooch', looking for the brooch -->
+<start>
+<startCondition>STAGE_AVAILABLE 85 0</startCondition>
+<startGoto>GOT_CHICKEN_2</startGoto>
+</start>
+
+<!-- 'The Engagement Ring', looking for the ring -->
+<start>
+<startCondition>STAGE_AVAILABLE 86 0</startCondition>
+<startGoto>RING</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 84</startCondition>
+<startGoto>GOT_CHICKEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 85</startCondition>
+<startGoto>GOT_CHICKEN_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 86</startCondition>
+<startGoto>RING</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>A'right there, [class]. Don't see many o' your kind up these parts. You've come at a rough time, too, so you have.\n\nI was putting the cows in the barn the other day when a little lady with wings on her back came and jabbed me in the leg with a sword! Next thing I know, there's hundreds of 'em and I had to run away.\n\nSeems like this is the only safe place in all of Stonevale!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>You should go and talk to [00CC00]Janet Kelso[-].\n\nShe's just next to the stream to the south west just down the road and she'll know more about this [00CC00]Tam Lin[-] character than anyone. After all, by all accounts it was her that found the fellow floating face down in the stream in the first place.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN</lineTag>
+<lineText>I saw a Fae with purple skin and orange hair running around with a giant sword. Looked more like a sword that a man would use than a Fae, if you ask me. I remember a tale about the Fae like that from when I was a boy... what was the name of that Fae though? Ah, yes. A [FF3300]Glimmerwing Pickpocket[-] - that's what they're called. Dangerous little blighters they are too.\n\nGood luck in your search, [race].</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 84 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction>STAGE_COMPLETE 84 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 84 0</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN_2</lineTag>
+<lineText>I've heard that there's a Fae grove south of the farm. I've never travelled that way myself but I've heard the tales of other scared travellers. A good reason to stay well away if you ask me!\n\nGood luck in your search, [race].</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 85 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction>STAGE_COMPLETE 85 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 85 0</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RING</lineTag>
+<lineText>There are a lot of Blue Imps here in Stonevale, you can see them from the road that runs away from the farm to the north. You can even feel a chill in the air if you get close to them.\n\nThose imps have mastered the element of Ice, so I wouldn't try to fight them with anything that does cold damage. You'll probably just make them angry!\n\nGood luck in your search, [race].</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 86 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction>STAGE_COMPLETE 86 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 86 0</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>If [00CC00]GRJanetEEN[-] thinks [00CC00]Tam Lin's[-] alright, it's good enough for me.\n\nI'm still worried about all these creatures that are causing us trouble though. The whole harvest will be ruined if we don't manage to sort it out soon.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

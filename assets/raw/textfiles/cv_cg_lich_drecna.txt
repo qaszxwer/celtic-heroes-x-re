@@ -1,0 +1,242 @@
+<!-- Battlemaster 1 -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 3092</startCondition>
+<startCondition>QUEST_AVAILABLE 3091 0</startCondition>
+<startGoto>OPEN_RUINATION</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 3091 0</startCondition>
+<startGoto>CURRENT_RUINATION</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 3091 1</startCondition>
+<startGoto>COMPLETE_RUINATION</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 3091</startCondition>
+<startGoto>POST_COMPLETE_RUINATION</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3092</startCondition>
+<startCondition>STAGE_COMPLETE 3092 0</startCondition>
+<startGoto>COMPLETE_RITUAL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3092</startCondition>
+<startCondition>STAGE_CURRENT 3092 0</startCondition>
+<startGoto>CURRENT_RITUAL</startGoto>
+</start>
+
+
+<start>
+<startCondition>QUEST_CURRENT 3090</startCondition>
+<startCondition>STAGE_AVAILABLE 3090 0</startCondition>
+<startGoto>OPEN_CAMPAIGN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3090</startCondition>
+<startCondition>STAGE_AVAILABLE 3090 1</startCondition>
+<startGoto>OPEN_CAMPAIGN_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3090</startCondition>
+<startCondition>STAGE_AVAILABLE 3090 2</startCondition>
+<startGoto>OPEN_CAMPAIGN_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3090</startCondition>
+<startCondition>STAGE_AVAILABLE 3090 3</startCondition>
+<startGoto>OPEN_CAMPAIGN_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3090</startCondition>
+<startCondition>STAGE_AVAILABLE 3090 4</startCondition>
+<startGoto>CURRENT_CAMPAIGN_4</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 3090</startCondition>
+<startGoto>OPEN_RITUAL</startGoto>
+</start>
+
+
+
+
+
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The lich stares through you, as if you do not exist. For whatever reason it hasn't attacked you.\n\n[FFFF33]You are overcome by a prophetic feeling that perhaps now is not the time to approach this creature, and it may be best to seek other avenues of progression for the time being.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Post-Intro Quest Master -->
+
+<line>
+<lineTag>OPEN_CAMPAIGN</lineTag>
+<lineText>Greeting, [class], rumour has reached me that Kyros sent you. I assume you have come to rescue this damsel in distress, but please, spare me the theatrics.\n\nWhilst being forcefully ejected from the Spire site, and segregated from the bulk of our forces is not the ideal scenario, I was able to observe the behaviour of the Reavers aerial assault units.\n\nI have come to the conclusion that the only unit that is currently cause for concern is the Soaring Reaver Saboteurs; it appears they have unique capabilities that can counter our conjurations.\n\nNow if you wish to be of use to me, your task is a simple one, destroy all Saboteurs in sight then we can proceed.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>It will be my pleasure, damsel.</choiceText>
+<choiceAction>STAGE_COMPLETE 3090 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CAMPAIGN_CURRENT</lineTag>
+<lineText>I trust your ironic task goes well, [name]?\n\nIf we are to proceed, the number of Saboteurs must dwindle further.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll continue to take down Saboteurs.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Campaign 1 Pages -->
+<line>
+<lineTag>OPEN_CAMPAIGN_2</lineTag>
+<lineText>A fine display, [name]. Now we can proceed with our plan of obtaining the Spire.\n\nWith the number of Saboteurs in the vicinity reduced significantly, I should now be able to proceed with our new strategy.\n\nIt's quite apparent that with the continuous threat of reaver forces, our Warders are struggling to maintain any form of conjuration.\n\nIn order to succeed, I need to lend them my power with a concentrated channelling ritual.\n\n That is my proposed role in this endeavour, let's now discuss yours.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What can I do?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN_CAMPAIGN_2_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CAMPAIGN_2_2</lineTag>
+<lineText>Your task, [name], is acquisition of the spire itself.\n\nBefore the arrival of the repugnant Reavers, I was in the final stages of my ritual of transference.\n\nThis ritual would ensure that the knowledge and power contained within the Spire be absorbed by my body, or vessel, if you prefer.\n\nAs moving the Spire seemed like an impossible task, this was the only solution available to us; I still plan on seeing this to fruition.\n\nIn order to do this you must take this, my tibia, and complete my ritual directed at the spire.\n\nI've inscribed the incantation on the bone, so all that is required of you is to read aloud.\n\n When you are ready to do this, [name], speak to me again.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get prepared for the task ahead.</choiceText>
+<choiceAction>STAGE_COMPLETE 3090 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_RITUAL</lineTag>
+<lineText>It is time, [name]. You have my tibia in your possession, now it's time to use it.\n\nReciting this incantation will take some time, so be sure to pour your concentration into the task at hand.\n\nOur warders should hold off some of the incoming attacks, but the Reaver Saboteurs have given us trouble enough, do not underestimate them and their ability to interupt the ritual.\n\nI'll project as much power as I can to aid you, but the final task is up to you.\n\nWin this day for the Lichborne.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll complete the Ritual, Drecna.</choiceText>
+<choiceAction>QUEST_ADD 3092</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RITUAL</lineTag>
+<lineText>I can sense my tibia contains nothing but bone marrow, [name].\n\nMake haste and complete the ritual, I cannot channel my power to our Warders for eternity.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll see to it.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_RITUAL</lineTag>
+<lineText>Let this mark the day that we, the Lichborne shifted the tide in our favour, [name].\n\nAncient secrets are now in our possession, and I will be the vessel responsible for such power.\n\nYou have proven yourself one of us, and you will always hold favour with me, [class].\n\nHand over the tibia and bear witness to our ascendancy.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I look forward to more victories.</choiceText>
+<choiceAction>STAGE_COMPLETE 3092 1</choiceAction>
+<choiceAction>TAKE_ITEM 64407</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POST_COMPLETE_RITUAL</lineTag>
+<lineText>Glad to see you again, [name]. Our failure to obtain the Spire will haunt me for eternity, but knowing we denied our enemy on the cusp of victory will have to make do.\n\nThis wasn't the first fight, and it won't be the last. You should check with Warlord Lagavul to see where you can help next.\n\n Don't worry, I'll make sure we keep our position here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>It was good to fight alongside you, Caedun.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Reaver Ruination Repeatable Quest -->
+<line>
+<lineTag>OPEN_RUINATION</lineTag>
+<lineText>[name], I'm afraid I must ask more of you my friend.\n\nAfter absorbing the power of the spire, despite harnessing its energies I was met with an unprecedented level of exhaustion, and a faint whisper now plagues me as if clawing at my mind.\n\nI am in no state to wade through the remaining Reaver forces that were left in disarray after their defeat.\n\nPlease, keep them at bay whilst I regain my strength, we cannot let our efforts be for naught if they were to reach me in this weakened state.</lineText>
+
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll gladly aid you Drecna.</choiceText>
+<choiceAction>QUEST_ADD 3091</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I'll be back soon.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RUINATION</lineTag>
+<lineText>Destroy those Reaver Saboteurs, [name]. We mustn't allow them to undo our victory, if they reach me in this state I fear I cannot defend myself.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll keep at it.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_RUINATION</lineTag>
+<lineText>You have bought us much needed recovery time, [name].\n\nThough I must continue to gather my strength, and adjust to this newfound power, I can do so uninhibited for the time being.\n\nIf you can, keep close. I fear they may continue their advancements...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Anytime.</choiceText>
+<choiceAction>STAGE_COMPLETE 3091 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POST_COMPLETE_RUINATION</lineTag>
+<lineText>I feel at ease with you by my side again, [name], but the threat of the Reavers appears to have grown.\n\nIt appears not only word of my ascdendancy has spread through the enemy ranks, but the fact that I am somewhat incapacitated at the moment has also.\n\nWe have the perimeter secure for the moment, but check back with us tomorrow, the situation could grow more dire at any moment.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll check back tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

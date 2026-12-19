@@ -1,0 +1,2598 @@
+<xml>
+
+<!-- Arbiter Kester -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<!--
+
+<stringSub originalString="this_thing">
+<stringSubLine className="WARRIOR"  replacementString="AA"/>
+<stringSubLine className="DRUID" replacementString="BB"/>
+<stringSubLine className="RANGER" replacementString="CC"/>
+<stringSubLine className="MAGE" replacementString="DD"/>
+<stringSubLine className="ROGUE" replacementString="EE"/>
+</stringSub>
+
+-->
+
+
+
+<start>
+<startCondition>QUEST_COMPLETE 2557</startCondition>
+<startGoto>POSTCOMP_RATH_GATE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2547</startCondition>
+<startGoto>POSTCOMP_PATH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2547 1</startCondition>
+<startGoto>DONE_PATH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2546 4</startCondition>
+<startGoto>DONE_WRITING</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 2544</startCondition>
+<startCondition>QUEST_COMPLETE 2540</startCondition>
+<startGoto>POSTCOMP_KNOWLEDGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2539 2</startCondition>
+<startGoto>DONE_SHADOWS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2538 2</startCondition>
+<startGoto>DONE_SWAMP</startGoto>
+</start>
+
+
+<start>
+<startCondition>STAGE_AVAILABLE 2533 2</startCondition>
+<startGoto>DONE_TIME</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2532 1</startCondition>
+<startGoto>DONE_SEEDS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2531 1</startCondition>
+<startGoto>DONE_KELPIE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2530 1</startCondition>
+<startGoto>DONE_BITTER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 2529</startCondition>
+<startCondition>QUEST_COMPLETE 2523</startCondition>
+<startGoto>POSTCOMP_SIXTH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2521 1</startCondition>
+<startGoto>DONE_BOUGH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2520 3</startCondition>
+<startGoto>DONE_CORRUPT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2519 2</startCondition>
+<startGoto>DONE_SEEK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2518 3</startCondition>
+<startGoto>DONE_DECODE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2518 0</startCondition>
+<startGoto>NEXT_DECODE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 2518</startCondition>
+<startCondition>QUEST_COMPLETE 2510</startCondition>
+<startCondition>QUEST_NOT_CURRENT 2518</startCondition>
+<startGoto>POSTCOMP_INSIGHT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2509 3</startCondition>
+<startGoto>DONE_BLURRED</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2509 1</startCondition>
+<startGoto>NEXT_BLURRED</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2508 1</startCondition>
+<startGoto>DONE_CRACK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2503</startCondition>
+<startCondition>QUEST_NOT_COMPLETE 2506</startCondition>
+<startGoto>POSTCOMP_PIRATE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2501 1</startCondition>
+<startGoto>NEXT_EVERLAST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2500 3</startCondition>
+<startGoto>DONE_FLOTSAM</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2547</startCondition>
+<startGoto>CURRENT_PATH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2540</startCondition>
+<startGoto>CURRENT_KNOWLEDGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2539</startCondition>
+<startGoto>CURRENT_SHADOWS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2538</startCondition>
+<startGoto>CURRENT_SWAMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2533</startCondition>
+<startCondition>QUEST_CURRENT 2531</startCondition>
+<startGoto>OPEN_TIME</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2533</startCondition>
+<startGoto>CURRENT_TIME</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2532</startCondition>
+<startGoto>CURRENT_SEEDS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2532</startCondition>
+<startCondition>QUEST_CURRENT 2531</startCondition>
+<startGoto>OPEN_SEEDS</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 101</startCondition>
+<startCondition>QUEST_COMPLETE 2534</startCondition>
+<startCondition>QUEST_CURRENT 2531</startCondition>
+<startGoto>OPEN_SWAMP_NOT_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2531</startCondition>
+<startGoto>CURRENT_BITTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2530 0</startCondition>
+<startGoto>CURRENT_BITTER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2523</startCondition>
+<startGoto>CURRENT_SIXTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2522</startCondition>
+<startGoto>OPEN_MORE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2521</startCondition>
+<startGoto>CURRENT_BOUGH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2520</startCondition>
+<startGoto>CURRENT_CORRUPT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2521</startCondition>
+<startCondition>QUEST_CURRENT 2519</startCondition>
+<startGoto>OPEN_BOUGH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2519</startCondition>
+<startGoto>CURRENT_SEEK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2518 2</startCondition>
+<startGoto>CURRENT_DECODE_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2518 1</startCondition>
+<startGoto>CURRENT_DECODE_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2510</startCondition>
+<startGoto>CURRENT_INSIGHT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2509 2</startCondition>
+<startGoto>CURRENT_BLURRED_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2509 0</startCondition>
+<startGoto>CURRENT_BLURRED_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2508</startCondition>
+<startGoto>CURRENT_CRACK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2503</startCondition>
+<startGoto>CURRENT_PIRATE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2503</startCondition>
+<startGoto>CURRENT_PIRATE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2502</startCondition>
+<startGoto>CURRENT_UNLOCK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2502</startCondition>
+<startCondition>QUEST_COMPLETE 2501</startCondition>
+<startGoto>CURRENT_EVERLAST_NANDAG</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2501 2</startCondition>
+<startGoto>CURRENT_EVERLAST_NANDAG</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2501</startCondition>
+<startGoto>CURRENT_EVERLAST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2500</startCondition>
+<startGoto>CURRENT_FLOTSAM</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2547</startCondition>
+<startGoto>OPEN_PATH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2540</startCondition>
+<startGoto>OPEN_KNOWLEDGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 2540</startCondition>
+<startCondition>QUEST_COMPLETE 2538</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2539</startCondition>
+<startGoto>OPEN_KNOWLEDGE_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2539</startCondition>
+<startGoto>OPEN_SHADOWS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 2539</startCondition>
+<startCondition>QUEST_COMPLETE 2534</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2538</startCondition>
+<startGoto>OPEN_SWAMP_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2538</startCondition>
+<startGoto>OPEN_SWAMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 2538</startCondition>
+<startCondition>QUEST_COMPLETE 2533</startCondition>
+<startGoto>OPEN_KELPIE_V2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2533</startCondition>
+<startGoto>OPEN_TIME</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2532</startCondition>
+<startGoto>OPEN_SEEDS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2531</startCondition>
+<startGoto>OPEN_KELPIE</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_LESS_THAN 95</startCondition>
+<startCondition>QUEST_COMPLETE 2521</startCondition>
+<startGoto>OPEN_SIXTH_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 94</startCondition>
+<startCondition>QUEST_COMPLETE 2521</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2523</startCondition>
+<startGoto>OPEN_SIXTH_NOT_QUESTS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2523</startCondition>
+<startGoto>OPEN_SIXTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2521</startCondition>
+<startGoto>OPEN_BOUGH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 2520</startCondition>
+<startCondition>QUEST_AVAILABLE 2519</startCondition>
+<startGoto>OPEN_SEEK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2520</startCondition>
+<startCondition>QUEST_CURRENT 2519</startCondition>
+<startGoto>OPEN_CORRUPT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2520</startCondition>
+<startCondition>QUEST_AVAILABLE 2519</startCondition>
+<startGoto>OPEN_CORRUPT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2510</startCondition>
+<startGoto>OPEN_INSIGHT</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_LESS_THAN 85</startCondition>
+<startCondition>QUEST_COMPLETE 2509</startCondition>
+<startGoto>OPEN_INSIGHT_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2509</startCondition>
+<startGoto>OPEN_BLURRED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2508</startCondition>
+<startGoto>OPEN_CRACK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2503</startCondition>
+<startGoto>OPEN_PIRATE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2501</startCondition>
+<startGoto>OPEN_EVERLAST_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2500</startCondition>
+<startGoto>OPEN_FLOTSAM</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 2508</startCondition>
+<startCondition>QUEST_COMPLETE 2506</startCondition>
+<startGoto>OPEN_CRACK_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2502</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2503</startCondition>
+<startGoto>OPEN_PIRATE_NOT</startGoto>
+</start>
+
+
+<!-- Quests -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ah, [class], it appears you are not yet powerful enough to help me uncover the mysteries of this place.\n\n[FFFF33]You should return to me when you are [00CCFF]Level 75[-] and then I would welcome your help.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall return!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+<!-- Flotsam and Jetsam -->
+
+<line>
+<lineTag>OPEN_FLOTSAM</lineTag>
+<lineText>Ah! What scraps has the portal thrown into this hellish domain now?\n\nHow did you get here, [class]? Speak up I say!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Piranus helped me!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FLOTSAM_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FLOTSAM_2</lineTag>
+<lineText>Piranus? Ah yes, Piranus.\n\nWhen he escaped from the clutches of this cursed realm he was a young, eager man but I can see from your eyes that the ravages of this place have taken their toll.\n\nStill, if he sent you here he must believe that you can aid us in learning what truly happened to this place. Will you aid me in gathering some data so I can research further.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Flotsam and Jetsam.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FLOTSAM_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll have a look around first!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FLOTSAM_3</lineTag>
+<lineText>The Otherworld has hidden secrets but many have been obscured by the corruption that has taken hold here, its thick pall covering the realm.\n\nYet I have discerned [FFFF33]there are three scrolls which explain more about this place and each is held by a [FF3300]Demented Curator[-], those monstrous eyes that roam the area beyond the great arch.[-]\n\n[FFFF33]Obtain the Scroll of the Locus, Status and Nebulous from them[-] and we can start to understand what is afoot here.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the scrolls!</choiceText>
+<choiceAction>QUEST_ADD 2500</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FLOTSAM</lineTag>
+<lineText>My, [name], that seemed fast! Or perchance I caught twenty winks whilst you were away, eh?\n\nStill it is good to see you return.\n\nI sense you have the three scrolls I was seeking?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>You're very astute!</choiceText>
+<choiceAction>STAGE_COMPLETE 2500 3</choiceAction>
+<choiceGoto>OPEN_EVERLAST</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Everlasting Sight -->
+
+<line>
+<lineTag>OPEN_EVERLAST</lineTag>
+<lineText>Yes, yes, these are the three scrolls I sought. Each written in the ancient tongue and ready to divulge their secrets to this seer.\n\nI have waited so long to learn these secrets and... oh, no! Please do not say that this is true!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What's wrong!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_EVERLAST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_EVERLAST_2</lineTag>
+<lineText>Dang and blast it all. These scrolls only point to the locations of three items that have been hidden across the realms.\n\nSome have been stolen away and some are still held by the forces of evil.\n\nYou must help me further, [name], as I am too old and weak to be adventuring and fighting monsters.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Everlasting Sight.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_EVERLAST_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll come back later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_EVERLAST_3</lineTag>
+<lineText>The first item is in a chest called the Casket of Whispers, guarded by more of those infernal eyes but be warned, [name], the eyes are cunning.\n\n[FFFF33]The Casket of Whispers is in one of the Deceptive Chests near the lava pits to the east of the great archway but the eyes have ensured some Deceptive Chests are empty, to trap the unwary.[-]\n\nSo watch their paths so you can rush forwards and hopefully find the prize, without drawing too much attention.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get that casket.</choiceText>
+<choiceAction>QUEST_ADD 2501</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_EVERLAST</lineTag>
+<lineText>So, I see you have the casket.\n\nPass it here my friend and lets see what secrets it holds!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here you are!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_EVERLAST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_EVERLAST_2</lineTag>
+<lineText>Hmmm! There must be a way to prise this open... Curses, foiled again, it's locked.\n\nYet this time I know that my long standing friend in this place, [FFFF33][00CC00]Magi Nandag[-], will have the wiles to break the lock.\n\nCan you take it across to her so she can open it up and we can see what's inside?[-]</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'll do that now!</choiceText>
+<choiceAction>STAGE_COMPLETE 2501 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Pirate Bay -->
+
+<line>
+<lineTag>OPEN_PIRATE_NOT</lineTag>
+<lineText>Ah, [name]. I see you are eager to help and learn more but I do not feel you are quite ready to carry out my next task.\n\n[FFFF33]Return to me when you have reached [00CCFF]Level 78[-] and we shall speak further.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will, Kester, I will!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PIRATE</lineTag>
+<lineText>Did Magi Nandag manage to unlock the casket, [name].\n\nI sense you carry something of immense power with you, a broken treasure that requires us to make it whole.\n\nWhat is it you have?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>This Disrupted Stone!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PIRATE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PIRATE_2</lineTag>
+<lineText>I cannot see clearly, much as I wish to understand its true nature, but now I am fascinated as to what these two other locations hold and, as they are both near Loch Dorcha, where the pirates of Fingal's Cave reside, I know the perfect rogue to speak to. A man who used to be trapped here but escaped with my help... and some nefarious means.\n\nHis name is Old Masek and he is sharp as a razor, with his quick witted and brilliant mind.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Pirate Bay.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PIRATE_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I've got some other things to do!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PIRATE_3</lineTag>
+<lineText>Of course, as time in The Otherworld is fractured and broken, I sense [00CC00]Old Masek[-] passed away many centuries ago.\n\nBut worry not, [name], as I perceive[FFFF33] his great, great, grandson has taken his place in Fingal's Cave and name[-] and, as the pirate code is strong, his kin will honour their families debt to me.\n\nIf he even has a fraction of his ancestors guile then he will be a worthy guide.\n\nWill you seek him out?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find Old Masek!</choiceText>
+<choiceAction>QUEST_ADD 2503</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_PIRATE</lineTag>
+<lineText>You don't seem to have the three pieces of the puzzle we're looking for, [name].\n\n[FFFF33]Perhaps there is something you still need to do for [00CC00]Old Masek[-] in Fingal's Cave.[-]\n\nI'd go back there and talk to him to see if he is still awaiting assistance.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll see Old Masek!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Fixing the Cracks -->
+
+<line>
+<lineTag>OPEN_CRACK_NOT</lineTag>
+<lineText>Good to see you return from Loch Dorcha, [name]. I sense you had some interesting adventures but Old Masek's descendent was not quite of the caliber of the person I knew.\n\nI have the three pieces now, yet I do not think you quite have the skills to undertake the next task.\n\n[FFFF33]Return to me at [00CCFF]Level 83[-] and we shall talk further.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall train to be ready!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CRACK</lineTag>
+<lineText>Good to see you back from Loch Dorcha safe and sound, [name].\n\nAlthough I sense that Old Masek's descendent may not have been all that we had hoped and not quite as sharp as the one I knew?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>That's an understatement!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CRACK_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CRACK_2</lineTag>
+<lineText>The power in all three of these pieces is intoxicating, almost as if they had been touched by the gods themselves. It makes me wonder even more what they can be?\n\nWhat we must do though is try and combine these broken fragments together to create the whole piece and, once that has been achieved, I feel I should be able to use my foresight to eschew the nature at the core of this object. A trick taught to me by the one who trained me.\n\nThere are some items we need, however.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Fixing the Cracks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CRACK_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I've got some other things to do!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CRACK_3</lineTag>
+<lineText>Since The Otherworld has fallen to the forces of darkness many things which I sense were forbidden are now apparent in the realm. One of these is the Obsidian Dragon Eggs.\n\nAlthough unlikely to hatch they can be used to bind powerful magical items, their very yolk weaving the mystical energies back together so we are left with something akin to that which was torn asunder.\n\n[FFFF33]If you can find me four Obsidian Dragon Eggs, located in the area just to the east of my location, I feel I can bind these things.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the eggs!</choiceText>
+<choiceAction>QUEST_ADD 2508</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CRACK</lineTag>
+<lineText>Oh, [name], your presence is such a breath of fresh air in this loathsome place that I do enjoy sensing you are returning. Not only returning, but successful.\n\nI have already started to create the poultice needed to bind these three pieces together as I know you have the four dragon eggs I require.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Right again, Kester!</choiceText>
+<choiceAction>STAGE_COMPLETE 2508 1</choiceAction>
+<choiceGoto>OPEN_BLURRED</choiceGoto>
+</choice>
+</line>
+
+<!-- Blurred Vision -->
+
+<line>
+<lineTag>OPEN_BLURRED</lineTag>
+<lineText>Right, let me breathe deep, merge my senses with the very being of this item and see... I command you let me see!\n\nWhat is wrong with my vision, why has everything that suddenly seemed so vivid and clear suddenly become blurred and muddy.\n\nCould it be that something out there is impeding my vision?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Blurred Vision.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BLURRED_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I've some other things to do.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BLURRED_2</lineTag>
+<lineText>It will be those accursed eyes. Their very nature is shrouded in the evil of this place and their powers of observation are second to none, as if they monitor everything that happens.\n\nI have granted you the [FFFF33]Natural Divination[-] power, if you did not already have it, and [FFFF33]I need you to cast it upon three [FF3300]Unsleeping Eyes[-] to find the source of what is blocking me.\n\nThe Unsleeping Eyes are in the area to the east of here[-], but be wary as once the skill is cast upon them they will move into attack.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll gather the clues!</choiceText>
+<choiceAction>QUEST_ADD 2509</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_BLURRED</lineTag>
+<lineText>Thank you for returning so promptly, [name]. Your dedication to the tasks is admirable, almost like the hero who is prophesied to... no, it cannot be can it. My teacher once said that someone like yourself would be the one.\n\nStill we cannot be thinking about that now, your work has identified a target that is blurring my vision.\n\n[FFFF33]I need you to go and vanquish an [FF3300]Astir Eye[-]. They can be found in the area to the east of this location.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider it gone.</choiceText>
+<choiceAction>STAGE_COMPLETE 2509 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BLURRED</lineTag>
+<lineText>Yes, destroying their spymaster certainly allowed my farsight to stretch wide and released my full power.\n\nPerhaps they had always been blocking my investigations, dulling my senses and restricting my access to the secrets of this place.\n\nNow let us investigate this device further.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 84</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I am fascinated to see what you find.</choiceText>
+<choiceAction>STAGE_COMPLETE 2509 3</choiceAction>
+<choiceGoto>OPEN_INSIGHT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 85</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I am fascinated to see what you find.</choiceText>
+<choiceAction>STAGE_COMPLETE 2509 3</choiceAction>
+<choiceGoto>OPEN_INSIGHT_NOT</choiceGoto>
+</choice>
+</line>
+
+<!-- Clear Insight -->
+
+<line>
+<lineTag>OPEN_INSIGHT_NOT</lineTag>
+<lineText>Something powerful tore this asunder. Indeed I sense something familiar, like the smell of apple blossom in spring but far more akin to me... and to you, [name].\n\nWe must probe deeper into this conundrum but I feel you are not yet ready.\n\n[FFFF33]Return to me when you reach [00CCFF]Level 85[-] and we shall talk further.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I plan to be ready soon!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_INSIGHT</lineTag>
+<lineText>Something powerful tore this asunder. Indeed I sense something familiar, like the smell of apple blossom in spring but far more akin to me... and to you, [name].\n\nHow can we both be tied to this archaic thing, even in comparison to me.\n\nMy insight tells me that it was forged by the gods, yet torn asunder by forces loyal to their names, but deeper still I see even more ancient festivities.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Is there something more?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_INSIGHT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_INSIGHT_2</lineTag>
+<lineText>No, [name], no! I wish my teacher was here, her skills in foresight were a gift from the gods themselves but she disappeared from this place aeons ago. Like she had been plucked from reality.\n\nHer name was [CC00FF]Mirain the Seer[-]; a woman who did not allow her blindness to conquer her but took it as a sign to become greater still.\n\nI can only assume she has perished!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>No, she's alive, I've met her!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_INSIGHT_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I've got some other things to do!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_INSIGHT_3</lineTag>
+<lineText>That cannot be, and yet, as you say those words I understand that it is true. I can perceive it in your thoughts and know she is the same.\n\nSuch strong emotions, I should have controlled them! We have alerted the Curators of Death, vicious eyes that will try and stop us... I mean you from taking this item to Mirain.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Clear Insight.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_INSIGHT_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_INSIGHT_4</lineTag>
+<lineText>You must travel to the [FFFF33]Murky Vaults[-] where [00CC00]Mirain's Astral Projection[-] is aiding some unusual treasure hunters in their own tasks.\n\n[FFFF33]As you approach the Lower Cistern leystone you will see the [FF3300]Curators of Death[-] closing on their position.\n\nDestroy two of them to drive them back and then speak to Mirain about this item we have uncovered.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll save Mirain!</choiceText>
+<choiceAction>QUEST_ADD 2510</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_INSIGHT</lineTag>
+<lineText>I cannot aid you further until you have resolved the problems that [00CC00]Mirain[-] and her band are struggling with.\n\n[FFFF33]I would visit the Murky Vaults and travel to the Lower Cistern leystone to learn more.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go to the Murky Vaults!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Decoding Evil -->
+
+<line>
+<lineTag>NEXT_DECODE</lineTag>
+<lineText>[name], are you alright?\n\nI sensed incredible anguish, as if a true love had been ripped asunder by our quest to seek more knowledge.\n\nYet, now you are here, and I understand this pain was not your own, but one whom you aided.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Let's talk about this another time!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_DECODE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_DECODE_2</lineTag>
+<lineText>I understand, truly I do. Even though I have been trapped in this place for an eternity I still have a vital human soul.\n\nLet us not dwell on such things and let me hear about Mirain and what you have learned?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I fought the Skur!</choiceText>
+<choiceAction>STAGE_COMPLETE 2518 0</choiceAction>
+<choiceGoto>NEXT_DECODE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_DECODE_3</lineTag>
+<lineText>The Skur! Firbolg still remain in the ruins of Dunskeig!\n\nThis is a dark day, as the tales told tell of the fortress being utterly destroyed and the remaining forces of [CC00FF]The Morrigan[-] being driven deep beneath the surface, scattered to the four winds and skulking in hiding around their trembling masters, [CC00FF]Balor[-], [CC00FF]Donn[-] and [CC00FF]Taranis[-].\n\nYet I sense you have Warrants in your grasp, ones you seek to know the knowledge of.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Decoding Evil.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_DECODE_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_DECODE_4</lineTag>
+<lineText>Ah, but I'm not the only one to pick up these oddities in The Otherworld.\n\nThe eyes are cunning, spying all that is going on. [FF3300]The Intrusive Watchers[-] feeding what they find back to their masters.\n\nI need you to [FFFF33]use your Natural Divination against three of these Intrusive Watchers[-] to uncover who they report to. [FFFF33]Then destroy two of those creatures[-] so they cannot report our findings to their overlord.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>As good as done!</choiceText>
+<choiceAction>QUEST_ADD 2518</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_DECODE</lineTag>
+<lineText>I feel the eyes are off us for now, a weight has been lifted and we can investigate further.\n\nHowever I will need to shore up my defences against the evil curses hidden within the Firbolg language afore I dare read what is on these Warrants.\n\nWill you aid me further to find the protection that I need?</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 91</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'm happy to help.</choiceText>
+<choiceAction>STAGE_COMPLETE 2518 3</choiceAction>
+<choiceGoto>OPEN_CORRUPT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 92</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'm happy to help.</choiceText>
+<choiceAction>STAGE_COMPLETE 2518 3</choiceAction>
+<choiceGoto>OPEN_CORRUPT_NOT</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Seek and Destroy (Repeatable) -->
+
+<line>
+<lineTag>OPEN_SEEK</lineTag>
+<lineText>I am glad to see you return. Your help is always welcome, [name].\n\nAre you ready to help drive back more Intrusive Watchers and Lore Eaters to ensure our research isn't uncovered by the forces of evil or help me further in some other way?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2520</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll help further.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CORRUPT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Seek and Destroy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEK_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SEEK_2</lineTag>
+<lineText>Now we know who our enemies are this is simply a seek and destroy mission, ridding The Otherworld of these sources of evil.\n\n[FFFF33]I need you to defeat three [FF3300]Intrusive Watchers[-] and two [FF3300]Lore Eaters[-] and then return to me.[-]\n\nIndeed, [class], It's as easy as that.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>On my way!</choiceText>
+<choiceAction>QUEST_ADD 2519</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Perhaps later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SEEK</lineTag>
+<lineText>Yet again I feel the evil eyes gaze is off us.\n\nYour help, as always, is invaluable and each task you complete draws us closer to our goal, of uncovering the mysteries of this forsaken place.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Anything else?</choiceText>
+<choiceAction>STAGE_COMPLETE 2519 2</choiceAction>
+<choiceGoto>DONE_SEEK_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SEEK_2</lineTag>
+<lineText>Yet again I feel the evil eyes gaze is off us.\n\nLet me know if you want to help me further or I am happy if you wish to do some other heroic deeds and return to me later.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2521</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Now, that missing ingredient?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2520</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Bring on the next task.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CORRUPT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 92</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'll help again.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Corruption of the Innocent -->
+
+<line>
+<lineTag>OPEN_CORRUPT_NOT</lineTag>
+<lineText>Much as I'd like you to help me gather the ingredients I need to protect my mind from the evil that flows from the Warrants I don't feel you are quite ready yet.\n\n[FFFF33]You can seek your own adventures until you reach [00CCFF]Level 92[-] or if you'd like to defeat some more of those infernal eyes you would be doing us both a favour.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's get some more eyes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll take my leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CORRUPT</lineTag>
+<lineText>With their spies driven back we should have time to gather some ingredients I need to make a poultice to protect me from the corrupting words of evil on these Warrants, [name].\n\nI have spent many years carefully investigating this place and it would be foolish to be too eager, let my defences fall and become a minion of these dark forces.</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 2519</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's defeat some more eyes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Corruption of the Innocent.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CORRUPT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CORRUPT_2</lineTag>
+<lineText>To make this brew I'll need three types of fungi that grow in the area beyond the gate.\n\n[FFFF33]A Toadstool of Rot can be found beneath the vast mushrooms, a Fungus of the Wasteland can be found under the smaller mushrooms, the ones which are a little taller than yourself, and a Mushroom of Despair can be found near the blue crystal outcrop in the centre of the area.[-]\n\nCome back here as soon as you have gathered them.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the fungi!</choiceText>
+<choiceAction>QUEST_ADD 2520</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Perhaps later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CORRUPT</lineTag>
+<lineText>Yes, yes, [name]. I hardly need my sixth sense to be able to smell the foul odour exuding from those fungi.\n\nI'm sure you'll be happy to get rid of them and pass them to me and, yes, they taste as bad as they smell.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yummy!</choiceText>
+<choiceAction>STAGE_COMPLETE 2520 3</choiceAction>
+<choiceGoto>DONE_CORRUPT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CORRUPT_2</lineTag>
+<lineText>Hmmm. Something is missing.\n\nYou'll have to forgive my memory as it has been thousands of years since I last created this poultice and now, as I think about it, I need one more ingredient.\n\nHowever this is much more common than it was in the past.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What is it?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2519 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I defeated the eyes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SEEK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2519</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2519 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the eyes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SEEK</choiceGoto>
+</choice>
+</line>
+
+<!-- When the Bough Breaks -->
+
+<line>
+<lineTag>OPEN_BOUGH</lineTag>
+<lineText>In the mists of time, [CC00FF]Danu[-], planted seeds of the great tree [CC00FF]Irminsul[-] across the lands which grew into sacred groves of trees. At their centre were the [CC00FF]Yulmohr[-], talking trees blessed with the wisdom that flowed through the very earth, the very territory they cared for.\n\nYet, there was word of a cursed grove, of [CC00FF]Badan Olc[-], where The Morrigan twisted the Yulmohr to her will, creating the twisted dryads you find in this Otherworld and beyond, bent to her will of evil.\n\nIt is these creatures you must seek.</lineText>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 2519 2</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2519</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the eyes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SEEK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 2519</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's defeat some more eyes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>When the Bough Breaks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOUGH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BOUGH_2</lineTag>
+<lineText>Or one type, in particular, [name], as I need some Corrupted Oak Apples to bind this poultice.\n\nThe only dryads that carry them here are the [FF3300]Ashborn Nightsap[-] who roam the entrance to the kelpie swamp and [FFFF33]I require three Corrupted Oak Apples to finish my brew[-], drink the mixture and read the text covering these warrants.\n\nI shall see you on your return.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Oak Apples.</choiceText>
+<choiceAction>QUEST_ADD 2521</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Perhaps later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BOUGH</lineTag>
+<lineText>It pleases me that you return relatively unharmed. With Corrupted Oak Apples to boot!\n\nI shall take those from you and bind them with the mixture I already have and... yes, that now smells even worse.\n\nLet me hold my nose whilst I drink this down.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Did the protection work?</choiceText>
+<choiceAction>STAGE_COMPLETE 2521 1</choiceAction>
+<choiceGoto>DONE_BOUGH_2</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>DONE_BOUGH_2</lineTag>
+<lineText>Well *burp* it certainly did something. Yet, by the tingling in my tongue I recognise the old magic flowing now.\n\nThere is much to read and more still to discover, I sense you will fight six banes to free the spirit of the past, something you can carry with you with honour.\n\nI see a mighty thorn, striking from the sky. I see the gates of Rath Parras!</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 95</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next Kester?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SIXTH_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 94</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2519</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2522</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next Kester?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SIXTH_NOT_QUESTS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 94</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2522</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2519</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next Kester?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SIXTH_NOT_QUESTS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 94</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2522</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2519</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next Kester?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SIXTH_NOT_QUESTS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 94</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2519</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2522</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next Kester?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SIXTH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- More Boughs to Break (repeatable) -->
+
+<line>
+<lineTag>OPEN_MORE</lineTag>
+<lineText>Good to see you back to help, [class].\n\nThere are always things to be done to help drive back the evil in The Otherworld.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2519</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Seek and Destroy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2522</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>More Boughs to Break.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MORE_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2519</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2519 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the eyes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SEEK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_CURRENT 2522 0</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Oak Apples?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_MORE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2519 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've defeated the eyes!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SEEK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2522 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got the Apples!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_MORE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MORE_2</lineTag>
+<lineText>Some more Corrupted Oak Apples are always useful in the preparations, [name].\n\n[FFFF33]The only dryads that carry them here are the [FF3300]Ashborn Nightsap[-] who roam the entrance to the kelpie swamp and I require three Corrupted Oak Apples for now.[-]\n\nJust return to me when you have them.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Sure thing!</choiceText>
+<choiceAction>QUEST_ADD 2522</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Perhaps later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MORE</lineTag>
+<lineText>Well, [name], I'm certainly glad I don't have to crush these into a poultice and drink them again. Yet, Corrupted Oak Apples, are so useful for many other forms of magic as long as they are treated carefully.\n\nIt's just a case of ensuring you neutralise the evil within before using them in your formulae.\n\nPerhaps more than you needed to know.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Just a little.</choiceText>
+<choiceAction>STAGE_COMPLETE 2522 1</choiceAction>
+<choiceGoto>DONE_MORE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MORE_2</lineTag>
+<lineText>We can still do much to drive the evil back in The Otherworld, [name]?\n\nHowever your continued help is certainly welcome as you gather experience to become an even greater hero.</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 95</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next Kester?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SIXTH_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 94</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2519</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2522</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next Kester?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SIXTH_NOT_QUESTS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 94</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2522</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2519</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next Kester?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SIXTH_NOT_QUESTS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 94</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2522</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2519</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next Kester?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SIXTH_NOT_QUESTS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 94</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2519</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2522</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next Kester?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SIXTH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Sixth Sense -->
+
+<line>
+<lineTag>OPEN_SIXTH_NOT</lineTag>
+<lineText>You are not ready to proceed, [name]. You need to gain more experience before you can proceed and I can inform you what I found etched upon the Warrants of the Skur Firbolg.\n\n[FFFF33]There are other tasks you can complete for me to gain the experience or you can return to me at [00CCFF]Level 95[-].[-]\n\nThe choice is yours, my friend.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Other tasks?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MORE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SIXTH_NOT_QUESTS</lineTag>
+<lineText>You are not ready to proceed, [name], [FFFF33]as you have other tasks you began for me which you have yet to complete.[-]\n\nOnce those tasks are done we can proceed and I can inform you what I found etched upon the Warrants of the Skur Firbolg.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Show me the tasks to be done!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MORE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return soon.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SIXTH</lineTag>
+<lineText>So these warrants tell a tale, [name], a worrying one!\n\nWe thought the [CC00FF]Citadel of Dunskeig[-] and its occupants were destroyed by [CC00FF]Belenus[-] and [CC00FF]Lir[-], yet the villainous scum hid in the very chambers which their captured human prey had occupied; skulking in the murk and plotting, as they gathered their intelligence and power, seeking to strike out when humanity was weakened.\n\nSeeking sources of ancient power to command and biding their time... biding.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>When is that time?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SIXTH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SIXTH_2</lineTag>
+<lineText>This is troubling as both here and here, on the Warrants, the etchings seem to say the instance is upon us.\n\nSpeak of crows gathering... watching, of the earth rent apart by chaos and the chains binding Crom being weakened.\n\nThey speak of the [CC00FF]Occulus[-], the stone of time, and that the six that came before are no longer here to defend us.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Sixth Sense.</choiceText>
+<choiceAction>QUEST_ADD 2523</choiceAction>
+<choiceGoto>OPEN_SIXTH_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return soon.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SIXTH_3</lineTag>
+<lineText>Hmmm. The Occulus? It seems to be linked to this place and a far greater part in all these things than I had known. Indeed, until now it had been hidden from me.\n\nYet any research I do here will awaken the attentions of those damned eyes, or perhaps something far worse.\n\nYou need to gather a soul that has been trapped here since the gods resided in Rath Parras and taking it to Mirain!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Which soul should I seek?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SIXTH_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SIXTH_4</lineTag>
+<lineText>There is a Wandering Soldier who's soul was corrupted when he entered a tower to seek sustenance.\n\nWhilst that tower lies beyond the kelpie swamp you will find the [FF3300]Wandering Soldier[-] near the Ashborn Nightsap. He is doomed to search for his comrades in desperation, forgetting his direction and sense.\n\n[FFFF33]Free the Soul of the Wandering Soldier by defeating him and then take it to [00CC00]Mirain[-] in the Murky Vaults![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall do as you ask!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_SIXTH</lineTag>
+<lineText>[FFFF33]I feel that you have yet to complete the tasks [00CC00]Mirain[-] in the Murky Vaults has set you.[-]\n\nIndeed the balance of the whole world seems to be slowly tearing at the seams whilst these things lie undone.\n\nPlease aid her now and drive back the chaos and darkness.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'd better get on with things!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Bitter and Twisted -->
+
+<line>
+<lineTag>DONE_BITTER</lineTag>
+<lineText>My gods, [name], there is something changed about you, as if you have touched a source of great power.\n\nDo I sense the [FFFF33]Targair of Scathach[-]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes you do.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_BITTER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BITTER_2</lineTag>
+<lineText>Ah, Mirain is a wiley one.\n\nI reckon she would have been pleased to pass the [CC00FF]Targair[-] on to a new hero, allowing them to create a path in their own name, whilst tales of their actions become legends.\n\nI was right, you are the one who is [CC00FF]foretold to enter Rath Parras[-].\n\nYet there are many adventures to be had before that fateful day.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What about this horn?</choiceText>
+<choiceAction>STAGE_COMPLETE 2530 1</choiceAction>
+<choiceGoto>DONE_BITTER_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BITTER_3</lineTag>
+<lineText>Good point, [name]. Let's have a look and see...\n\nYes, much as I suspected something has grown out of the very earth to seed corruption throughout The Otherworld, something powerful too.\n\nIt could be that this ties in with the fall of the Wardens themselves, and there was a mage called [CC00FF]Gelebron[-], who that questionable man, Regulus, witters on about.\n\nI'll need further proof to investigate fully. Are you ready to help?</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 99</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What proof?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KELPIE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 98</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What proof?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEDS</choiceGoto>
+</choice>
+</line>
+
+<!-- Kelpie Krown -->
+
+<line>
+<lineTag>OPEN_KELPIE</lineTag>
+<lineText>At this time I don't think you're quite ready to face off against our next enemy but whilst you are waiting to gain the experience you can seek out some more Kelpie Horns for me.\n\nRemember that the more evidence I gather the better my research will be.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Kelpie Krown.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KELPIE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll come back later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_KELPIE_V2</lineTag>
+<lineText>You can always gain more experience seeking out some more Kelpie Horns for me.\n\nRemember that the more evidence I gather the better my research will be.\n\n[FFFF33]Remember [00CC00]Magi Nandag[-] is also looking for your help.[-]</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Kelpie Krown.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KELPIE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll come back later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_KELPIE_2</lineTag>
+<lineText>So any further [FFFF33]Kelpie Horns[-] you gather allow me to do some deeper research into the corruption that has affected the whole region, and how it took hold so fast.\n\n[FFFF33]Each time you defeat a [FF3300]kelpie[-] there is a chance one will be left intact but often they shatter and will be useless to me.[-]\n\nOnce you have one bring it back, I can analyse it.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm off to get one.</choiceText>
+<choiceAction>QUEST_ADD 2531</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Perhaps later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_KELPIE</lineTag>
+<lineText>Another Kelpie Horn retrieved intact is a further chance to research what has gone on here, [name].\n\nYour help in this matter is greatly appreciated and I shall analyse this as soon as possible.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What will it reveal?</choiceText>
+<choiceAction>STAGE_COMPLETE 2531 1</choiceAction>
+<choiceGoto>DONE_KELPIE_2</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>DONE_KELPIE_2</lineTag>
+<lineText>I'm unsure at this point, [name]. There is something askew with this whole region.\n\nAs if... no I don't like to guess and the forces at work here limit my visions.\n\nWould you like to aid me further?</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 99</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Indeed, I'll help.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KELPIE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2532</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What's the next stage?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEDS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2533</choiceCondition>
+<choiceCondition>QUEST_NOT_AVAILABLE 2538</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What's next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KELPIE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return soon.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Seeds of Evil -->
+
+<line>
+<lineTag>OPEN_SEEDS</lineTag>
+<lineText>So there is something odd about the horn, as if it has been wrenched through a maelstrom of mystical energies and chaos.\n\nSomething is horribly wrong here, something we need to understand soon as I feel this may explain the foreboding I have had. The smell of sulphur and the rattling of chains, thus we need to proceed carefully as there are greater forces at work here or if you feel you wish to gain more experience you can gather another Kelpie Horn.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2531</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get another horn.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KELPIE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2531 0</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the horns.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BITTER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2531 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have a horn!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_KELPIE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Seeds of Evil.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEDS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need some time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SEEDS_2</lineTag>
+<lineText>I need you to [FFFF33]gather seven Otherworld Poppies which grow throughout the marsh region in The Otherworld, where the kelpies roam.[-]\n\n[FFFF33]They're very small but grow in clumps, so look carefully, and be careful that you do not get stuck in the marsh[-], as it can suck you in and slow your progress, and once you have gathered the poppies please bring them back here.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll gather the flowers.</choiceText>
+<choiceAction>QUEST_ADD 2532</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SEEDS</lineTag>
+<lineText>Those poppies scents are wrong, having a similar contorted aura as the horn before.\n\nPlease pass them here so that I can actually touch their stems and petals and sense the deeper malfeasance which has occured here.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Are we any closer?</choiceText>
+<choiceAction>STAGE_COMPLETE 2532 1</choiceAction>
+<choiceGoto>DONE_SEEDS_2</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>DONE_SEEDS_2</lineTag>
+<lineText>Yes, [name], yes. I think we are and the truth of the matter is disturbing.\n\nI need one more piece to confirm my findings and, if those are true then, Magi Nandag's services will be needed, as she is the one who understands how to cleanse a spirit that has seen the changes that have affected this place.\n\nAre you ready to quest again for me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Of course. I'm ready.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TIME</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll take a break.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Shattered Time -->
+
+<line>
+<lineTag>OPEN_TIME</lineTag>
+<lineText>I need you to find a specific kelpie, an Anointed Bogfiend, they roam in the midst of the swamp only, surrounded by the rest of their kin.\n\nIt is said that they were originally anointed by the gods, when the swamp you see was said to be a sparkling sea.\n\nThe very nature of the creature should clarify and confirm the changes I see and what I suspect the Occulus not only is but was used for.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2531</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get another horn.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KELPIE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2531 0</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the horns.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BITTER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2531 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have a horn!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_KELPIE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Shattered Time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TIME_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll come back later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TIME_2</lineTag>
+<lineText>Whilst you are in the swamp I think you should take the opportunity to cut back the Kelpie Swamphorns who are there.\n\n[FFFF33]If you drive back five [FF3300]Kelpie Swamphorns[-] and then cast Natural Divination on an [FF3300]Anointed Bogfiend[-] to discern the nature of the changes of that beast.[-]\n\nAs before I shall sense that change and once all has been done then you should come back here so I can finish my analysis.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>It shall be done.</choiceText>
+<choiceAction>QUEST_ADD 2533</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TIME</lineTag>
+<lineText>That was fascinating, as if I had lived the Anointed Bogfiends whole existence, from when they were blessed by the gods to the creeping corruption that slowly fed the waters, raising the silt and grime until it became a swamp and then poisoning the plant life with chaos, which the kelpies fed upon.\n\nThe whole cycle of life before my eyes, yet distorted by a massive disruption in the past and one I think I can clearly identify.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What is that?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_TIME_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TIME_2</lineTag>
+<lineText>The [CC00FF]Occulus[-] is the crucial thing, I can discern its nature but it is almost as if it is lost in a spiritual mist.\n\nIt seems to have been a [CC00FF]keystone[-] within Rath Parras, something which allowed the gods to control the flow of time within this region so that they could find respite between their journeys to the lands of men and alter the very nature of the world.\n\nIndeed it seems that the stone was used as a vital part of Crom's imprisonment, a further lock which, when ripped from its resting place let time in The Otherworld fall into disarray.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Then, what next?</choiceText>
+<choiceAction>STAGE_COMPLETE 2533 2</choiceAction>
+<choiceGoto>DONE_TIME_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TIME_3</lineTag>
+<lineText>If we can find the Occulus we can seek to replace it in Rath Parras and return some balance to this place but we are not the only ones who seek its power. The Blackstone Cabal, the corrupted wardens who now serve Crom and the forces of Gelebron seek it too, though they seem to have had little luck finding it either.\n\nWe need to proceed with care now, [name], ensuring that we do not alert our enemies.\n\n[FFFF33]Take what we know to [00CC00]Magi Nandag[-], she will aid us in this honourous task and I have granted you the skills you will require.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Swamp Fever -->
+
+<line>
+<lineTag>OPEN_SWAMP_NOT_QUEST</lineTag>
+<lineText>You'll need to complete your quest for Kelpie Horns before I can send you on the next quest line, [class].</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2531 0</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the horns.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BITTER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2531 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have a horn!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_KELPIE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SWAMP_NOT</lineTag>
+<lineText>You don't have the experience required to wander deeper into the swamp, I feel, [name].\n\n[FFFF33]Perhaps you can help [00CC00]Magi Nandag[-] free more souls or undertake another task in The Otherworld whilst you prepare but, notwithstanding, you should return to me at [00CCFF]Level 102[-].[-]\n\nYou can get Kelpie Horns for me still though.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2531</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Do you want Kelpie Horns?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KELPIE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2531 0</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the horns.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BITTER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2531 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have a horn!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_KELPIE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SWAMP</lineTag>
+<lineText>So, [name], the Occulus was polluted by [CC00FF]Crom's[-] evil, tainted when his power seeped from the cracks in the seals that bound him due to the eclipse.\n\nA clever ruse by our enemies as the darkness of the eclipse seeped into The Otherworld and caused constants to change.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Constants to change?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SWAMP_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll come back later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SWAMP_2</lineTag>
+<lineText>Yes, [name], two of the seals binding Crom were the sun and moon. Both were never meant to rise in the heavens above us together yet the energies caused by an eclipse in the natural world were somehow allowed to flow into this one, meaning the constants of sun and moon, the power of those seals was cracked and broken.\n\nThis in turn allowed the tethers on Crom's powers to be eased and his influence to spread into the wardens who guarded him.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Swamp Fever.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SWAMP_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SWAMP_3</lineTag>
+<lineText>I need you to hunt around the swamp to get some items that lie there.\n\n[FFFF33]Hallow weeds are green with white flowers and I'd like you to collect five of them but rarer are the Yanack Stones and I need one of those as well. However they are often found in the same places.[-]\n\nIf you gather all those items and then return them to me I should be able to discern a little more about the Occulus and how it appears to have worked to control time.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find them.</choiceText>
+<choiceAction>QUEST_ADD 2538</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Perhaps later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SWAMP</lineTag>
+<lineText>Hallow weeds and Yannack Stone in hand, you return, [name].\n\nYour timing could not be better as I feel a strange disturbance deeper in the realm, as if an ancient ritual will be practiced and yet another seal controlling Crom's imprisonment will break asunder.\n\nAlthough we may not be able to stop this we must try and the power of the Occulus may indeed help us, if it can be found and its power controlled.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What of the Occulus?</choiceText>
+<choiceAction>STAGE_COMPLETE 2538 2</choiceAction>
+<choiceGoto>DONE_SWAMP_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SWAMP_2</lineTag>
+<lineText>The Occulus is almost sentient, as if it was an egg waiting for the right time to hatch.\n\nI cannot see how it was formed yet I know it sensed the words of the gods and upheld their bidding, allowing them to rest from their toils and travel to the natural world to aid mankind in their development. Yet when the gods were poisoned by The Morrigan's evil kin and fell into a deep slumber the Occulus lay dormant and time in this place all but stopped.\n\nI have a penultimate task for you to carry out.</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 104</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What is it?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHADOWS_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 103</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHADOWS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Chasing Shadows -->
+
+<line>
+<lineTag>OPEN_SHADOWS_NOT</lineTag>
+<lineText>It pertains to the corruption that has affected this place.\n\n[FFFF33]Yet I feel your experience is lacking for now and I ask you undertake tasks for others until you reach [00CCFF]Level 104[-].[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll gain the experience!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHADOWS</lineTag>
+<lineText>It pertains to the corruption that has affected this place.\n\nWhilst some is purely of Crom's doing there seems to be something else that was rooted here.\n\nA darkness that tried to hammer open the doors of Rath Parras and yet could find no entry, skulking off to bide its time and seek another source.\n\nI need to separate the one darkness from the other as this will allow me to reach out and sense the places the Occulus has touched, as without it this place will fall to ruin.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Chasing Shadows.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHADOWS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I've other things to do.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHADOWS_2</lineTag>
+<lineText>The Quickthorns are some of the most ancient dryads in this realm, yet they are cursed by the same shadow as the other creatures here.\n\nI need you to defeat a number of them so I can examine their remains and so [FFFF33]if you can defeat three [FF3300]Quickthorn Seedlings[-] and two [FF3300]Quickthorn Evergreens[-][-] I can extend my senses to see how the corruption initially took hold.\n\nOn your return I sense further journeys for you.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll be off.</choiceText>
+<choiceAction>QUEST_ADD 2539</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SHADOWS</lineTag>
+<lineText>Ah, [name], that's the source and one I did not quite expect.\n\nWhen the children of The Morrigan came to poison the gods they brought with them a mighty draught, [CC00FF]brewed from the seeds and fruits of the darkest of all groves, Badan Olc.[-]\n\nThe drink teeming with The Morrigan's venom, yet sweet smelling and tempting as Crom, Balor, Taranis and Donn pretended they were envoys for peace.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>So what happened?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SHADOWS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SHADOWS_2</lineTag>
+<lineText>The gods were tricked by the foul deception, yet did not die as the very Otherworld protected them, instead falling into a deep slumber which mimicked death.\n\nThe children of The Morrigan did not see fit to check but instead woke their mother, thought long defeated, from where [CC00FF]she slept under Badan Olc[-], and spread their evil across the world.\n\nT'was the start of the [CC00FF]Age of Chaos[-] and only ended when the [CC00FF]six heroes[-] broke into The Otherworld and woke the gods, centuries later.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>And the shadows?</choiceText>
+<choiceAction>STAGE_COMPLETE 2539 2</choiceAction>
+<choiceGoto>DONE_SHADOWS_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SHADOWS_3</lineTag>
+<lineText>As the children of The Morrigan brought their noxious concoction into The Otherworld the liquid spilt out over the lands and some seeds and pips were left, unchecked, and found root in the soil of the lands.\n\nNo gods were awake to see the evil spreading and it moved so slowly, twisting and changing the very nature of this land.</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 105</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KNOWLEDGE_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 104</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KNOWLEDGE</choiceGoto>
+</choice>
+</line>
+
+<!-- Lost Knowledge -->
+
+<line>
+<lineTag>OPEN_KNOWLEDGE_NOT</lineTag>
+<lineText>For you, [name], you need to practice a little more.\n\n[FFFF33]The challenges ahead will become greater and more threatening than those before and I would ask you return to me when you reach [00CCFF]Level 105[-].[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall indeed.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_KNOWLEDGE</lineTag>
+<lineText>You should prepare for a journey, [name].\n\nThe first sign I have of the Occulus is in a place far from here and yet another where brave souls stand against the spread of evil.\n\nEither you can face this new threat now or can return to me later, the choice is yours.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll face the threat!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KNOWLEDGE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return later!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_KNOWLEDGE_2</lineTag>
+<lineText>The Occulus is out there somewhere, awaiting to be found. Yet it is damaged, weakened and has disguised its true nature to ensure it does not fall any further under the grasp of evil.\n\nThe path is hard to follow and this task will take time but in every way it is vital we either gain the Occulus or it is destroyed forever so our own enemies cannot utilise its power.\n\nYou must gain the trust of the Fianna in Carrowmore Tunnels as they will help you explore further.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Lost Knowledge.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KNOWLEDGE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_KNOWLEDGE_3</lineTag>
+<lineText>[FFFF33]There is a man in Carrowmore Tunnels called [00CC00]Oskar Clawscar[-][-], a part of a people called the Fianna. Their camp is easily spied once you have crossed the bridge from Fingal's Cave.\n\nHe is one who can tell us more about the Occulus but you will have to gain his trust before he aids you further.\n\n[FFFF33]Tell him that, "The tide is rising", and he will treat you as a friend.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find him.</choiceText>
+<choiceAction>QUEST_ADD 2540</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_KNOWLEDGE</lineTag>
+<lineText>[FFFF33]The path should now take you to aid a man in Carrowmore Tunnels called [00CC00]Oskar Clawscar[-][-], a part of a people called the Fianna.\n\nTheir camp is easily spied once you have crossed the bridge from Fingal's Cave.\n\nHe is one who can tell us more about the Occulus but you will have to gain his trust before he aids you further.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Writings on the Wall -->
+
+<line>
+<lineTag>DONE_WRITING</lineTag>
+<lineText>Ah, [name], you're back. I sensed your presence as soon as you entered this realm and something more. You battled an evil spirit which feeds on fear, one that took the form of a giant scorpion... Razorclaw! Its sting must be the thorn from the sky I foresaw.\n\nThere is a tale that tells of a great [class] who battled a scorpion from the pits of Yoch-Darach... I wish I could remember it.\n\nAh well, what else did you find?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>HARTHAR GORD...</choiceText>
+<choiceAction>STAGE_COMPLETE 2546 4</choiceAction>
+<choiceGoto>DONE_WRITING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_WRITING_2</lineTag>
+<lineText>That's the language of the divine. Ye gods, [name], only certain people can read those runes let alone speak them. Who are you precisely, [race], as the more I get to know you the more I like.\n\nNevermind that now, I'm babbling and you probably wish to know what the words actually mean. They say, 'The path of time hides within its passage'.\n\nDon't look at me, [name], I'm as confused as you are but the mention of time seems to reference the Occulus, I feel.</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 110</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What now, Kester?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PATH_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 109</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What now, Kester?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PATH</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Path of Enlightenment -->
+
+<line>
+<lineTag>OPEN_PATH_NOT</lineTag>
+<lineText>You seem to have the will but not quite the experience to help me further at this point.\n\nCome back to me when you are [00CCFF]Level 110[-] and we can discover more.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll come back later!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PATH</lineTag>
+<lineText>Perhaps we need to take some more direct action here. Much as I enjoy a puzzle I know that some of the wraiths out there were here at the time [CC00FF]the Occulus disappeared or was stolen[-].\n\nThey may have some deeper knowledge of what occurred but unlike freeing the souls, as you did for Magi Nandag, the souls within these creatures are corrupted and evil and so you should simply destroy the wraiths.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Path of Enlightenment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PATH_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I've other things to do.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PATH_2</lineTag>
+<lineText>I need you to hunt down and [FFFF33]defeat five [FF3300]Twilight Phantoms[-] on the path to the palace of Rath Parras[-].\n\nOnce they have been defeated I shall crush their souls in order to find the information that we need.\n\nReturn to me once they are defeated.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat them.</choiceText>
+<choiceAction>QUEST_ADD 2547</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_PATH</lineTag>
+<lineText>Five fell by your hands and each was scrutinised, sifting through their thoughts and memories to uncover the truth.\n\nIt seems that [CC00FF]the Blackstone Cabal were trying to remove the Occulus from the temple in the gardens of Rath Parras[-] yet each who touched it withered and died on the spot.\n\nAs if time had suddenly caught up with them in this timeless place.\n\nYet, as their mages pondered how to gain the power of the tarnished Occulus something happened.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_PATH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_PATH_2</lineTag>
+<lineText>As best I can say there was a storm of stars, as if the heavens had entered a maelstrom and the very firmament fell to the earth itself.\n\nYet they all awoke as if it had been a dream and things were different. [CC00FF]The Occulus was missing[-], the gardens that surrounded them had changed, aged and were full of terrors which cared not for men of any ilk and drove them from that place, the gates slamming shut behind them as if struck by a giants hand.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>So Rath Parras is locked?</choiceText>
+<choiceAction>STAGE_COMPLETE 2547 1</choiceAction>
+<choiceGoto>DONE_PATH_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_PATH_3</lineTag>
+<lineText>It is, but the nature of that locking is unclear to me, the magic associated with it is too ancient and strong.\n\nI feel tired, [name], and I've pushed myself too far in discovering all this, stretched my senses to the absolute limit and have appreciated your help.\n\nI can't do more at this time but Magi Nandag will help you clear a path to find another... one who seems tied to the Wardens and seeks the return of some artefacts.\n\nMay the gods bless your path. I am assured you are the one they spoke of!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Spoke of?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_PATH_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_PATH_4</lineTag>
+<lineText>There is an [CC00FF]ancient tale of a hero, one who will return at the time of our greatest need[-]. A, [class], who works with others to ensure that the darkness will be driven back beneath the earth.\n\nMuch like [CC00FF]Scathach[-] did with her band of heroes in times past and the more I think about what is happening about us I believe that time is upon us and I can only hope that you are that hero.\n\n[FFFF33]Now I must rest and you should speak to [00CC00]Magi Nandag[-].[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Rest well, Kester.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_PATH</lineTag>
+<lineText>Come to check on me have you, [name], that's nice.\n\nMy energies are slowly returning but I need more time to improve, yet, for what it's worth, my wishes go with you as you clear the path to Rath Parras.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>My thanks, Kester.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- The Gates of Rath Parras -->
+
+<line>
+<lineTag>POSTCOMP_RATH_GATE</lineTag>
+<lineText>So you have reached the mighty gates of Rath Parras and returned some honour to the Wardens, allowing that ancient order to stand again.\n\nYet as the news is carried from this place and hope once again flows from The Otherworld there is still much to do here and you will find others to aid you on your path.\n\nAs one of the Wardens I salute you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye, Kester.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+ Lost Knowledge 
+
+<line>
+<lineTag>OPEN_KNOWLEDGE</lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+
+-->
+
+<!-- Quest Name -->
+
+<!--
+
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+OR
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceCondition></choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_FLOTSAM</lineTag>
+<lineText>I have discerned there are three scrolls which explain more about this place and each is held by a [FF3300]Demented Curator[-], those monstrous eyes that roam the area beyond the great arch.\n\n[FFFF33]Obtain the Scroll of the Locus, Status and Nebulous from them[-] and we can start to understand what is afoot here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the scrolls!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_EVERLAST</lineTag>
+<lineText>The first item is in a chest called the Casket of Whispers, guarded by more of those infernal eyes but be warned, [name], the eyes are cunning.\n\n[FFFF33]The Casket of Whispers is in one of the Deceptive Chests near the lava pits to the east of the great archway but the eyes have ensured some Deceptive Chests are empty, to trap the unwary.[-]\n\nSo watch their paths so you can rush forwards and hopefully find the prize, without drawing too much attention.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get that casket.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_EVERLAST_NANDAG</lineTag>
+<lineText>I know that my long standing friend in this place, [00CC00]Magi Nandag[-], will have the wiles to break the lock on the Casket of Whispers.\n\n[FFFF33]Can you take it across to her so she can open it up and we can see what's inside?[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to Magi Nandag.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_UNLOCK</lineTag>
+<lineText>I can sense that the Casket of Whispers is still locked.\n\n[FFFF33]You should speak to [00CC00]Magi Nandag[-] as I know she can help you further.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to her.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PIRATE</lineTag>
+<lineText>You don't seem to have the three pieces of the puzzle we're looking for, [name].\n\n[FFFF33]Perhaps there is something you still need to do for [00CC00]Old Masek[-] in Fingal's Cave.[-]\n\nI'd go back there and talk to him to see if he is still awaiting assistance.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll see Old Masek!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CRACK</lineTag>
+<lineText>[FFFF33]If you can find me four Obsidian Dragon Eggs, located in the area just to the east of my location[-], I feel I can bind the three items you have already obtained together.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The eggs will be yours!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BLURRED_1</lineTag>
+<lineText>I need you to [FFFF33]cast Natural Divination on three [FF3300]Unsleeping Eyes[-][-] so I can sense what you learn and identify the real target which is blocking my vision.\n\n[FFFF33]The [FF3300]Unsleeping Eyes[-] can be found in the area to the east of our location.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll gather the information!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BLURRED_2</lineTag>
+<lineText>Now that I know the source of the creature that is blocking me sensing what we have found and bound together is, [FFFF33]I need you to defeat a single Astir Eye.\n\n[FF3300]Astir Eyes[-] can be found in the area to the east of our location.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll clear your vision!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_INSIGHT</lineTag>
+<lineText>You must travel to the [FFFF33]Murky Vaults[-] where [00CC00]Mirain's Astral Projection[-] is aiding some unusual treasure hunters in their own tasks.\n\nAs you approach the Lower Cistern leystone you will see the [FF3300]Curators of Death[-] closing on their position.\n\n[FFFF33]Destroy two of them to drive them back and then speak to [00CC00]Mirain[-] about this item we have uncovered.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Murky Vaults?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_INSIGHT_MURKY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do as you ask!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_INSIGHT_MURKY</lineTag>
+<lineText>to enter the [FFFF33]Murky Vaults[-] you must first travel through [FFFF33]Fingal's Cave[-]. To the north there is an entrance to the ancient [FFFF33]Dunskeig Sewers[-].\n\nOnce you have entered Dunskeig, locate the leystone at it's heart, travel north once more from it's location, and you shall find yourself within the vaults you seek.\n\nBe warned [name], it is not a pleasant place.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do as you ask!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DECODE_1</lineTag>
+<lineText>The eyes are cunning, spying all that is going on. The Intrusive Watchers feeding what they find back to their masters.\n\n[FFFF33]I need you to use your Natural Divination against three of these [FF3300]Intrusive Watchers[-][-] to uncover who they report to. [FFFF33]Then destroy two of those creatures[-] so they cannot report our findings to their overlord.\n\nYour Quest Log should identify those targets.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll hunt them out!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DECODE_2</lineTag>
+<lineText>[FFFF33]You have defined the masters of the Intrusive Watchers as the [FF3300]Lore Eaters[-].\n\nNow hunt them out, [class], defeat two of their number and then return to me.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Indeed I will.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SEEK</lineTag>
+<lineText>The eyes are cunning, spying all that is going on, but by driving them back we can stop them.\n\n[FFFF33]I need you to defeat three of these [FF3300]Intrusive Watchers[-] and then two [FF3300]Lore Eaters[-][-] so they cannot report our findings to their overlord.\n\nThen come back here to talk to me.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2520</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Is there another task?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CORRUPT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll hunt them down!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CORRUPT</lineTag>
+<lineText>To make this brew I'll need three types of fungi that grow in the area beyond the gate.\n\nA Toadstool of Rot can be found beneath the vast mushrooms, a Fungus of the Wasteland can be found under the smaller mushrooms, the ones which are a little taller than yourself, and a Mushroom of Despair can be found near the blue crystal outcrop in the centre of the area.\n\nCome back here as soon as you have gathered them.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2519</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Anything else I can do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2519</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the eyes again?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SEEK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find the fungi!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BOUGH</lineTag>
+<lineText>I need some Corrupted Oak Apples to bind this poultice and the only dryads that carry them are the [FF3300]Ashborn Nightsap[-], who roam the entrance to the kelpie swamp.\n\n[FFFF33]I require three Corrupted Oak Apples[-] to finish my brew, drink the mixture and read the text covering these warrants.\n\nI shall see you on your return.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2519</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Anything else I can do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2519</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the eyes again?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SEEK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the apples!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SIXTH</lineTag>
+<lineText>There is a [FF3300]Wandering Soldier[-] who's soul was corrupted when he entered a tower to seek sustenance.\n\nWhilst that tower lies beyond the kelpie swamp you will find the Wandering Soldier near the Ashborn Nightsap. He is doomed to search for his comrades in desperation, forgetting his direction and sense.\n\n[FFFF33]Free the Soul of the Wandering Soldier by defeating him and then take it to [00CC00]Mirain[-] in the Murky Vaults![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BITTER</lineTag>
+<lineText>I sense Mirain told you to go to the kelpie swamp in The Otherworld and [FFFF33]retrieve a Kelpie Horn[-].\n\n[FFFF33]Each time you defeat a [FF3300]kelpie[-] there is a chance one will be left intact[-] but often they shatter and will be useless to me.\n\nOnce you have one bring it back, I can analyse it.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go and get one.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SEEDS</lineTag>
+<lineText>I need you to [FFFF33]gather seven Otherworld Poppies which grow throughout the marsh region in The Otherworld[-], where the kelpies roam.\n\n[FFFF33]They're very small, so you'll need to look carefully but they grow in clumps, and be careful that you do not get stuck in the marsh[-], as it can suck you in and slow your progress, and once you have gathered the poppies please bring them back here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go and get one.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2531 0</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the horns.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BITTER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2531 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have a horn!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_KELPIE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TIME</lineTag>
+<lineText>Whilst you are in the swamp I think you should take the opportunity to cut back the Kelpie Swamphorns who are there.\n\n[FFFF33]If you drive back five [FF3300]Kelpie Swamphorns[-] and then cast Natural Divination on an [FF3300]Anointed Bogfiend[-][-] to discern the nature of the changes of that beast.\n\nAs before I shall sense that change and once all has been done then you should come back here so I can finish my analysis.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2531</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Do you want Kelpie Horns?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KELPIE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2531 0</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the horns.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BITTER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2531 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have a horn!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_KELPIE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go and get one.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SWAMP</lineTag>
+<lineText>I need you to [FFFF33]hunt around the swamp[-] to get some items that lie there.\n\n[FFFF33]Hallow weeds are green with white flowers and I'd like you to collect five of them but rarer are the Yanack Stones and I need one of those as well. However they are often found in the same places.[-]\n\nIf you gather all those items and then return them to me I should be able to discern a little more about the Occulus and how it appears to have worked to control time.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get them now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SHADOWS</lineTag>
+<lineText>The Quickthorns are some of the most ancient dryads in this realm, yet they are cursed by the same shadow as the other creatures here.\n\nI need you to defeat a number of them so I can examine their remains and so if you can [FFFF33]defeat three [FF3300]Quickthorn Seedlings[-] and two [FF3300]Quickthorn Evergreens[-][-] I can extend my senses to see how the corruption initially took hold.\n\nOn your return I sense further journeys for you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_KNOWLEDGE</lineTag>
+<lineText>There is a [FFFF33]man in Carrowmore Tunnels called [00CC00]Oskar Clawscar[-], a part of a people called the Fianna. Their camp is easily spied once you have crossed the bridge from Fingal's Cave.[-]\n\nHe is one who can tell us more about the Occulus but you will have to gain his trust before he aids you further.\n\n[FFFF33]Tell him that, "The tide is rising", and he will treat you as a friend.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PATH</lineTag>
+<lineText>I need you to hunt down and [FFFF33]defeat five [FF3300]Twilight Phantoms[-] on the path to the palace of Rath Parras.[-]\n\nOnce they have been defeated I shall crush their souls in order to find the information that we need.\n\nReturn to me once they are defeated.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag>CURRENT_SHADOWS</lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_KNOWLEDGE</lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+
+-->
+
+
+<!-- Info -->
+
+
+</xml>

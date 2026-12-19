@@ -1,0 +1,63 @@
+<xml>
+
+<!-- Injured MacCroin 3 -->
+
+<start>
+<startCondition>QUEST_COMPLETE 1461</startCondition>
+<startGoto>STAGE_COMPLETE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1461 2</startCondition>
+<startGoto>STAGE_COMPLETE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1461 2</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<!--<lineText>Curse these faeries! We were on our way from Stonevale when our party was attacked on the road, and in the panic I fled, pursued by the faeries. Their weapon may be small, but they still hurt. I hope that someone can help me...</lineText>-->
+<lineText>We'd just left Shalemont Ravine when it happened. The Fae descended upon us, and I ran away to hide.\n\nIt seems there's no hiding from a Fae in its own domain though - they found me and fell upon me with their tiny weapons.\n\nI managed to drive them away, but I don't think I can move... I only hope someone can help me before it's too late.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN</lineTag>
+<!--<lineText>Have you been sent by MacCroin leader? I would return, but my injuries are too severe. If you use your Bandage Wounds skill on me, I should be good to go in no time.</lineText>-->
+<lineText>You've come from [00CC00]Innes[-]? That's good news indeed - I'd be back with her already if I was able to walk.\n\nSay, you look like you've had some experience with healing - can you cast your Bandage Wounds skill on me? With some bandages, I'm sure I'd be all healed in no time!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll bandage your wounds.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>STAGE_COMPLETE</lineTag>
+<lineText>That feels better already! With any luck, the faes will leave me alone, too.\n\nAs soon as I'm feeling well enough to walk, I'll be on my way back to [00CC00]Innes[-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

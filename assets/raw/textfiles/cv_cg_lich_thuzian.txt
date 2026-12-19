@@ -1,0 +1,588 @@
+<!-- Arcanist Thuzian -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2987 1</startCondition>
+<startGoto>CURRENT_DUNES</startGoto>
+</start>
+
+<start>
+<startCondition>FACTION_LESS_THAN 4 0</startCondition>
+<startGoto>OPEN_DISLIKED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2987</startCondition>
+<startGoto>OPEN_MASTER</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The lich stares through you, as if you do not exist. For whatever reason it hasn't attacked you.\n\n[FFFF33]You are overcome by a prophetic feeling that perhaps now is not the time to approach this creature, and it may be best to seek other avenues of progression for the time being.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Post-Intro Quest Master -->
+
+<line>
+<lineTag>OPEN_MASTER</lineTag>
+<lineText>A wise choice to seek the loyalty of our arcane forces, [class].\n\nThose befouled by the touch of Crom, "Reavers" they call themselves, are mindless yet dangerous undead that march to the tune of the god of corruption himself.\n\nAlly yourself with us and ascend to greatness as we defend this prison from those who seek to unravel it!</lineText>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3002</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3007</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 4 -1</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: The Call of Lichdom</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3002</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3002 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 4 -1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find Ossified Shards?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_CALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3002 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 4 -1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Ossified Shards!</choiceText>
+<choiceAction>STAGE_COMPLETE 3002 1</choiceAction>
+<choiceGoto>DONE_CALL</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3003</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 4 0</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: A Higher Calling</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HIGHER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3003</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3003 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 4 0</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find Ossified Chunks?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_HIGHER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3003 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 4 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Ossified Chunks!</choiceText>
+<choiceAction>STAGE_COMPLETE 3003 1</choiceAction>
+<choiceGoto>DONE_HIGHER</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3004</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 4 1</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Darkened Secrets</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SECRETS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3004</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3004 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 4 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find the Ossified Heartstone?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SECRETS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3004 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 4 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Heartstone!</choiceText>
+<choiceAction>STAGE_COMPLETE 3004 1</choiceAction>
+<choiceGoto>DONE_SECRETS</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3005</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 4 1</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Ancient History</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HISTORY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3005</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3005 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 4 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Lieutenant Rajaxx?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_HISTORY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3005 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 4 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've defeated Rajaxx!</choiceText>
+<choiceAction>STAGE_COMPLETE 3005 1</choiceAction>
+<choiceGoto>DONE_HISTORY</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3006</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 4 2</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Lichborne Loyalty</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_LOYALTY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3006</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3006 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 4 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do I acquire the Shatterstone Ritual?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_LOYALTY</choiceGoto>
+</choice>
+
+<!-- Weekly Quest, will need checked -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3038</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 4 2</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Weekly: Bonefall</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BONEFALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3038</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3028 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 4 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is High Warlord Auraxis?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BONEFALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3038 1</choiceCondition>
+<choiceCondition>FACTION_GREATER_THAN 4 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've defeated High Warlord Auraxis!</choiceText>
+<choiceAction>STAGE_COMPLETE 3038 1</choiceAction>
+<choiceGoto>DONE_BONEFALL</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>FACTION_GREATER_THAN 4 -1</choiceCondition>
+<choiceCondition>FACTION_LESS_THAN 4 4</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How should I proceed?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FACTION_INFO</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Across The Dunes -->
+
+<line>
+<lineTag>CURRENT_DUNES</lineTag>
+<lineText>I sense a great purpose within you, [class]. It is no mere twist of fate that we have encountered each other this day. I am Thuzian, esteemed Arcanist of...\n\n[FFFF33]Thuzian stares off into space, as if looking right through you.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Arcanist of...?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DUNES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DUNES_2</lineTag>
+<lineText>[FFFF33]Thuzian shakes his head, as if to clear and refocus his mind.[-]\n\nEsteemed Arcanist of this grand army of spellcasters, of course. We're engaged in a fierce battle with the Reavers, a ghastly group of undead raiders who have been touched by the dark hand of Crom.\n\nIf you were to join with us in battle, we could turn the tide of this conflict for the better!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll consider it...</choiceText>
+<choiceAction>STAGE_COMPLETE 2987 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- The Call of Lichdom -->
+
+<line>
+<lineTag>OPEN_CALL</lineTag>
+<lineText>The Reaver forces in these gardens carry fragments of power that keep them tethered to the mortal world. If we can recover them, we can perform a ritual that severs that connection.\n\nBring me [FFFF33]ten Ossified Shards[-], carried by low ranking Reavers, and I shall consider it a token of your devotion to our sacred duty!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on it!</choiceText>
+<choiceAction>QUEST_ADD 3002</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CALL</lineTag>
+<lineText>You return to me without the [FFFF33]ten Ossified Shards[-] I have requested of you?\n\nReturn to the field of battle, [class], and do not find yourself in my presence again until you have defeated enough low ranking Reavers to fulfil my request.\n\nUnderstood?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I understand.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CALL</lineTag>
+<lineText>I sense the power of the Reaver's charms upon you [class]. I can only assume that this means you have recovered the [FFFF33]Ossified Shards[-] I requested?\n\nPlease, hand them over. I am eager to dispel the magics tied to these foul relics.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Of course.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_CALL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CALL_2</lineTag>
+<lineText>You have assisted us this day [class], and your contributions to our cause have been noted. I shall dispel the foul binding magics upon these shards and crush the remains to dust.\n\nIf you come across more of these shards, I would be more than happy to accept them and repeat my ritual.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: The Call of Lichdom</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll keep that in mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- A Higher Calling -->
+
+<line>
+<lineTag>OPEN_HIGHER</lineTag>
+<lineText>Now that you have proven your worth and ascended beyond the shackles of your previous existence, I have a more challenging task for you, [class].\n\nThe objects fragments of power that the lowborn Reavers carry are but a fragment of a greater whole. Their elite carry fragments that are far more dangerous.\n\nBring me [FFFF33]ten Ossified Chunks[-], carried by high ranking Reavers, and I shall consider it another step towards your great and glorious ascension!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on it!</choiceText>
+<choiceAction>QUEST_ADD 3003</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HIGHER</lineTag>
+<lineText>[class], you should know by now that it is foolish to disappoint me. You return without the [FFFF33]ten Ossified Chunks[-] I have requested.\n\nReturn to the field of battle, [class], and do not find yourself in my presence again until you have defeated enough high ranking Reavers to fulfil my request, lest you experience my wrath.\n\nAre we clear?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Crystal.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_HIGHER</lineTag>
+<lineText>Aaaaaah, yes! I can feel the waves of tainted power radiating from you, [class]. I take this to mean you have been successful in recovering the [FFFF33]Ossified Chunks[-] from those twisted monstrosities?\n\nPlease, hand them over. I am eager to rend the magics within these dark charms asunder.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Of course.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_HIGHER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_HIGHER_2</lineTag>
+<lineText>Once again you have proven yourself an invaluable asset to our cause, [class]. I shall shatter the darkening magics held within these chunks of twisted bone and scatter the dust to the winds.\n\nIf you come across more of these chunks, I would be more than happy to accept them in exchange for greater standing amongst us. One can never have too much power, after all.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: A Higher Calling</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HIGHER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Understood.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Darkened Secrets -->
+
+<line>
+<lineTag>OPEN_SECRETS</lineTag>
+<lineText>At last, you have proven your use to us, and thus we have an additional task for you to carry out.\n\nThe Reavers store their consciousness in vile relics, known as "Heartstones". Our diviners have ascertained that one of these [FFFF33]Ossified Heartstones[-] lies in the Southwest, vulnerable.\n\nSeek it out, and return the relic to me once you have located and acquired it.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>At your behest.</choiceText>
+<choiceAction>QUEST_ADD 3004</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SECRETS</lineTag>
+<lineText>You dare return to me before your task is done, [class]? Were you not such a valuable asset to our forces I would smite you where you stand.\n\n[FFFF33]Seek the Ossified Heartstone among the Reaver forces to the Southwest, before I tire of your loitering in my presence![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Yes, High Arcanist.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SECRETS</lineTag>
+<lineText>I feel a truly dark power radiating from you [class], by which I draw my conclusion.\n\nYou possess the Ossified Heartstone, and you will pass it to me so that I may shatter it.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>At once.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SECRETS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SECRETS_2</lineTag>
+<lineText>This relic will take some time to destroy, it cannot simply be shattered, lest the dark power within manifest into something altogether more heinous.\n\nIn the mean time, I have another task that requires your particular set of skills...</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3005</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Ancient History</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HISTORY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to prepare.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Ancient History -->
+
+<line>
+<lineTag>OPEN_HISTORY</lineTag>
+<lineText>We have here a delicate matter that requires an exclusive skillset, one that only you possess.\n\nAs we understand it, a high ranking Reaver Lieutenant known as Rajaxx has managed to empower himself, and has left this eternal battleground in search of a weapon that would end our chances of winning this conflict. This must not come to pass.\n\nSeek out [FF3300]Lieutenant Rajaxx[-] in [FFFF33]The Otherworld[-] and best him in combat, so that this annoyance can be snuffed out.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on it!</choiceText>
+<choiceAction>QUEST_ADD 3005</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HISTORY</lineTag>
+<lineText>You dare return to me before your task is done, [class]? Were you not such a valuable asset to our forces I would smite you where you stand.\n\n[FFFF33]Return to The Otherworld and defeat [FF3300]Lieutenant Rajaxx[-] before he can find a weapon to end our conflict.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_HISTORY</lineTag>
+<lineText>I felt that fool's consciousness shatter as you dealt the final blow, even from within these eternal walls.\n\nYou have done our forces a great service this day [class], it is not an accomplishment that will be easily forgotten.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Of course.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_HISTORY_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_HISTORY_2</lineTag>
+<lineText>For now, I will allow you the privilege of helping our cause through your continued annihilation of the Reaver forces. When the time comes, I will allow you access to that which you seek, [FFFF33]The Shatterstone Ritual, a key to the vault deep within Rath Parras![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to prepare.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Lichborne Loyalty -->
+
+<line>
+<lineTag>OPEN_LOYALTY</lineTag>
+<lineText>You have ascended to a great position amongst our ranks [class], and I know of why. You seek to enter great Rath Parras and strike at the [CC00FF]Dark God, Crom[-], do you not?\n\n[00CC00]Quartermaster Razzah[-] is in possession of the Shatterstone Ritual that your allies require as a catalyst to break the seal on his prison. [FFFF33]Bring him a small donation to our cause, and Razzah will happily hand you the ritual you require...[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on it!</choiceText>
+<choiceAction>QUEST_ADD 3006</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LOYALTY</lineTag>
+<lineText>There is little more instruction I can provide you, [class]. [FFFF33]Pay a visit to Quartermaster Razzah, provide a small donation to our cause, and bring the Shatterstone Ritual back to your ally in the base camp[-].\n\nAnd do not trouble me again with your incessant questioning.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Bonefall: Weekly Quest -->
+
+<line>
+<lineTag>OPEN_BONEFALL</lineTag>
+<lineText>Ah, [class]. It is time for us to strike at the heart of the Reavers and take down [FF3300]High Warlord Auraxis[-], their commander.\n\nYou will find the fiend in his sacrificial temple to the southwest, and I would recommend you gather up a team of formidable allies.\n\nBefore you go, talk to [00CC00]Quartermaster Razzah[-]. She should have something in stock to counter one of his wicked auras.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on it!</choiceText>
+<choiceAction>QUEST_ADD 3038</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BONEFALL</lineTag>
+<lineText>Why do the Reavers still proudly stalk the Corrupted Gardens?\n\nDefeat [FF3300]High Warlord Auraxis[-] in his sanctum to the southwest now!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BONEFALL</lineTag>
+<lineText>I hope that cur suffered a great humiliation at the hands of the living. That should put a dent in the Reaver actions in the area for some time.\n\nCome back to me [00CCFF]next week[-].</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Is it not over?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_BONEFALL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BONEFALL_2</lineTag>
+<lineText>Oh no, not quite. While he might seem like a brute, Auraxis is a miraculous being with unending soul. Should only take him around a week to start harassing our forces again. But return to me again and I will always be ready to reward those in the service of the Lichborne.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to prepare.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- FACTION INFO -->
+
+<line>
+<lineTag>OPEN_FACTION_INFO</lineTag>
+<lineText>As you climb in our ranks [class], we will open your mind to the possibilities and benefits of aiding our glorious struggle in these ruins.\n\n[FFFF33]Defeating the [FF3300]Reavers[-], and completing tasks for our forces will increase your standing amongst us.[-] Once you have ascended to an appropriate level, more tasks will become available to you.\n\n[00CCFF]If you are unsure of how to progress, reaching the next tier of Faction Standing is always a good next step.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- DISLIKED WITH FACTION INFO -->
+
+<line>
+<lineTag>OPEN_DISLIKED</lineTag>
+<lineText>You seek to approach us after earning our ire, mortal? We are not so naive as to set aside your transgressions against us.\n\nBegone from my presence, and do not return until you have atoned for your failings!\n\n[00CCFF]Your Faction standing with the Liches is currently too low to accept any of their quests. You must defeat Reavers in the gardens to restore your Lich Faction Points to Neutral before Arcanist Thuzian will offer you any quests.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Depart.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

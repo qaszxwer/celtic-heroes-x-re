@@ -1,0 +1,168 @@
+<!-- Warding Statue -->
+
+<xml>
+
+<start>
+<startCondition>HAS_ABILITY 20</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 296</startCondition>
+<startGoto>DONE_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 296</startCondition>
+<startGoto>GOT_GEMS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 296</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>This statue is dedicated to Cerridwen, goddess of the moon. There is some writing at the base of the statue, but you cannot make it out. Perhaps with more experience you will be able to read it. Return here when you are level 35, and the writing will become clear.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>This statue is dedicated to Cerridwen, goddess of the moon. The statue is detailed, despite its age.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 296</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Favour of Cerridwen</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Brushing some dirt away from the base of the statue, you see some writing that reads: "Stones of night, stars and moon, bring to me to claim my boon." You wonder whether you should find these stones to offer to Cerridwen.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I want to do it.</choiceText>
+<choiceAction>QUEST_ADD 296</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_GEMS</lineTag>
+<lineText>This statue is dedicated to Cerridwen, goddess of the moon. The statue is detailed, despite its age. Brushing some dirt away from the base of the statue, you see some writing that reads: "Stones of night, stars and moon, bring to me to claim my boon."</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 296 3</choiceCondition>
+<choiceCondition>HAVE_ITEM 19571 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 19572 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 19573 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Make an offering.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_GEMS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_GEMS_2</lineTag>
+<lineText>Are you sure you want to offer the gems to Cerridwen?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 296 3</choiceCondition>
+<choiceCondition>HAVE_ITEM 19571 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 19572 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 19573 1</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes, make the offering.</choiceText>
+<choiceAction>STAGE_COMPLETE 296 3</choiceAction>
+<choiceAction>LEARN_ABILITY 20 0</choiceAction>
+<choiceGoto>GOT_GEMS_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>No, not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_GEMS_3</lineTag>
+<lineText>You leave the offering by the base of the statue. As you prepare to leave, you feel a light touch on your shoulder, a whisper in your ear of a strange and unknown language. As you listen, you feel new abilities within you being unlocked. You feel more attuned to the winds of magic, empowered with an energy that can deflect the spells of your foes.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_QUEST</lineTag>
+<lineText>You place your offering at the statue's feet. As you look upon the statue, you feel the favour of the goddess begin to manifest itself.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction>LEARN_ABILITY 20 0</choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have already gained the favour of Cerridwen.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,51 @@
+<!-- Auctioneer -->
+
+<xml>
+
+<line>
+<lineTag>OPEN_AUCTIONEER</lineTag>
+<lineText>Welcome hero, to the [FFFF33]Farcrag Auction House![-] I, Padraig MacLir, shall be your esteemed arbitrator, adjudicator, or perhaps simply, "auctioneer" on this finest of days in beautiful Farcrag!\n\nBy all means have a browse, take a seat, and loosen those purse strings as I take you on a grand adventure of rarities, scarcities and luxuries beyond your wildest dreams!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More Info</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MORE_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>View Auction House</choiceText>
+<choiceAction>VIEWAUCTION</choiceAction>
+<choiceGoto>OPEN_AUCTIONEER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>View My Bids</choiceText>
+<choiceAction>BIDSAUCTION</choiceAction>
+<choiceGoto>OPEN_AUCTIONEER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Manage My Auctions</choiceText>
+<choiceAction>MANAGEAUCTION</choiceAction>
+<choiceGoto>OPEN_AUCTIONEER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MORE_INFO</lineTag>
+<lineText>You may place up to 5 free auctions at once. Additional slots may be purchased permanently from the Platinum Store. The hard cap on simultaneous auctions is 30.\n\nEach item you list requires a deposit of 1-4% of the starting bid (minimum of 50g), depending on the selected duration. The deposit will be refunded, unless you cancel the auction. When you successfully sell an item, a 5% transaction fee is taken from the final sale price.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_AUCTIONEER</choiceGoto>
+</choice>
+</line>
+
+</xml>

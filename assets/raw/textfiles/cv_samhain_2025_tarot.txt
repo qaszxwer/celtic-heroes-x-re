@@ -1,0 +1,232 @@
+<xml>
+
+
+    <line>
+        <lineTag>OPEN</lineTag>
+        <lineText>Step carefully [name]. The path you walk trembles with hidden meanings.. Ah... but I see it in your eyes. You've come for the Tarot, haven't you?</lineText>
+
+        <choice>
+        <choiceOptions>[P]</choiceOptions>
+        <choiceText>What is Tarot?</choiceText>
+        <choiceAction></choiceAction>
+        <choiceGoto>INFORMATION_TAROT</choiceGoto>
+        </choice>
+
+        <choice>
+        <choiceOptions>[P]</choiceOptions>
+        <choiceText>Tarot rewards?</choiceText>
+        <choiceAction></choiceAction>
+        <choiceGoto>TAROT_REWARDS</choiceGoto>
+        </choice>
+
+        <choice>
+        <choiceOptions>[Y]</choiceOptions>
+        <choiceText>Let's play Tarot!</choiceText>
+        <choiceAction>TAROT_GAME</choiceAction>
+        <choiceGoto></choiceGoto>
+        </choice>
+
+        <choice>
+        <choiceOptions>[P]</choiceOptions>
+        <choiceText>Bad Luck Shops</choiceText>
+        <choiceAction></choiceAction>
+        <choiceGoto>BAD_LUCK_SHOP</choiceGoto>
+        </choice>
+
+        <choice>
+        <choiceOptions>[P]</choiceOptions>
+        <choiceText>Anything more?</choiceText>
+        <choiceAction></choiceAction>
+        <choiceGoto>MORE_INFO</choiceGoto>
+        </choice>
+
+        <choice>
+        <choiceOptions>[X]</choiceOptions>
+        <choiceText>I am not interested in Tarot right now.</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>INFORMATION_TAROT</lineTag>
+     <lineText>There will be 3 decks that you can choose from: [FFFF33]Minor Arcana[-], [FFFF33]Major Arcana[-] and [FF9900]Premium Arcana[-]. For which Arcana you want to know more?\n\n Keep in mind that starting a new deck will automatically end any deck that is already in progress. </lineText>
+
+
+        <choice>
+        <choiceOptions>[P]</choiceOptions>
+        <choiceText>Minor Arcana</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>MINOR_ARCANA</choiceGoto>
+        </choice>
+        
+	    <choice>
+        <choiceOptions>[P]</choiceOptions>
+        <choiceText>Major Arcana</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>MAJOR_ARCANA</choiceGoto>
+        </choice>
+
+        <choice>
+        <choiceOptions>[P]</choiceOptions>
+        <choiceText>Premium Arcana</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>PREMIUM_ARCANA</choiceGoto>
+        </choice>
+
+        <choice>
+        <choiceOptions>[X]</choiceOptions>
+        <choiceText>Return.</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>OPEN</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>MINOR_ARCANA</lineTag>
+        <lineText>Before you there will be 18 cards facing down. Every design on a card appears twice - 9 perfect pairs, scattered and concealed. Your task is simple in shape, but not in spirit: find every matching pair.\n\nBut keep in mind the Tarot does not indulge endless guessing. You are granted only [FFFF33]18[-] moves - and one move means flipping two cards. If the two cards match, they remain revealed. If not... they vanish back into shadow.\n\nThe Minor Arcana deck can be played only once per [FFFF33]day[-]. Flip. Observe. Remember.</lineText>
+    
+
+        <choice>
+        <choiceOptions>[X]</choiceOptions>
+        <choiceText>Understood.</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>INFORMATION_TAROT</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>MAJOR_ARCANA</lineTag>
+        <lineText>Before you there will be 18 cards facing down. Every design on a card appears twice - 9 perfect pairs. Your task is simple find every matching pair.\n\nBut keep in mind the Tarot does not indulge endless guessing. You are granted only [FFFF33]18[-] moves - and one move means flipping two cards. If the two cards match, they remain revealed. If not...they vanish back into shadow.\n\nThe Major Arcana deck can be played only once per [FFFF33]week[-] and costs [FFFF33]400 Golden Samhain Token[-] Flip. Observe. Remember.</lineText>
+    
+
+        <choice>
+        <choiceOptions>[X]</choiceOptions>
+        <choiceText>Understood.</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>INFORMATION_TAROT</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>PREMIUM_ARCANA</lineTag>
+        <lineText>Before you there will be 18 cards facing down. Every design on card appears twice - 9 perfect pairs. Your task is simple find every matching pair.\n\nBut keep in mind the Tarot does not indulge endless guessing. You are granted only [FFFF33]18[-] moves - and one move means flipping two cards. If the two cards match, they remain revealed. If not...they vanish back into shadow.\n\nThe Premium Arcana deck can be played 5 times per day and cost [FFFF33]1 Tarot Token[-] per game. [FFFF33]The Tarot Token can be found in the Shop.[-] Flip. Observe. Remember.</lineText>
+    
+
+        <choice>
+        <choiceOptions>[X]</choiceOptions>
+        <choiceText>Understood.</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>INFORMATION_TAROT</choiceGoto>
+        </choice>
+    </line>
+
+
+    <line>
+        <lineTag>TAROT_REWARDS</lineTag>
+        <lineText>Ah... but before you choose your deck, you should know: this is no game played for nothing. For those who complete the trial within the sacred 18 moves... it rewards.</lineText>
+    
+        <choice>
+        <choiceOptions>[P]</choiceOptions>
+        <choiceText>Minor Arcana Rewards</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>REWARDS_MINOR</choiceGoto>
+        </choice>
+
+        <choice>
+        <choiceOptions>[P]</choiceOptions>
+        <choiceText>Major Arcana Rewards</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>REWARDS_MAJOR</choiceGoto>
+        </choice>
+
+        <choice>
+        <choiceOptions>[P]</choiceOptions>
+        <choiceText>Premium Arcana Rewards</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>REWARDS_PREMIUM</choiceGoto>
+        </choice>
+
+        <choice>
+        <choiceOptions>[X]</choiceOptions>
+        <choiceText>Return</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>OPEN</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>REWARDS_MINOR</lineTag>
+        <lineText>Minor Arcana can grand you a [00CCFF]Minor Arcana bag[-].\n\nOnce you open it you can find:\n\n-[CC00FF]Samhain Seasonal Tokens[-] \n\n-[CC00FF]A Traveling, Attack or Haste potion to boost you[-]</lineText>
+    
+        <choice>
+        <choiceOptions>[X]</choiceOptions>
+        <choiceText>Return</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>TAROT_REWARDS</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>REWARDS_MAJOR</lineTag>
+        <lineText>Major Arcana can grand you a [00CCFF]Major Arcana bag[-].\n\nOnce you open it you can find x1 guaranteed item: \n\n-[CC00FF]Batwing Sunny Puff, Batwing Solstice Drift, Batwing Sage Haze or Batwing Turquoise Mist, boosting your speed[-]\n\n-[CC00FF]Any part of the Beoite Festive Snow Storm Regalia Set[-]\n\nAnd possibly some [CC00FF]Samhain Seasonal Tokens[-]</lineText>
+    
+        <choice>
+        <choiceOptions>[X]</choiceOptions>
+        <choiceText>Return</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>TAROT_REWARDS</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>REWARDS_PREMIUM</lineTag>
+        <lineText>Premium Arcana can grand you a [00CCFF]Premium Arcana bag[-].Once you open it you will get x2 guaranteed items.\n\nOne item can be:\n\n-[CC00FF]Potion or Elixir Crates[-] \n\n-[CC00FF]Books, Sigils, Pledges and Expansions[-]\n\n-[CC00FF]Small amounts of Platinum[-] \n\n-[CC00FF]2k or 5k Bags of Gold[-] \n\nThe other item can be:\n\n-[FF9900]Any cosmetic of the Retanus head line with and without particle effect in any color.[-]\n\n-[FFhout 9900]Cosmetic Torso covered in Tattoos[-]\n\n-[FF9900]A Floral or Blight Floral Faerie Charm[-]\n\n-[FF9900]A Froral Dryad Charm or Lava Dryad Charm.[-]\n\n-[FF9900] Shadow Horse and Shadow Boar in any color.</lineText>
+    
+        <choice>
+        <choiceOptions>[X]</choiceOptions>
+        <choiceText>Return</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>TAROT_REWARDS</choiceGoto>
+        </choice>
+    </line>
+
+
+
+    <line>
+        <lineTag>BAD_LUCK_SHOP</lineTag>
+        <lineText>Even great misfortune can be turned into fortune.\n\n Bad Luck tokens can be obtained from the Premium deck but don't take is as not being a win! Collect enough of them and you still can get some items that you were not able to get from a successful end to a Tarot Deck.</lineText>
+
+        <choice>
+        <choiceOptions>[TVG]</choiceOptions>
+        <choiceText>Premium Bad Luck Tarot Shop</choiceText>
+        <choiceAction>TOKENVENDOR 709</choiceAction>
+        <choiceGoto>BAD_LUCK_SHOP</choiceGoto>
+        </choice>
+
+        <choice>
+        <choiceOptions>[X]</choiceOptions>
+        <choiceText>Return</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>OPEN</choiceGoto>
+        </choice>
+
+
+
+    </line>
+
+    <line>
+        <lineTag>MORE_INFO</lineTag>
+        <lineText>I am everything but not predictable. If you win [00CCFF]5[-] times the Major Deck you will receive an additional rewards: 1 more [00CCFF]Major Arcana bag[-].\n\nAnd if you win the Premium Arcana [00CCFF]3[-] times you will receive an additional [00CCFF]Premium Arcana bag[-].  </lineText>
+    
+        <choice>
+        <choiceOptions>[X]</choiceOptions>
+        <choiceText>Okay.</choiceText>
+        <choiceAction> </choiceAction>
+        <choiceGoto>OPEN</choiceGoto>
+        </choice>
+    </line>
+
+    
+    
+</xml>

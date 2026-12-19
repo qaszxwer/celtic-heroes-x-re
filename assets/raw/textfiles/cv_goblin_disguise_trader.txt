@@ -1,0 +1,46 @@
+<!-- Goblin Fashion Vendor -->
+
+<xml>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>'Ello, [race], what's with the face? All you [race]s are so ugly - where are your warts, eh? Or the hair growing out of yer ears? An' look at yer fingernails... they're not even yellow! Well you're in luck, [race]. I'm sellin' some magical Crookback Transformation Charms so you too can look like an 'andsome greenskin! Wanna take a look at what I got?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 1019</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>You'll sure look the part with one o' these Crookback Transformation Charms, [class]. Still, doesn't mean a Crookback will be fooled, so I'd keep my blade drawn down 'ere if I were you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

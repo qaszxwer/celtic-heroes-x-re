@@ -1,0 +1,321 @@
+<!--Farmer McCraig Conversation for Tutorial-->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE TUTORIAL</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+
+<start>
+<startCondition>QUEST_CURRENT TUTORIAL</startCondition>
+<startCondition>HAVE_ITEM 15009 1</startCondition>
+<startGoto>COMPLETE</startGoto>
+</start>
+
+
+<start>
+<startCondition>QUEST_CURRENT TUTORIAL</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>HAVE_ITEM 15009 1</startCondition>
+<startGoto>WOLFALREADYDEAD</startGoto>
+</start>
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail warrior, will you spare a moment for a poor soul?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I'm listening.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I don't think so, peasant.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>These hills are full of wolves. Vicious creatures they are, the bane of any hardworking crofter. When winter draws in, they get hungry, they get bold, and they start preying on the farms.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Continue.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_3</lineTag>
+<lineText>Well now one of the beasts is in MY farm, and I daren't go near it. I fear for my livestock though, warrior, some of them are still on the other side of the stream! Will you help me?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText> Of course I'll help.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OFFER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Sorry, I can't right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REJECT</choiceGoto>
+</choice>
+</line>
+
+
+
+<line>
+<lineTag>OFFER</lineTag>
+<lineText>Thank you, stranger. The wolf lurks just over the bridge. The beast has already had one of my sheep, and I don't want to end up as its next meal.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Continue.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OFFER_2</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OFFER_2</lineTag>
+<lineText>Get rid of the wolf for me warrior, and bring me back one of its teeth as proof of the deed.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction>QUEST_ADD TUTORIAL</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>REJECT</lineTag>
+<lineText>I know, I know. Times are hard, and people don't help each other any more. Well carry on, warrior. I'll just have to deal with the wolves myself.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>You don't look like you've just killed a ferocious wolf. I hope you're not having a change of heart?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Tell me about yourself.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FARMER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I'm just biding my time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>FARMER</lineTag>
+<lineText>My name's Rory McCraig. I've lived here all my life, took over the farm when my father died. Argyll is getting to be a hard place to live of late, but it's my home.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Argyll?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ARGYLL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Do you live here alone?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ALONE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I have to go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>ARGYLL</lineTag>
+<lineText>This region is called Argryth. As far south as you can go in the Highlands without getting to the ocean. It'd take a brave man to head out that way nowadays, what with the troubles.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Continue.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ARGYLL_2</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>ARGYLL_2</lineTag>
+<lineText>Mind you, it's not safe here either. The roads and towns are alright save for the odd brawl, but I wouldn't go off the beaten track. There's wolves, bandits and worse things still afoot.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Continue.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ARGYLL_3</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>ARGYLL_3</lineTag>
+<lineText>Aye, if I were you I'd get myself to Lord MacLir's castle at Farcrag. It's safe there, and there's work too for one with a strong sword arm such as yourself.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>ALONE</lineTag>
+<lineText>Aye, I do. It wasn't always so though. It's been ten long years since my sweet Kyla left us, but I think about her every day. In spring, I lay a bunch of flowers at her graveside.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What happened?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ALONE_2</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>ALONE_2</lineTag>
+<lineText>We have cold winters in this part of the world, and they can take their toll on those possessed of a more delicate costitution. My poor departed, she was the most delicate of them all.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Continue</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ALONE_3</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>ALONE_3</lineTag>
+<lineText>Forgive me warrior. The sorry tale of an old farmer can surely hold no interest for the likes of you.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>COMPLETE</lineTag>
+<lineText>You've saved my farm. I'm but a poor man, but maybe one day I'll be able to repay you with more than kind words.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Continue.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>COMPLETE_2</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>COMPLETE_2</lineTag>
+<lineText>There's something special about you, warrior. You should over the sea to Farcrag Castle. There's danger there, but I hear there's fortune and glory too for those with the strength to take it. Farewell.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction>QUEST_COMPLETE TUTORIAL</choiceAction>
+<choiceAction>TAKE_ITEM 15009</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>WOLFALREADYDEAD</lineTag>
+<lineText>Warrior, is that a wolf's tooth you're carrying? Have you killed the wolf that lurks across the stream?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WOLFALREADYDEAD_2</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>WOLFALREADYDEAD_2</lineTag>
+<lineText>Then I owe you a debt of gratitude lad, for that beast has been troubling my farm for days.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Continue.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WOLFALREADYDEAD_3</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>WOLFALREADYDEAD_3</lineTag>
+<lineText>I'm but a poor man, but maybe one day I'll be able to repay you with more than kind words.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Continue.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WOLFALREADYDEAD_4</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>WOLFALREADYDEAD_4</lineTag>
+<lineText>There's something special about you, warrior. You should head on down to Farcrag Castle. There's danger there, but I hear there's fortune and glory too for those with the strength to take it. Farewell.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction>QUEST_ADD TUTORIAL</choiceAction>
+<choiceAction>QUEST_COMPLETE TUTORIAL</choiceAction>
+<choiceAction>TAKE_ITEM 15009</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Get to Farcrag Castle, warrior, there's nothing more for you here.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Tell me about yourself.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FARMER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

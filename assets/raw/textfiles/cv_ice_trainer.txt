@@ -1,0 +1,94 @@
+<!-- Emilia Midwinter / Icemage Emilia
+Occupation: Ice Mage / Ice Magic Trainer
+Location: Lir's Reach
+Associated Quests: None
+-->
+
+<xml>
+
+<start>
+<startCondition>HAS_ABILITY 12</startCondition>
+<startGoto>ALREADY_HAS</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>HAS_COINS 10</startCondition>
+<startGoto>CAN_TRAIN</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>NO_MONEY</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>To master ice magic, [class], you would need to be possessed of a cool composure, a graceful bearing, and a cold and calculating mind. I don't think you're cut out for the kind of training I offer.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ALREADY_HAS</lineTag>
+<lineText>Your skill in ice magic has already improved. Yet like the a glacier, ours is a power which is slow to build, but utterly irresistable. Keep training though, [name], and your mastery of ice will be assured.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CAN_TRAIN</lineTag>
+<lineText>One with such a piercing and frosty gaze as yourself must have some skill in ice magic. However, to embrace the cold as completely as I have, one needs tuition. Tuition which I can offer, for a price.</lineText>
+<choice>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Train in Fire (10 Gold)</choiceText>
+<choiceAction>LEARN_ABILITY 12 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I don't want to train.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NO_MONEY</lineTag>
+<lineText>I train people in ice magic. If you wish to be trained, you have to pay. The price is ten gold.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't afford that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,306 @@
+<xml>
+
+    <!--
+        NPC: [Samhain Trader] Niall the Phantom
+
+        ACCESS LOGIC:
+
+        IMMEDIATE ACCESS
+        - Exchange Samhain Tokens
+        - Gealach Vails
+        - Supply Shop Potions
+        - Supply Shop Elixirs
+        - Bewitched Vail Upgrade
+        - Bewitched Vail Exchange
+
+        PROGRESSIVE UNLOCKS
+        - Charms: Quest 3492 - Crimson Crystals of Silent Ruin
+        - Pumpkin Bombs: Quest 3493 - Violet Crystals of Withering Decay
+        - Novelty Weapons: Quest 3496 - The Bloodhound's Call
+        - Fashion Shop: Quest 3497 - Headless Harvest
+    -->
+
+
+    <!-- MAIN MENU -->
+
+    <line>
+        <lineTag>OPEN</lineTag>
+
+        <lineText>Welcome, [name]. I trade a range of items for [FFFF33]Silver Samhain Tokens[-] and [FFFF33]Golden Samhain Tokens[-], which can be obtained by taking part in seasonal activities across Lir's Reach, Shalemont Ravine, Stonevale and Otherworld. Collect [FFFF33]Samhain Tokens[-] to get one step closer to rare fashion and other valuable rewards.</lineText>
+
+        <choice>
+            <choiceOptions>[TVG]</choiceOptions>
+            <choiceText>Exchange Samhain Tokens</choiceText>
+            <choiceAction>TOKENVENDOR 637</choiceAction>
+            <choiceGoto>AFTER</choiceGoto>
+        </choice>
+
+        <choice>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>Golden Samhain Shops</choiceText>
+            <choiceAction></choiceAction>
+            <choiceGoto>GOLDEN_SHOP</choiceGoto>
+        </choice>
+
+        <choice>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>Silver Samhain Shops</choiceText>
+            <choiceAction></choiceAction>
+            <choiceGoto>SILVER_SHOP</choiceGoto>
+        </choice>
+
+        <choice>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>Exchange and Upgrade Vails</choiceText>
+            <choiceAction></choiceAction>
+            <choiceGoto>VAILS_SHOP</choiceGoto>
+        </choice>
+
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Goodbye.</choiceText>
+            <choiceAction></choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+
+    </line>
+
+
+    <!-- GOLDEN SAMHAIN SHOPS -->
+
+    <line>
+        <lineTag>GOLDEN_SHOP</lineTag>
+
+        <lineText>Here you can exchange [FFFF33]Golden Samhain Tokens[-] for seasonal rewards. Some seasonal stock becomes available as you progress through Cormac O'Druin's Samhain quests.</lineText>
+
+
+        <!-- FASHION SHOP - QUEST 3497 -->
+
+        <choice>
+            <choiceCondition>QUEST_COMPLETE 3497</choiceCondition>
+            <choiceOptions>[TVF]</choiceOptions>
+            <choiceText>Fashion Shop</choiceText>
+            <choiceAction>TOKENVENDOR 638</choiceAction>
+            <choiceGoto>AFTER</choiceGoto>
+        </choice>
+
+        <choice>
+            <choiceCondition>QUEST_NOT_COMPLETE 3497</choiceCondition>
+            <choiceOptions>[TVF]</choiceOptions>
+            <choiceText>Fashion Shop</choiceText>
+            <choiceAction></choiceAction>
+            <choiceGoto>FASHION_LOCKED</choiceGoto>
+        </choice>
+
+
+        <!-- CHARMS - QUEST 3492 -->
+
+        <choice>
+            <choiceCondition>QUEST_COMPLETE 3492</choiceCondition>
+            <choiceOptions>[TVG]</choiceOptions>
+            <choiceText>Charms</choiceText>
+            <choiceAction>TOKENVENDOR 639</choiceAction>
+            <choiceGoto>AFTER</choiceGoto>
+        </choice>
+
+        <choice>
+            <choiceCondition>QUEST_NOT_COMPLETE 3492</choiceCondition>
+            <choiceOptions>[TVG]</choiceOptions>
+            <choiceText>Charms</choiceText>
+            <choiceAction></choiceAction>
+            <choiceGoto>CHARMS_LOCKED</choiceGoto>
+        </choice>
+
+
+        <!-- NOVELTY WEAPONS - QUEST 3496 -->
+
+        <choice>
+            <choiceCondition>QUEST_COMPLETE 3496</choiceCondition>
+            <choiceOptions>[TVG]</choiceOptions>
+            <choiceText>Novelty Weapons</choiceText>
+            <choiceAction>TOKENVENDOR 640</choiceAction>
+            <choiceGoto>AFTER</choiceGoto>
+        </choice>
+
+        <choice>
+            <choiceCondition>QUEST_NOT_COMPLETE 3496</choiceCondition>
+            <choiceOptions>[TVG]</choiceOptions>
+            <choiceText>Novelty Weapons</choiceText>
+            <choiceAction></choiceAction>
+            <choiceGoto>NOVELTY_LOCKED</choiceGoto>
+        </choice>
+
+
+        <!-- RETURNING GEALACH VAILS - AVAILABLE IMMEDIATELY -->
+
+        <choice>
+            <choiceOptions>[TVF]</choiceOptions>
+            <choiceText>Gealach Vails</choiceText>
+            <choiceAction>TOKENVENDOR 641</choiceAction>
+            <choiceGoto>AFTER</choiceGoto>
+        </choice>
+
+
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Return.</choiceText>
+            <choiceAction></choiceAction>
+            <choiceGoto>OPEN</choiceGoto>
+        </choice>
+
+    </line>
+
+
+    <!-- CHARMS LOCK -->
+
+    <line>
+        <lineTag>CHARMS_LOCKED</lineTag>
+
+        <lineText>Not just yet, [name]. Complete Crimson Crystals of Silent Ruin for Cormac O'Druin to unlock this stock.</lineText>
+
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Return.</choiceText>
+            <choiceAction></choiceAction>
+            <choiceGoto>GOLDEN_SHOP</choiceGoto>
+        </choice>
+
+    </line>
+
+
+    <!-- NOVELTY WEAPONS LOCK -->
+
+    <line>
+        <lineTag>NOVELTY_LOCKED</lineTag>
+
+        <lineText>Not just yet, [name]. Complete The Bloodhound's Call for Cormac O'Druin to unlock this stock.</lineText>
+
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Return.</choiceText>
+            <choiceAction></choiceAction>
+            <choiceGoto>GOLDEN_SHOP</choiceGoto>
+        </choice>
+
+    </line>
+
+
+    <!-- FASHION SHOP LOCK -->
+
+    <line>
+        <lineTag>FASHION_LOCKED</lineTag>
+
+        <lineText>Not just yet, [name]. Complete Headless Harvest for Cormac O'Druin to unlock this stock.</lineText>
+
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Return.</choiceText>
+            <choiceAction></choiceAction>
+            <choiceGoto>GOLDEN_SHOP</choiceGoto>
+        </choice>
+
+    </line>
+
+
+    <!-- SILVER SAMHAIN SHOPS -->
+
+    <line>
+        <lineTag>SILVER_SHOP</lineTag>
+
+        <lineText>Here you can exchange [FFFF33]Silver Samhain Tokens[-] for seasonal supplies and useful rewards. Some seasonal stock becomes available as you progress through Cormac O'Druin's Samhain quests.</lineText>
+
+
+        <!-- PUMPKIN BOMBS - QUEST 3493 -->
+
+        <choice>
+            <choiceCondition>QUEST_COMPLETE 3493</choiceCondition>
+            <choiceOptions>[TVG]</choiceOptions>
+            <choiceText>Pumpkin Bombs</choiceText>
+            <choiceAction>TOKENVENDOR 642</choiceAction>
+            <choiceGoto>AFTER</choiceGoto>
+        </choice>
+
+        <choice>
+            <choiceCondition>QUEST_NOT_COMPLETE 3493</choiceCondition>
+            <choiceOptions>[TVG]</choiceOptions>
+            <choiceText>Pumpkin Bombs</choiceText>
+            <choiceAction></choiceAction>
+            <choiceGoto>PUMPKIN_BOMBS_LOCKED</choiceGoto>
+        </choice>
+
+
+        <!-- SUPPLY SHOPS - AVAILABLE IMMEDIATELY -->
+
+        <choice>
+            <choiceOptions>[TVG]</choiceOptions>
+            <choiceText>Supply Shop Potions</choiceText>
+            <choiceAction>TOKENVENDOR 643</choiceAction>
+            <choiceGoto>AFTER</choiceGoto>
+        </choice>
+
+        <choice>
+            <choiceOptions>[TVG]</choiceOptions>
+            <choiceText>Supply Shop Elixirs</choiceText>
+            <choiceAction>TOKENVENDOR 644</choiceAction>
+            <choiceGoto>AFTER</choiceGoto>
+        </choice>
+
+
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Return.</choiceText>
+            <choiceAction></choiceAction>
+            <choiceGoto>OPEN</choiceGoto>
+        </choice>
+
+    </line>
+
+
+    <!-- PUMPKIN BOMBS LOCK -->
+
+    <line>
+        <lineTag>PUMPKIN_BOMBS_LOCKED</lineTag>
+
+        <lineText>Not just yet, [name]. Complete Violet Crystals of Withering Decay for Cormac O'Druin to unlock this stock.</lineText>
+
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Return.</choiceText>
+            <choiceAction></choiceAction>
+            <choiceGoto>SILVER_SHOP</choiceGoto>
+        </choice>
+
+    </line>
+
+
+    <!-- RETURNING BEWITCHED GEALACH VAIL SYSTEM -->
+
+    <line>
+        <lineTag>VAILS_SHOP</lineTag>
+
+        <lineText>Got some Bewitched Gealach Vails to exchange or upgrade? Exchange a Bewitched Gealach Maidenveil for a Bewitched Gealach Veilwarden of the same color, or vice versa. You can also combine both versions of the same color to create a Vail of Dryghtyn.</lineText>
+
+        <choice>
+            <choiceOptions>[TVG]</choiceOptions>
+            <choiceText>Upgrade Bewitched Gealach Vails</choiceText>
+            <choiceAction>TOKENVENDOR 648</choiceAction>
+            <choiceGoto>AFTER</choiceGoto>
+        </choice>
+
+        <choice>
+            <choiceOptions>[TVG]</choiceOptions>
+            <choiceText>Exchange Bewitched Gealach Vails</choiceText>
+            <choiceAction>TOKENVENDOR 649</choiceAction>
+            <choiceGoto>AFTER</choiceGoto>
+        </choice>
+
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Return.</choiceText>
+            <choiceAction></choiceAction>
+            <choiceGoto>OPEN</choiceGoto>
+        </choice>
+
+    </line>
+
+</xml>

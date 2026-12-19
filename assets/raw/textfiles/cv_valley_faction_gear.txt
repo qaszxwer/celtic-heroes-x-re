@@ -1,0 +1,348 @@
+<xml>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3322</startCondition>
+		<startGoto>SHOP_QUEST_HUB</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3322 1</startCondition>
+		<startGoto>EX5_15_1</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]The artificer is greatly focused on maintaining some sort of whispered incantation, She spares you an acknowledging glance, but that's all.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave her be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_15_1</lineTag>
+		<lineText>Greetings, [class]. Trust be told, I had you marked as someone capable and reliable from first sight.\n\nGood to finally speak. I'm Senga, an artificer and enchanter of the Hiddenfolks' envoy this side of the mountain.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>What do you do?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_15_1_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_15_1_1</lineTag>
+		<lineText>Oh, some of the same things your enchanter Cian does, truth be told. Our work and methods align, but it is the ingredient we work with that is different.\n\nMost days I craft enchanted accessories unique to the Hiddenfolk.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Can I use them?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_15_1_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_15_1_2</lineTag>
+		<lineText>Of course! Just not immediately. Once you've proven yourself a friend to the Hiddenfolks, that is, and both the blessed Seer Siani and esteemed Eilish approve of your progress.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Understood.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_15_1_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_15_1_3</lineTag>
+		<lineText>Now, I heard Eilish mentioned to get you in-the-know about our Anvil. Take a look. His name is Steelwrought Trusty. He doesn't talke back, but he does acknowledge his name. That's the only way he'll activate for you.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Let's meet him.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3322 1</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!-- Hub -->
+
+	<line>
+		<lineTag>SHOP_QUEST_HUB</lineTag>
+		<lineText>Hey there, [class]. Holding up alright by everyone's opinion?\n\nIf you've garnered enough approval, I can show you what I've been working on.</lineText>
+
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3355 3</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I heard the Faerie-Seer's plan against Crom...</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q1_3</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3307</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Repeatable: A Shard a Day: Warrior</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_SHARD_DAILY</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3348</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Repeatable: A Shard a Day: Warrior Fortitude</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_SHARD_DAILY_ALT</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3349</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Repeatable: A Shard a Day: Druid</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_SHARD_DAILY</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3350</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Repeatable: A Shard a Day: Mage</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_SHARD_DAILY</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3351</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Repeatable: A Shard a Day: Ranger</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_SHARD_DAILY</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3352</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Repeatable: A Shard a Day: Rogue</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_SHARD_DAILY</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3323</choiceCondition>
+			<choiceCondition>FACTION_GREATER_THAN 6 0</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Ask after Adamant Cian's plan.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_16_INTRO</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3323 3</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Relay Adamant Cian's upgrade plan.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_16_4</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 0</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Hiddenfolks Accessories.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>ACC_SHOP_HUB</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Leave.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>ACC_SHOP_HUB</lineTag>
+		<lineText>Good choice. Here's the inventory I can offer you.\n\nMy stock expands when Eilish recognises you as Friendly, or Dignified in the eyes of the Hiddenfolks.</lineText>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 0</choiceCondition>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Sprout Accessories.</choiceText>
+			<choiceAction>SHOP 16014</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 1</choiceCondition>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Budding Accessories.</choiceText>
+			<choiceAction>SHOP 16015</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 2</choiceCondition>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Blooming Accessories.</choiceText>
+			<choiceAction>SHOP 16040</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 3</choiceCondition>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Florid Accessories.</choiceText>
+			<choiceAction>SHOP 16041</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Another time, perhaps.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_16_INTRO</lineTag>
+		<lineText>Oh, right. Cian's Projection has been looking for you. Says he's got some plans he wanted to share, details for you or something of the like.\n\nHe's prepared a way for you improve the Doch Gul armourset, I believe.\n\nI can kind of understand his idea, but...you best meet with his projection for the details.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>I'll check with him.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_16_4</lineTag>
+		<lineText>Adamant Cian says what now? That's what he said? He's either madness or genius. Or...maybe not so extreme either way.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>How do I use the Anvil for this?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_16_4_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_16_4_1</lineTag>
+		<lineText>If you've gathered the ingredients and the base equipment to be enchanted, activate Steelwrought Trusty and place everything on his surface. The Token should do the hard part for you.\n\nMind, you'll be able to do this multiple times, I think, with more materials each time, naturally. But perserverence seems the key here.\n\nGood luck, and good hunting!</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Thank you.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3323 3</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!-- Conflux Shards Quest Accept -->
+
+	<line>
+		<lineTag>EX5_SHARD_DAILY</lineTag>
+		<lineText>Oh, that reminds me. The rubble around the Consumed Castle has had plenty of time to be saturated with stray magic, and the monsters are getting a little too juiced-up for comfort.\n\nCan you bother to gather the rubble, slay the monsters, for the Seer Siani? There's some magic in it for you trouble, she said. You might even be able to forge armour with enough of it at Steelwrought Trusty.\n\nI don't imagine this stray magic would last forever, though. You might be able to do it, say, 200 times before you exhaust the resource there. Probably won't be enough to make a full suit, but still. If you want it.</lineText>
+		<choice>
+			<choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[Y]</choiceOptions>
+			<choiceText>I'll do that.</choiceText>
+			<choiceAction>QUEST_ADD 3307</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS DRUID</choiceCondition>
+			<choiceOptions>[Y]</choiceOptions>
+			<choiceText>I'll do that.</choiceText>
+			<choiceAction>QUEST_ADD 3349</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS MAGE</choiceCondition>
+			<choiceOptions>[Y]</choiceOptions>
+			<choiceText>I'll do that.</choiceText>
+			<choiceAction>QUEST_ADD 3350</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[Y]</choiceOptions>
+			<choiceText>I'll do that.</choiceText>
+			<choiceAction>QUEST_ADD 3351</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[Y]</choiceOptions>
+			<choiceText>I'll do that.</choiceText>
+			<choiceAction>QUEST_ADD 3352</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Not today.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_SHARD_DAILY_ALT</lineTag>
+		<lineText>Oh, that reminds me. The rubble around the Consumed Castle has had plenty of time to be saturated with stray magic, and the monsters are getting a little too juiced-up for comfort.\n\nCan you bother to gather the rubble, slay the monsters, for the Seer Siani? There's some magic in it for you trouble, she said. You might even be able to forge armour with enough of it at Steelwrought Trusty.\n\nI don't imagine this stray magic would last forever, though. You might be able to do it, say, 200 times before you exhaust the resource there. Probably won't be enough to make a full suit, but still. If you want it.</lineText>
+		<choice>
+			<choiceOptions>[Y]</choiceOptions>
+			<choiceText>I'll do that.</choiceText>
+			<choiceAction>QUEST_ADD 3348</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Not today.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!-- 6.0.0 Quests -->
+
+	<line>
+		<lineTag>EX6_Q1_3</lineTag>
+		<lineText>So you have, huh? Yeah, I know why someone might find it worrying.\n\nBut of course, here's a lot of risks involved in living this close to a god's prison, right? It's why I have all these blueprints, all these inventions, all the things Steelwrought Trusty can do now.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>So you're worried?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q1_3_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q1_3_1</lineTag>
+		<lineText>I'm the artificer of the envoy, of course I'm worried. It's good to think and worry in my line of work.\n\nI can guess what you're thinking, [class]. There's not much I can do - I'm still beholden to the Hiddenfolks and Siani's guidance.\n\nBut you...</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Go on.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q1_3_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q1_3_2</lineTag>
+		<lineText>You, your own Seer, and Cian, you're outsiders who can endure Crom's influence. Your abilities, your gear and all.\n\nYou have to be the spearhead, whatever your plan is. Don't tell me. If I don't know the details, I can't let slip.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>We were hoping to find help on this side.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q1_3_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q1_3_3</lineTag>
+		<lineText>Oh, I'll help. The gear we can offer and Steelwrought Trusty's powers remain at your disposal. Use them generously, you hear?\n\nI can help, but at least for now, only by supporting from far, far back.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Time to relay some news.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3355 3</choiceAction>
+			<choiceGoto>EX6_Q2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q2</lineTag>
+		<lineText>Yeah, you'd better let your Seer and Cian know about this. Sorry we can't be more directly involved...But you're more of a spearhead than most of us, anyway. We used to have guards and forces, you know? Those who follow the gods closely. You'll have to play their part, now.\n\nAlright, sod off before Eilish overhears too much. Good luck to you.</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Looming Horror.</choiceText>
+			<choiceAction>QUEST_ADD 3356</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

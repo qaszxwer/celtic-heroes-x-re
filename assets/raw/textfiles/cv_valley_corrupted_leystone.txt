@@ -1,0 +1,171 @@
+<xml>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3356</startCondition>
+		<startGoto>EX6_Q2_1</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3356 1</startCondition>
+		<startGoto>EX6_Q2_1</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3356 1</startCondition>
+		<startGoto>EX6_Q2_1</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3278 0</startCondition>
+		<startGoto>EXPAC_5_QUEST_5_POST</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3278 0</startCondition>
+		<startGoto>EXPAC_5_QUEST_5</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]The chamber is macabre. The black ichor of Crom like from the river bank in Lir's Reach form a sticky layer over the stones and the walls, filling the gaps and cracks to the brim.[/i]\n\n[i]The sound of beating wings and the cawing of crows is deafening, making it hard to focus.[/i]</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOption>[X]</choiceOption>
+			<choiceText>[i]Best not to approach.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_5</lineTag>
+		<lineText>[i]The chamber is macabre. The black ichor of Crom like from the river bank in Lir's Reach form a sticky layer over the stones and the walls, filling the gaps and cracks to the brim.[/i]\n\n[i]The sound of beating wings and the cawing of crows is deafening, making it hard to focus.[/i]</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Seek the source of the ichor.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q5_0_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q5_0_1</lineTag>
+		<lineText>[i]Hard to say. The black inkiness is so pervasive that it's impossible to confirm, but it seems to brim out of the blocked passage in the back of the chamber, or be bleeding out of the leystone like some pustulent plague.[/i]</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Chase away the crows.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q5_0_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q5_0_2</lineTag>
+		<lineText>[i]The crows fly off, but only for a moment. Their number is somewhere between a dozen to an illusory thousand.[/i]\n\n[i]Try as you might, they taunt and croon, like laughter. The Morrigan's spies won't leave.[/i]</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Approach the Leystone.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q5_0_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q5_0_3</lineTag>
+		<lineText>[i]You spy your warped reflection in the inky darkness of the ichorous layer, and whispers seep from the facets. A glimpse of another reality warbles behind the cold blue and sticky black.[/i]\n\n[i]Something is seriously wrong with this leystone. No sense of attunement reaches out to you to be used, only the call of something hideous and desperate from beyond.[/i]</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOption>[C]</choiceOption>
+			<choiceText>[i]Gingerly lay your hand upon it.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3278 0</choiceAction>
+			<choiceGoto>EXPAC_5_QUEST_5_POST</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_5_POST</lineTag>
+		<lineText>[i]For a moment - before the overpowering force of corruptive changes shunt you back out - you glimpse the other side.[/i]\n\n[i]Something broken, something shattered, lies in wait. A voice, raging, hisses and screams, demanding assistance, then suddenly falls quiet.[/i]\n\n[i]Crom knows you're here. And he is unnervingly silent about it.[/i]</lineText>
+		<choice>
+			<choiceCondition></choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Leave for now until you're ready.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!-- 6.0.0 Quest -->
+
+	<line>
+		<lineTag>EX6_Q2_1</lineTag>
+		<lineText>[i]The Seething Leystone stands fuming, dominating the vestibule with its caustic stench and warbling shadows.[/i]\n\n[i]You think you hear the sound of distant hissing, like anguished whisper, carried in the stale air.[/i]</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3356 1</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Open your senses.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX6_Q2_1_1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_COMPLETE 3356 1</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Open your senses.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>POST_EX6</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave for now until you're ready.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q2_1_1</lineTag>
+		<lineText>[i]Whatever is imprisoned beyond the dimensional reach, it wails and thrashes like a wild, wounded animal, straining against its restraints.[/i]\n\n[i]A torturous sensesation washes over your: hunger, fury, hopelessness. It reaches through you and pass you, out to the Valley beyond, burrowing its influences into draconic things, dryads, and cave dwellers.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Endure the anguish.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX6_Q2_1_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q2_1_2</lineTag>
+		<lineText>[i]You know this to be the god of death, murder, and fire. But you can't be sure if it even knows what is it, anymore.[/i]\n\n[i]Crom - or the thing that was once him - has lost much of his intelligence to the pain of imprisonment.[/i]\n\n[i]Amidst it all, you think you can make out words:[/i].\n\n"No more. Not again. Fooled once, twice, thrice. Mother. Betrayer."</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Disengage.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX6_Q2_1_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q2_1_3</lineTag>
+		<lineText>[i]Voices recede. A resurgeance of stinging, toxic pain.[/i]\n\n"No more. Not again." Repeats that thing that was once Crom. "Fooled once, twice, thrice. Mother. Betrayer."\n\n[i]Before the presence could reach out to draw you in, you force yourself away from the Leystone's pull.[/i]</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Catch your breath and leave.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3356 1</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>POST_EX6</lineTag>
+		<lineText>[i]Voices warble in and out of earshot. A wave of stinging, toxic pain washes through you.[/i]\n\n"No more. Not again." Repeats that thing that was once Crom. "Fooled once, twice, thrice. Mother. Betrayer."\n\n[i]Before the presence could reach out to draw you in, you force yourself away from the Leystone's pull.[/i]</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Catch your breath and leave.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

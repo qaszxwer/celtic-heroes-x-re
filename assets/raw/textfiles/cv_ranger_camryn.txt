@@ -1,0 +1,371 @@
+<!-- Ranger Camryn
+
+Starts: 63,64,65,66
+Completes: 62,63,64,65
+ -->
+ 
+<xml>
+
+<!-- You're the hero -->
+<start>
+<startCondition>QUEST_COMPLETE 74</startCondition>
+<startGoto>HERO</startGoto>
+</start>
+
+<!-- Bringing Darrion's Letter back to Camryn -->
+<start>
+<startCondition>STAGE_AVAILABLE 65 2</startCondition>
+<startCondition>HAVE_ITEM 17006 1</startCondition>
+<startGoto>DARRION_DEAD</startGoto>
+</start>
+
+<!-- Coming from Isla -->
+<start>
+<startCondition>STAGE_AVAILABLE 62 0</startCondition>
+<startGoto>OPEN_SIMON</startGoto>
+</start>
+
+<!-- Returning with Skirmisher's Sashes -->
+<start>
+<startCondition>STAGE_AVAILABLE 64 1</startCondition>
+<startCondition>HAVE_ITEM 17001 10</startCondition>
+<startGoto>HAGVAR_DEAD</startGoto>
+</start>
+
+<!-- Return after finding Scouts -->
+<start>
+<startCondition>STAGE_AVAILABLE 63 5</startCondition>
+<startGoto>RETURNED</startGoto>
+</start>
+
+<!-- Currently finding Scouts -->
+<start>
+<startCondition>QUEST_CURRENT 63</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!-- Currently Getting Skirmisher's Sashes -->
+<start>
+<startCondition>QUEST_CURRENT 64</startCondition>
+<startGoto>CURRENT_2</startGoto>
+</start>
+
+<!-- Currently dealing with Ranger Darrion -->
+<start>
+<startCondition>QUEST_CURRENT 65</startCondition>
+<startGoto>CURRENT_3</startGoto>
+</start>
+
+<!-- Currently going to Captain Cullen -->
+<start>
+<startCondition>QUEST_CURRENT 66</startCondition>
+<startGoto>CURRENT_4</startGoto>
+</start>
+
+<!-- Found Grey Gorge -->
+<start>
+<startCondition>QUEST_COMPLETE 18</startCondition>
+<startGoto>HAGVAR_DEAD_3</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'Ranger Darrion' -->
+<start>
+<startCondition>QUEST_COMPLETE 65</startCondition>
+<startGoto>DARRION_DEAD_2</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'Retake the Lake' -->
+<start>
+<startCondition>QUEST_COMPLETE 64</startCondition>
+<startGoto>HAGVAR_DEAD_2</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'The Lost Scouts' -->
+<start>
+<startCondition>QUEST_COMPLETE 63</startCondition>
+<startGoto>RETURNED_2</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'Ranger Camryn' -->
+<start>
+<startCondition>QUEST_COMPLETE 62</startCondition>
+<startGoto>OPEN_BRUCE_2A</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hold, [class], lest my fingers grow slack on my bowstring and I put an arrow in your... oh, I'm sorry. You're on our side, aren't you?\n\nYou'd better be careful out here. Connacht Skirmishers patrol the lake shore, and they are as vicious as they are numerous.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SIMON</lineTag>
+<lineText>Have you come from the MacCroin Encampment, [class]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, Isla sent me.</choiceText>
+<choiceAction>STAGE_COMPLETE 62 0</choiceAction>
+<choiceGoto>OPEN_BRUCE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BRUCE_2</lineTag>
+<lineText>I'm sure Isla was concerned by our disappearance but I'm glad she sent a new friend and a [race] at that!.\n\nWe were ambushed by Skirmishers near the lake. They came out of nowhere, cutting us down with bows and knives, and seemed to know our position even though we covered out tracks. Now my forces are scattered and I have no chance of holding our position unless they are found.\n\nCan you help me, [class]?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Lost Scouts</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BRUCE_3</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Ambushed?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BRUCE_2A</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BRUCE_2A</lineTag>
+<lineText>We were on a scouting mission of the sort we've all done before. Now we're not complacent, but we're scouts. We're used to avoiding the attention of our enemies. We were just making our way around the lake when all of a sudden we came under attack. The Skirmishers seemed to come out of nowhere, and they started cutting us down with bows and knives.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What then?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BRUCE_2B</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BRUCE_2B</lineTag>
+<lineText>Well, most of us scattered. We're not equipped for heavy fighting. I gathered what men I could to me and led a retreat. We seem to have lost them for the moment, but some of us are injured. My second in command - Ranger Darrion - was on point, and he's completely disappeared. I need to find my missing men before we can make our way back to camp - maybe you could help?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Lost Scouts</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BRUCE_3</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>OPEN_BRUCE_3</lineTag>
+<lineText>There are five of my scouts missing: Finn, Rory, Myrna, Alan and Keita. They'll all be somewhere around the edge of this lake, or in the hills that surround it.\n\nI just need you to find them, and tell them where I am, so they can make their way back to me. Will you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find them.</choiceText>
+<choiceAction>QUEST_ADD 63</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>The fields to the north are crawling with Skullcrusher Scouts, and we need to know where they're coming from. I need you to go the Northern Peninsula and see if you can spot where the raiders might have made camp. Try and sneak past the Scouts and keep heading northeast until you reach the Peninsula. You'll know when you get there.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 15</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>RETURNED</lineTag>
+<lineText>Have you found the missing scouts, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 63 5</choiceAction>
+<choiceGoto>RETURNED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNED_2</lineTag>
+<lineText>Efficient work. They'll be able to find their own way back to me and when everyone's here we'll start making our way back to the encampment. Nevertheless, the thought of the Skirmishers who ambushed us having free reign over this area makes my blood boil.\n\nI think we need to begin redressing the balance. What do you say, [class], will you help me?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Retake the Lake</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RETURNED_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNED_3</lineTag>
+<lineText>I want you to go and teach those Skirmishers a lesson they won't soon forget. There's a sort of Skirmisher called a Harbinger, and they carry a Ritual Blade - a mark of their right of ascension to adulthood in the Connacht army.\n\nLosing them is seen as a sign of great dishonour, so I want you to get ten Harbinger Ritual Blades and bring them back to me. Can you do that?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Blades.</choiceText>
+<choiceAction>QUEST_ADD 64</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD</lineTag>
+<lineText>I heard the cries of Connacht Harbingers from here. Screams of fear, no doubt, eh?\n\nDo you have the Ritual Blades?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I do, here they are.</choiceText>
+<choiceAction>STAGE_COMPLETE 64 1</choiceAction>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_2</lineTag>
+<lineText>Ha ha, they'll rue the day they met you, that's for sure, [name].\n\nI've just had some disturbing news though, [class]. It seems that Ranger Darrion, my second in command, has been ambushed by enemy Skirmishers to the Southeast of this position.\n\nI need you to find him!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Finding Darrion.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_2A</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_2A</lineTag>
+<lineText>I sent Darrion out to scout the Skirmishers positions so we could ensure we were ready for attack.\n\nHe was leading the patrol when they were ambushed but now the scouts you rescued are reporting that he is working with the enemy.\n\nIt may be that they are wrong and he's merely their captive, or it could be that something more sinister is taking place.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Ranger Darrion</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_3</lineTag>
+<lineText>Darrion has been seen to the Southeast of here.\n\nI need you to go and investigate - if he's held captive by the Skirmishers, you must rescue him. If he's colluding with them though... well, do what you must.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction>QUEST_ADD 65</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DARRION_DEAD</lineTag>
+<lineText>You have returned. Tell me, what news?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Darrion was a traitor.</choiceText>
+<choiceAction>STAGE_COMPLETE 65 2</choiceAction>
+<choiceGoto>DARRION_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DARRION_DEAD_2</lineTag>
+<lineText>Truly? I trust you have dealt with him... and what is this you bring me? A letter?\n\nHmm... the letter says: "Darrion. Lead the scouts to their death, then return to me for your orders. C." This is a most troubling development, [name].</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Commander Cullen.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DARRION_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DARRION_DEAD_3</lineTag>
+<lineText>I want you to return to the MacCroin Encampment and show this letter to my superior, Commander Cullen.\n\nHe's a veteran campaigner and second in command only to Isla MacCroin herself. He'll know what to do.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll go and see him.</choiceText>
+<choiceAction>QUEST_ADD 66</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>Five of my scouts are still missing - I trained them to hide well from enemies, so I think they'll be hiding somewhere around the Northeast edge of this lake.\n\nYou're looking for Finn, Rory, Myrna, Alan and Keita.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2</lineTag>
+<lineText>I need you to get ten Harbinger Ritual Blades and bring them back to me. You can loot them from Connacht Harbingers.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_3</lineTag>
+<lineText>Ranger Darrion has been seen not far Southeast of here. I need you to find Darrion - he may be being held captive by the Connacht Skirmishers, but something here feels wrong to me.\n\nIf Darrion is working with the Connacht... well, then I'm afraid you'll have to kill him.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_4</lineTag>
+<lineText>Take that letter back to Captain Cullen in the MacCroin encampment.\n\nHe's my superior, and he's the one who sent us on this scouting mission in the first place - he'll know what to do.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HERO</lineTag>
+<lineText>Word has come from Camp MacCroin. You're a hero, [class], you killed Luther.\n\nMy scouts are already composing a war song to rally our troops when we are ready to take back Bromhold Keep. Travel safely, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

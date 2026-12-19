@@ -1,0 +1,237 @@
+<!-- Garland Maker -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 516 1</startCondition>
+<startGoto>GOT_ITEMS_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 516</startCondition>
+<startGoto>CURRENT_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 516</startCondition>
+<startGoto>OPEN_QUEST_SECOND_ENTRY</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 515 1</startCondition>
+<startGoto>GOT_ITEMS_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 515</startCondition>
+<startGoto>CURRENT_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 515</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Welcome, [race], welcome. It's Beltane, the festival of Belenus, when the energies of the ley lines converge in wondrous harmony. I'm Talwen, and I'm making some garlands to focus the positive summer energies into the hearts of people who wear them. Maybe I could make one for you?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>A Posy of Poppies</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>It's important that your garland is made of flowers picked by your own hand. Why not start with some nice red Poppies? You can find them growing on the ground nearby. If you bring me five Poppies I'll make you a Red Summer Garland.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Poppies.</choiceText>
+<choiceAction>QUEST_ADD 515</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_FIRST</lineTag>
+<lineText>I felt that you would return, [name]. I know, too, that you've been picking Poppies. Am I right?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 515 1</choiceAction>
+<choiceGoto>GOT_ITEMS_FIRST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_FIRST_2</lineTag>
+<lineText>Thank you, [name]. Now, let me just weave these together... and there you are! A lovely Red Summer Garland. Please, take it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SECOND_STRAIGHT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SECOND_ENTRY</lineTag>
+<lineText>Poppies are not the only flower I can use to make a Garland. Foxgloves grow all over Lir's Reach at this time of year. They come in lots of different colours, and are even better at drawing in the positive energies of summer. Perhaps you'd like a garland made of Foxgloves?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Flowers of Summer</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SECOND_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SECOND_STRAIGHT</lineTag>
+<lineText>Would you like another Garland? Foxgloves grow all over Lir's Reach at this time of year. They come in lots of different colours, and are even better at drawing in the positive energies of summer. Perhaps you'd like a garland made of Foxgloves?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Flowers of Summer</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SECOND_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SECOND_2</lineTag>
+<lineText>To properly focus the energies of summer, I'll have to use Foxgloves that you've picked yourself. They grow all over Lir's Reach, and come in many different colours, so there's no telling what colour the Garland will be until I make it! If you bring me ten Foxlgloves, I'll make you a garland.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Garland rarity.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GARLAND_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Foxgloves.</choiceText>
+<choiceAction>QUEST_ADD 516</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GARLAND_INFO</lineTag>
+<lineText>The pink garland is the most common one I'll make for you. The orange and yellow garlands are both quite common, and the green garland is the next most common after that. The turquoise and blue garlands are rare, the purple garland even more so. The black garland is the second rarest garland I can make, and the white garland is the rarest - if you get one of those, you'll be very lucky!</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 516</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SECOND_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 516</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SECOND</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_SECOND</lineTag>
+<lineText>It is a joy to see you again, [race]. Have you found the Foxgloves you were searching for?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 516 1</choiceAction>
+<choiceGoto>GOT_ITEMS_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_SECOND_2</lineTag>
+<lineText>Thank you. Now, let me just weave these together... and there you are! Oh, you'll look wonderful in this Garland, [name]. I can feel the positive summer energies just flowing into you as we speak.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SECOND_STRAIGHT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FIRST</lineTag>
+<lineText>I need you to collect five Poppies. You can find them growing nearby. Bring me the Poppies and I'll make you a Red Garland.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Poppies.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SECOND</lineTag>
+<lineText>I need you to collect Ten Foxgloves. You can find them growing all over Lir's Reach. Bring me the Foxgloves and I'll make you a Garland. Foxgloves come in all different colours, so there's no telling what colour the Garland will be until I make it!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Garland rarity.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GARLAND_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Foxgloves.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

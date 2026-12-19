@@ -1,0 +1,388 @@
+<xml>
+
+<!-- Farcrag Castle Tour Quest Steward -->
+
+<start>
+<startCondition>QUEST_COMPLETE 1910</startCondition>
+<startGoto>POSTCOMP_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1910 4</startCondition>
+<startGoto>RETURN_CARROWMORE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1910</startCondition>
+<startGoto>CURRENT_CARROWMORE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1910</startCondition>
+<startGoto>OPEN_QUEST_CARROWMORE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1909</startCondition>
+<startGoto>CARROWMORE_LOW_LEVEL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1909 5</startCondition>
+<startGoto>RETURN_FINGALS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1909 0</startCondition>
+<startGoto>CURRENT_FINGALS_OVERSEER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1909</startCondition>
+<startGoto>CURRENT_FINGALS_DIGGER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1909</startCondition>
+<startGoto>OPEN_QUEST_FINGALS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1908</startCondition>
+<startGoto>FINGALS_LOW_LEVEL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1908 1</startCondition>
+<startGoto>RETURN_SEWERS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1908</startCondition>
+<startGoto>CURRENT_SEWERS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1908</startCondition>
+<startGoto>OPEN_QUEST_SEWERS</startGoto>
+</start>
+
+<!--
+<stringSub originalString="">
+<stringSubLine replacementString=""/>
+</stringSub>
+
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>You have found poor Aldwin most overcome with woe, good [class]. The recent tremors in the earth forced me from the comfort of the keep, and now Lord MacLir has ordered me to find out what's going on. I'm hardly the adventuring type, though. I'd ask you for help, [race], but until you're more experienced I fear you'd be as little use as I. Come back when you're level 5 and we'll talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SEWERS</lineTag>
+<lineText>You have found poor Aldwin most overcome with woe, good [class]. The recent tremors in the earth forced me from the comfort of the keep, and now Lord MacLir has ordered me to find out what's going on. I'm hardly the adventuring type, though. If only I knew someone who cared as much for blades and bows as I do for fine wines and coloured silks!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tremors in the earth.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Dunskeig Sewers</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SEWERS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_1</lineTag>
+<lineText>It was terrible, [name]. The earth shook, and I've heard talk that people even saw smoke rising from the ground. Things seem to have calmed down, but now we need to find out what happened, and what caused the tremors. What's more, some new areas have been uncovered - a great cavern in Shalemont Ravine, and some ancient sewers below this very castle.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About Aldwin.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SEWERS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>My name is Aldwin, and I'm responsible for the day to day running of Lord MacLir's household. It's a comfortable life of good food, nice clothes and warm fires, so you'll understand if I'm not too pleased with my current predicament - standing out in the cold having to mix with the common riff-raff in the courtyard. Not you, you understand [name]. I just mean all the other [class]s.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SEWERS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SEWERS_2</lineTag>
+<lineText>You'd help me? Well, I can certainly promise a healthy bag of coin if you do, make no mistake. Now, the tremors uncovered an entrance to the ancient sewers beneath the castle, and Lord MacLir has ordered me to find out what's down there. The entrance is in the east of the castle. Will you find out what's down there, then come back and tell me about it?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll go to the sewers.</choiceText>
+<choiceAction>QUEST_ADD 1908</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SEWERS</lineTag>
+<lineText>The tremors uncovered an entrance to the ancient sewers beneath the castle, and Lord MacLir has ordered me to find out what's down there. The entrance is in the east of the castle. I want you find out what's down there, then come back and tell me about it. I'll have a nice bag of coin waiting for you when you return.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURN_SEWERS</lineTag>
+<lineText>I'm glad you found your way back to me, [race]. Do you come from the sewers?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I do.</choiceText>
+<choiceAction>STAGE_COMPLETE 1908 1</choiceAction>
+<choiceGoto>RETURN_SEWERS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURN_SEWERS_2</lineTag>
+<lineText>So, the sewers used to be part of the fortress of Dunskeig, you say? Certainly, the earliest annals of our clan speak of the great Firbolg stronghold that once stood here... I'm just glad that the last Firbolg in Lir's Reach was seen over a thousand years ago! There are still other areas that need to be explored. If you're interested in doing some more work for me, come back again when you're ready. Goodbye for now, [class].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FINGALS_LOW_LEVEL</lineTag>
+<lineText>Hello again, [name]. The tremors in the earth also affected Shalemont Ravine, where a hole in the side of the cliffs opened up, revealing a passage through to an ancient cave system. We believe this is the legendary Fingal's Cave, said to be rich in iron ore. Alas, the entrance to this cave lies in dangerous territory, and I fear if I sent you there, you would not return. Come back to me when you're level 40 - then you might stand a chance.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FINGALS</lineTag>
+<!--<lineText>Hello, [name], I have another quest for you.</lineText>-->
+<lineText>Hello again, [name]. The tremors in the earth also affected Shalemont Ravine, where a hole in the side of the cliffs opened up, revealing a passage to an ancient cave system. I've heard people say that  this is the legendary Fingal's Cave, said to be rich in iron ore. A party of miners and soldiers have been able to sneak past the Connacht patrols and into the cave, but we still know very little about this place.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>To Fingal's Cave</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_FINGALS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FINGALS_2</lineTag>
+<lineText>I need to gather some more information for Lord MacLir about what's going on in Fingal's Cave, and for that I once again need your help. I want you to go to Shalemont Ravine, where the entrance to Fingal's Cave lies. Talk to Ellig the Strong there, and he'll tell you how to enter the cave. If you gather some news from Fingal's Cave and bring it to me, I'll give you another bag of coin. Will you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll go there.</choiceText>
+<choiceAction>QUEST_ADD 1909</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FINGALS_DIGGER</lineTag>
+<lineText>You can get to Fingal's Cave from the main entrance in the southwest of Shalemont Ravine. Speak to Ellig the Strong first - he's clearing rocks from the entrance and will be able to tell you how to make your way through the cave.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FINGALS_OVERSEER</lineTag>
+<!--<lineText>You're supposed to be going to Fingal's Cave. If you've spoken to the Digger, you should go into the cave and speak to the Overseer.</lineText>-->
+<lineText>You should travel to Fingal's Cave and speak to Overseer Greig. If you're having trouble finding him, go back to Shalemont Ravine and talk to Ellig the Strong. He'll be able to tell you how to make your way through the cave.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURN_FINGALS</lineTag>
+<lineText>You've returned from your adventures in one piece I see, [name]. Do you bring me news from Fingal's Cave?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I do.</choiceText>
+<choiceAction>STAGE_COMPLETE 1909 5</choiceAction>
+<choiceGoto>RETURN_FINGALS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURN_FINGALS_2</lineTag>
+<lineText>Most interesting, [race], though I confess that I'm most curious - and a little worried - about these 'Fianna'. I've heard of their sort before and I need someone to find out what their intentions are. If you're interested in doing that, come back and speak to me again when you're ready. Goodbye for now, [class].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CARROWMORE_LOW_LEVEL</lineTag>
+<lineText>I need someone to go into Carrowmore Tunnels, but you're too low level. Come back when you're level 90.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_CARROWMORE</lineTag>
+<!--<lineText>Hello, [name], I have another quest for you.</lineText>-->
+<lineText>Good to see you again, [name]. I need to send someone to Carrowmore Tunnels to find out about the Fianna - a band of adventurers who entered the tunnels through Fingal's Cave a little while ago. They won't spare a moment for any of our clansmen, but they might talk to a [class] like you.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Fianna</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_CARROWMORE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_CARROWMORE_2</lineTag>
+<!--<lineText>I want you to go to Carrowmore Tunnels and find out what's going on.</lineText>-->
+<lineText>The Fianna are camped in Carrowmore Tunnels which lies west of Fingal's Cave, across the rift. If you go there, find out more about the Fianna, and bring some news back to me, then I'll give you some gold as a reward.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 1910</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CARROWMORE</lineTag>
+<lineText>The Fianna are camped in Carrowmore Tunnels which lies west of Fingal's Cave, across the rift. I need you to go there, find out more about the Fianna, and bring some news back to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURN_CARROWMORE</lineTag>
+<lineText>I'm glad to see you made it back in one piece, [race]. Do you bring news of the Fianna?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I do.</choiceText>
+<choiceAction>STAGE_COMPLETE 1910 4</choiceAction>
+<choiceGoto>RETURN_CARROWMORE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURN_CARROWMORE_2</lineTag>
+<lineText>They are a tough breed, it seems, but not without a sense of honour. They wish us to keep to Fingal's Cave and not trouble them, and in return they will not trouble us? I see no problem with this arrangement. You have done well, [race], I will tell Lord MacLir immediately of the discoveries you have made. Your work for me is done, [class]. Please accept this gold, with my thanks. Perhaps you can use it to buy some nicer clothes? I think a nice silk tunic would suit you better. Farewell, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_ALL</lineTag>
+<lineText>You have done well, [race]. I have told Lord MacLir of the discoveries you have made, and he is most impressed with your prowess. All of Farcrag Castle will be eager to hear of your future exploits. Farewell, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

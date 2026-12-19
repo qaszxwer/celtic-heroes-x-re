@@ -1,0 +1,265 @@
+<xml>
+
+<start>
+	<startCondition>QUEST_COMPLETE 3432</startCondition>
+	<startCondition>QUEST_COMPLETE 3433</startCondition>
+	<startGoto>COME_BACK_NEXT_DAY</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3433</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3433</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3432</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3432</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3431</startCondition>
+	<startGoto>STILL_MOTHS_IN_PROGRESS</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3431</startCondition>
+	<startGoto>QUEST_2_BLACK_MOTHS</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_CURRENT 3430</startCondition>
+	<startGoto>STILL_MOTHS_IN_PROGRESS</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3430</startCondition>
+	<startGoto>STORY_THE_INVITATION</startGoto>
+</start>
+
+
+
+
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Ah, little fledgling... your magic is but a candle flicker in a storm. Return to me when you?ve reached level 60 or above, and only then shall you wield the power I require.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STORY_THE_INVITATION</lineTag>
+	<lineText>Ah... no torches or weapons covered in our blood in sight. You must be not part of them.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Who?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STORY_THE_INVITATION_2</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STORY_THE_INVITATION_2</lineTag>
+	<lineText>Listen close, for this is where our tale begins - in the mist - choked hills of Doon. A land bitter with centuries of toil, where a man named Owen lived with his young son, Rhys.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>What kind of man was Owen?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STORY_THE_INVITATION_3</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STORY_THE_INVITATION_3</lineTag>
+	<lineText>A widowed farmer, bound to the fields of a greedy village elder. Each day, he worked soil that would never be his, his hands cracked and worn, his back bent under years of endless labor. His son laughed and played, but Owen?s heart grew heavy with silent sorrow.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Why did he stay in such misery?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STORY_THE_INVITATION_4</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STORY_THE_INVITATION_4</lineTag>
+	<lineText>Because hope was scarce, but whispers were not. Old tales told of a witch beyond the dead woods - the last daughter of the Moon, Mother Cailleach. One night, with his son sleeping and his fists clenched, Owen swore he would not die in the dirt. So he left his home, chasing those whispers into shadow.\n\nThat was the invitation - his first step into a darker destiny.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>And then what?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STORY_THE_INVITATION_5</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STORY_THE_INVITATION_5</lineTag>
+	<lineText>I?ve told you enough of Owen?s tale. It is a path paved with sorrow and shadows that you will hear more from my sisters. Now that we know how Owen's first chapter of the story went, are you ready to write your own "Chapter 1: The Invitations" </lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>I am ready!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_1_WHITE_MOTHS</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_1_WHITE_MOTHS</lineTag>
+	<lineText>Some of the youngest, most untrained witches - fearing the dark fate that stalks them - used their last flicker of power to transform themselves into White Hexmoths. Next to me is a moth net, woven with enchanted threads. Take it. Catch them and bring them to safety. </lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText> I will!</choiceText>
+		<choiceAction>QUEST_ADD 3430</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- QUEST IN PROGRESS -->
+
+<line>
+	<lineTag>STILL_MOTHS_IN_PROGRESS</lineTag>
+	<lineText>Keep searching! I sense their fear.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- BLACK Moths Quest -->
+
+<line>
+	<lineTag>QUEST_2_BLACK_MOTHS</lineTag>
+	<lineText>The White Hexmoths are but the beginning. My other sisters, those who faced the darkness longer - have transformed into Black Hexmoths. They were lost for long, it's time you bring them back to safety too. </lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText> I will!</choiceText>
+		<choiceAction>QUEST_ADD 3431</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+<line>
+	<lineTag>QUEST_HUB</lineTag>
+	<lineText>You?ve proven yourself worthy. Your first chapter "The Invitation" is now behind you, but the road ahead remains long. My sisters, still lost as moths in the night, need your help. Until each one returns safely, your task is not yet done. Make sure you come by every day to help me find them. </lineText>
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3432</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: White Silken Wings, Silent Cries</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_WHITE_MOTHS_DAILY</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3432</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: White Silken Wings, Silent Cries</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STILL_MOTHS_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3433</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: Black Silken Wings, Silent Cries</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_BLACK_MOTHS_DAILY</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3433</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: Black Silken Wings, Silent Cries</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STILL_MOTHS_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+
+</line>
+
+<line>
+	<lineTag>QUEST_WHITE_MOTHS_DAILY</lineTag>
+	<lineText>My White Hexmoth sisters could be hiding anywhere in the mists of Lir?s Reach, the wilds of Stonevale, the shadows of Shalemont Ravine, or even deep within the Otherworld. \n\nAs a token of my trust, and for the strength you?ll need ahead, I will be granting you some Golden Witchmarks. </lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Then I?ll search every corner until they?re found.</choiceText>
+		<choiceAction>QUEST_ADD 3432</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_BLACK_MOTHS_DAILY</lineTag>
+	<lineText>My Black Hexmoth sisters could be hiding anywhere in the mists of Lir?s Reach, the wilds of Stonevale, the shadows of Shalemont Ravine, or even deep within the Otherworld. \n\nAs a token of my trust, and for the strength you?ll need ahead, I will be granting you some Golden Witchmarks. </lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Then I?ll search every corner until they?re found.</choiceText>
+		<choiceAction>QUEST_ADD 3433</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- QUEST IN PROGRESS -->
+
+<line>
+	<lineTag>COME_BACK_NEXT_DAY</lineTag>
+	<lineText>I will await you in the next breath of night.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+
+
+</xml>

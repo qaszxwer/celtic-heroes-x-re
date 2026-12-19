@@ -1,0 +1,491 @@
+<xml>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3357 3</startCondition>
+		<startGoto>EX6_Q3_3_0</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3355 1</startCondition>
+		<startGoto>EX6_Q1_1_0</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3322</startCondition>
+		<startGoto>QUEST_HUB_HIDDENFOLKS</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3322 0</startCondition>
+		<startGoto>EX5_Q15_0_1</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3322 0</startCondition>
+		<startGoto>EX5_Q15_0</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3285 1</startCondition>
+		<startGoto>EX5_Q12_1_2</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3285 1</startCondition>
+		<startGoto>EX5_Q12_1</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]The woman busies herself with letters and inventory, and pointedly ignores you.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave her be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q12_1</lineTag>
+		<lineText>[i]Eilish has the air of a no-nonsense woman about her. She starts speaking even before she looks at you from whatever she was working on.[/i]\n\nWelcome. You are, I heard, upholding the end of your bargain.\n\nNow you've earned a modicum of the Chief and the Seer's trust, our work can begin.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>What's the work?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q12_1_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q12_1_1</lineTag>
+		<lineText>Ridding the Valley of this infesting evil, of course. A cleanse, that only the shrived and worthy may persist.\n\nThis Hidden Village that Gallach keeps is plague-ridden. He alone is powerless to stop it. You shall make for a suitable Champion, should the Seer and I deem it so.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>You're equal to the Seer?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q12_1_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q12_1_2</lineTag>
+		<lineText>I am an envoy from the mountain's reaches, [class]. Our influence run far and it runs deep.\n\nYou did not think this village is all the Hiddenfolks have to offer, and all that is left of us, do you? But until such time that the Seer and I agree, you and all alive here are barred from it.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I think I understand.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q12_1_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q12_1_3</lineTag>
+		<lineText>Now begone and be useful; go through that tunnel and find the Hidden Falls. Once Siani takes to you, then us the Hiddenfolks shall open to your our services.</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3285 1</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Heading off.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3285 1</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_COMPLETE 3285 1</choiceCondition>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Heading off.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q15_0</lineTag>
+		<lineText>Siani expressed trust? So early? Once, it would have taken a life's age of a man to earn her trust.\n\nYou're certain she said so?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>She said I'm 'acceptable'.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q15_0_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q15_0_1</lineTag>
+		<lineText>Fine. If she believes so, but I shall verify.\n\nMeanwhile, meet with our artificer and acquaint yourself with the tool of our trade, that Magicked Anvil. Report back to your Seer if you must. It matters nought to me.</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3322 0</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Alright.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3322 0</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_COMPLETE 3322 0</choiceCondition>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Heading off.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q15_0_1</lineTag>
+		<lineText>Fine. If she believes so, but I shall verify.\n\nMeanwhile, meet with our artificer and acquaint yourself with the tool of our trade, that Magicked Anvil. Report back to your Seer if you must. It matters nought to me.</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3322 0</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Alright.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3322 0</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+
+<!-- Faction Dailies Hub -->
+
+	<line>
+		<lineTag>QUEST_HUB_HIDDENFOLKS</lineTag>
+		<lineText>We've work to do, [class]. The Hiddenfolks expect your availability and willingness.\n\nExpect not to sit on your laurels. As your reliability and our trust in your grow, so too does the list of task that requires tending. Return daily if you wish to earn reputation and rewards posthaste.</lineText>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3355</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Misgiven Tidings.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3325</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Repeatable: Wake Up Call.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_FACTION_DAILY_1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3325 2</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>The Tricksters and Roamers are culled.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_FACTION_DAILY_1_TURN_IN</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3326</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Repeatable: Made More Monsters.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_FACTION_DAILY_2</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3326 2</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>The Sharpshooters and Spellmakers are culled.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_FACTION_DAILY_2_TURN_IN</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3327</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Repeatable: A Daring Drink.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_FACTION_DAILY_3</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3327 4</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Tipsy Seo is brewing again.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_FACTION_DAILY_3_TURN_IN</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3358</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Weekly Repeatable: A Race Against Time.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_FACTION_WEEKLY_1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3358 2</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I've hunted some 'great fiends'.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_FACTION_WEEKLY_1_TURN_IN</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 2</choiceCondition>
+			<choiceOptions>[I]</choiceOptions>
+			<choiceText>About culling the Valley's monsters.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>FARMABLE_UNLOCK</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Another time, perhaps.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!-- Farmable -->
+
+	<line>
+		<lineTag>FARMABLE_UNLOCK</lineTag>
+		<lineText>Well, [class]. I believe you've earned enough of our favour that we can put marginally more credit to your words.\n\nHenceforth, any servant or infectee of Crom's madness you cull shall count towards favour for the Hiddenfolks.</lineText>
+		<choice>
+			<choiceOptions>[I]</choiceOptions>
+			<choiceText>Any of them?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>FARMABLE_UNLOCK_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>FARMABLE_UNLOCK_2</lineTag>
+		<lineText>As long as they've been controlled or converted. Look for those we call Shadowed, Dreamlocked, Bewitched, Ensorcelled, and creatures of exceptional power.\n\nHappy hunting.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Understood.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>QUEST_HUB_HIDDENFOLKS</choiceGoto>
+		</choice>
+	</line>
+
+<!-- Story Quest 6.0.0 -->
+
+	<line>
+		<lineTag>EX6_Q1</lineTag>
+		<lineText>A moment, [class]. I wish to offer acknowledgement of your efforts.\n\nYou've quite warmed yourself to us. Well done.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I'm improving in your estimations?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX6_Q1_1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Let's get back to work.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>QUEST_HUB_HIDDENFOLKS</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q1_1</lineTag>
+		<lineText>Somewhat. Enough that some of the villagers have ceased to be tense around you.\n\nAnd I trust you've availed yourself to the services of the Hiddenfolks' magic?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Actually, there's something more.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q1_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q1_2</lineTag>
+		<lineText>[i]Eilish turns stiff and guarded once more.[/i]\n\nIf it is within reasonable bounds to grant...</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>About the Faerie-Seer's anti-Crom plans.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q1_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q1_3</lineTag>
+		<lineText>If you only wish to speak to her of it, certainly and by all means.\n\nBut do not expect all our ways and secrets to be poured out to you yet, [class]. Nor should you, if that is your plan, expect to change her mind easily.\n\nThe Seer Siani is ancient. She has been ruminating for some time.</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Misgiven Tidings.</choiceText>
+			<choiceAction>QUEST_ADD 3355</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q1_1_0</lineTag>
+		<lineText>[i]Eilish catches you coming from the waterfall out of the corner of her eyes, and speaks without turning to look at you.[/i]\n\nIf you've finished inquiring about, there's work to be done, [class].</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>What do you think of her methods?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q1_1_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q1_1_1</lineTag>
+		<lineText>Nothing, save that I was taught not to interfere in the business of my betters, and Seers, most importantly.\n\nI hope you don't mistake our collaboration as leave to change our ways to your whims.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>No apprehensions of Crom springing loose?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q1_1_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q1_1_2</lineTag>
+		<lineText>No. Her methods and her plans, whatever they may be, have been in effect long since before your arrival, [class]. If nought else, it surely delays how quickly the Valley falls to His influence.\n\nIf he is freed in his entirety, there shall be contingencies for this, too.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>How are you so sure?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q1_1_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q1_1_3</lineTag>
+		<lineText>I was taught not to interfere in the business of my betters, I said.\n\nIf that is all, I insist you leave me to my work.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Alright...Fine.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3355 1</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q3_3_0</lineTag>
+		<lineText>Your frequent visits to the Seer Siani has hardly gone unnoticed, [class]. What urgent business do you have that demands you divide her attention so?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Just proving my might, really.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q3_3_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q3_3_1</lineTag>
+		<lineText>Your might?\n\nI see. The great fiends that roam Valley, their culling was your doing. No mean feat, I must admit.\n\nVery well. Let us add this to the tasks you can perform for our favour.\n\nWhether Crom is slipping his fetters, your ability to defeat his unwilling champions is a boon that shall not go wasted.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Take your leave.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3357 3</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!-- Faction Daily quest 1 -->
+
+	<line>
+		<lineTag>EX5_FACTION_DAILY_1</lineTag>
+		<lineText>Listen well, [class]. The Seer Siani now sees enough time has passed for us to fell upon the cultists and their bewitched pets once more.\n\nPursue the Dreamlocked Tricksters and Bewitched Roamers in their den and rid the Valley of their presence.</lineText>
+		<choice>
+			<choiceOptions>[Y]</choiceOptions>
+			<choiceText>I'll get it done.</choiceText>
+			<choiceAction>QUEST_ADD 3325</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Something else.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>QUEST_HUB_HIDDENFOLKS</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_FACTION_DAILY_1_TURN_IN</lineTag>
+		<lineText>Tricksters and their bewitched dogs, culled within Siani's quota? Very well.\n\nAre you waiting for ought else? A compliment for a job-well-done? Begone. We've yet work to do.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Fine.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3325 2</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+
+<!-- Faction Daily quest 2 -->
+
+	<line>
+		<lineTag>EX5_FACTION_DAILY_2</lineTag>
+		<lineText>Listen well, [class]. The Seer Siani now sees enough time has passed for us to fell upon the cultists' higher ranks once more.\n\nPursue the Dreamlocked Sharpshooters and Spellmakers where they spy and rid the Valley of their presence.</lineText>
+		<choice>
+			<choiceOptions>[Y]</choiceOptions>
+			<choiceText>I'll get it done.</choiceText>
+			<choiceAction>QUEST_ADD 3326</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Something else.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>QUEST_HUB_HIDDENFOLKS</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_FACTION_DAILY_2_TURN_IN</lineTag>
+		<lineText>The bowslinging and spellmaking cultists, culled within Siani's quota? Acknowledged indeed.\n\nThis shall be a benefit to us. Continue your deligence; we've yet work to do.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Alright.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3326 2</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!-- Faction Daily quest 3 -->
+
+	<line>
+		<lineTag>EX5_FACTION_DAILY_3</lineTag>
+		<lineText>The village's tension continues to run high, [class], despite recent progress. We must loosen some nerves.\n\nOnce a brewmaster lived here, but his penchant for reckless experiments had him exiled. Seek him, a man who calles himself Tipsy Seo, in the Valley below.\n\nConvince him to make something safe for consumption. He shall be eager.</lineText>
+		<choice>
+			<choiceOptions>[Y]</choiceOptions>
+			<choiceText>I'll get it done.</choiceText>
+			<choiceAction>QUEST_ADD 3327</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Something else.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>QUEST_HUB_HIDDENFOLKS</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_FACTION_DAILY_3_TURN_IN</lineTag>
+		<lineText>It is done? Hmm. Adequate.\n\nThis shall do to hedge the Villagers' nerves. Consider your work done and appreciations paid, [name].\n\nWe will see you for your next task tomorrow.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Alright.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3327 4</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!-- Faction Weekly Quest 1 -->
+
+	<line>
+		<lineTag>EX6_FACTION_WEEKLY_1</lineTag>
+		<lineText>Back for more, [class]? Good. The great fiends of the Valley have begun to make their return. You know what to do with them, I trust?\n\nEnsure Crom's suffusion does not go unhindered. I eagerly await news of your success.</lineText>
+		<choice>
+			<choiceOptions>[Y]</choiceOptions>
+			<choiceText>I'll get it done.</choiceText>
+			<choiceAction>QUEST_ADD 3358</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Something else.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>QUEST_HUB_HIDDENFOLKS</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_FACTION_WEEKLY_1_TURN_IN</lineTag>
+		<lineText>Excellent work, [class]\n\nCrom shall be ever weaker, should he try to manifest so soon. Consider us satisfied and grateful for your efforts.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Alright.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3358 2</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+
+</xml>

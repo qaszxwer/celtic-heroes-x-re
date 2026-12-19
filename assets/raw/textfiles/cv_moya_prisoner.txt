@@ -1,0 +1,57 @@
+<!-- Moya the Prisoner -->
+
+<xml>
+
+<!-- After freeing Teague -->
+<start>
+<startCondition>QUEST_COMPLETE 71</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 71 4</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>We have to mine this stone from the break of dawn until the last light of the sun settles across Shalemont Ravine. When we can't mine anymore I've heard the Connacht kill their prisoners.\n\nPlease help, [class].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Now our chains have been unlocked we can escape.\n\nThanks Highlander, when we return to the MacCroin Camp we can plan revenge on the Connacht.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

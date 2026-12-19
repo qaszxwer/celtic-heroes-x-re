@@ -1,0 +1,648 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2987</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2987 2</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2987</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+<start>
+<startCondition>QUEST_CURRENT 2987</startCondition>
+<startGoto>DUNES_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2986 0</startCondition>
+<startGoto>CORRUPTION_FINISH</startGoto>
+</start>
+
+
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hello [name], I don't have any tasks for you at the moment. Speak with some of the other Wardens and I will let you know when I have need of you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Good Bye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>CORRUPTION_FINISH</lineTag>
+<lineText>Beware of these Corrupted Gardens [class]! \n\nWhen we Wardens entered this land we tipped the balance in a never ending war that has raged for ages uncounted. \n\nAcross the dunes, within the crumbling ruins and even to the gates of the Palace of Rath Parras itself rages battles between the armies of undead Liches and Reavers. </lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction>STAGE_COMPLETE 2986 0</choiceAction>
+<choiceGoto>DUNES_OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- -->
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>Thank you for all your help [name], the time is short before Crom will break free from his bonds within Rath Parras.\n\nAs our divine duty as Wardens of the Gods, we must stop it from happening.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2987</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Across the Dunes</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DUNES_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2987</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2987 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find these warring factions?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DUNES_CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2987</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2987 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I bring news!</choiceText>
+<choiceAction>STAGE_COMPLETE 2987 2</choiceAction>
+<choiceGoto>DUNES_FINISH</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 3006</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 3006 1</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I bring news!</choiceText>
+<choiceAction>STAGE_COMPLETE 3006 1</choiceAction>
+<choiceGoto>LICHBORNE_DONE</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 3011</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 3011 1</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I bring news!</choiceText>
+<choiceAction>STAGE_COMPLETE 3011 1</choiceAction>
+<choiceGoto>BOND_DONE</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3039</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3006</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 3011</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Beaten to the Punch</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PUNCH_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3039</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3011</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 3006</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Beaten to the Punch</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PUNCH_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3039</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3011</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 3006</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Beaten to the Punch</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PUNCH_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3039</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3039 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find a Blackstone Missive?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PUNCH_CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3039</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 3039 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have the missive!</choiceText>
+<choiceAction>STAGE_COMPLETE 3039 1</choiceAction>
+<choiceGoto>PUNCH_DONE</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3040</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Little Crop of Horrors</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CROP_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3040</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3040 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find Dark Harvester Vex?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CROP_CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3040</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 3040 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I've defeated Vex, and have his poison!</choiceText>
+<choiceAction>STAGE_COMPLETE 3040 2</choiceAction>
+<choiceGoto>CROP_DONE</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3041</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Conduits of Corruption</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CONDUITS_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3041</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3041 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Blackstone?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CONDUITS_CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3041</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 3041 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I've struck at the Blackstone Cabal!</choiceText>
+<choiceAction>STAGE_COMPLETE 3041 2</choiceAction>
+<choiceGoto>CONDUITS_DONE</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3042</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Continuous Corruption</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CONTINUOUS_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3042</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3042 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Blackstone?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CONTINUOUS_CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3042</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 3042 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I've struck at the Blackstone Cabal!</choiceText>
+<choiceAction>STAGE_COMPLETE 3042 2</choiceAction>
+<choiceGoto>CONTINUOUS_DONE</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_COMPLETE 2987</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 3006</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 3011</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What should I do now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FACTIONS_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Good Bye</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Across the Dunes -->
+<line>
+<lineTag>DUNES_OPEN</lineTag>
+<lineText>We must learn more about the Reavers and Liches [name]. The remaining Wardens are too few in number and will need help if we are ever to repair the Seals upon Crom's prison to prevent his escape. </lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What can I do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DUNES_OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DUNES_OPEN_2</lineTag>
+<lineText>Discover more about these two warring factions, why are they here in this land? \n\nTravel to the North and seek out any within these factions that are willing to speak, but be careful as the Liches and Reavers have not been friendly to strangers.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll be careful.</choiceText>
+<choiceAction>QUEST_ADD 2987 </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DUNES_CURRENT</lineTag>
+<lineText>You must discover more about these two warring factions, why are they here in this land? \n\nTravel to the North and seek out any within these factions that are willing to speak, but be careful as the Liches and Reavers have not been friendly to strangers.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DUNES_FINISH</lineTag>
+<lineText>So, both factions appear to have a mortal hatred of each other? They both seem to be strongly of the opinion that the other side have been touched by [CC00FF]Crom[-] himself...\n\n[name], it's crucially important that we retrieve one of the keys to [CC00FF]Crom's Prison[-], and each faction should hold one.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's our next step, Arlen?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FACTIONS_INFO</choiceGoto>
+</choice>
+</line>
+
+<!--Lichborne Loyalty-->
+
+<line>
+<lineTag>LICHBORNE_DONE</lineTag>
+<lineText>Ah, [name], you return at last! I was beginning to think we may have lost you to the dark sway of the Lichborne.\n\nTell me, do you have good news? Have you recovered one of the keys?</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 3039</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3039</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I have indeed, the Shatterstone Ritual.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>LICHBORNE_DONE_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 3039</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I have indeed, the Shatterstone Ritual.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>LICHBORNE_DONE_ALTERNATE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3039</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I have indeed, the Shatterstone Ritual.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>LICHBORNE_DONE_ALTERNATE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LICHBORNE_DONE_2</lineTag>
+<lineText>An...interesting take on "key", but we'll take it none the less. Seems the Liches were entrusted with a vicious ritual to gain access if they ever needed it.\n\nUnfortunately while you were gone, our scouts discovered the Blackstone Cabal have already gained access to Rath Parras! We need to act quickly, and decisively, [name]!\n\nAre you with me?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Beaten to the Punch</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PUNCH_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to gather my strength...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LICHBORNE_DONE_ALTERNATE</lineTag>
+<lineText>An...interesting take on "key", but we'll take it none the less. Seems the Liches were entrusted with a vicious ritual to gain access if they ever needed it.\n\nNow that we have both keys available to us thanks to your intervention, we are even more well prepared for the coming battles!\n\nWell done [name], rest easy for now.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--Bond of Bone-->
+
+<line>
+<lineTag>BOND_DONE</lineTag>
+<lineText>Ah, [name], you return at last! I was beginning to think we may have lost you to the eldritch might of the Reavers.\n\nTell me, do you have good news? Have you recovered one of the keys?</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 3039</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 3039</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I have indeed, the Keystone Orb.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>BOND_DONE_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 3039</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I have indeed, the Keystone Orb.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>BOND_DONE_ALTERNATE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3039</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I have indeed, the Keystone Orb.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>BOND_DONE_ALTERNATE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BOND_DONE_2</lineTag>
+<lineText>Ah, this looks correct. This orb seems to have binding magics woven into it, and I imagine with a bit of practical application, that could be reversed.\n\nUnfortunately while you were gone, our scouts discovered the Blackstone Cabal have already gained access to Rath Parras! We need to act quickly, and decisively, [name].\n\nAre you with me?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Beaten to the Punch</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PUNCH_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to gather my strength...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BOND_DONE_ALTERNATE</lineTag>
+<lineText>Ah, this looks correct. This orb seems to have binding magics woven into it, and I imagine with a bit of practical application, that could be reversed.\n\nNow that we have both keys available to us thanks to your intervention, we are even more well prepared for the coming battles!\n\nWell done [name], rest easy for now.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Beaten to the Punch -->
+
+<line>
+<lineTag>PUNCH_OPEN</lineTag>
+<lineText>The Blackstone Cabal have made their presence known [name]. They linger here in the Corrupted Gardens. We need to find out why!\n\n[FFFF33]I need you to recover a Blackstone Missive from any of the low ranking [FF3300]Blackstone Cabal members[-] in the gardens, and bring it to me so that I can piece together what's going on here![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the missive.</choiceText>
+<choiceAction>QUEST_ADD 3039</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PUNCH_CURRENT</lineTag>
+<lineText>Remember [name], [FFFF33]I need you to recover a Blackstone Missive from any of the low ranking [FF3300]Blackstone Cabal members[-] in the gardens, and bring it to me so that I can piece together what's going on here![-]\n\nThe quicker you get a hold of one for me, the faster we'll be able to put a stop to whatever nefarious misdeeds they're up to!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PUNCH_DONE</lineTag>
+<lineText>Ah you're back, and not a moment too soon!\n\nTell me you have a missive for me to pore over?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I do indeed...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PUNCH_DONE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PUNCH_DONE_2</lineTag>
+<lineText>Oh my...no no no, this isn't good news at all...and the plants?\n\n[name], looks like the Blackstone have cloistered themselves inside Rath Parras and barricaded the door. On top of all that, they've got some Vex fella in the canyon working on making a lethal poison!\n\nWe need to get to work, and fast!</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3040</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's do it!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CROP_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Little Crop of Horrors -->
+
+<line>
+<lineTag>CROP_OPEN</lineTag>
+<lineText>We can't allow the Blackstone free reign of these gardens [name]. While securing the gates of Rath Parras is important, there's another target I think we should deal with first.\n\n[FFFF33]Travel to the canyon in the heart of the gardens and find [FF3300]Dark Harvester Vex.[-] Defeat him and recover a sample of his deadly poison before he can pass it out to the rest of their forces![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get right on it.</choiceText>
+<choiceAction>QUEST_ADD 3040</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CROP_CURRENT</lineTag>
+<lineText>Remember [name], I need you to [FFFF33]Travel to the canyon in the heart of the gardens and find [FF3300]Dark Harvester Vex.[-] Defeat him and recover a sample of his deadly poison before he can pass it out to the rest of their forces![-]\n\nQuickly now, there's precious little time to lose!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CROP_DONE</lineTag>
+<lineText>Thank the gods you're safe [name], we heard stories of the beasts in that canyon.\n\nIs it done? Is Vex no more?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>He's been dealt with.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CROP_DONE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CROP_DONE_2</lineTag>
+<lineText>Fantastic! This poison is vile, we're very fortunate we intercepted this when we did.\n\nNow, on to the fun part. Time to make an inroad to Rath Parras. Are you with me, [name]?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3041</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Ready when you are.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CONDUITS_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Conduits of Corruption -->
+
+<line>
+<lineTag>CONDUITS_OPEN</lineTag>
+<lineText>The Blackstone are currently entrenched around the entrance to the once-great Palace of the Gods, Rath Parras. I will not stand here idly while they defile those sacred halls, but we need to clear them out before attempting to break through.\n\n[FFFF33]Head to the Palace Entrance, defeat any fifteen [FF3300]Blackstone Cabal members[-], and three of their [FF3300]Corrupted Obelisks[-] so we can establish some semblance of a foothold![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready for a fight!</choiceText>
+<choiceAction>QUEST_ADD 3041</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CONDUITS_CURRENT</lineTag>
+<lineText>You have a mammoth task ahead of you [name], and not much time to accomplish it!\n\n[FFFF33]Head to the Palace Entrance, defeat any fifteen [FF3300]Blackstone Cabal members[-], and three of their [FF3300]Corrupted Obelisks[-] so we can establish some semblance of a foothold![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CONDUITS_DONE</lineTag>
+<lineText>You look positively exhausted [name].\n\nI take it you've thinned their forces out to a certain degree?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CONDUITS_DONE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CONDUITS_DONE_2</lineTag>
+<lineText>As fantastic as the job you've done is, they're constantly being reinforced from within Rath Parras. It seems they've established quite the foothold.\n\nAs it stands, it's going to take some time to come up with a plan to break through that door. If you wanted to keep the Blackstone Forces under control, that would only be a positive!</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3042</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Continuous Corruption</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CONTINUOUS_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Continuous Corruption -->
+
+<line>
+<lineTag>CONTINUOUS_OPEN</lineTag>
+<lineText>The Blackstone are currently entrenched around the entrance to the once-great Palace of the Gods, Rath Parras. I will not stand here idly while they defile those sacred halls, but we need to clear them out before attempting to break through.\n\n[FFFF33]Head to the Palace Entrance, defeat any fifteen [FF3300]Blackstone Cabal members[-], and three of their [FF3300]Corrupted Obelisks[-] so we can establish some semblance of a foothold![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready for a fight!</choiceText>
+<choiceAction>QUEST_ADD 3042</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Give me a moment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CONTINUOUS_CURRENT</lineTag>
+<lineText>You have a mammoth task ahead of you [name], and not much time to accomplish it!\n\n[FFFF33]Head to the Palace Entrance, defeat any fifteen [FF3300]Blackstone Cabal members[-], and three of their [FF3300]Corrupted Obelisks[-] so we can establish some semblance of a foothold![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CONTINUOUS_DONE</lineTag>
+<lineText>You look positively exhausted [name].\n\nI take it you've thinned their forces out to a certain degree?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CONTINUOUS_DONE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CONTINUOUS_DONE_2</lineTag>
+<lineText>As fantastic as the job you've done is, they're constantly being reinforced from within Rath Parras. It seems they've established quite the foothold.\n\nAs it stands, it's going to take some time to come up with a plan to break through that door. If you wanted to keep the Blackstone Forces under control, that would only be a positive!</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3042</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Continuous Corruption</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CONTINUOUS_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need a break.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!--Factions Info-->
+
+<line>
+<lineTag>FACTIONS_INFO</lineTag>
+<lineText>You must gain the trust of one of the factions at the very least, and eventually they may share their key to [CC00FF]Crom's Prison[-] with you.\n\nTravel to meet with emissaries of your faction of choice and earn their trust through completing tasks for them.\n\n[00CCFF]Visit either Arcanist Thuzian or Captain Bredon and begin earning faction points with your faction of choice. Return to me when you have one of the keys that we require.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

@@ -1,0 +1,94 @@
+<!-- Gildan the Healer
+Occupation: Survival Skills Trainer
+Location: Lir's Reach
+Associated Quests: None
+-->
+
+<xml>
+
+<start>
+<startCondition>HAS_ABILITY 14</startCondition>
+<startGoto>ALREADY_HAS</startGoto>
+</start>
+
+<start>
+<startCondition>HAS_COINS 10</startCondition>
+<startGoto>CAN_TRAIN</startGoto>
+</start>
+
+<line>
+<lineTag>NO_MONEY</lineTag>
+<lineText>I train people in First Aid, the basics of how to administer healing to yourself and others. The price for training is ten gold.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't afford that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>First Aid is the ability on which all of your healing skills, like 'Recuperate', are based. It increases the likelihood of your healing skills being successful when you use them. In addition, each time you use a healing skill, your First Aid ability has a chance of improving, making your skills even more likely to be successful in the future.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ALREADY_HAS</lineTag>
+<lineText>How're your skills in First Aid coming along, [name]? Healing is a subtle art, certainly, but its value is beyond estimation.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CAN_TRAIN</lineTag>
+<lineText>It's easy to smash someone over the head, but it requires skill and dedication to mend the damage. A bit of knowledge in First Aid goes a long way, [class], so what do you say? Want to learn something new?</lineText>
+<choice>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Train in First Aid (10 Gold)</choiceText>
+<choiceAction>LEARN_ABILITY 14 10</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What is First Aid?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I don't want to train.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

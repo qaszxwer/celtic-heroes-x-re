@@ -1,0 +1,908 @@
+<xml>
+
+<!-- Oskar Clawscar -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<!--
+
+<stringSub originalString="this_thing">
+<stringSubLine className="WARRIOR"  replacementString="AA"/>
+<stringSubLine className="DRUID" replacementString="BB"/>
+<stringSubLine className="RANGER" replacementString="CC"/>
+<stringSubLine className="MAGE" replacementString="DD"/>
+<stringSubLine className="ROGUE" replacementString="EE"/>
+</stringSub>
+
+-->
+
+
+<start>
+<startCondition>STAGE_AVAILABLE 2546 3</startCondition>
+<startGoto>NEXT_WRITING</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2545 1</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2544 1</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2543 3</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2542 3</startCondition>
+<startGoto>DONE_LIFE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2541 1</startCondition>
+<startGoto>DONE_WEB</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2540 2</startCondition>
+<startGoto>DONE_KNOWLEDGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_NOT_COMPLETE 2546 3</startCondition>
+<startCondition>QUEST_CURRENT 2546</startCondition>
+<startGoto>CURRENT_WRITING</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2545</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2544</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2543</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2542</startCondition>
+<startGoto>CURRENT_LIFE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2541</startCondition>
+<startGoto>CURRENT_WEB</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2540 1</startCondition>
+<startGoto>CURRENT_KNOWLEDGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2540 0</startCondition>
+<startGoto>NEXT_KNOWLEDGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2546</startCondition>
+<startGoto>OPEN_WRITING</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2545</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2544</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2543</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 2544</startCondition>
+<startCondition>QUEST_COMPLETE 2541</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2542</startCondition>
+<startGoto>OPEN_LIFE_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2542</startCondition>
+<startGoto>OPEN_LIFE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 2542</startCondition>
+<startCondition>QUEST_COMPLETE 2540</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2541</startCondition>
+<startGoto>OPEN_WEB_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2541</startCondition>
+<startGoto>OPEN_WEB</startGoto>
+</start>
+
+
+
+<!-- Quests -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>What is it, [class].\n\nYou, "would be", heroes are always more than happy to keep asking questions when there are monsters to be felled and defences to be shored up.\n\nI'm only interested in talking if you are here to help us and that is clearly not the case.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>A little rude!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Lost Knowledge -->
+
+<line>
+<lineTag>NEXT_KNOWLEDGE</lineTag>
+<lineText>Ye gods, [class], you look like you've been dragged backwards through a bush.\n\nI'm sure you'll tell me that it's all the heroic deeds you've been undertaking but I'd want proof and you seem to have scant little of that about you.\n\nI'm a busy man, a grumpy one too, what do you want?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The tide is rising!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_KNOWLEDGE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing right now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_KNOWLEDGE_2</lineTag>
+<lineText>...and with it the darkness.\n\nWho sent you, [class], as you know one of our ancient sayings yet you are not Fianna.\n\nSpeak quickly and clearly as I will not have any time wasting on my watch.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Fate sent me...</choiceText>
+<choiceAction>STAGE_COMPLETE 2540 0</choiceAction>
+<choiceGoto>NEXT_KNOWLEDGE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_KNOWLEDGE_3</lineTag>
+<lineText>A sharp answer, [class], that made me laugh and just that instance has shocked the rest of the camp. I don't laugh that much. Right, I'll scratch your back if you scratch mine and I need to know your calibre.\n\n[FFFF33]To the north of this camp are [FF3300]Stinging Spiders[-][-] and their number is increasing. If you can [FFFF33]defeat five of those vermin and the return to me[-] we can talk further.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Easy peasy, Oskar.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_KNOWLEDGE</lineTag>
+<lineText>So, [class], you appear to be back in good time.\n\nAre the spiders defeated and the area more clear?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They are indeed.</choiceText>
+<choiceAction>STAGE_COMPLETE 2540 2</choiceAction>
+<choiceGoto>DONE_KNOWLEDGE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_KNOWLEDGE_2</lineTag>
+<lineText>Then that's a deed done well and I thank you for the aid and I suppose I should be less surly and tell you more about us.\n\nWe are the [CC00FF]Fianna[-], a group of heroes whose clans were destroyed in the [CC00FF]Age of Chaos[-] and who gathered under [CC00FF]Fingal's[-] leadership to form a new tribe called the Fianna.\n\nTasked by the gods to ensure the evil imprisoned within these tunnels could not escape.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Can you help me?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_KNOWLEDGE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_KNOWLEDGE_3</lineTag>
+<lineText>I can try, [name], but in turn I shall need you to help me too as, like a bubbling pot, the evil from these tunnels is want to escape its confines and whilst I do not feel you are strong enough to fight the monsters to the west and south of this camp you may certainly aid us against the spiders who are to the north.\n\nIs that a deal?</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 107</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Sounds good to me?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WEB_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 106</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Sounds good to me?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WEB</choiceGoto>
+</choice>
+</line>
+
+<!-- Web Spinner -->
+
+<line>
+<lineTag>OPEN_WEB_NOT</lineTag>
+<lineText>Indeed you seem eager enough, [name], but I worry you have not quite got the skill required to complete the task.\n\nThere are many other beasts to fight and quests to undertake in this area and so [FFFF33]you should return to me when you are [00CCFF]Level 106[-].[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back soon!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WEB</lineTag>
+<lineText>So tell me more of what brought you here, there is a definite smell of battle about you and magic too.\n\nI sensed the same from the relics of Fingal that we hold in great stead.\n\nDid you pass through The Otherworld on your travels here, I would hear news of what is happening there.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Let me tell...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WEB_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing right now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WEB_2</lineTag>
+<lineText>Not good, [name], not good at all. The things you describe have certain similarities to what we see here... a rise in a dark force from the past, the gods missing from the world.\n\nYet we know [CC00FF]The Morrigan died by Nuada's sword[-], so this means some other dark force has been rising.\n\nI have heard of the [CC00FF]Connacht in Shalemont[-] and you say [CC00FF]Skur Firbolg still roam the darkest chambers of Dunskeig[-]. I worry.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Of the Occulus?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WEB_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WEB_3</lineTag>
+<lineText>Yes, about that stone, if it even be that, I have heard that some strangers have been wandering in the northern tunnels near the Shrouded Span and they may be seeking the knowledge you are.\n\nHowever they did not greet us and snuck past in the dead of night, thus I conclude they are not working for the divine.\n\nThere are a series of tasks which will aid you in reaching these transient agents of evil, they will aid me too but as you venture forth we can learn of the dangers together and I can teach you more.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Web Spinner.</choiceText>
+<choiceAction>QUEST_ADD 2541</choiceAction>
+<choiceGoto>OPEN_WEB_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WEB_4</lineTag>
+<lineText>As you explore deeper into the tunnels [FFFF33]to the north you will find some [FF3300]Pouncing Spiders[-] very close to where your previous targets were[-], amongst the others of their kind.\n\nThey create a very special type of silk and if you can [FFFF33]gather five Binding Webs[-] we Fianna can use them to bind our armour and weapons together.\n\nDo this for me and I shall share more tales when you return.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the webs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_WEB</lineTag>
+<lineText>Ach, [name], you're a mess.\n\nHowever I can see by the coating of webbing upon you that you have gathered enough webbing and we can continue with our tales.\n\nLet me scrape this off you and then we can talk freely.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Thanks, Oskar.</choiceText>
+<choiceAction>STAGE_COMPLETE 2541 1</choiceAction>
+<choiceGoto>DONE_WEB_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_WEB_2</lineTag>
+<lineText>Hmmm, [name], there are some odd traces in the webbing you brought back with you. Yes, perhaps I have been here too long that I can tell changes in the dust. Something has caused a disturbance in the area and scared the spiders. I think I know what it is too.\n\nThere were always tales of a giant scorpion which roamed the northern tunnels near the Shrouded Span. A real monster which likes to feed on heroes and one which has a legend attached.\n\nYou ready for a challenge?</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 107</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What type of challenge?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_LIFE_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 106</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Oh, yes!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_LIFE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Preserving Life -->
+
+<line>
+<lineTag>OPEN_LIFE_NOT</lineTag>
+<lineText>Ah, [name], the next few challenges will take you even deeper into the area and whilst I think your heart is willing my head says you are not quite ready yet.\n\n[FFFF33]Come back to me when you are [00CCFF]Level 107[-].[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return when ready.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_LIFE</lineTag>
+<lineText>I have experience with the scorpions in this area but the one you are destined to fight is far vaster and more powerful and its sting, [FFFF33]Venomstrike[-], will be far more dangerous.\n\nHowever there is a poultice I can make from three types of mushroom that grow in the area. It works against the scorpion stings of the lesser scorpions and so if I make a more powerful concoction it should certainly protect you for a certain time against the beasts vicious sting.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Preserving Life</choiceText>
+<choiceAction>QUEST_ADD 2542</choiceAction>
+<choiceGoto>OPEN_LIFE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_LIFE_2</lineTag>
+<lineText>The three types of mushroom I am seeking all grow in the spider tunnels and flourish in the same places, it is just that some types are far rarer to find and so you need to keep searching.\n\n[FFFF33]You will need five Echocap Mushrooms, three Redblood Mushrooms and one Coldfall Mushroom which sit close to the Shrouded Span leystone.[-]\n\nOnce you have gathered them all you can return to me and I will reward you with the poultice and tell you how to find the monstrous beast.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>On my way.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_LIFE</lineTag>
+<lineText>You have the mushrooms, [name], I can see them poking out the top of your backpack.\n\nNow if you hand them here I'll knock this poultice together and then you'll be as ready as possible to fight Razorclaw.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Thanks, Oskar.</choiceText>
+<choiceAction>STAGE_COMPLETE 2542 3</choiceAction>
+<choiceGoto>DONE_LIFE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_LIFE_2</lineTag>
+<lineText>Razorclaw is vast and dangerous and this poultice, [FFFF33]Razorclaw's Downfall[-], will certainly protect you from its [FFFF33]Venomstrike[-] for a short time.\n\nThis is the best I can do to help you with the battle but if you want you can gather more mushrooms to aid you in a longer battle then you can seek some more.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Prepare for battle!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- More Life to Preserve, Fatal Sting, Razorclaw Revenge Quest Set -->
+
+<line>
+<lineTag>OPEN_QUEST_ALL</lineTag>
+<lineText>So you're ready for a challenge then, [name].\n\nWill it be Razorclaw himself, gathering the mushrooms to make more protection or seeking out our enemies who seek the Occulus?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2543</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>More Life to Preserve.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MORE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2543</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2543 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the mushrooms?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_LIFE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2543 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got the mushrooms!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_MORE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2544</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Fatal Sting.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_STING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 108</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll tackle Razorclaw!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_STING_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2544</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2544 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Razorclaw?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_STING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2544 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've defeated Razorclaw.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_STING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2545</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Razorclaw Returns.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_REVENGE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2545</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2545 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Razorclaw?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_STING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2545 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've defeated Razorclaw.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_REVENGE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2546</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's seek the Occulus.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WRITING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What is Razorclaw?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_RAZORCLAW</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- More Life to Preserve -->
+
+<line>
+<lineTag>OPEN_MORE</lineTag>
+<lineText>You need to gather three types of mushroom from the spider tunnels and they flourish in the same places, it is just that some types are far rarer to find and so you need to keep searching.\n\n[FFFF33]You will need five Echocap Mushrooms, three Redblood Mushrooms and one Coldfall Mushroom.[-]\n\nOnce you have gathered them all you can return to me and I will reward you with more [FFFF33]Razorclaw's Downfall[-] and tell you how to find the monstrous beast.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>On my way.</choiceText>
+<choiceAction>QUEST_ADD 2543</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MORE</lineTag>
+<lineText>You're back with more mushrooms and so I can provide you with more of the poultice you need to battle the beast.\n\nNow if you hand them here I'll knock this [FFFF33]Razorclaw's Downfall[-] together and then you'll be as ready as possible to fight Razorclaw.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>That's great.</choiceText>
+<choiceAction>STAGE_COMPLETE 2543 3</choiceAction>
+<choiceGoto>DONE_MORE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MORE_2</lineTag>
+<lineText>So are you prepared to face Razorclaw or do you want to prepare further?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Prepare for battle!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Fatal Sting -->
+
+<line>
+<lineTag>OPEN_STING_NOT</lineTag>
+<lineText>Ah, [name], I don't feel that you are quite up to the task of tackling Razorclaw just yet.\n\n[FFFF33]Come back to me when you are [00CCFF]Level 108[-].[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return when ready.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_STING</lineTag>
+<lineText>Razorclaw is a scary beast, [name], and one I have no wish to meet again.\n\nMy name comes from an encounter with the beast as a child and scarred me for life, I admit I fear scorpions because of that, especially ones that are as big as a cottage.\n\nI don't wish to put you off your stride my friend, just warn you of the beast you will face.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is the beast?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_STING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_STING_2</lineTag>
+<lineText>[FF3300]Razorclaw[-][FFFF33]can be found in the northern part of the spider tunnels, just at the entrance to one of the paths crossing the shrouded span.\n\nIf you have found the Shrouded Span leystone you should head west from it and then take the first tunnel to the north.\n\nReturn to me once it has been defeated.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider the task done.</choiceText>
+<choiceAction>QUEST_ADD 2544</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_STING</lineTag>
+<lineText>I can see from the twinkle in your eye that the job is done, the beast has been slain for now, and the evil has been dispelled.\n\nThere are those who say the monster cannot be beaten but I feel you have proven them wrong and, I was sure that there was a line of a ballad that spoke of a [class] like you.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Pleased to help.</choiceText>
+<choiceAction>STAGE_COMPLETE 2544 1</choiceAction>
+<choiceGoto>DONE_STING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_STING_2</lineTag>
+<lineText>The monster will return but I now have more about the Occulus you seek, or at least the horrible enemies who seek it as well.\n\nYou can either choose to sally forth to fight monsters, continue your adventures or leave for now and return at a later juncture.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Sally forth!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 109</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>The Occulus?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WRITING_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 108</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's seek the Occulus.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WRITING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Razorclaw's Revenge -->
+
+<line>
+<lineTag>OPEN_REVENGE</lineTag>
+<lineText>I am glad you wish to challenge Razorclaw again as though the creature seems to regenerate on the shadowy magick that flows through this place each defeat shows how we are standing firm to drive it back.\n\n[FFFF33][FF3300]Razorclaw[-] can be found in the northern part of the spider tunnels, just at the entrance to one of the paths crossing the shrouded span. If you have found the Shrouded Span leystone you should head west from it and then take the first tunnel to the north.[-]\n\nReturn to me once it has been defeated.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction>QUEST_ADD 2545</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_REVENGE</lineTag>
+<lineText>That grim smile on your face means I know you have succeeded in beating the beast yet again.\n\nEach time you do so adds to your experience and sends a message to whatever machinations of the dark forces which lurk deep within this place that the evil can be defeated.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I feel great about that.</choiceText>
+<choiceAction>STAGE_COMPLETE 2545 1</choiceAction>
+<choiceGoto>DONE_REVENGE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_REVENGE_2</lineTag>
+<lineText>So are you prepared to face Razorclaw again?\n\nDo you want to prepare further?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Prepare for battle!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2546</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's seek the Occulus.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WRITING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll take a break.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Writings on the Wall -->
+
+
+<line>
+<lineTag>OPEN_WRITING_NOT</lineTag>
+<lineText>[name], I feel the enemies I will send you to face are too tough for you at this time.\n\n[FFFF33]You should return when you are [00CCFF]Level 109[-] and we can discuss things further.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return soon.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WRITING</lineTag>
+<lineText>As the monster fell I had word from others in the Fianna who were within the spider tunnels.\n\nThere are some men with strange armour upon them who seem to have taken an interest in the leystone at the Shrouded Span, as if it has some significance.\n\nIt has oft been said that there is more to be found on the leystones at certain times but I have granted you the mythical Divine Flame to be able to ignite those words to be seen.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Many thanks.</choiceText>
+<choiceAction>QUEST_ADD 2546</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WRITING_2</lineTag>
+<lineText>As the monster fell I had word from others in the Fianna who were within the spider tunnels.\n\nThere are some men with strange armour upon them who seem to have taken an interest in the leystone at the Shrouded Span, as if it has some significance.\n\nIt has oft been said that there is more to be found on the leystones at certain times but one would need the mythical Signal Fire to be able to ignite those words to be seen.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Writings on the Wall.</choiceText>
+<choiceAction>QUEST_ADD 2546</choiceAction>
+<choiceGoto>OPEN_WRITING_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WRITING_3</lineTag>
+<lineText>Ah, I see from your look that you have that power and therefore can investigate what those villains are doing. I'd also suggest that you stop them from continuing their research.\n\n[FFFF33]Head to the Shrouded Span leystone and cast your Divine Flame upon it, then read the words that are revealed there and defeat the [FF3300]Dark Hunter[-] who is there, he should have an Epitath of the Dreamer scroll which they have been using to try and read the leystone themselves.[-]\n\nOnce you have done all those things then return to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_WRITING</lineTag>
+<lineText>I see you return and with the scroll I was talking about, [name].\n\nThe Epitath of the Dreamer often contains rare and hidden knowledge and if you pass it here and tell me what was written on the leystone I should be able to provide more information.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here is what you want.</choiceText>
+<choiceAction>STAGE_COMPLETE 2546 3</choiceAction>
+<choiceGoto>NEXT_WRITING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_WRITING_2</lineTag>
+<lineText>Interesting, [name], most interesting.\n\nThis Epitaph is from [CC00FF]Rath Parras[-] itself, a map of the great gardens and the temple where something once stood. I can only assume it was the [CC00FF]Occulus[-], although as far as I am aware, no one can access it. The words written are in a far more ancient tongue though, perhaps the one who sent you here is able to understand them further and [FFFF33]you should seek out [00CC00]Arbiter Kester[-] again.[-]\n\nAs to us. I'm sure you will encounter the Fianna again.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll speak to Kester.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2545</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's fight Razorclaw again.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_REVENGE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2545</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2545 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Razorclaw?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_STING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2545 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated Razorclaw?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_REVENGE</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Quest Name -->
+
+<!--
+
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+OR
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceCondition></choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_KNOWLEDGE</lineTag>
+<lineText>To the north of this camp are Stinging Spiders and their numbers are increasing, I've certainly seen more of their eggs hatching.\n\n[FFFF33]If you can defeat five of the [FF3300]Stinging Spiders[-], then return to me[-], we can talk further.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat them!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WEB</lineTag>
+<lineText>As you explore deeper into the tunnels to the north [FFFF33]you will find some [FF3300]Pouncing Spiders[-]very close to where your previous targets were[-] amongst the others of their kind.\n\nThey create a very special type of silk and if you can [FFFF33]gather five Binding Webs[-] we Fianna can use them to bind our armour and weapons together.\n\nDo this for me and I shall share more tales when you return.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the webs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LIFE</lineTag>
+<lineText>The three types of mushroom I am seeking all grow in the spider tunnels and flourish in the same places, it is just that some types are far rarer to find and so you need to keep searching.\n\n[FFFF33]You will need five Echocap Mushrooms, three Redblood Mushrooms and one Coldfall Mushroom which all grow near the Shrouded Span leystone.[-]\n\nOnce you have gathered them all you can return to me and I will reward you with the poultice and tell you how to find the monstrous beast.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the mushrooms.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_STING</lineTag>
+<lineText>[FFFF33][FF3300]Razorclaw[-] can be found in the northern part of the spider tunnels. Just at the entrance to one of the paths crossing the shrouded span.\n\nIf you have found the Shrouded Span leystone you should head west from it and then take the first tunnel to the north.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WRITING</lineTag>
+<lineText>[FFFF33]Head to the Shrouded Span leystone and cast your Divine Flame upon it, then read the words that are revealed there and defeat the [FF3300]Dark Hunter[-] who is there, he should have an Epitath of the Dreamer scroll which they have been using to try and read the leystone themselves.[-]\n\nOnce you have done all those things then return to me.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2545</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's fight Razorclaw again.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_REVENGE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2545</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2545 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Razorclaw?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_STING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2545 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated Razorclaw?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_REVENGE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Info -->
+
+<line>
+<lineTag>INFO_RAZORCLAW</lineTag>
+<lineText>When we first came to these caves we saw scratchings on the walls by the [CC00FF]Boggan[-] inhabitants who feared a terrifying beast, a vast clawed scorpion who seemed to have been awoken as they mined deeper in their hopes of finding a powerful and mystical place.\n\nIt is said this was Razorclaw itself, the scorpion not merely being the monster you see but fuelled by the evil of Crom, powered by fear and terrible in purpose.\n\nWhen we came we thought the creature was just a legend, or some type of allegory for [CC00FF]The Morrigan[-] but then, as the shadows across the world lengthened, we realised it was real.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Is there more?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_RAZORCLAW_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_RAZORCLAW_2</lineTag>
+<lineText>My father fought the beast when I was just a child, tied to his back for safety as he foraged the spider tunnels.\n\nI remember screaming out as the vast shadow engulfed us both and before my father had turned to face the beast it had scarred me from shoulder to navel, hence my name.\n\nWhilst my father bested the beast in battle and thought it destroyed it returned.\n\nLike a symbol of the encroaching darkness I think all you can do is drive it back and never kill it.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks, Oskar.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+</xml>

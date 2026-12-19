@@ -1,0 +1,104 @@
+<!-- Vika the Skilled -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1891 3</startCondition>
+<startGoto>CURRENT_SEGNA</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1891 2</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome to Farcrag Castle, [class].\n\nWould you like me to tell you about upgrading your skills?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Upgrading skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILLS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<!--<lineText>On a tour of the castle are you, [name]? This is the Market District - you can often find traders here. You've gained a few levels as a [class], I see, so you'll be able to upgrade your skills. Now you should go and talk to Segna the Scholar - just head east from where we are now, then turn south into the courtyard. You'll find her there.</lineText>-->
+<lineText>On a tour of the castle are you, [name]? You've gained a few levels as a [class], I see, so don't forget to upgrade your skills!\n\nYou should go and talk to Segna the Scholar when you're ready - just head east from where we are now, then turn south into the courtyard. You'll find her there.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Upgrading skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILLS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to Segna.</choiceText>
+<choiceAction>STAGE_COMPLETE 1891 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SEGNA</lineTag>
+<lineText>Now you should go and talk to Segna the Scholar about Leystones and fast-travel. You can find her in the courtyard, studying the Leystone there.\n\nJust head east from where we are now, then turn south into the courtyard.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Segna.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SKILLS</lineTag>
+<lineText pageNext="Next.">Each level you gain gives you one point to put into your skills.\n\nUpgrading skills by putting points into them makes them more powerful.</lineText>
+
+<lineText pageNext="Next.">To upgrade a skill, tap the menu button in the upper-left corner of the screen, and go to the Skills Page.\n\nFrom here you can tap the skill you want to upgrade to allocate points to it.</lineText>
+
+<lineText>A quick word of warning: upgrading your skills makes them more powerful, but also makes them cost more energy.\n\nMake sure that you have enough total energy to use a skill before you upgrade it.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1891 2</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 1891 2</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

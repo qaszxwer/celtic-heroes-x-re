@@ -1,0 +1,65 @@
+<xml>
+
+<start>
+<startCondition>QUEST_CURRENT 1625</startCondition>
+<startGoto>FALL2014_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1624</startCondition>
+<startGoto>FALL2014_QUEST</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Is there something I can help you with [race]? I'm a little busy at the moment perhaps you should ask someone else?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What brings you here?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RESPONSE_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Sorry, I have to go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RESPONSE_1</lineTag>
+<lineText>Orders from Farcrag. This job can be difficult but it puts food on the table while my husband is fighting above ground. These are dangerous times, but I'm sure a [class] like you can fight off anything in these caves.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FALL2014_QUEST</lineTag>
+<lineText>Ooh... that was very strange. I remember being bitten by a spider, then everything is a blur.\n\nAll I can recall after that is a swimming sensation in my head, and the sound of hundreds of tiny legs all scuttling together... then suddenly, you're standing in front of me with some sort of talisman.\n\nI don't know what you did, but I'm certainly feeling better.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm glad you're better.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,87 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 458</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 458 7</startCondition>
+<startGoto>CURRENT_MINER</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<!--<lineText>Aaargh, I'm so ill.</lineText>-->
+<lineText>Stay back! Stay back, you... *cough*... you spectre! You monster of shadow and bone, you will not claim me yet!</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 458 7</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Offer purified water.</choiceText>
+<choiceAction>STAGE_COMPLETE 458 7</choiceAction>
+<choiceGoto>GIVE_WATER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 458 7</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GIVE_WATER</lineTag>
+<!--<lineText>Ah, thank you, [class], now I feel much better. You should go and talk to Master MacBonnar back at the encampment now.</lineText>-->
+<lineText>You will not... wait... the apparition fades before my eyes. It must have been caused by the plague. You are a [race], not a monster, and you have helped save my life. Thank you, noble [class]. All among this party are cured of the plague now, it seems. You should go and talk to Master MacBonnar back at the Expedition Encampment now. I'm sure when he hears of your actions here he'll want to reward you.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MINER</lineTag>
+<lineText>You should go and talk to Master MacBonnar back at the Expedition Encampment now. I'm sure when he hears of your actions here he'll want to reward you.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Spectres and apparitions trouble me no more, thanks to you, brave [class]. Soon I shall be well enough to move, and then we shall return to the Expedition Encampment.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,264 @@
+<xml>
+<start>
+<startCondition>STAGE_AVAILABLE 2990 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+<start>
+<startCondition>QUEST_CURRENT 2990</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+<start>
+<startCondition>QUEST_AVAILABLE 2990</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2989 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+<start>
+<startCondition>QUEST_CURRENT 2989</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+<start>
+<startCondition>QUEST_AVAILABLE 2989</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2987 1</startCondition>
+<startGoto>DUNES_OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 2989</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2990</startCondition>
+<startGoto>FACTION_INFO</startGoto>
+</start>
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hello [name], I wish you greetings from all Liches here in the Corrupted Gardens.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Good Bye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FACTION_INFO</lineTag>
+<lineText>Hello [name], I don't have any tasks for you at the moment. \n\nWe are pleased with your service so far and will offer you more tasks as you build up your Faction Level with us. \n\nPlease continue to return as we will only trust our most devoted soldiers with our Faction's secrets.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Good Bye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- ACCORSS THE DUNES -->
+
+<line>
+<lineTag>DUNES_OPEN</lineTag>
+<lineText>Down with the Reapers! \n\nOh, you're not a Reaper, what do you want?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What are you doing here?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DUNES_STORY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DUNES_STORY</lineTag>
+<lineText>We are the guardians of the Gardens! \n\nWe stand guard over a powerful secret that the gods entrusted to us eons ago. The evil Reapers have claimed they too hold a secret of the gods but we have proof that they are corrupted by Crom and must be destroyed!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>This sounds familiar.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DUNES_STORY_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DUNES_STORY_2</lineTag>
+<lineText>Familiar? \n\nHave you been meeting with the cursed Reapers?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Of course not.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DUNES_STORY_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DUNES_STORY_3</lineTag>
+<lineText>Good. Well if you wish to join us in the defence of this land then return here soon, and prepare for battle!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction>STAGE_COMPLETE 2987 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- FACTION QUESTS -->
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>So [name] you've decided to join us? That is excellent, we can always use a [class] like you.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2989</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Proving Yourself</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PROVING_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2989</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What am I doing?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PROVING_CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2989</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2989 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated the Reavers.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PROVING_FINISH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2990</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Further Proof</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FURTHER_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2990</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What am I doing?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FURTHER_CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2990</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2990 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated the Reavers.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FURTHER_FINISH</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Proving Yourself -->
+<line>
+<lineTag>PROVING_OPEN</lineTag>
+<lineText>You must prove yourself [name]. All new recruits must show that they can handle themselves in battle and now's your chance. Do you think that you're up to the challenge?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Of course!</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>PROVING_OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not now.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PROVING_OPEN_2</lineTag>
+<lineText>I hope that you are as I am sending you against the Reavers at once. \n\nWe have spottd thier scouts infiltrating our territory and they must be beaten back to stop their spying. You must defeat five Reaver Scouts or Advancers.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will!</choiceText>
+<choiceAction>QUEST_ADD 2989</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PROVING_CURRENT</lineTag>
+<lineText>You must defeat five Reaver Scouts or Advancers. Hurry back here when you have managed to beat the Reavers!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will!</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PROVING_FINSH</lineTag>
+<lineText>That is great news [name]! Our defeat of these vile Reavers grows closer with every success. \n\nMake sure to return if you are looking for any further missions against the Reavers.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will!</choiceText>
+<choiceAction>QUEST_COMPLETE 2989</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Further Proof -->
+<line>
+<lineTag>FURTHER_OPEN</lineTag>
+<lineText>You must prove yourself [name]. All new recruits must show that they can handle themselves in battle and now's your chance. Do you think that you're up to the challenge?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Of course!</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>FURTHER_OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not now.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FURTHER_OPEN_2</lineTag>
+<lineText>I hope that you are as I am sending you against the Reavers at once. \n\nWe have spottd thier scouts infiltrating our territory and they must be beaten back to stop their spying. You must defeat five Reaver Scouts or Advancers.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will!</choiceText>
+<choiceAction>QUEST_ADD 2990</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FURTHER_CURRENT</lineTag>
+<lineText>You must defeat five Reaver Scouts or Advancers. Hurry back here when you have managed to beat the Reavers!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will!</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FURTHER_FINSH</lineTag>
+<lineText>That is great news [name]! Our defeat of these vile Reavers grows closer with every success. \n\nMake sure to return if you are looking for any further missions against the Reavers.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will!</choiceText>
+<choiceAction>QUEST_COMPLETE 2990</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+</xml>

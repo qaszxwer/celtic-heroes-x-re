@@ -1,0 +1,124 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2980</startCondition>
+<startGoto>PLANTS_POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2980</startCondition>
+<startGoto>PLANTS_FINISHED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2980</startCondition>
+<startGoto>OPEN_PLANTS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2979 0</startCondition>
+<startGoto>DONE_GATES_1</startGoto>
+</start>
+
+<!-- OPEN STATEMENTS -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>We must stand tall against the threat posed to all of Dal Riata, [name]. If [CC00FF]Crom[-] continues weakening the bonds on his prison, he'll break free and wreak havoc!\n\nWe must not let this come to pass.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Agreed.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- QUESTS -->
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>Welcome back [name], are you willing to help us restore peace to this land?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Prickly Plants</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN_PLANTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- THROUGH THE GATES -->
+
+<line>
+<lineTag>DONE_GATES_1</lineTag>
+<lineText>A new recruit? Excellent! Welcome to the Corrupted Gardens [name]. \n\nSo Farrach sent you did he? Well you must have impressed him.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Hopefully.</choiceText>
+<choiceAction>STAGE_COMPLETE 2979 0</choiceAction>
+<choiceGoto>DONE_GATES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GATES_2</lineTag>
+<lineText>It seems that the evil of Crom has corrupted this place worse than we could have imagined. \n\nOnce this land was a garden of such beauty, its like never before seen in this world. Although it was created as a place of sanctuary and healing for the Gods, it has now fallen into ruin, ravaged by the countless battles throughout the ages.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What can be done?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>DONE_GATES_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GATES_3</lineTag>
+<lineText>The Wardens must force back the forces of evil and reseal the prison of [FF33CC]Crom[-], which is deep within the fortress of Rath Parras. Also the healers of our order wish to return this desert to it's previous splendor. \n\nI suggest that you find [00CC00]Warden Ciaran[-] who is trying to learn more of what happened to this land.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Prickly Plants</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PLANTS</choiceGoto>
+</choice>
+</line>
+
+<!-- PRICKLY PLANTS -->
+
+<line>
+<lineTag>OPEN_PLANTS</lineTag>
+<lineText>Thank you for offering your aid [name], we need more heroes like you. \n\n[00CC00]Warden Ciaran[-] is nearby and I hear that he is looking for help in restoring life back into the plants of this land. Will you help him?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will!</choiceText>
+<choiceAction>QUEST_ADD 2980</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PLANTS_CURRENT</lineTag>
+<lineText>Thank you for offering your aid [name], we need more heroes like you. \n\n[00CC00]Warden Ciaran[-] is nearby and I hear that he is looking for help in restoring life back into the plants of this land. Will you help him?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PLANTS_POSTCOMP</lineTag>
+<lineText>Thank you for all your help [name]. \n\nI don't have any further tasks for you currently, but check with the other Wardens nearby, there are always things needing doing around here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

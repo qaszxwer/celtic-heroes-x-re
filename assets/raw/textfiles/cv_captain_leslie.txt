@@ -1,0 +1,181 @@
+<!-- Captain Leslie
+Occupation: Soldier
+Location: Lir's Reach, Highshore
+Associated Quests: The Man Who Cried Wolf (7), The Alpha Snarl (8), Liath Chapel (9)
+-->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 7 0</startCondition>
+<startGoto>OPEN_ALT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 8 0</startCondition>
+<startGoto>WOLF_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 8</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 9</startCondition>
+<startGoto>CURRENT_MONK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 9</startCondition>
+<startGoto>POST_COMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 8</startCondition>
+<startGoto>QUEST_2</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>There's a legend of a monstrous wolf that lives in the hills, and can drive other wolves into a violent frenzy when it's near. It's called the Alpha Snarl.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Alpha Snarl</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>We've had reports from crofters up in the hills of a giant red wolf leading a pack of ordinary grey wolves in attacks against people. I want you to search for this monster, and if you find it, bring me back its claws as proof.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 8</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ALT</lineTag>
+<lineText>Ranger McKay sent you? Good, I've need of some able fighters right now. Grab your gear and talk to me again when you're ready.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction>STAGE_COMPLETE 7 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I'll keep watch for anything coming this way, you keep looking for the Alpha Snarl.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>But I can't find it!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HOW</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HOW</lineTag>
+<lineText>Not all monsters are visible right away. Some of them are what we call 'rare' monsters, and they only appear from time to time. You might have to kill a few normal wolves in the area before you attract its attention. Keep looking.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WOLF_DEAD</lineTag>
+<lineText>Ah, you have the beast's claws! My thanks [class], you've helped make the area a safer place. There's nothing more to help with here, but I have another task that you could assist me in. Talk to me again when you're ready.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction>STAGE_COMPLETE 8 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2</lineTag>
+<lineText>The monks at Liath Chapel have reported that one of their relics has gone missing, but I haven't had time to travel over there yet. I want you to go over there to investigate in my place.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 9</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MONK</lineTag>
+<lineText>Get down to Liath Chapel, it's just east of here. Talk to Brother Simon.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Now that the Alpha Snarl is gone, everything seems so much more... peaceful.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

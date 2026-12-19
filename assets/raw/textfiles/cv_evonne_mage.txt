@@ -1,0 +1,362 @@
+<!-- New Mage Book Vendor -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 168</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>OPEN_MAGE_2</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>OPEN_MAGE_1</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText className="WARRIOR">Ah, you're a [class]. I'm sorry, but I don't think that the spell books I sell you be of any use to you.\n\nYou should go and talk to [00CC00]Glamora the Warrior[-] instead.</lineText>
+
+<lineText className="DRUID">Ah, you're a [class]. I'm sorry, but I don't think that the spell books I sell you be of any use to you.\n\nYou should go and talk to [00CC00]Aspen the Druid[-] instead.</lineText>
+
+<lineText className="RANGER">Ah, you're a [class]. I'm sorry, but I don't think that the spell books I sell you be of any use to you.\n\nYou should go and talk to [00CC00]Cathal the Ranger[-] instead.</lineText>
+
+<lineText className="ROGUE">Ah, you're a [class]. I'm sorry, but I don't think that the spell books I sell you be of any use to you.\n\nYou should go and talk to [00CC00]Knavelaw the Rogue[-] instead.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_MAGE_1</lineTag>
+<lineText>I am Evonne the Mage. Mighty in both the powers of fire and ice, able to bend both to my will and cast such powerful spells that even the mightiest trolls of Carrowmore Tunnels have fallen before me.\n\nNow I choose to teach others in the ways of magic, through the Manuals I have written.\n\nNow, [name], as soon as you have spoken to Lord MacLir about the problems in Crookback Hollow you can return to me to learn my skills by reading my Training Manuals.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MAGE_2</lineTag>
+<lineText>I am Evonne the Mage. Mighty in both the powers of fire and ice, able to bend both to my will and cast such powerful spells that even the mightiest trolls of Carrowmore Tunnels have fallen before me.\n\nNow I choose to teach others in the ways of magic, through the Manuals I have written.\n\nIf you have the gold you can learn from my Training Manuals.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Training Manuals.</choiceText>
+<choiceAction>SHOP 1059</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I use Manuals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>Training Manuals can be read to acquire new skills. You can find Training Manuals in your Inventory, and can read them by tapping on the book icon and then tapping 'use'.\n\nIf you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Hotbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WARRIOR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Farewell, [race].\n\nMay a keen eye guide your arrows straight to the heart of your enemies.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+
+
+<line>
+<lineTag>OPEN_MAGE_1</lineTag>
+<lineText>Ah, you come seeking knowledge, as any true student of magic should. The tomes I carry contain instructions on how to cast a range of powerful spells. Perhaps you would like to peruse my stock?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes, let me see.</choiceText>
+<choiceAction>SHOP 1030</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What are spell tomes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MAGE_2</lineTag>
+<lineText>Ah, you come seeking knowledge, as any true student of magic should. The tomes I carry contain instructions on how to cast a range of powerful spells. Perhaps you would like to peruse my stock?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes, let me see.</choiceText>
+<choiceAction>SHOP 1034</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What are spell tomes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MAGE_3</lineTag>
+<lineText>Ah, you come seeking knowledge, as any true student of magic should. The tomes I carry contain instructions on how to cast a range of powerful spells. Perhaps you would like to peruse my stock?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes, let me see.</choiceText>
+<choiceAction>SHOP 1039</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What are spell tomes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MAGE_4</lineTag>
+<lineText>Ah, you come seeking knowledge, as any true student of magic should. The tomes I carry contain instructions on how to cast a range of powerful spells. Perhaps you would like to peruse my stock?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes, let me see.</choiceText>
+<choiceAction>SHOP 1044</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What are spell tomes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MAGE_5</lineTag>
+<lineText>Ah, you come seeking knowledge, as any true student of magic should. The tomes I carry contain instructions on how to cast a range of powerful spells. Perhaps you would like to peruse my stock?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes, let me see.</choiceText>
+<choiceAction>SHOP 1049</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What are spell tomes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_5</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MAGE_6</lineTag>
+<lineText>Ah, you come seeking knowledge, as any true student of magic should. The tomes I carry contain instructions on how to cast a range of powerful spells. Perhaps you would like to peruse my stock?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes, let me see.</choiceText>
+<choiceAction>SHOP 1054</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What are spell tomes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_6</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MAGE_7</lineTag>
+<lineText>Ah, you come seeking knowledge, as any true student of magic should. The tomes I carry contain instructions on how to cast a range of powerful spells. Perhaps you would like to peruse my stock?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes, let me see.</choiceText>
+<choiceAction>SHOP 1059</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What are spell tomes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_7</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>I am always here to quench your thirst for knowledge, [name]. I look forward to seeing you again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_1</lineTag>
+<lineText>Spell Tomes can be read to acquire new skills. You can find Spell Tomes in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MAGE_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>Spell Tomes can be read to acquire new skills. You can find Spell Tomes in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MAGE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_3</lineTag>
+<lineText>Spell Tomes can be read to acquire new skills. You can find Spell Tomes in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MAGE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_4</lineTag>
+<lineText>Spell Tomes can be read to acquire new skills. You can find Spell Tomes in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MAGE_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_5</lineTag>
+<lineText>Spell Tomes can be read to acquire new skills. You can find Spell Tomes in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MAGE_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_6</lineTag>
+<lineText>Spell Tomes can be read to acquire new skills. You can find Spell Tomes in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MAGE_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_7</lineTag>
+<lineText>Spell Tomes can be read to acquire new skills. You can find Spell Tomes in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MAGE_7</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

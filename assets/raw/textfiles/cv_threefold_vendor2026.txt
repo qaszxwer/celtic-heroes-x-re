@@ -1,0 +1,159 @@
+<xml>
+
+    <line>
+    <lineTag>OPEN</lineTag>
+    <lineText>Welcome [name]. The Threefold Harvest has returned to Dal Riata. Through the [FFFF33]Court of the Sun[-], [99CCFF]Court of the Moon[-] and [FFCC66]Court of the Solstice[-], you can exchange seasonal fragments and crowns for Regal, Ascending and Exalted rewards.</lineText>
+
+    <choice>
+    <choiceOptions>[P]</choiceOptions>
+    <choiceText>Court of the Sun</choiceText>
+    <choiceAction></choiceAction>
+    <choiceGoto>SUN_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[P]</choiceOptions>
+    <choiceText>Court of the Moon</choiceText>
+    <choiceAction></choiceAction>
+    <choiceGoto>MOON_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[P]</choiceOptions>
+    <choiceText>Court of the Solstice</choiceText>
+    <choiceAction></choiceAction>
+    <choiceGoto>SOLSTICE_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Goodbye.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>-1</choiceGoto>
+    </choice>
+    </line>
+
+
+    <line>
+    <lineTag>SUN_SHOP</lineTag>
+    <lineText>The [FFFF33]Court of the Sun[-] rewards champions who hunt seasonal creatures across Dal Riata. Exchange your Fragments of the Sun and collected crowns here.</lineText>
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Regal Crowns of the Sun</choiceText>
+    <choiceAction>TOKENVENDOR 741</choiceAction>
+    <choiceGoto>SUN_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Ascending Crowns of the Sun</choiceText>
+    <choiceAction>TOKENVENDOR 744</choiceAction>
+    <choiceGoto>SUN_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Exalted Crowns of the Sun</choiceText>
+    <choiceAction>TOKENVENDOR 747</choiceAction>
+    <choiceGoto>SUN_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Fragment Exchange - Sun</choiceText>
+    <choiceAction>TOKENVENDOR 750</choiceAction>
+    <choiceGoto>SUN_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Return.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>OPEN</choiceGoto>
+    </choice>
+    </line>
+
+
+    <line>
+    <lineTag>MOON_SHOP</lineTag>
+    <lineText>The [99CCFF]Court of the Moon[-] rewards hunters who complete seasonal bounties. Exchange your Fragments of the Moon and collected crowns here.</lineText>
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Regal Crowns of the Moon</choiceText>
+    <choiceAction>TOKENVENDOR 742</choiceAction>
+    <choiceGoto>MOON_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Ascending Crowns of the Moon</choiceText>
+    <choiceAction>TOKENVENDOR 745</choiceAction>
+    <choiceGoto>MOON_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Exalted Crowns of the Moon</choiceText>
+    <choiceAction>TOKENVENDOR 748</choiceAction>
+    <choiceGoto>MOON_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Fragment Exchange - Moon</choiceText>
+    <choiceAction>TOKENVENDOR 751</choiceAction>
+    <choiceGoto>MOON_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Return.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>OPEN</choiceGoto>
+    </choice>
+    </line>
+
+
+    <line>
+    <lineTag>SOLSTICE_SHOP</lineTag>
+    <lineText>The [FFCC66]Court of the Solstice[-] holds rewards tied to Threefold Mystery Bags. Exchange your Solstice fragments and crowns here, or use duplicate Regal Crowns to progress through the colour collection.</lineText>
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Regal Crowns of the Solstice</choiceText>
+    <choiceAction>TOKENVENDOR 743</choiceAction>
+    <choiceGoto>SOLSTICE_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Ascending Crowns of the Solstice</choiceText>
+    <choiceAction>TOKENVENDOR 746</choiceAction>
+    <choiceGoto>SOLSTICE_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Exalted Crowns of the Solstice</choiceText>
+    <choiceAction>TOKENVENDOR 749</choiceAction>
+    <choiceGoto>SOLSTICE_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Crown of the Solstice Exchange</choiceText>
+    <choiceAction>TOKENVENDOR 752</choiceAction>
+    <choiceGoto>SOLSTICE_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Return.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>OPEN</choiceGoto>
+    </choice>
+    </line>
+
+</xml>

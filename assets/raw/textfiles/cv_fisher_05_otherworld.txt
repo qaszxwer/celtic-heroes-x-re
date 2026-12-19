@@ -1,0 +1,336 @@
+<!-- Fishing NPC for the Otherworld -->
+
+<!--===================== DECLARATION SECTION ======================-->
+
+<stringSub originalString="RPT_QUEST_1">
+<stringSubLine replacementString="MORTHAR FISH"/>
+</stringSub>
+
+<stringSub originalString="RPT_QUEST_FISH_1">
+<stringSubLine replacementString="Morthar Fish"/>
+</stringSub>
+
+
+
+<stringSub originalString="ROD_QUEST_1">
+<stringSubLine replacementString="A Royal Feast"/>
+</stringSub>
+
+<stringSub originalString="ROD_QUEST_1_FISH">
+<stringSubLine replacementString="King Morthar Fish"/>
+</stringSub>
+
+
+
+<!--===================== OPENING SECTION ======================-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Howdy [class]. I must say, it's a beautiful day outside!\n\nBirds are singing, flowers are blooming, and fish are jumping! Truly Rosmerta is watching over us anglers!\n\nI have some tasks you can do for me if you're interested, as well as the ability to cook some of the local fish and even sell you a new fishing rod if you need one.</lineText>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Fishing Quests.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FISHING</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Cooking Fish.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_COOKING</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Fishing Rods.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--===================== REPEATABLE QUEST SECTION ======================-->
+
+<line>
+<lineTag>OPEN_FISHING</lineTag>
+<lineText>So you're looking to a bit of fishing in the great outdoors eh? Well, I've got a few things you could help me with!\n\nAll of these quests will award you fishing experience, as a token of my thanks for helping me out!\n\nSo, fancy pitching in?</lineText>
+
+<!-- Rpt Quest 1 Opts -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2576</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[RPT_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEATABLE_QUEST_ADD_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2576</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2576 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[RPT_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEATABLE_QUEST_CURRENT_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2576 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[RPT_QUEST_1]</choiceText>
+<choiceAction>STAGE_COMPLETE 2576 1</choiceAction>
+<choiceGoto>REPEATABLE_QUEST_COMPLETE_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Repeatable Quest 1 -->
+
+<line>
+<lineTag>REPEATABLE_QUEST_ADD_1</lineTag>
+<lineText>I quite fancy putting on a bit of a feast for the villagers, [class].\n\nI'd like you to bring me ten [RPT_QUEST_FISH_1] so that I can get to work on making some food!\n\nThey can be found at fishing spots around Stonevale Lake.</lineText>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2576</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2576</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Another time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>REPEATABLE_QUEST_CURRENT_1</lineTag>
+<lineText>Have you found those ten [RPT_QUEST_FISH_1] yet [class]? They can be caught at fishing spots around Stonevale Lake.\n\nThe sooner you bring them to me, the sooner I can start preparing them for the villagers!</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>REPEATABLE_QUEST_COMPLETE_1</lineTag>
+<lineText>Ah, [class], good to see you return! I'll get to work on preparing the [RPT_QUEST_FISH_1] for later.\n\nLet me share a few nuggets of fishing wisdom with you in return, something you can put to practical use on this glorious day!</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>You're welcome.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--===================== COOKING SECTION ======================-->
+
+<line>
+<lineTag>OPEN_COOKING</lineTag>
+<lineText>I'm more than happy to prepare and cook any fish you catch provided you can provide some spices for the recipe.\n\nAll the food I prepare boosts one of your stats and either health or energy regeneration rates for fifteen minutes, making them a fine meal while adventuring.\n\nSo what'll it be?</lineText>
+
+<choice>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>Cooking.</choiceText>
+<choiceAction>TOKENVENDOR 42</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>I need some spices.</choiceText>
+<choiceAction>SHOP 15038</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!--===================== ROD SECTION ======================-->
+
+<line>
+<lineTag>OPEN_RODS</lineTag>
+<lineText>You're interested in getting a new fishing rod then, eh [class]??\n\nI have some rods to sell, and might also have a special one tucked away if you're wanting a bit of a challenge.\n\nWhat can I get ya?</lineText>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>When's my next rod quest?</choiceText>
+<choiceCondition>QUEST_NOT_COMPLETE 2589</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2589</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>ROD_QUEST_INFO_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>When's my next rod quest?</choiceText>
+<choiceCondition>QUEST_COMPLETE 2589</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>ROD_QUEST_INFO_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[ROD_QUEST_1]</choiceText>
+<choiceCondition>QUEST_AVAILABLE 2589</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>ROD_QUEST_ADD_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2589</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2589 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[ROD_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ROD_QUEST_CURRENT_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2589 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[ROD_QUEST_1]</choiceText>
+<choiceAction>STAGE_COMPLETE 2589 1</choiceAction>
+<choiceGoto>ROD_QUEST_COMPLETE_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Rod Quest 1 -->
+
+<line>
+<lineTag>ROD_QUEST_ADD_1</lineTag>
+<lineText>I've always been curious to see just how big the [ROD_QUEST_1_FISH] of Stonevale really are!\n\nIf you want a flashy new fishing rod, catch four [ROD_QUEST_1_FISH] and bring them back to me, we'll do a trade!\n\nI've heard they can only be caught around Stonevale Farm, but I've never seen one myself!</lineText>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2589</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it!</choiceText>
+<choiceAction>QUEST_ADD 2589</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>A bit later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>ROD_QUEST_CURRENT_1</lineTag>
+<lineText>Have you managed to catch any [ROD_QUEST_1_FISH] yet?\n\nRemember, you should be fishing in the waters around Stonevale Farm for them.</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>ROD_QUEST_COMPLETE_1</lineTag>
+<lineText>By the gods, they're huge!\n\nHere you go, [class], I'll happily give up this rod for those four fish. It should help you catch even bigger ones, though I don't know how any fish could be bigger than these!\n\nThere's no way I'm going to be able to eat this much fish...</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Rod Quest Info -->
+
+<line>
+<lineTag>ROD_QUEST_INFO_1</lineTag>
+<lineText>Looking to hunt some rarer fish and get a nice new rod in return eh [class]?\n\n[FFFF33]When you reach fishing level 150 return to me and I'll have a task for you to complete.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ROD_QUEST_INFO_2</lineTag>
+<lineText>Unfortunately [class], I have no more rod quests to offer you.\n\n[FFFF33]MURKY VAULT FISHING NPC in Fingals Cave should be able to offer you your next rod quest at fishing level 170.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+</line>
+
+<!--===================== END SECTION ======================-->
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Goodybe.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

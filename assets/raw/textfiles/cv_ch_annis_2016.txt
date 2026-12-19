@@ -1,0 +1,229 @@
+<!-- Annis the Astonomer -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2429</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2428</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2429 3</startCondition>
+<startGoto>HAND_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2428 3</startCondition>
+<startGoto>HAND_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2429</startCondition>
+<startGoto>CURRENT_PURE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2428</startCondition>
+<startGoto>CURRENT_FRACTURED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2429</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2428</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startCondition>
+</start>
+-->
+
+<line>
+<lineTag>WHO_NO_QUEST</lineTag>
+<lineText>My name is Annis and I am interested in the movement of the stars.\n\nYou may ask why I am deep within a cave system, in a dress like this, but you should know that there are some crystal outcroppings I am seeking and when you reach Level 5 I would be delighted if you could help me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_ALL</lineTag>
+<lineText>Hail, [name], would you have time to aid a lady philosopher refine her eyeglass?\n\nThese tunnels are awfully dangerous and, whilst I am well versed in tinkering about with contraptions, I am no [class].\n\nSo some aid would be most welcome, please!</lineText>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Eyeglass?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_EYEGLASS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2428</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 16</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Crystal Gazing.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_FRACTURED_CRYSTAL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2429</choiceCondition>
+<choiceCondition>LEVEL_GREATER_THAN 15</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Crystal Clear.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_PURE_CRYSTAL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_EYEGLASS</lineTag>
+<lineText>Ah, yes, I see you are interested in devices and contraptions yourself, [name].\n\nI make all kinds of things, but recently I have been creating an eyeglass which will allow me to see the stars in the firmament more closely.\n\nA colleague gave me some crystals that were from this cave and now I need more to aid my research further, so I can see the fine details of the stars.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_FRACTURED_CRYSTAL</lineTag>
+<lineText>My eyeglass uses crystals of three colours: Red, Blue and Green.\n\nI know there are fractured crystal outcroppings located around Crookback Hollow and I need one Red Fractured Shard, one Blue Fractured Shard and one Green Fractured Shard to continue my research.\n\nThey grow quickly and should be easy to find but please take care with those nasty Crookback's.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the fractured outcrops.</choiceText>
+<choiceAction>QUEST_ADD 2428</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_PURE_CRYSTAL</lineTag>
+<lineText>Now I know I need pure crystal to be able to observe the firmament more clearly.\n\nThe pure crystal outcroppings located on the path to King Grotspew's Lair and I need one Red Pure Crystal, one Blue Pure Crystal and one Green Pure Crystal to continue my research.\n\nThey grow quickly and should be easy to find but please take care with those nasty Crookback's.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the pure outcrops.</choiceText>
+<choiceAction>QUEST_ADD 2429</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAND_IN_ALL</lineTag>
+<lineText>You're back, [name].\n\nDid you find the crystal outcroppings I need?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2428 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 2428 3</choiceAction>
+<choiceGoto>POSTCOMP_FRACTURED</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2429 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 2429 3</choiceAction>
+<choiceGoto>POSTCOMP_PURE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_FRACTURED</lineTag>
+<lineText>Ah, perfect, [name]! These are exactly what I need to further my experiments.\n\nIn return I can grant you this bracelet. When you wear this bracelet it will enhance your armour, lowering the damage taken in combat.\n\nIf you come back tomorrow you can gain more experience and earn a new bracelet which can be sold to traders for some gold.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow, then.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_PURE</lineTag>
+<lineText>Ah, perfect, [name]! These are exactly what I need to further my experiments.\n\nIn return I can grant you this bracelet. When you wear this bracelet it will enhance your armour, lowering the damage taken in combat.\n\nIf you come back tomorrow you can gain more experience and earn a new bracelet which can be sold to traders for some gold.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow, then.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FRACTURED</lineTag>
+<lineText>My eyeglass uses crystals of three colours: Red, Blue and Green.\n\nI know there are fractured crystal outcroppings located around Crookback Hollow and I need one Red Fractured Shard, one Blue Fractured Shard and one Green Fractured Shard to continue my research.\n\nThey grow quickly and should be easy to find but please take care with those nasty Crookback's.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find the fractured outcrops.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PURE</lineTag>
+<lineText>The pure crystal outcroppings located on the path to King Grotspew's Lair and I need one Red Pure Crystal, one Blue Pure Crystal and one Green Pure Crystal to continue my research.\n\nThey grow quickly and should be easy to find but please take care with those nasty Crookback's.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find the pure outcrops.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Come back and see me tomorrow, [name].\n\nI'll have some more work for you then.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

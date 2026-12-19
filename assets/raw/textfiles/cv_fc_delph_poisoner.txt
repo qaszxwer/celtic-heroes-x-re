@@ -1,0 +1,631 @@
+<!-- Delph Poisoner -->
+ 
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2322 4</startCondition>
+<startGoto>INFO_TRUTH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2670 0</startCondition>
+<startGoto>DONE_SNAKE</startGoto>
+</start>
+
+<!--
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I see people like you all over the place. Heroes!\n\nDelph feels you are not right for him yet... but when the time is right Delph is more than willing to share!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Share?!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+-->
+
+<!-- Quest Master -->
+
+<line>
+<lineTag>OPEN_QUEST_ALL</lineTag>
+<lineText>Beautiful, pure, healthy, flawless tools!\n\nYou will gather tools for Delph, and perhaps, Delph will share his magnificence with you!</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2673</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Deathmute</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DEATHMUTE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2673</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2673 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DEATHMUTE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2672</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Weeding Out The Weak</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WEEDING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2672</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2672 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are these blooms?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_WEEDING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2672 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got the blooms.</choiceText>
+<choiceAction>STAGE_COMPLETE 2672 3</choiceAction>
+<choiceGoto>DONE_WEEDING</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2924</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>More Weeding Out The Weak</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WEEDING_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2924</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2924 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are these blooms?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_WEEDING_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2924 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got the blooms.</choiceText>
+<choiceAction>STAGE_COMPLETE 2924 3</choiceAction>
+<choiceGoto>DONE_WEEDING_AGAIN</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2671</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Twisted Crystal</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TWISTED</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2671</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2671 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Alchemists?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_TWISTED</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2671 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got the vials!</choiceText>
+<choiceAction>STAGE_COMPLETE 2671 1</choiceAction>
+<choiceGoto>DONE_TWISTED</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2923</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Twistier Crystals</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TWISTED_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2923</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2923 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Alchemists?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_TWISTED_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2923 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got the vials!</choiceText>
+<choiceAction>STAGE_COMPLETE 2923 1</choiceAction>
+<choiceGoto>DONE_TWISTED_AGAIN</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2322 4</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The Truth Will Out</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_TRUTH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2673</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What about the other two vials?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP_DEATHMUTE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Perhaps later...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- The Truth Will Out -->
+
+<line>
+<lineTag>INFO_TRUTH</lineTag>
+<lineText>Who are you my fine and healthy specimen. You here to help Delph with his research.\n\nTry some of his nice drinkies. Splash on some lotions. All totally safe.\n\nYou look like you don't trust Delph... shame on you.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Look. Kelvan sent me!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_TRUTH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_TRUTH_2</lineTag>
+<lineText>Ah... Kelvaaannn! He hates it when I say his name like that.\n\nDelph knew you were coming. Tell Kelvan the following, [class].\n\nIt is the mix of sulphur into the alcohol which should be three parts to one. Then he shall find everything is perfect.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll tell him!</choiceText>
+<choiceAction>STAGE_COMPLETE 2322 4</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_TRUTH_END</lineTag>
+<lineText>I've a number of potions and salves I'd like to test on a healthy hero.\n\nYou look ready and willing to help... are you?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Perhaps not.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- The Talented Snake -->
+
+<line>
+<lineTag>DONE_SNAKE</lineTag>
+<lineText>Delph sees you hero! You certainly look very very healthy.\n\nPerhaps you are ready to help Delph test his potions and lotions?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Not quite...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SNAKE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SNAKE_2</lineTag>
+<lineText>Oh no? Delph doesn't like to be strung along...prefers to have good friendies instead of stubborn headed oafs!\n\nWhat then do you want with Delph, if not to help him make the world better?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Show Delph the notes.</choiceText>
+<choiceAction>STAGE_COMPLETE 2670 0</choiceAction>
+<choiceGoto>DONE_SNAKE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SNAKE_3</lineTag>
+<lineText>Delph recognises this handwriting, very very interesting. And funny! But mostly interesting.\n\nWell oaf hero, Delph can help you make what you need, [FFFF33]but Delph needs the right tools if he is to perform...[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tools?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<!-- Twisted Crystal -->
+
+<line>
+<lineTag>OPEN_TWISTED</lineTag>
+<lineText>Delph needs some lovely vials if he is to make what your "Raahn" wants for her cure, and Delph doesn't work with the cheap stuff!\n\nLucky for you, oaf head hero, the Blackstone Alchemists in Delph's lovely cave here have a similar appreciation for fine tools...</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Go on...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TWISTED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TWISTED_2</lineTag>
+<lineText>[FFFF33]Delph wants the oaf headed hero to seek out the [FF3300]Blackstone Alchemists[-] and their [FF3300]Blackstone Apprentices[-] in their cosy camp nearby, and remove three Crystal-Laced Vials from them.[-]\n\nOh how Delph yearns to hear that fine crystal sing for his drinkies...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Uh, alright.</choiceText>
+<choiceAction>QUEST_ADD 2671</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Maybe this was a bad idea...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TWISTED</lineTag>
+<lineText>Back so soon? Delph isn't surprised that an oaf like you got lost, not one bit!\n\n[FFFF33]Delph wants the oaf headed hero to seek out the [FF3300]Blackstone Alchemists[-] in their cosy camp nearby, and remove three Crystal-Laced Vials from them.[-]\n\nYou want this too, oaf head, otherwise you wouldn't be here!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I suppose so...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TWISTED</lineTag>
+<lineText>Finally! Blackstone always did have the best tools for the job, but were always too clouded.\n\nNo clouds on Delph though, not down here in the ground...</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceAction>STAGE_COMPLETE 2671 1</choiceAction>
+<choiceGoto>DONE_TWISTED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TWISTED_2</lineTag>
+<lineText>Next? But Delph has barely had time to flick his new vials and listen to them sing!\n\nMaybe Delph has something that you can get on with while he listens to their voices.\n\n[FFFF33]Or you could maybe bring Delph more singing vials from those nasty nasty Blackstone?[-]</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2673</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to move on</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DEATHMUTE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2673</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'm ready to move on</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DEATHMUTE_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll get you more vials...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TWISTED_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Something else...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<!-- Twistier Crystals -->
+
+<line>
+<lineTag>OPEN_TWISTED_AGAIN</lineTag>
+<lineText>Delph needs some more lovely vials if he is to continue doing your bidding, oaf head!\n\nLucky for you, oaf head hero, the Blackstone Alchemists in Delph's lovely cave here always seem to have plenty to spare!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Go on...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TWISTED_AGAIN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TWISTED_AGAIN_2</lineTag>
+<lineText>[FFFF33]Delph wants the oaf headed hero to seek out the [FF3300]Blackstone Alchemists[-] and their [FF3300]Blackstone Apprentices[-] in their cosy camp nearby, and remove three Crystal-Laced Vials from them.[-]\n\nOh how Delph yearns for more of that fine crystal, to hear it sing for his drinkies...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Uh, alright.</choiceText>
+<choiceAction>QUEST_ADD 2923</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Maybe this was a bad idea...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TWISTED_AGAIN</lineTag>
+<lineText>Back so soon? Delph is a bit surprised that you got lost oaf head, you've done this before for Delph!\n\n[FFFF33]Seek out the [FF3300]Blackstone Alchemists[-] in their cosy camp nearby, and remove three Crystal-Laced Vials from them.[-]\n\nYou enjoy this, oaf head, otherwise you wouldn't be here doing it all over again!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I suppose so...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TWISTED_AGAIN</lineTag>
+<lineText>More! More! Blackstone always did have the best tools for the job, but were always too clouded.\n\nNo clouds on Delph though, not down here in the ground, surrounded by his vials for his drinkies...</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_TWISTED_AGAIN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TWISTED_AGAIN_2</lineTag>
+<lineText>Next? But Delph has barely had time to flick his newest pieces and listen to them chime!\n\nMaybe Delph has something that you can get on with while he listens to their voices.\n\n[FFFF33]Or you could maybe bring Delph more singing vials from those nasty nasty Blackstone?[-]</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2673</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to move on</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DEATHMUTE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2673</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'm ready to move on</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DEATHMUTE_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll get you more vials...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TWISTED_AGAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need a break...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Weeding Out The Weak -->
+
+<line>
+<lineTag>OPEN_WEEDING</lineTag>
+<lineText>There are always weeds. Delph finds weeds unsightly, but weeds also help Delph make his drinkies and potions and lotions...\n\nDelph is very torn about weeds.\n\nWhat Delph loves is weeds and other life combining, feeding off one another. This is where Delph finds the most interesting weeds...</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Look confused and say nothing.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WEEDING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WEEDING_2</lineTag>
+<lineText>So Delph has a plan for you!\n\n[FFFF33]Go to the Murky Vaults and hunt down [FF3300]Rot Manglers[-] and an [FF3300]Ancient Rot Titan[-]. Bring Delph three Cadaverous Blooms from the small ones, and a Profane Bloom from the big one![-]\n\nDelph will teach you, oaf brain hero, that there is excitement and power in weeds!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Uh, sure.</choiceText>
+<choiceAction>QUEST_ADD 2672</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Seems a bit weird for me...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WEEDING</lineTag>
+<lineText>Of course the hero with oaf for brains is back with no weeds to show! Delph expected this.\n\n[FFFF33]Go to the Murky Vaults and hunt down [FF3300]Rot Manglers[-] and an [FF3300]Ancient Rot Titan[-]. Bring Delph three Cadaverous Blooms from the small ones, and a Profane Bloom from the big one![-]\n\nQuick now oafbrain, Delph is getting impatient!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Okay.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_WEEDING</lineTag>
+<lineText>Ah, see! Delph knows, he knows that even the clumsiest hands are good for something, good for weeding and cleaning up and carrying and...\n\nGive Delph the blooms, chop chop!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Hand over the blooms.</choiceText>
+<choiceAction>STAGE_COMPLETE 2672 3</choiceAction>
+<choiceGoto>DONE_WEEDING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_WEEDING_2</lineTag>
+<lineText>Wonderful wonderful blooms for Delph! Delph is flattered to know that you care, oaf head.\n\nNow, what else can we do for your task...\n\n[FFFF33]By the way, if you want to get some more blooms, Delph wouldn't complain...[-]</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2673</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to move on</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DEATHMUTE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2673</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'm ready to move on</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DEATHMUTE_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll gather more blooms</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WEEDING_AGAIN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need a break...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- More Weeding Out The Weak -->
+
+<line>
+<lineTag>OPEN_WEEDING_AGAIN</lineTag>
+<lineText>There are always more weeds to pull, oaf head!. Delph finds weeds unsightly, but weeds also help Delph make his drinkies and potions and lotions...\n\nDelph is very torn about weeds.\n\nWhat Delph loves is weeds and other life combining, feeding off one another. This is where Delph finds the most interesting weeds...</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I've heard it all before...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WEEDING_AGAIN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WEEDING_AGAIN_2</lineTag>
+<lineText>So Delph has a plan for you! The same plan as before, really.\n\n[FFFF33]Go to the Murky Vaults and hunt down [FF3300]Rot Manglers[-] and an [FF3300]Ancient Rot Titan[-]. Bring Delph three more Cadaverous Blooms from the small ones, and another Profane Bloom from the big one![-]\n\nChop chop!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Uh, sure.</choiceText>
+<choiceAction>QUEST_ADD 2924</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Seems a bit weird for me...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WEEDING_AGAIN</lineTag>
+<lineText>Of course the hero with oaf for brains is back with no weeds to show! Delph expected this.\n\n[FFFF33]Go to the Murky Vaults and hunt down [FF3300]Rot Manglers[-] and an [FF3300]Ancient Rot Titan[-]. Bring Delph three more Cadaverous Blooms from the small ones, and another Profane Bloom from the big one![-]\n\nDon't make Delph remind you again, oafbrain!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Okay.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_WEEDING_AGAIN</lineTag>
+<lineText>Ah, see! Delph knows, he knows that even the clumsiest hands are good for something, good for weeding and cleaning up and carrying and...\n\nGive Delph the blooms, chop chop!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Hand over the blooms.</choiceText>
+<choiceAction>STAGE_COMPLETE 2924 3</choiceAction>
+<choiceGoto>DONE_WEEDING_AGAIN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_WEEDING_AGAIN_2</lineTag>
+<lineText>Wonderful wonderful blooms for Delph! Delph is flattered to know that you care, oaf head.\n\nNow, what else can we do for your task...\n\n[FFFF33]By the way, if you want to get some more blooms, Delph wouldn't complain...[-]</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2673</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to move on</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DEATHMUTE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2673</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'm ready to move on</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DEATHMUTE_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll gather more blooms.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WEEDING_AGAIN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need a break...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Deathmute -->
+
+<line>
+<lineTag>OPEN_DEATHMUTE_NOT</lineTag>
+<lineText>Don't be stupid, oafbrain, [FFFF33]Delph isn't ready to make his drinkies until you've at least liberated some singing vials from the Blackstone and picked me some weeds from the Murky Vaults.[-]\n\nChop chop! Get to work!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Okay...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DEATHMUTE</lineTag>
+<lineText>Delph is beyond satisfied with the quality of the materials you have brought him, oafbrain.\n\nPerhaps Delph was too quick to judge, you have given Delph such an enjoyable task, and creating this, my [FFFF33]Deathmute Draught[-], has been a pleasure!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Can I have it?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DEATHMUTE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DEATHMUTE_2</lineTag>
+<lineText>You can have ONE vial, Delph wishes to keep the others for further testings and experimentings...\n\n[FFFF33]Delph assumes you will be taking it back to your sneaky friends in the sewers?[-]\n\nDelph warns you though, it is not a pleasant tasting drinkie...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll be taking it</choiceText>
+<choiceAction>QUEST_ADD 2673</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DEATHMUTE</lineTag>
+<lineText>Why are you still here, silly oafhead?\n\n[FFFF33]Delph thought you needed to take the Deathmute drinkie to someone back with your smuggler friends in the Dunskeig Sewers?[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I suppose so...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Postcomp -->
+
+<line>
+<lineTag>POSTCOMP_DEATHMUTE</lineTag>
+<lineText>Not just now, oafhead. Delphy is playing with his new mixture.\n\nDelph is sure that he can change the world with this one! This time for sure...</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

@@ -1,0 +1,114 @@
+<xml>
+
+<!-- Fingal's Tour Quest Guard -->
+
+<start>
+<startCondition>STAGE_COMPLETE 452 4</startCondition>
+<startGoto>CURRENT_TOUR_STEWARD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 452 3</startCondition>
+<startGoto>CURRENT_TOUR_OVERSEER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 452 3</startCondition>
+<startGoto>OPEN_TOUR</startGoto>
+</start>
+
+<!--
+<stringSub originalString="">
+<stringSubLine replacementString=""/>
+</stringSub>
+
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Occasionally, I think I see some movement in the shadows from up the tunnel, but I'm in no mood to take a closer look. Even if I could get past these dangerous snakes at the water's edge, my orders are to guard this tunnel, not go chasing off into the darkness. No, I'll hold my position, and if anything hostile comes down this tunnel, be it man or beast, it'll feel the point of my spear. You can count on that. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TOUR</lineTag>
+<!--<lineText>I'm guarding this tunnel. What do you want?</lineText>-->
+<lineText>Halt, stranger! Wait... you're a [class] aren't you? Forgive me, I've been on edge ever since I entered these tunnels. I've lived all my life in Lir's Reach, and I feel uneasy without the sun overhead and the sea air in my lungs. What can I do for you, [race]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What's going on here?</choiceText>
+<choiceAction>STAGE_COMPLETE 452 3</choiceAction>
+<choiceGoto>OPEN_TOUR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TOUR_2</lineTag>
+<!--<lineText>I think I saw a pirate. You should go back to the Overseer now.</lineText>-->
+<lineText>I know not what lies at the end of this tunnel, but occasionally I'll hear sounds above the splashing of water, or I'll fancy I see some movement in the shadows. I'm in no mood to take a closer look though. Even if I could get past these dangerous snakes at the water's edge, my orders are to guard this tunnel, not go chasing off into the darkness. No, I'll hold my position, and if anything hostile comes down this tunnel, be it man or beast, it'll feel the point of my spear. You can count on that.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>INFO_TOUR</lineTag>
+<lineText>I couldn't say, [race], and our friend here won't tell. Occasionally, I think I see some movement in the shadows from up the tunnel, but I'm in no mood to take a closer look. Even if I could get past these dangerous snakes at the water's edge, my orders are to guard this tunnel, not go chasing off into the darkness. No, I'll hold my position, and if anything hostile comes down this tunnel, be it man or beast, it'll feel the point of my spear. You can count on that.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TOUR_2</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>CURRENT_TOUR_OVERSEER</lineTag>
+<lineText>You should head back to Overseer Greig whenever you're ready.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TOUR_STEWARD</lineTag>
+<lineText>Seems like you've already talked to OVERSEER. You should probably head back to Farcrag Castle now and talk to Steward Aldwin. Fingal's Cave will be waiting for you when you get back.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

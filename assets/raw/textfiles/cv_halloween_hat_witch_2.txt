@@ -1,0 +1,217 @@
+<!-- Whysten the Witch -->
+
+<xml>
+
+<stringSub originalString="HAT_TYPE">
+<stringSubLine replacementString="Pink Coven Hat"/>
+</stringSub>
+	
+<stringSub originalString="HAT_TYPE_LAST">
+<stringSubLine replacementString="Red Coven Hat"/>
+</stringSub>  
+
+<stringSub originalString="NUM">
+<stringSubLine replacementString="3"/>
+</stringSub>  
+
+<stringSub originalString="NPC_LAST">
+<stringSubLine replacementString="Anika the Witch"/>
+</stringSub>
+
+<stringSub originalString="WITCH_NEXT_NAME">
+<stringSubLine replacementString="Bryarnia the Witch"/>
+</stringSub>
+
+<stringSub originalString="HAT_TYPE_NEXT">
+<stringSubLine replacementString="Yellow Coven Hat"/>
+</stringSub>
+
+<stringSub originalString="WITCH_NEXT_DIRECTION">
+<stringSubLine replacementString="outside the Temple of Belenus in Lir's Reach"/>
+</stringSub> 
+
+<stringSub originalString="NPC_LAST_DIRECTION">
+<stringSubLine replacementString="in Farcrag Castle"/>
+</stringSub> 
+
+<start>
+<startCondition>STAGE_AVAILABLE 371 1</startCondition>
+<startGoto>GOT_HATS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 371</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 371</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 370 1</startCondition>
+<startGoto>GOT_HATS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 370</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 370</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition> </startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I love gazing out towards the sea. It's so mysterious, don't you think? I'm Whysten the Witch. I can transform [HAT_TYPE_LAST]s into [HAT_TYPE]s. You should get a [HAT_TYPE_LAST] from [NPC_LAST] [NPC_LAST_DIRECTION], then come back and talk to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>I love gazing out towards the sea. It's always moving, changing, shifting in form and hue. We of the Thorn Coven are similarly skilled in the arts of transformation. For example, with a little work, I can turn your [HAT_TYPE_LAST] into a [HAT_TYPE]. Is that something that would interest you, [class]?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Pink Coven Hat</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>HAVE_ITEM 21894 1</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 370</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Any other hats?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OTHER_HATS_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OTHER_HATS_QUEST</lineTag>
+<lineText>My sister-witch, [WITCH_NEXT_NAME], can make a [HAT_TYPE_NEXT] for you, but she'll need at least one [HAT_TYPE] before she'll talk to you. Why don't you take the [HAT_TYPE] you have down to [WITCH_NEXT_NAME] the Witch [WITCH_NEXT_DIRECTION] and talk to her about what she can do for you?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>So, let me furnish you with a little instruction: if you bring [NUM] [HAT_TYPE_LAST]s to me, I can take the magic energy contained within those hats, and weave it to form a special new hat - a [HAT_TYPE], that I will give to you. Would you bring those hats to me, [race]?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 370</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the hats.</choiceText>
+<choiceAction>QUEST_ADD 370</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 371</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the hats.</choiceText>
+<choiceAction>QUEST_ADD 371</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>If you bring me [NUM] [HAT_TYPE_LAST]s, I'll combine their energy and make a special [HAT_TYPE] for you. You can get the [HAT_TYPE_LAST]s from [NPC_LAST]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the hats.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_HATS</lineTag>
+<lineText>Do you have the ten [HAT_TYPE_LAST]s that I need for the transformation spell, [name]?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 370 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 370 1</choiceAction>
+<choiceGoto>GOT_HATS_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 371 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 371 1</choiceAction>
+<choiceGoto>GOT_HATS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_HATS_2</lineTag>
+<lineText>You please me with your efforts, noble [class]. Now be still, while I draw upon the power of the sea to effect this transformation... ah, see how the fabrics bend and twist into a new form - a [HAT_TYPE]. Please, take it. Should you ever require another [HAT_TYPE], you will find me here.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any other hats?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OTHER_HATS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OTHER_HATS</lineTag>
+<lineText>My sister-witch, [WITCH_NEXT_NAME], can make a [HAT_TYPE_NEXT] for you, but she'll need at least one [HAT_TYPE] before she'll talk to you. Why don't you take the [HAT_TYPE] I just gave you down to [WITCH_NEXT_NAME] the Witch [WITCH_NEXT_DIRECTION] and talk to her about what she can do for you? Of course, come back to me anytime you want and we'll make another [HAT_TYPE]!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

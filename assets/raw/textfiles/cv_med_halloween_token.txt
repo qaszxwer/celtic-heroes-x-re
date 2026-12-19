@@ -1,0 +1,755 @@
+<!-- Low Token NPC -->
+
+<xml>
+
+<stringSub originalString="MY_ARMOUR_ALL">
+<stringSubLine replacementString="Darkshadow armour"/>
+</stringSub>
+
+<stringSub originalString="MY_ARMOUR_1">
+<stringSubLine replacementString="Darkshadow Gloves"/>
+</stringSub>
+
+<stringSub originalString="MY_ARMOUR_2">
+<stringSubLine replacementString="Darkshadow Boots"/>
+</stringSub>
+
+<stringSub originalString="MY_ARMOUR_3">
+<stringSubLine replacementString="Darkshadow Hood"/>
+</stringSub>
+
+<stringSub originalString="MY_ARMOUR_4">
+<stringSubLine replacementString="Darkshadow Breeches"/>
+</stringSub>
+
+<stringSub originalString="MY_ARMOUR_5">
+<stringSubLine replacementString="Darkshadow Cuirass"/>
+</stringSub>
+
+<stringSub originalString="MONSTER_1">
+<stringSubLine replacementString="Revoltor the Cruel"/>
+</stringSub>
+
+<stringSub originalString="MONSTER_2">
+<stringSubLine replacementString="Spletch the Ugly"/>
+</stringSub>
+
+<stringSub originalString="MONSTER_3">
+<stringSubLine replacementString="Varthan the Vengeful"/>
+</stringSub>
+
+<stringSub originalString="MONSTER_4">
+<stringSubLine replacementString="Wurmscum the Weird"/>
+</stringSub>
+
+<stringSub originalString="MONSTER_5">
+<stringSubLine replacementString="Thossos the Blighted"/>
+</stringSub>
+
+<stringSub originalString="M_SEAL_1">
+<stringSubLine replacementString="Seal of Revoltor"/>
+</stringSub>
+
+<stringSub originalString="M_SEAL_2">
+<stringSubLine replacementString="Seal of Spletch"/>
+</stringSub>
+
+<stringSub originalString="M_SEAL_3">
+<stringSubLine replacementString="Seal of Varthan"/>
+</stringSub>
+
+<stringSub originalString="M_SEAL_4">
+<stringSubLine replacementString="Seal of Wurmscum"/>
+</stringSub>
+
+<stringSub originalString="M_SEAL_5">
+<stringSubLine replacementString="Seal of Thossos"/>
+</stringSub>
+
+<stringSub originalString="M_SHARD_1">
+<stringSubLine replacementString="Shard of Revoltor"/>
+</stringSub>
+
+<stringSub originalString="M_SHARD_2">
+<stringSubLine replacementString="Shard of Spletch"/>
+</stringSub>
+
+<stringSub originalString="M_SHARD_3">
+<stringSubLine replacementString="Shard of Varthan"/>
+</stringSub>
+
+<stringSub originalString="M_SHARD_4">
+<stringSubLine replacementString="Shard of Wurmscum"/>
+</stringSub>
+
+<stringSub originalString="M_SHARD_5">
+<stringSubLine replacementString="Shard of Thossos"/>
+</stringSub>
+
+<stringSub originalString="ARMOURER_1">
+<stringSubLine replacementString="Iser"/>
+</stringSub>
+
+<stringSub originalString="ARMOURER_2">
+<stringSubLine replacementString="Nexa"/>
+</stringSub>
+
+<stringSub originalString="ARMOURER_3">
+<stringSubLine replacementString="Rotna"/>
+</stringSub>
+
+<stringSub originalString="ARMOURER_4">
+<stringSubLine replacementString="Umbaal"/>
+</stringSub>
+
+<stringSub originalString="ARMOURER_5">
+<stringSubLine replacementString="Firin"/>
+</stringSub>
+
+<stringSub originalString="DIRECTION_1">
+<stringSubLine replacementString="in Dunskeig Sewers"/>
+</stringSub>
+
+<stringSub originalString="DIRECTION_2">
+<stringSubLine replacementString="southeast of Greygorge in Shalemont Ravine"/>
+</stringSub>
+
+<stringSub originalString="DIRECTION_3">
+<stringSubLine replacementString="in Stonevale, south of Stonevale Farm"/>
+</stringSub>
+
+<stringSub originalString="DIRECTION_4">
+<stringSubLine replacementString="in the northwest of Stonevale"/>
+</stringSub>
+
+<stringSub originalString="DIRECTION_5">
+<stringSubLine replacementString="in the northwest of Stonevale"/>
+</stringSub>
+
+<stringSub originalString="LEVEL">
+<stringSubLine replacementString="60"/>
+</stringSub>
+
+<!--
+<stringSub originalString="DIRECTION_1">
+<stringSubLine replacementString="in the south of Shalemont Ravine, west of the river"/>
+</stringSub>
+
+<stringSub originalString="DIRECTION_2">
+<stringSubLine replacementString="in the south of Shalemont Ravine, east of the river"/>
+</stringSub>
+
+<stringSub originalString="DIRECTION_3">
+<stringSubLine replacementString="in Stonevale, south of the river"/>
+</stringSub>
+
+<stringSub originalString="DIRECTION_4">
+<stringSubLine replacementString="in the north of Stonevale"/>
+</stringSub>
+
+<stringSub originalString="DIRECTION_5">
+<stringSubLine replacementString="in the northwest of Stonevale"/>
+</stringSub>
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 396</startCondition>
+<startCondition>QUEST_COMPLETE 395</startCondition>
+<startCondition>QUEST_COMPLETE 394</startCondition>
+<startCondition>QUEST_COMPLETE 393</startCondition>
+<startCondition>QUEST_COMPLETE 392</startCondition>
+<startGoto>POSTCOMP_FINAL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 391</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 390</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 389</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 388</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 387</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 391 1</startCondition>
+<startGoto>MONSTER_KILLED_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 390 1</startCondition>
+<startGoto>MONSTER_KILLED_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 389 1</startCondition>
+<startGoto>MONSTER_KILLED_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 388 1</startCondition>
+<startGoto>MONSTER_KILLED_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 387 1</startCondition>
+<startGoto>MONSTER_KILLED_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 391</startCondition>
+<startGoto>CURRENT_MONSTER_5</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 390</startCondition>
+<startGoto>CURRENT_MONSTER_4</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 389</startCondition>
+<startGoto>CURRENT_MONSTER_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 388</startCondition>
+<startGoto>CURRENT_MONSTER_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 387</startCondition>
+<startGoto>CURRENT_MONSTER_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 391</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 390</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 389</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 388</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 387</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>You're a [class], are you not? Hmm... but you are still too inexperienced. Come back to me when you are level [LEVEL], and we may be of use to one another. Farewell until then, friend.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Greetings, [class]. You have come at a fine time, for we of the Order of Dis Pater are in need of the assistance of a skilled adventurer to help us banish some evil spirits. Would you like to know more about our mission, or will you choose which spirit to banish now?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I'd like to know more.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I'll choose a spirit now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I have to go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText pageNext="Next.">My name is Deschan, a High Magus of the Order of Dis Pater, the most powerful god in the realm of the dead. When evil spirits escape Dis Pater's realm and come to the Celtic lands, it falls to our order to cast them back into the void.</lineText>
+
+<lineText pageNext="Next.">Myself and my followers have vowed to banish five different spirits, but we need help. We can only banish a spirit once its corporeal form has been destroyed, but we are not trained in the arts of the bow or the blade. If a seasoned adventurer like you were to defeat the spirits, my followers could channel their power through me, and together we could banish these spirits back to the realm of the dead.</lineText>
+
+<lineText>No good deed goes unrewarded, of course. We can offer you the powerful [MY_ARMOUR_ALL], blessed by Dis Pater himself. With each spirit you defeat, you will progress part of the way towards earning this prize. Each spirit corresponds to one piece of [MY_ARMOUR_ALL]. The better the piece of armour, the more difficult it will be to obtain. Will you aid us, [race]?</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 391</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>What must I do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3_TOO_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 391</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>What must I do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3_TOO_LOW</lineTag>
+<lineText>To earn the [MY_ARMOUR_ALL], you must help my followers and I in defeating certain spirits. If you want the entire set, you will have to fight many battles against these spirits. The spirits are powerful beings though, some of them too powerful even for a brave [race] like you. I will only allow you to choose those spirits which I judge you powerful enough to fight. If you wish to unlock more spirits, you must increase your level.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>Tell me which piece of armour you desire, and I will tell you which spirit to defeat.</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 392</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 387</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[MY_ARMOUR_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MONSTER_QUEST_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 392</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 387</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[MY_ARMOUR_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MONSTER_DONE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 393</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 388</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[MY_ARMOUR_2]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MONSTER_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 393</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 388</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[MY_ARMOUR_2]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MONSTER_DONE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 394</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 389</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[MY_ARMOUR_3]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MONSTER_QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 394</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 389</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[MY_ARMOUR_3]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MONSTER_DONE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 395</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 390</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[MY_ARMOUR_4]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MONSTER_QUEST_4</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 395</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 390</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[MY_ARMOUR_4]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MONSTER_DONE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 396</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 391</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[MY_ARMOUR_5]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MONSTER_QUEST_5</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 396</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 391</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[MY_ARMOUR_5]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MONSTER_DONE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MONSTER_QUEST_1</lineTag>
+<lineText>So, you desire the [MY_ARMOUR_1]. In that case, I will ask you to defeat [MONSTER_1], who can be found [DIRECTION_1]. Beware, [class] - once you choose this challenge, you will not be able to pick another until it is complete. Will you defeat [MONSTER_1]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the spirit.</choiceText>
+<choiceAction>QUEST_ADD 387</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I want to leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I want to pick again.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MONSTER_QUEST_2</lineTag>
+<lineText>So, you desire the [MY_ARMOUR_2]. In that case, I will ask you to defeat [MONSTER_2], who can be found [DIRECTION_2]. Beware, [class] - once you choose this challenge, you will not be able to pick another until it is complete. Will you defeat [MONSTER_2]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the spirit.</choiceText>
+<choiceAction>QUEST_ADD 388</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I want to leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I want to pick again.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MONSTER_QUEST_3</lineTag>
+<lineText>So, you desire the [MY_ARMOUR_3]. In that case, I will ask you to defeat [MONSTER_3], who can be found [DIRECTION_3]. Beware, [class] - once you choose this challenge, you will not be able to pick another until it is complete. Will you defeat [MONSTER_3]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the spirit.</choiceText>
+<choiceAction>QUEST_ADD 389</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I want to leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I want to pick again.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MONSTER_QUEST_4</lineTag>
+<lineText>So, you desire the [MY_ARMOUR_4]. In that case, I will ask you to defeat [MONSTER_4], who can be found [DIRECTION_4]. Beware, [class] - once you choose this challenge, you will not be able to pick another until it is complete. Will you defeat [MONSTER_4]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the spirit.</choiceText>
+<choiceAction>QUEST_ADD 390</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I want to leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I want to pick again.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MONSTER_QUEST_5</lineTag>
+<lineText>So, you desire the [MY_ARMOUR_5]. In that case, I will ask you to defeat [MONSTER_5], who can be found [DIRECTION_5]. Beware, [class] - once you choose this challenge, you will not be able to pick another until it is complete. Will you defeat [MONSTER_5]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the spirit.</choiceText>
+<choiceAction>QUEST_ADD 391</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I want to leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I want to pick again.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MONSTER_DONE</lineTag>
+<lineText>You've already obtained that piece of armour, [name]. Please choose another.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I'll choose again.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MONSTER_KILLED_ALL</lineTag>
+<lineText>You're back, [name], and with a look of victory on your face! Now that the spirit is without a vessel, I can banish it back to the realm of the dead. You have my gratitude for this, noble [class]. You'll be wanting your reward now, I'll wager?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 387 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>STAGE_COMPLETE 387 1</choiceAction>
+<choiceGoto>MONSTER_KILLED_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 388 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>STAGE_COMPLETE 388 1</choiceAction>
+<choiceGoto>MONSTER_KILLED_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 389 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>STAGE_COMPLETE 389 1</choiceAction>
+<choiceGoto>MONSTER_KILLED_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 390 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>STAGE_COMPLETE 390 1</choiceAction>
+<choiceGoto>MONSTER_KILLED_4</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 391 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>STAGE_COMPLETE 391 1</choiceAction>
+<choiceGoto>MONSTER_KILLED_5</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 387 1</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 388 1</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 389 1</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 390 1</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 391 1</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MONSTER_KILLED_1</lineTag>
+<lineText>Well said, [name]! Here is a [M_SEAL_1]. Once you have enough of these, you can use them towards gaining [MY_ARMOUR_1] from [ARMOURER_1]. Don't forget that you will need at least one [M_SHARD_1] as well. Now, I must rest and recover my strength. Such a banishing has drained even me. Return tomorrow, and we will tackle another spirit. Farewell until then, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MONSTER_KILLED_2</lineTag>
+<lineText>Well said, [name]! Here is a [M_SEAL_2]. Once you have enough of these, you can use them towards gaining [MY_ARMOUR_2] from [ARMOURER_2]. Don't forget that you will need at least one [M_SHARD_2] as well. Now, I must rest and recover my strength. Such a banishing has drained even me. Return tomorrow, and we will tackle another spirit. Farewell until then, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MONSTER_KILLED_3</lineTag>
+<lineText>Well said, [name]! Here is the [M_SEAL_3]. Once you have enough of these, you can use them towards gaining [MY_ARMOUR_3] from [ARMOURER_3]. Don't forget that you will need at least one [M_SHARD_3] as well. Now, I must rest and recover my strength. Such a banishing has drained even me. Return tomorrow, and we will tackle another spirit. Farewell until then, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MONSTER_KILLED_4</lineTag>
+<lineText>Well said, [name]! Here is the [M_SEAL_4]. Once you have enough of these, you can use them towards gaining [MY_ARMOUR_4] from [ARMOURER_4]. Don't forget that you will need at least one [M_SHARD_4] as well. Now, I must rest and recover my strength. Such a banishing has drained even me. Return tomorrow, and we will tackle another spirit. Farewell until then, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MONSTER_KILLED_5</lineTag>
+<lineText>Well said, [name]! Here is the [M_SEAL_5]. Once you have enough of these, you can use them towards gaining [MY_ARMOUR_5] from [ARMOURER_5]. Don't forget that you will need at least one [M_SHARD_5] as well. Now, I must rest and recover my strength. Such a banishing has drained even me. Return tomorrow, and we will tackle another spirit. Farewell until then, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MONSTER_1</lineTag>
+<lineText>You must defeat the physical form of [MONSTER_1] before I can banish it. The spirit can be found [DIRECTION_1]. Defeat it, then return to me to claim your reward.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat the spirit.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MONSTER_2</lineTag>
+<lineText>You must defeat the physical form of [MONSTER_2] before I can banish it. The spirit can be found [DIRECTION_2]. Defeat it, then return to me to claim your reward.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat the spirit.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MONSTER_3</lineTag>
+<lineText>You must defeat the physical form of [MONSTER_3] before I can banish it. The spirit can be found [DIRECTION_3]. Defeat it, then return to me to claim your reward.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat the spirit.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MONSTER_4</lineTag>
+<lineText>You must defeat the physical form of [MONSTER_4] before I can banish it. The spirit can be found [DIRECTION_4]. Defeat it, then return to me to claim your reward.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat the spirit.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MONSTER_5</lineTag>
+<lineText>You must defeat the physical form of [MONSTER_5] before I can banish it. The spirit can be found [DIRECTION_5]. Defeat it, then return to me to claim your reward.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat the spirit.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have assisted me greatly in banishing that errant spirit, brave [class]. Now though, I must rest. Tomorrow we will attempt another banishing. Return to me then, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_FINAL</lineTag>
+<lineText>You have earned the gratitude of Dis Pater for your noble actions, my friend, and have earned all the rewards that we have to offer. Go well, brave [name], and may our lord Dis Pater watch over you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>
+
+
+

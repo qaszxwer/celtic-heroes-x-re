@@ -1,0 +1,94 @@
+<!-- The Scavenger -->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 25000</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_NO_SHOP</lineTag>
+<lineText>Ah, a [class] come seeking an exchange. The items the Scavenger carries are priceless, and rare beyond measure. Emperors and Kings have traded their fortunes to merely gaze upon these treasures... and you think you are worthy to carry such a prize? We shall see... return when you have accrued 25,000 gold. Then you will have proved yourself worthy to trade with the Scavenger.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>Throughout the aeons the Scavenger walks, collecting the rarest treasures that have been forgotten in the passage of time.\n\nThe Scavenger has been watching you, [class]. You are worthy to gaze upon these treasures, to carry them until the passing of the ages once more reclaims them. Do you desire an exchange?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Offhand Weapons.</choiceText>
+<choiceAction>SHOP 7000</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Shields and Armour.</choiceText>
+<choiceAction>SHOP 7310</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Jewellery.</choiceText>
+<choiceAction>SHOP 7311</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>A [class], come to bring ruin to this place... yes, this is good. Go, to battle... lay waste to this land... all destruction is good for the Scavenger.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Anything to sell?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SHOP_CLOSED</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SHOP_CLOSED</lineTag>
+<lineText>You desire... an exchange? Soon, [race], soon I will have something for you. Today though, I keep my precious things for myself.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

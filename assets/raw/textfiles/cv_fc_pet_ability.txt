@@ -1,0 +1,1518 @@
+<!-- Robena - Pet Ability Trainer -->
+ 
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2442 1</startCondition>
+<startGoto>QUEST_DONE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2442</startCondition>
+<startGoto>CURRENT_NATURAL_DIV</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2442</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 3219</startCondition>
+<startCondition>QUEST_COMPLETE 3212</startCondition>
+<startCondition>QUEST_COMPLETE 3191</startCondition>
+<startCondition>QUEST_COMPLETE 3190</startCondition>
+<startCondition>QUEST_COMPLETE 3169</startCondition>
+<startCondition>QUEST_COMPLETE 3036</startCondition>
+<startCondition>QUEST_COMPLETE 3001</startCondition>
+<startCondition>QUEST_COMPLETE 2918</startCondition>
+<startCondition>QUEST_COMPLETE 2917</startCondition>
+<startCondition>QUEST_COMPLETE 2593</startCondition>
+<startCondition>QUEST_COMPLETE 2591</startCondition>
+<startCondition>QUEST_COMPLETE 2444</startCondition>
+<startCondition>QUEST_COMPLETE 2443</startCondition>
+<startCondition>HAS_ABILITY 41</startCondition>
+<startGoto>POSTCOMP_HAS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 3219</startCondition>
+<startCondition>QUEST_COMPLETE 3212</startCondition>
+<startCondition>QUEST_COMPLETE 3191</startCondition>
+<startCondition>QUEST_COMPLETE 3190</startCondition>
+<startCondition>QUEST_COMPLETE 3169</startCondition>
+<startCondition>QUEST_COMPLETE 3036</startCondition>
+<startCondition>QUEST_COMPLETE 3001</startCondition>
+<startCondition>QUEST_COMPLETE 2918</startCondition>
+<startCondition>QUEST_COMPLETE 2917</startCondition>
+<startCondition>QUEST_COMPLETE 2593</startCondition>
+<startCondition>QUEST_COMPLETE 2591</startCondition>
+<startCondition>QUEST_COMPLETE 2444</startCondition>
+<startCondition>QUEST_COMPLETE 2443</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 3219</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3219</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 3212</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3212</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 3191</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3191</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 3190</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3190</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 3169</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3169</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 3036</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3036</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 3001</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3001</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2918</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2918</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2917 3</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2917</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2917</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2593 5</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2593</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2593</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+
+<start>
+<startCondition>STAGE_AVAILABLE 2591 4</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2591</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2591</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2444 4</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2444</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2444</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2443 4</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2443</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2443</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<!-- Talk to the Animals -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ah [race], you want to know about pet taming.\n\nI train new pet owners in the taming abilities for all pets.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Ah [class], you seek to learn the secrets of taming your pets so they improve as they accompany you around the world of Dal Riata.\n\nYou've come to the right place!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Talk to the Animals.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>First I need you to speak to Sedric the Pet Vendor, who is standing right next to me.\n\nHe will explain to you the importance of caring for your pet and how taming them can help.\n\nIf he feels you are worthy I will grant you a special ability to divine the very nature of pets.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find him?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll speak to Sedric.</choiceText>
+<choiceAction>QUEST_ADD 2442</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_NATURAL_DIV</lineTag>
+<lineText>Speak to Sedric the Pet Vendor, who is standing right next to me, and he will explain to you the importance of caring for your pet and how taming them can help.\n\nWhen you return to me I will grant you a special ability so you can divine the nature of pets.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_DONE</lineTag>
+<lineText>Have you spoken to Sedric the Pet Vendor yet, [name]?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2442 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have indeed!</choiceText>
+<choiceAction>STAGE_COMPLETE 2442 1</choiceAction>
+<choiceGoto>COMPLETE_NATURAL_DIV</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_NATURAL_DIV</lineTag>
+<lineText>Now I can teach you the Natural Divination skill which will help you understand the animals you wish to tame.\n\nDo you want to begin learning to tame animals now?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's get on with it!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Animal Taming Ability Quests -->
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>So you want to learn more about taming pets, [name]?\n\nWhat are you here to discuss?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2443</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Dog Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_DOG_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2443</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2443 4</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Dog Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DOG_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2443 4</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've learned about the dogs.</choiceText>
+<choiceAction>STAGE_COMPLETE 2443 4</choiceAction>
+<choiceAction>LEARN_ABILITY 24 0</choiceAction>
+<choiceGoto>COMPLETE_DOG_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2444</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Rabbit Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_RABBIT_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2444</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2444 4</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Rabbit Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_RABBIT_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2444 4</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've learned about the rabbits.</choiceText>
+<choiceAction>STAGE_COMPLETE 2444 4</choiceAction>
+<choiceAction>LEARN_ABILITY 25 0</choiceAction>
+<choiceGoto>COMPLETE_RABBIT_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2591</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BEAR_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2591 4</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BEAR_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2591 4</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've learned about the bears.</choiceText>
+<choiceAction>STAGE_COMPLETE 2591 4</choiceAction>
+<choiceAction>LEARN_ABILITY 27 0</choiceAction>
+<choiceGoto>COMPLETE_BEAR_TAMING</choiceGoto>
+</choice>
+<!--
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2592</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Spirit Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SPIRIT_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2592</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2592 4</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Spirit Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SPIRIT_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2592 4</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've learned about the spirits.</choiceText>
+<choiceAction>STAGE_COMPLETE 2592 4</choiceAction>
+<choiceAction>LEARN_ABILITY 28 0</choiceAction>
+<choiceGoto>COMPLETE_SPIRIT_TAMING</choiceGoto>
+</choice>
+-->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2593</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Wolf Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_WOLF_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2593</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2593 5</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Wolf Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_WOLF_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2593 5</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've learned about the wolves.</choiceText>
+<choiceAction>STAGE_COMPLETE 2593 5</choiceAction>
+<choiceAction>LEARN_ABILITY 33 0</choiceAction>
+<choiceGoto>COMPLETE_WOLF_TAMING</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2917</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Boar Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BOAR_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2917</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2917 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Boar Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BOAR_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2917 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've learned about the boars.</choiceText>
+<choiceAction>STAGE_COMPLETE 2917 3</choiceAction>
+<choiceAction>LEARN_ABILITY 35 0</choiceAction>
+<choiceGoto>COMPLETE_BOAR_TAMING</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2918</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Spider Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SPIDER_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2918</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2918 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Spider Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SPIDER_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2918 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've learned about the Spiders.</choiceText>
+<choiceAction>STAGE_COMPLETE 2918 3</choiceAction>
+<choiceAction>LEARN_ABILITY 34 0</choiceAction>
+<choiceGoto>COMPLETE_SPIDER_TAMING</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3001</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Draconic Attunement.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_DRAGON_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3001</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3001 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Draconic Attunement.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DRAGON_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3001 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've retrieved a Clover.</choiceText>
+<choiceAction>STAGE_COMPLETE 3001 1</choiceAction>
+<choiceAction>LEARN_ABILITY 40 0</choiceAction>
+<choiceGoto>COMPLETE_DRAGON_TAMING</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3036</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Eagle Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_EAGLE_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3036</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3036 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Eagle Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_EAGLE_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3036 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>My Hunt was successful.</choiceText>
+<choiceAction>STAGE_COMPLETE 3036 1</choiceAction>
+<choiceAction>LEARN_ABILITY 44 0</choiceAction>
+<choiceGoto>COMPLETE_EAGLE_TAMING</choiceGoto>
+</choice>
+
+<!-- Phoenix Taming Choice -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3169</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Phoenix Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_PHOENIX_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3169</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3169 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Phoenix Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_PHOENIX_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3169 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have spoken with Adyna.</choiceText>
+<choiceAction>STAGE_COMPLETE 3169 1</choiceAction>
+<choiceAction>LEARN_ABILITY 45 0</choiceAction>
+<choiceGoto>COMPLETE_PHOENIX_TAMING</choiceGoto>
+</choice>
+<!-- Phoenix Taming Choice -->
+
+<!-- Pig Taming Choice -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3190</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Pig Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_PIG_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3190</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3190 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Pig Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_PIG_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3190 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have studied the pigs.</choiceText>
+<choiceAction>STAGE_COMPLETE 3190 1</choiceAction>
+<choiceAction>LEARN_ABILITY 47 0</choiceAction>
+<choiceGoto>COMPLETE_PIG_TAMING</choiceGoto>
+</choice>
+<!-- Pig Taming Choice -->
+
+<!-- Seedling Taming Choice -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3191</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Seedling Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SEED_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3191</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3191 4</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Seedling Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SEED_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3191 4</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the plants.</choiceText>
+<choiceAction>STAGE_COMPLETE 3191 4</choiceAction>
+<choiceAction>LEARN_ABILITY 48 0</choiceAction>
+<choiceGoto>COMPLETE_SEED_TAMING</choiceGoto>
+</choice>
+<!-- Seedling Taming Choice -->
+
+<!-- Reindeer Taming Choice -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3212</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Reindeer Taming.</choiceText>
+<choiceAction>QUEST_ADD 3212</choiceAction>
+<choiceGoto>QUEST_REINDEER_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3212</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Reindeer Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_REINDEER_TAMING</choiceGoto>
+</choice>
+<!-- Reindeer Taming Choice -->
+
+<!-- Imp Taming Choice -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3219</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Imp Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_IMP_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3219</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3219 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Imp Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_IMP_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3219 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have spoken with Conall.</choiceText>
+<choiceAction>STAGE_COMPLETE 3219 1</choiceAction>
+<choiceAction>LEARN_ABILITY 51 0</choiceAction>
+<choiceGoto>COMPLETE_IMP_TAMING</choiceGoto>
+</choice>
+<!-- Imp Taming Choice -->
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Chicken Taming?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_CHICKEN_TAMING</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now. Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Dog Taming -->
+
+<line>
+<lineTag>QUEST_DOG_TAMING</lineTag>
+<lineText>The four types of dog you need to cast Natural Divination upon can be found around Lir's Reach.\n\nWhen you find either the Black, Tan, Silver or Brown Dogs you should cast your Natural Divination skill upon them to learn more about the animal.\n\nReturn to me when you have cast the skill on all four.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find the dogs?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO_DOG</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the dogs.</choiceText>
+<choiceAction>QUEST_ADD 2443</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DOG_TAMING</lineTag>
+<lineText>The Black Dog is just east of the main castle entrance, the Tan Dog is just outside the graveyard, the Silver Dog is just west of the stone circle and the Brown Dog is to the east of the tavern
+\n\nWhen you find one you should cast your Natural Divination skill upon it to learn more about the animal.\n\nReturn to me when you have cast the skill on all four.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_DOG_TAMING</lineTag>
+<lineText>I can sense that you have learned all there is to know about these dogs and so I grant you the dog taming ability.\n\n[FFFF33]To enhance the dogs abilities you should use the skill associated with them, the more you use them the better they get.[-]\n\nFeel free to return to me to learn the abilities of other pets that become available.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Rabbit Taming -->
+
+<line>
+<lineTag>QUEST_RABBIT_TAMING</lineTag>
+<lineText>The four types of rabbit can be found around Lir's Reach.\n\nWhen you find one you should cast your Natural Divination skill upon it to learn more about the animal. Return to me when you have cast the skill on all four.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find the rabbits?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO_RABBIT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the rabbits.</choiceText>
+<choiceAction>QUEST_ADD 2444</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RABBIT_TAMING</lineTag>
+<lineText>The White Rabbit is just west of Mirain the Seer in Highshore Village, the Black Rabbit is just behind the temple, the Brown Rabbit is close to the Northern Peninsular Leystone and the Gold Rabbit is west of the entrance to Crookback Hollow.\n\nWhen you find one you should cast your Natural Divination skill upon it to learn more about the animal.\n\nReturn to me when you have cast the skill on all four.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_RABBIT_TAMING</lineTag>
+<lineText>I can sense that you have learned all there is to know about these rabbits and so I grant you the Rabbit Taming ability.\n\n[FFFF33]To enhance the rabbits abilities you should use the skill associated with them, the more you use them the better they get.[-]\n\nFeel free to return to me to learn the abilities of other pets that become available.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Bear Taming -->
+
+<line>
+<lineTag>QUEST_BEAR_TAMING</lineTag>
+<lineText>Ah, if it's a bear you seek to tame then speak with Alwyn the Druid, who should be by the Western Road leystone in Lir's Reach.\n\nAlwyn and his bear Sylla have been good friends for many years, perhaps he can pass some of that knowledge on to you?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall!</choiceText>
+<choiceAction>QUEST_ADD 2591</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BEAR_TAMING</lineTag>
+<lineText>You seem to have gotten off-track [name].\n\n[FFFF33]You should speak with with Alwyn the Druid, who'll be able to assist you![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_BEAR_TAMING</lineTag>
+<lineText>I can sense that you have learned all there is to know about bears and so I grant you the Bear Taming ability.\n\n[FFFF33]To enhance the bears abilities you should use the skill associated with them, the more you use them the better they get.[-]\n\nFeel free to return to me to learn the abilities of other pets that become available.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Spirit Taming -->
+
+<line>
+<lineTag>QUEST_SPIRIT_TAMING</lineTag>
+<lineText>So you seek the ability to tame spirits? It is rare to find such creatures in the wild.\n\nHowever, I heard from Adyna that some of her students were attempting a ritual to conjure one.\n\nI think she said they were out by the [FFFF33]Causeway Steps leystone in Lir's Reach.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll seek them out.</choiceText>
+<choiceAction>QUEST_ADD 2592</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm busy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SPIRIT_TAMING</lineTag>
+<lineText>[FFFF33]The apprentices should be by the Causeway Steps leystone in Lir's Reach.[-]\n\nHelp them with their ritual, and hopefully you'll gain some insight into spirits.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_SPIRIT_TAMING</lineTag>
+<lineText>I can sense that you have learned all there is to know about spirits and so I grant you the spirit Taming ability.\n\n[FFFF33]To enhance the spirits abilities you should use the skill associated with them, the more you use them the better they get.[-]\n\nFeel free to return to me to learn the abilities of other pets that become available.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Wolf Taming -->
+
+<line>
+<lineTag>QUEST_WOLF_TAMING</lineTag>
+<lineText>So you seek to tame wolves? They are notoriously cautious of outsiders.\n\nHowever, I know of a huntress who could potentially help you.\n\n[FFFF33]Seek out Huntress Rayn by the cliffs directly north of Dustwither Catacombs.[-] She should be able to help you.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll seek her out.</choiceText>
+<choiceAction>QUEST_ADD 2593</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm busy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WOLF_TAMING</lineTag>
+<lineText>[FFFF33]Huntress Rayn should be by the cliffs directly north of Dustwither Catacombs[-]\n\nShe should be able to help you gain insight into the nature of wolves.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_WOLF_TAMING</lineTag>
+<lineText>I can sense that you have learned all there is to know about wolves and so I grant you the Wolf Taming ability.\n\n[FFFF33]To enhance the wolves abilities you should use the skill associated with them, the more you use them the better they get.[-]\n\nFeel free to return to me to learn the abilities of other pets that become available.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Boar Taming -->
+<line>
+<lineTag>QUEST_BOAR_TAMING</lineTag>
+<lineText>So you seek to tame Boars? They are strange beasts that roam the wild and can often be hard to find.\n\nHowever, I have heard a rumour that one has been sighted not far from Highshore Village in Lir's Reach.\n\n[FFFF33]Seek out Farmer Moffatt in Highshore Village, I hear he's a very reliable fellow, though a bit too attached to his chickens.[-] \n\nHe should be able to help you.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find him.</choiceText>
+<choiceAction>QUEST_ADD 2917</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm busy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BOAR_TAMING</lineTag>
+<lineText>Have you found Farmer Moffatt yet? \n\nYou can find him in Highshore Village in Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Not yet.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_BOAR_TAMING</lineTag>
+<lineText>I can sense that you have learned some wonderful information about the Wild Boars and so I grant you the Boar Taming Ability.\n\n[FFFF33]To enhance the Boar's abilities you should use the skill associated with them, the more you use them the better they get.[-]\n\nYou should speak with [00CC00]Sedric the Pet Vendor[-] about getting yourself a Boar!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will!</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Spider Taming -->
+<line>
+<lineTag>QUEST_SPIDER_TAMING</lineTag>
+<lineText>So you seek to tame Spiders? These dangerous arachnids infest the darkest and foulest areas of Dal Raita, inflicting massive harm to any that cross thier path.\n\nWe must find a way to control the Spiders and use them in our ongoing struggles against the forces of evil. \n\n[FFFF33]Use your Natural Divination skill on these Spiders to learn of thier weaknesses[-].</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>You can count on me!</choiceText>
+<choiceAction>QUEST_ADD 2918</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>QUEST_SPIDER_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm busy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SPIDER_TAMING</lineTag>
+<lineText>Have you found those Spiders yet?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>QUEST_SPIDER_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Not yet.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_SPIDER_TAMING</lineTag>
+<lineText>Thank you for telling me that information about the Spiders and as a reward I grant you the Spider Taming Ability.\n\n[FFFF33]To enhance the Spider's abilities you should use the skill associated with them, the more you use them the better they get.[-]\n\nYou should speak with [00CC00]Sedric the Pet Vendor[-] about getting yourself a Spider!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will!</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Info -->
+<line>
+<lineTag>QUEST_INFO</lineTag>
+<lineText>I need you to speak to Sedric the Pet Vendor, who is standing right next to me.\n\nHe will explain to you the importance of caring for your pet and how taming them can help.\n\nWhen you return to me I will grant you a special ability so you can analyse the pets.</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 2442</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2442</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO_DOG</lineTag>
+<lineText>The Black Dog is just east of the main castle entrance, the Tan Dog is just outside the graveyard, the Silver Dog is just west of the stone circle and the Brown Dog is to the east of the tavern.
+\n\nWhen you find one you should cast your Natural Divination skill upon it to learn more about the animal.\n\nReturn to me when you have cast the skill on all four.</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 2443</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DOG_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2443</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_DOG_TAMING</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>QUEST_INFO_RABBIT</lineTag>
+<lineText>The White Rabbit is just west of Mirain the Seer in Highshore Village, the Black Rabbit is just behind the temple, the Brown Rabbit is close to the Northern Peninsular Leystone and the Gold Rabbit is west of the entrance to Crookback Hollow.\n\nWhen you find one you should cast your Natural Divination skill upon it to learn more about the animal.\n\nReturn to me when you have cast the skill on all four.</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 2444</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_RABBIT_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2444</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_RABBIT_TAMING</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SPIDER_INFO</lineTag>
+<lineText>The [FF3300]Lurking Spider[-] can be found hiding within [FFFF33]Dustwither Catacombs[-]. \n\nThe nasty [FF3300]Toxic Spider[-] is in the basement of the[FFFF33]Tavern[-]. \n\n The [FF3300]Hunting Spider[-] is sneaking about in [FFFF33]Crookback Hollow[-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Dragon Taming -->
+
+<line>
+<lineTag>QUEST_DRAGON_TAMING</lineTag>
+<lineText>Hail [name]!\n\nThe secrets of Draconic Attunement are hard to come by, but I have devised a ritual that can give you some limited mastery over Dragon Hatchlings!\n\nBring me one pristine [FFFF33]Clover[-] from the fields of Lir's Reach as a link to the Gods themselves, and I shall be able to complete my ritual and teach you the little I know of dragons.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find a Clover.</choiceText>
+<choiceAction>QUEST_ADD 3001</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DRAGON_TAMING</lineTag>
+<lineText>Remember [name], I need you to bring me one pristine [FFFF33]Clover[-] from the fields of Lir's Reach as a link to the Gods themselves, and I shall be able to complete my ritual and teach you the little I know of dragons.\n\n[FFFF33]They can be found growing in the field between the Eastern Docks and Northern Peninsula.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_DRAGON_TAMING</lineTag>
+<lineText>And with this clover I can complete my ritual to transfer my limited draconic knowledge to you, [name].\n\n[FFFF33]To enhance your hatchling's abilities you should use the skill associated with them, the more you use them the better they get.[-]\n\nFeel free to return to me to learn the abilities of other pets that become available.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Eagle Taming -->
+
+<line>
+<lineTag>QUEST_EAGLE_TAMING</lineTag>
+<lineText>Well met [name]!\n\nI see from that look in your eyes that you seek a companion with keen senses, and an instinctual will to always soar higher.\n\nHowever, taming an Eagle involves understanding how to survive like one.\n\nI want you to obtain a cut of Rabbit meat from a Wild Rabbit in Lir's Reach, but I want you to do this as naturally as possible.\n\nUse your senses to find the animal, and hunt without a weapon, using only your natural abilities.\n\nDo this and you'll be one step closer, but remember... the Eagles will be watching.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>This should be fun.</choiceText>
+<choiceAction>QUEST_ADD 3036</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_EAGLE_TAMING</lineTag>
+<lineText>Remember [name], I need you to perform a hunt, and bring back some fresh [FFFF33]Rabbit Meat[-] from a Wild Rabbit in the fields of Lir's Reach.\n\n</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_EAGLE_TAMING</lineTag>
+<lineText>Excellent work, [name].\n\nWith this I can summon an Eagle and show you how to create a pact with the animal, but I can feel your prowess and successful hunt will have already gained you their favour.\n\n[FFFF33]To enhance your Eagle's abilities you should command them to use their Crushing Talons as often as possible, the more you use them the better they hunt.[-]\n\nFeel free to return to me to learn the abilities of other pets that become available.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Phoenix Taming -->
+
+<line>
+<lineTag>QUEST_PHOENIX_TAMING</lineTag>
+<lineText>So you seek to tame a power comparable to the sun itself. A beast that lights up sky as it gracefully soars through the air. A bird of this power will not be easily tamed.\n\n  
+I recommend to you go and speak to Adyna Firestorm to fully understand the Phoenix and how to control them. She has plenty of experience dealing with these magical birds.\n\n
+Once you've done that I can teach you how to tame a Phoenix.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on my way.</choiceText>
+<choiceAction>QUEST_ADD 3169</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't do this right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PHOENIX_TAMING</lineTag>
+<lineText>Remember [name], go speak with Adyna Firestorm. She will teach you about the Phoenix and how to control them. Once you've done that, return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_PHOENIX_TAMING</lineTag>
+<lineText>Great work, [name].\n\n
+With this information, I can now teach you how to tame a Phoenix.\n\n
+[FFFF33]To enhance your Phoenix's abilities you should command them to use their powerful elemental breaths as often as possible. The more you use them, the stronger the flames become.[-]\n\n
+Feel free to return to me to learn the abilities of other pets that become available.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Pig Taming -->
+
+<line>
+<lineTag>QUEST_PIG_TAMING</lineTag>
+<lineText>So you seek to tame Pigs? They are loyal creatures, and tougher than you may think.\n\nThey appear timid but upon study, may reveal their true nature.\n\n[FFFF33]Head to the farm in Highshore Village. Observe the pigs there and return with any insights.[-] \n\nGood luck.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on my way.</choiceText>
+<choiceAction>QUEST_ADD 3190</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't do this right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PIG_TAMING</lineTag>
+<lineText>Remember [name], observe the pigs in Highshore Village and return to me with any insights.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_PIG_TAMING</lineTag>
+<lineText>You...spoke to the pig? Well I'm glad you feel enough of a connection with the pigs that you feel like you can communicate with them. I grant you the Pig Taming ability.\n\n[FFFF33]To enhance the pig's abilities you should use the skill associated with them, the more you use them the better they get.[-]\n\nFeel free to return to me to learn the abilities of other pets that become available.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Seedling Taming -->
+
+<line>
+<lineTag>QUEST_SEED_TAMING</lineTag>
+<lineText>So you seek to tame Seedlings? Even I am puzzled by these creatures.\n\nFree of Crom's corruption, they must need the same attention as any other carnivorous plant.\n\n[FFFF33]Retrieve some plants for me to study. Fungi, seeds, roots, get them all for good measure![-] \n\nGood luck.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on my way.</choiceText>
+<choiceAction>QUEST_ADD 3191</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't do this right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SEED_TAMING</lineTag>
+<lineText>Remember [name], retrieve the listed plants for me. They can all be found within Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_SEED_TAMING</lineTag>
+<lineText>Excellent! Hand them over to me.\n\nYes I see....Of course!\n\nWith this information, I can now teach you how to tame a Seedling.\n\n[FFFF33]To enhance your Seedling's abilities you should command them to cast their elemental auras upon you as often as possible. The more you use them, the stronger the auras become.[-]\n\nFeel free to return to me to learn the abilities of other pets that become available. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+<!-- Reindeer Taming -->
+
+<line>
+<lineTag>QUEST_REINDEER_TAMING</lineTag>
+<lineText>So you seek to tame Reindeers? This one is rather simple. The Festive Reindeer is connected to Yule, and to understand it you have to understand the spirit Yule.\n\nAnd that, I can teach you right now. Giving is in the spirit of Yule.\n\nLet us learn.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction>STAGE_COMPLETE 3212 0</choiceAction>
+<choiceAction>LEARN_ABILITY 50 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Imp Taming -->
+
+<line>
+<lineTag>QUEST_IMP_TAMING</lineTag>
+<lineText>So you seek to tame Imps? These erratic creatures are as clever as they are sly.\n\nTo control an Imp, you'll need to speak with someone who has spent their time imitating these creatures.\n\n[FFFF33]Speak with Conall the Charming and seek his insights on Imp behaviour.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on my way.</choiceText>
+<choiceAction>QUEST_ADD 3219</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't do this right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_IMP_TAMING</lineTag>
+<lineText>Remember [name], go speak with Conall the Charming. He will teach you about Imps and their behaviour. Once you've done that, return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_IMP_TAMING</lineTag>
+<lineText>Great work, [name].\n\nWith this information, I can now teach you how to tame an Imp.\n\n[FFFF33]To enhance your Imp's abilities you should command them to strike at your enemies as often as possible. The more you use them, the stronger they become.[-]\n\n
+Feel free to return to me to learn the abilities of other pets that become available.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- All Taming End -->
+
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You've learned everything you can about taming pets for now.\n\n[FFFF33]To enhance the pets abilities you should use the skill associated with them, the more you use them the better they get.[-]\n\nIf new pet types appear you should return to me to learn those new abilities.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do pets work?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Chicken Taming?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_CHICKEN_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_HAS</lineTag>
+<lineText>You've learned everything you can about taming pets for now.\n\n[FFFF33]To enhance the pets abilities you should use the skill associated with them, the more you use them the better they get.[-]\n\nIf new pet types appear you should return to me to learn those new abilities.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do pets work?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+<line>
+<lineTag>PET_INFO</lineTag>
+<lineText>Pets are new, permanent additions to Celtic Heroes.\n\nWhat do you want to know?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Getting Pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GET_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Pet Abilities.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ABILITY_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Upgrading Pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BREED_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About Pet Food.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FOOD_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GET_PET</lineTag>
+<lineText>You can buy pets with [FFFF33]Pet Tokens[-] from [00CC00]Sedric the Pet Vendor[-], or with [FFFF33]Bounty Tokens[-] from [00CC00]Leigh the Sturdy[-].\n\nSedric is near the well next to me, and Leigh the Sturdy is in the castle courtyard.[-]\n\n[FFFF33]Pet Tokens[-] can be found in [FFFF33]Seasonal Mystery Chests[-] which you can buy from the [00CCFF]Item Shop[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ABILITY_PET</lineTag>
+<lineText>To get the most out of your pet you need to learn how to handle it!\n\nEach pet animal has it's own taming [00CCFF]ability[-] which you can learn from me.\n\nThe higher your pet taming ability, the more powerful your pet's skill becomes!\n\n[FFFF33]Remember: The more you use your [FF9900]pet's skill[-], the better your taming ability will become.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BREED_PET</lineTag>
+<lineText>You can [FFFF33]upgrade[-] your pets by giving [00CC00]Elva the Pet Breeder[-] [FFFF33]two pets of the same colour and level[-], and in return she will give you a higher level pet of the same colour.\n\nSo, for example, if you give me [FFFF33]two Tiny Brown Hares[-], I will upgrade them and give you a [FFFF33]Small Brown Hare[-] in return.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FOOD_PET</lineTag>
+<lineText>Your pet will stay by your side as long as it has pet food available. You can buy pet food from [00CC00]Sedric the Pet Vendor[-].\n\nEach pet type has it's [FFFF33]own type of food[-], and [FFFF33]higher level pets require better food[-], so make sure your pet food is the same or higher than the level of your pet. [FFFF33]While you are logged out your pets do not eat pet food, so your pet food is only used up when you are logged into the game.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My pet disappeared!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INVISIBLE_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INVISIBLE_PET</lineTag>
+<lineText>Your pet will only stay by your side while you have the [FFFF33]correct pet food active[-].\n\nIf your pet is not fed it will wander off in search of food.\n\nIf you don't see your pet you will need to use the correct food for your type and level. [FFFF33]As soon as your food is active your pet will return by your side.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Appropriate Food?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FOOD_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_CHICKEN_TAMING</lineTag>
+<lineText>Alas [name], those creatures do not fall under my area of expertise.\n\nIf you pay a visit to [00CC00]Farmer Moffatt[-] in [FFFF33]Highshore Village[-] and help him with his [FFFF33]Chicken Hunt[-], I'm sure you'll learn a thing or two about taming the creatures.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Train in Novelty (63 Gold)</choiceText>
+<choiceAction>LEARN_ABILITY 17 63</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</choice>
+</line>
+-->
+
+</xml>

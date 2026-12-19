@@ -1,0 +1,384 @@
+<xml>
+
+<start>
+	<startCondition>QUEST_COMPLETE 3436</startCondition>
+	<startCondition>QUEST_COMPLETE 3437</startCondition>
+	<startGoto>COME_BACK_NEXT_DAY</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3437</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3437</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3436</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3436</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+		<startCondition>STAGE_AVAILABLE 3435 1</startCondition>
+		<startGoto>QUEST_CRYSTALS_HAND_IN_RED</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3435</startCondition>
+	<startGoto>STILL_CRYSTALS_IN_PROGRESS</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3435</startCondition>
+	<startGoto>QUEST_2_RED_CRYSTALS</startGoto>
+</start>
+
+<start>
+		<startCondition>STAGE_AVAILABLE 3434 1</startCondition>
+		<startGoto>QUEST_CRYSTALS_HAND_IN</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_CURRENT 3434</startCondition>
+	<startGoto>STILL_CRYSTALS_IN_PROGRESS</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3434</startCondition>
+	<startGoto>STORY_THE_INVOCATION</startGoto>
+</start>
+
+
+
+
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Ink before blood, child. Write your story first, carve your name into fate itself and only when your strength reaches the 60th mark may you dare to aid me</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STORY_THE_INVOCATION</lineTag>
+	<lineText>You?ve heard the beginning. Are you ready to hear what came next?</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>I am!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STORY_THE_INVOCATION_1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STORY_THE_INVOCATION_1</lineTag>
+	<lineText>The woods were unforgiving - twisted trees, whispers like claws in the dark. Time warped. Yet Owen pressed on, driven by hunger, bitterness, and a desperate fire in his heart.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>And then he found her?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STORY_THE_INVOCATION_2</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STORY_THE_INVOCATION_2</lineTag>
+	<lineText>Yes. Mother Cailleach. Before he could speak, she knew his purpose.\n\n?You come for power,? she said.\n\nBut he replied, ?I come for freedom. Land, gold, a title.?</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>What did she say?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STORY_THE_INVOCATION_3</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STORY_THE_INVOCATION_3</lineTag>
+	<lineText>She warned him: every spell demands a price, chosen by the magic itself. Anything he possessed!\n\nOwen claimed to have nothing, just rotting wood and barren fields.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Rotting wood?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STORY_THE_INVITATION_4</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STORY_THE_INVITATION_4</lineTag>
+	<lineText>His home, a place barely providing any shelter... But then Cailleach smiled and said, 'You have something. The spell will know'.\n\nShe gave him a charm, a black root bound in hair to bury beneath his doorstep before the full moon.</lineText>
+	<choice> 
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>And then what happened?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STORY_THE_INVOCATION_5</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STORY_THE_INVOCATION_5</lineTag>
+	<lineText>The rest you will hear from Mother Cailleach herself.\n\nAre you ready to write now your own Chapter 2: The Invocation?</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>I am ready!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_1_BLUE_CRYSTALS</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_1_BLUE_CRYSTALS</lineTag>
+	<lineText>Foolish is the one who clings to dying soil. There is no need to fight what festers in this land. We will leave it behind, tear open the veil, and step through a portal to realms untouched by this rot. </lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText> A portal? You can really do that?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_1_BLUE_CRYSTALS_1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_1_BLUE_CRYSTALS_1</lineTag>
+	<lineText>We can? with your help. The ritual demands Fluorite Crystals, rare stones brimming with the energy of the deep earth. Without them, the portal remains but a dream. You will find them and bring them to me.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will aid you in this task!</choiceText>
+		<choiceAction>QUEST_ADD 3434</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- QUEST IN PROGRESS -->
+
+<line>
+	<lineTag>STILL_CRYSTALS_IN_PROGRESS</lineTag>
+	<lineText>Did you manage to find them?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Still searching.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- QUEST BLUE CRYSTALS STAGE 0 COMPLETE -->
+
+<line>
+	<lineTag>QUEST_CRYSTALS_HAND_IN</lineTag>
+	<lineText>Ah? you?ve returned. Their light? it is perfect, almost alive. But now I need another kind.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>What do you need?</choiceText>
+		<choiceAction>STAGE_COMPLETE 3434 1</choiceAction>
+		<choiceGoto>QUEST_2_RED_CRYSTALS</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- Red Crystals Quest -->
+
+<line>
+	<lineTag>QUEST_2_RED_CRYSTALS</lineTag>
+	<lineText>Rhodonite Crystals is what I need now. Stones of balance and binding. Without them, the rift will collapse before it ever opens.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText> I will get them for you!</choiceText>
+		<choiceAction>QUEST_ADD 3435</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- QUEST STAGE 0  RED CRYSTALS COMPLETE -->
+
+<line>
+	<lineTag>QUEST_CRYSTALS_HAND_IN_RED</lineTag>
+	<lineText>Ah? perfect. The Rhodonite hums just as it should. But this is not enough.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Then what do you need me to do?</choiceText>
+		<choiceAction>STAGE_COMPLETE 3435 1</choiceAction>
+		<choiceGoto>QUEST_CRYSTALS_HAND_IN_RED_2</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_CRYSTALS_HAND_IN_RED_2</lineTag>
+	<lineText>For a ritual that can be performed only once in all eternity, we cannot risk weakness. We must be certain the power will hold.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Okay I will aid you with more crystals.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_HUB</choiceGoto>
+	</choice>
+</line>
+
+<!-- QUEST HUB -->
+
+<line>
+	<lineTag>QUEST_HUB</lineTag>
+	<lineText>Witch each passing mist. I will have new tasks for you, crystals, always crystals. Fluorite, Rhodonite? whatever the earth yields to our hands. Each shard strengthens the weave, sharpens the tear between here and freedom. </lineText>
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3436</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily:Crystals of the Weeping Earth in Blue</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_DAILY_BLUE_CRYSTALS</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3436</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3436 1</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily:Crystals of the Weeping Earth in Blue</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STILL_CRYSTALS_IN_PROGRESS</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3436</choiceCondition>
+		<choiceCondition>STAGE_AVAILABLE 3436 1</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily:Crystals of the Weeping Earth in Blue</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>CRYSTALS_BLUE_DONE</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3437</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: Crystals of the Weeping Earth in Red</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_DAILY_RED_CRYSTALS</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3437</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3437 1</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: Crystals of the Weeping Earth in Red</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STILL_CRYSTALS_IN_PROGRESS</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3437</choiceCondition>
+		<choiceCondition>STAGE_AVAILABLE 3437 1</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: Crystals of the Weeping Earth in Red</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>CRYSTALS_RED_DONE</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+
+</line>
+
+<line>
+	<lineTag>QUEST_DAILY_BLUE_CRYSTALS</lineTag>
+	<lineText>You?ll find Fluorite crystals scattered across these lands - nestled in Lir?s Reach, deep in Shalemont Ravine, along the paths of Stonevale, and within the heart of the Otherworld. In return you will get our most priced possessions Golden Witchmarks. </lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Then I?ll search them all until every last crystal is in your hands.</choiceText>
+		<choiceAction>QUEST_ADD 3436</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_DAILY_RED_CRYSTALS</lineTag>
+	<lineText>You?ll find Rhodonite crystals scattered across these lands - nestled in Lir?s Reach, deep in Shalemont Ravine, along the paths of Stonevale, and within the heart of the Otherworld. In return you will get our most priced possessions Golden Witchmarks. </lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Then I?ll search them all until every last crystal is in your hands.</choiceText>
+		<choiceAction>QUEST_ADD 3437</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<line>
+	<lineTag>CRYSTALS_BLUE_DONE</lineTag>
+	<lineText>Great work! Come back tomorrow if you are willing to help us more!</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Okay.</choiceText>
+		<choiceAction>STAGE_COMPLETE 3436 1</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>CRYSTALS_RED_DONE</lineTag>
+	<lineText>Great work! Come back tomorrow if you are willing to help us more!</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Okay.</choiceText>
+		<choiceAction>STAGE_COMPLETE 3437 1</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+<!-- QUESTS ARE DONE -->
+
+<line>
+	<lineTag>COME_BACK_NEXT_DAY</lineTag>
+	<lineText>I will await you in the next breath of night.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+
+
+</xml>

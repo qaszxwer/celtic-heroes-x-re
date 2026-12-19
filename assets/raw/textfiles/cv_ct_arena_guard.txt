@@ -1,0 +1,105 @@
+<!-- Nairn the Guard -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1891 2</startCondition>
+<startGoto>CURRENT_VIKA</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1891 1</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+ <start>
+ <startCondition></startCondition>
+ <startGoto></startGoto>
+ </start>
+ -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>This is the entrance to the Arena, where heroes can test their might against one another in battle. Unlike the duels that take place in the courtyard, the Arena is a free-for-all.\n\nOnce you set foot on the sand that covers the arena's floor, you can fight any player who is not in your group. Would you like to know about Player-vs-Player combat in the Arena?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>PvP combat.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>The Arena is particularly suited to group battles. Meet up with some friends, and charge forth onto the sands to write your name in the Arena's bloody history. Be careful though, for once you set foot on the sands, you will not be safe until you leave the zone.\n\nThe Arena was originally built in secret, far up in the Cloudscar Hills. It can only be accessed through the tunnels of Cadros, that lie beyond the door behind me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Through these doors lies the Arena, where groups of heroes test their might against one another in a free-for-all battle.\n\nWhen you're ready, you should head on to Vika the Skilled - she'll teach you all about upgrading your skills. You can find Vika just east of here, in the market district.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>PvP combat.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ARENA_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to Vika.</choiceText>
+<choiceAction>STAGE_COMPLETE 1891 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ARENA_INFO_QUEST</lineTag>
+<lineText pageNext="Next.">This is the entrance to the Arena, where heroes can test their might against one another in battle. If you fight in the Arena, you'll be fighting other players.\n\nThis is called 'Player-vs-Player combat', or 'PvP'. Unlike the duels that take place in the courtyard, the Arena is a free-for-all. Once you set foot on the sand that covers the arena's floor, you can fight any player who is not in your group.</lineText>
+
+<!--<lineText>For this reason, the Arena is particularly suited to group battles. Meet up with some friends, and charge forth onto the sands to write your name in the Arena's bloody history. Be careful though, for once you set foot on the sands, you will not be safe until you leave the zone.\n\nThe Arena was originally built in secret, far up in the Cloudscar Hills. It can only be accessed through the tunnels of Cadros, that lie beyond the door behind me.</lineText>-->
+<lineText>For this reason, the Arena is particularly suited to group battles. Meet up with some friends, and charge forth onto the sands to write your name in the Arena's bloody history. Be careful though, for once you set foot on the sands, you will not be safe until you leave the zone.\n\nIf you wish to enter the Arena, you can do so through the doors behind me.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_VIKA</lineTag>
+<lineText>You should probably head on to Vika the Skilled now - she'll teach you all about upgrading your skills.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Vika.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+ <line>
+ <lineTag></lineTag>
+ <lineText></lineText>
+ <choice>
+<choiceOptions></choiceOptions>
+ <choiceText></choiceText>
+ <choiceAction> </choiceAction>
+ <choiceGoto></choiceGoto>
+ </choice>
+ </line>
+ -->
+
+</xml>

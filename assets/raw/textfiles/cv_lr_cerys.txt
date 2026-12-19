@@ -1,0 +1,424 @@
+<!-- Faolan MacLir -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2433 3</startCondition>
+<startCondition>QUEST_COMPLETE 197</startCondition>
+<startGoto>DONE_ARCHERS_REPEAT_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2433</startCondition>
+<startCondition>QUEST_COMPLETE 197</startCondition>
+<startGoto>CURRENT_ARCHERS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2433</startCondition>
+<startCondition>QUEST_AVAILABLE 197</startCondition>
+<startGoto>QUEST_HAGVAR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2433</startCondition>
+<startCondition>QUEST_COMPLETE 197</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2433 3</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 197 0</startCondition>
+<startGoto>DONE_ARCHERS_REPEAT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2433</startCondition>
+<startCondition>STAGE_COMPLETE 197 0</startCondition>
+<startGoto>CURRENT_HAGVAR_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2433 3</startCondition>
+<startCondition>STAGE_COMPLETE 197 0</startCondition>
+<startGoto>DONE_ARCHERS_REPEAT_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2433 3</startCondition>
+<startCondition>STAGE_AVAILABLE 197 0</startCondition>
+<startGoto>DONE_ARCHERS_REPEAT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2433 3</startCondition>
+<startCondition>STAGE_COMPLETE 197 0</startCondition>
+<startGoto>DONE_ARCHERS_REPEAT</startGoto>
+</start>
+
+
+<start>
+<startCondition>STAGE_COMPLETE 197 0</startCondition>
+<startGoto>CURRENT_HAGVAR_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 197 0</startCondition>
+<startGoto>CURRENT_HAGVAR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 197</startCondition>
+<startGoto>QUEST_HAGVAR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2433</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2433 3</startCondition>
+<startGoto>DONE_ARCHERS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2433</startCondition>
+<startGoto>CURRENT_ARCHERS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 197</startCondition>
+<startCondition>QUEST_AVAILABLE 2433</startCondition>
+<startGoto>QUEST_HAGVAR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 197</startCondition>
+<startCondition>QUEST_AVAILABLE 2433</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2430</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2430 4</startCondition>
+<startGoto>DONE_ARCHERS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2430 0</startCondition>
+<startGoto>NEXT_ARCHERS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2430</startCondition>
+<startGoto>CURRENT_ARCHERS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2430</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail, [class]. I'm surprised you made it here through the thick of battle. The Skullcrushers are all around us and causing Clan MacLir's forces extreme difficulties.\n\nI think you may have other people to help out before I request your aid, so I suggest you speak to Faolan MacLir outside the Tavern, directly south of here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_ARCHERS</lineTag>
+<lineText>Did Faolan MacLir send you here, [class]?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>He sent me to help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_ARCHERS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_ARCHERS_2</lineTag>
+<lineText>Then well met, [class]. Well met indeed.\n\nMy name is Cerys Shadowdancer and I've managed to use my cunning and stealth to get to this point unobserved but the Northern Peninsula is awash with Skullcrusher Fletcher's, Bowmen and Archers and try as I might I don't seem to be able to get any closer.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What can I do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_ARCHERS_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_ARCHERS_3</lineTag>
+<lineText>If you can distract them and thin the numbers down I'll be able to get a good look at the camp and their leader.\n\nOnce I've scouted out the area you should be able to make a final push to bring him down and rout the rest of the Skullcrusher Forces.\n\nSo I need you to defeat two Skullcrusher Fletchers, found to the East, as well as two Skullcrusher Bowmen and two Skullcrusher Archers, found to the North West of this leystone, guarding the sea path. If you can't see them defeating other Skullcrushers is sure to bring them out.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm on my way.</choiceText>
+<choiceAction>STAGE_COMPLETE 2430 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_ARCHERS</lineTag>
+<lineText>Brilliant work, [name].\n\nWhilst you were clearing out those enemies I got a good look at Hagvar's camp and now I think we're all ready to launch a final attack. Are you ready?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's do this!</choiceText>
+<choiceAction>STAGE_COMPLETE 2430 4</choiceAction>
+<choiceGoto>QUEST_HAGVAR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_HAGVAR</lineTag>
+<lineText>Now his camp has been scouted out we can finally get to the Skullcrushers' infamous and bloodthirsty leader, Hagvar the Hairy, sending the Skullcrushers into disaray and forcing them to return to their homeland to choose a new leader. Hence their invasion would collapse!\n\n[FF9900]If you feel you are not ready yet however you can take out some more Skullcrusher Fletcher's, Bowmen and Archers for me to gain experience.[-]</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 2433</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>More Arrows Loosed.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_ARCHERS_REPEAT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2433</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are my targets?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_ARCHERS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Hagvar the Hairy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_HAGVAR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_ARCHERS_REPEAT</lineTag>
+<lineText>I need you to [FFFF33]defeat two [FF3300]Skullcrusher Fletchers[-], found to the East[-], as well as [FFFF33]two [FF3300]Skullcrusher Bowmen[-][-] and [FFFF33]two [FF3300]Skullcrusher Archers[-], found to the North[-], of this leystone.\n\nIf you can't see them defeating other Skullcrushers is sure to bring them out.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm on my way.</choiceText>
+<choiceAction>QUEST_ADD 2433</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_ARCHERS_REPEAT</lineTag>
+<lineText>Have you defeated those damned Skullcrusher Fletchers, Bowmen and Archers, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Indeed I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 2433 3</choiceAction>
+<choiceGoto>DONE_ARCHERS_REPEAT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_ARCHERS_REPEAT_2</lineTag>
+<lineText>Brilliant work, [name].\n\nWhilst you were clearing out those enemies I got a good look at Hagvar's camp and now I think we're all ready to launch a final attack.\n\nAre you ready? Or would you prefer to tackle more of Hagvar's Fletcher's, Bowmen and Archers?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>More Arrows Loosed!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_ARCHERS_REPEAT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 197</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's tackle Hagvar!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_HAGVAR_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 197 0</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's tackle Hagvar!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_HAGVAR_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 197</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_ARCHERS_REPEAT_SECOND</lineTag>
+<lineText>Have you defeated those damned Skullcrusher Fletchers, Bowmen and Archers, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Indeed I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 2433 3</choiceAction>
+<choiceGoto>DONE_ARCHERS_REPEAT_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_ARCHERS_REPEAT_SECOND_2</lineTag>
+<lineText>Brilliant work, [name].\n\nYou can take on some more of those damned Fletchers, Bowmen and Archers for me at any time to gain some more experience.\n\nBut feel free to head off on your adventures if you would prefer.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>More Arrows Loosed!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_ARCHERS_REPEAT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm off adventuring.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_HAGVAR_2</lineTag>
+<lineText>Hagvar is a direct descendant of Magnus the Mad.\n\nHe is one of the meanest, most villainous raiders who ever sailed the seas, and he especially hates our Clan as, many seasons past, Lord MacLir routed his forces and dealt him a vicious wound before he escaped.\n\nSince then, Hagvar's hatred of Clan MacLir has boiled over into something far more dangerous. A blood oath to destroy Clan MacLir and Farcrag Castle.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More dangerous?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_HAGVAR_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_HAGVAR_3</lineTag>
+<lineText>I don't quite understand what his relationship with the masked sorcerers of the Blackstone Cabal is?\n\nIt is unlike Hagvar to be influenced by external forces, however, this new union of Norse might and dark magick is both worrying and unnerving and, if the Blackstone seem to be influencing our enemies far and wide we must find out what their true plans are.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I agree.</choiceText>
+<choiceAction>QUEST_ADD 197</choiceAction>
+<choiceGoto>QUEST_HAGVAR_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_HAGVAR_4</lineTag>
+<lineText>Now you've disposed of the Jotun Axegrinders, the Blackstone Scryers and a horde of other Skullcrushers, it's time to cut off the head of this Norse serpent.\n\nIt is not an easy task I ask of you, [class], but [FFFF33]I've noticed that he often wanders to the front of his camp and if you catch him there he should be easier to defeat[-], as he won't be able to call his guards in.\n\nWill you defeat Hagvar the Hairy, [name]?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat Hagvar.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>With Hagvar defeated the Skullcrushers are weakened and once our forces are gathered we will finally drive them off this peninsula.\n\nI cannot thank you enough for your help, [name]. You are a true hero.\n\nHowever, if you want to drive away some more fletchers, bowmen and archers I'd be delighted of your aid.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>More Arrows Loosed!</choiceText>
+<choiceAction>STAGE_COMPLETE 2433 3</choiceAction>
+<choiceGoto>NEXT_ARCHERS_REPEAT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ARCHERS</lineTag>
+<lineText>I need you to [FFFF33]defeat two [FF3300]Skullcrusher Fletchers[-], found to the East[-], as well as [FFFF33]two [FF3300]Skullcrusher Bowmen[-][-] and [FFFF33]two [FF3300]Skullcrusher Archers[-], found to the North West[-], of this leystone guarding the sea path. If you can't see them defeating other Skullcrushers is sure to bring them out.\n\nBe careful though, [class]. All these Skullcrusher units use ranged attacks so they can hit you from a significant distance.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HAGVAR</lineTag>
+<lineText>[FFFF33][FF3300]Hagvar the Hairy[-] can be found in the camp to the North.\n\nI've noticed that he often wanders to the front of his camp and if you catch him there he should be easier to defeat, as he won't be able to call his guards in.[-]\n\n[FF9900]If you feel you are not ready yet however you can take out some more Skullcrusher Fletcher's, Bowmen and Archers for me to gain experience.[-]</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 2433</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>More Arrows Loosed!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_ARCHERS_REPEAT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll beat Hagvar!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HAGVAR_DEAD</lineTag>
+<lineText>Now you've got rid of Hagvar you must go to Faolan MacLir and tell him the great news.\n\nHis forces will be overjoyed to hear of the tyrants defeat and I'm sure there will be a reward for all your hard work.\n\nHowever, you can take out some more Skullcrusher Fletcher's, Bowmen and Archers for me to gain experience.</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 2433</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are my targets?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_ARCHERS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 2433</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>More Arrows Loosed.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_ARCHERS_REPEAT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go speak to Faolan.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

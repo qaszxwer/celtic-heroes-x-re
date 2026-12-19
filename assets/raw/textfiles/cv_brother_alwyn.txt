@@ -1,0 +1,500 @@
+<!--Alwyn ap Gwythyr Dialogue
+Occupation: Monk
+Location: Outside Dunstaffnage Castle
+Associated Quests: 9 (The Riddle of Stone)
+Faction: Monks
+-->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 25</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 25 12</startCondition>
+<startGoto>FOUND_STONES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 25</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2591</startCondition>
+<startCondition>QUEST_COMPLETE 527</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2591</startCondition>
+<startCondition>QUEST_CURRENT 527</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 527</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 527 14</startCondition>
+<startGoto>FOUND_STONES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 527</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 527</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_EARLY</lineTag>
+<lineText>Ah, a fellow scholar, come to examine the stone? I am in need of an assistant to help me in my studies.\n\nYou would be ideal, but since it will involve journeying to dangerous areas I will only ask you to help me once you have talked to Lord MacLir about Crookback Hollow.\n\nIn the meantime, perhaps you would you like to know more about Leystones?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about Leystones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STUDYING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 0</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING_BOOKSHELF</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING_RETURN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING_SYLLA</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 4</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING_ROBENA</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ah, a fellow scholar, come to examine the stone?\n\nPerhaps you would like to help me in my studies? Or would you like to know more about Leystones?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Studying the Stones</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 0</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING_BOOKSHELF</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING_RETURN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING_SYLLA</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 4</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING_ROBENA</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about Leystones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STUDYING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>I have heard that there are fourteen Leystones here in Lir's Reach, both above and below ground. I've yet to study or even find them all.\n\nIf you can discover all of them for me, I'd reward you well. Not counting this stone at the Western Road, there are twelve more. Can you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes, I'll help.</choiceText>
+<choiceAction>QUEST_ADD 527</choiceAction>
+<choiceGoto>QUEST_NEXT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_NEXT</lineTag>
+<lineText>I must warn you, friend. This task will likely not be an easy one, but if you can find the location of all those stones, I can give you a powerful charm that will aid you in any battle.\n\nTake care, [class], and good luck.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FOUND_STONES</lineTag>
+<lineText>Hello again [name]. I see the road has brought you to me once again, and I am glad. How are things on your travels, have you found all the Leystones yet?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 25 12</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have, look at my map.</choiceText>
+<choiceAction>STAGE_COMPLETE 25 12</choiceAction>
+<choiceGoto>FOUND_STONES_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 527 14</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have, look at my map.</choiceText>
+<choiceAction>STAGE_COMPLETE 527 14</choiceAction>
+<choiceGoto>FOUND_STONES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FOUND_STONES_2</lineTag>
+<lineText>Superb, [name]! Now I'll be able to make a detailed document of all the Leystones in the whole region.\n\nYour reward first though, eh? Here, this Brightsong Torc confers the blessing of Belenus upon you. It's saved my life many times. My thanks [name], and farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Bear Taming -->
+
+<line>
+<lineTag>BEAR_TAMING</lineTag>
+<lineText>Ah, you wish to learn how I came to be such close friends with my bear, Sylla?\n\nWell [name], Robena was right to send you to me, I do indeed know where you too can learn the sylvan secrets necessary to tame a bear.\n\nWould you like to learn?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Yes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BEAR_TAMING_2</lineTag>
+<lineText>The ancient lore you seek is hidden in a Dusty Bookcase in the Smuggler's Rest Tavern, located in the southeast of Lir's Reach.\n\n[FFFF33]Find the bookcase within the tavern and cast Natural Divination on it.[-] The knowledge should then flow freely into your very being.\n\nReturn to me when you have done this.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Understood!</choiceText>
+<choiceAction>STAGE_COMPLETE 2591 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>Hello again [name]. I see the road has brought you to me once again, and I am glad.\n\nHave you found all the Leystones yet, or can I help you with something else?</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 0</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING_BOOKSHELF</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING_RETURN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING_SYLLA</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 4</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING_ROBENA</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 25 12</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have, look at my map.</choiceText>
+<choiceAction>STAGE_COMPLETE 25 12</choiceAction>
+<choiceGoto>FOUND_STONES_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 527 14</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have, look at my map.</choiceText>
+<choiceAction>STAGE_COMPLETE 527 14</choiceAction>
+<choiceGoto>FOUND_STONES_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do I fast-travel?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm okay thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BEAR_TAMING_BOOKSHELF</lineTag>
+<lineText>Remember [name], you need to go to the Smuggler's Rest Tavern in the southeast of Lir's Reach.\n\n[FFFF33]Once there, find the Dusty Bookcase and cast Natural Divination on it, then return to me.[-]\n\n[FFFF33]I think the bookcase is in one of the rooms upstairs...[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Understood.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BEAR_TAMING_RETURN</lineTag>
+<lineText>Ah good! I can already tell you've found the knowledge you were looking for [name].\n\n[FFFF33]Now, simply cast Natural Divination on Sylla and you should be able to get a feel for the nature of bears![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Understood.</choiceText>
+<choiceAction>STAGE_COMPLETE 2591 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BEAR_TAMING_SYLLA</lineTag>
+<lineText>Go ahead [name], [FFFF33]cast Natural Divination on Sylla, who is just behind me.[-]\n\nDon't be afraid, she won't bite!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BEAR_TAMING_ROBENA</lineTag>
+<lineText>Ah, that was a wonderful sight to behold, she really trusts you!\n\n[FFFF33]Now that you know how to commune with bears, you should go and recap your experiences with Druid Robena in Farcrag Castle, while it's still fresh in your mind![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go at once!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+<line>
+<lineTag>STUDYING</lineTag>
+<lineText>See the carvings on this stone? The language is Ogham - the ancient tongue.\n\nThe great Ogma, the scribe of the gods, placed them around the land to mark the Ley Lines that connect the stones together.\n\nHeroes like you can harness that energy to travel great distances in the blink of an eye. Want to know how?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Yes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>You can travel instantly to any Leystone you have previously discovered.\n\nAll you have to do to 'fast-travel' is look on your map, select the stone you wish to travel to, and away you go!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>One more thing, the magical currents of the Ley Lines are unstable, and cannot transport those who are overburdened with material goods.\n\nMake sure you are not carrying too many items, or you may not be able to fast-travel.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I'm just planning my journey. Back to the Temple of Belenus first, then I'm on my way.\n\nOnce I've studied all the stones here, I may go further afield. Back to Chumrigh, maybe, or even to Kernow! Now, where did I put my notebook?</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 0</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING_BOOKSHELF</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING_RETURN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING_SYLLA</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2591</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2591 4</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_TAMING_ROBENA</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

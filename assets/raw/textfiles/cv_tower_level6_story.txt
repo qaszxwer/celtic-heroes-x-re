@@ -1,0 +1,546 @@
+<!-- Tower Level 6 Story -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1782</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1782 3</startCondition>
+<startGoto>HAND_IN_QUEST_SOUL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1782</startCondition>
+<startGoto>CURRENT_QUEST_SOUL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1782</startCondition>
+<startGoto>NEW_QUEST_SOUL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1781 1</startCondition>
+<startGoto>HAND_IN_QUEST_GAZE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1781</startCondition>
+<startGoto>CURRENT_QUEST_GAZE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1781</startCondition>
+<startGoto>NEW_QUEST_GAZE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1780 1</startCondition>
+<startGoto>HAND_IN_QUEST_CASK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1780</startCondition>
+<startGoto>CURRENT_QUEST_CASK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1780</startCondition>
+<startGoto>NEW_QUEST_CASK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1779 1</startCondition>
+<startGoto>HAND_IN_QUEST_HEART</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1779</startCondition>
+<startGoto>CURRENT_QUEST_HEART</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1779</startCondition>
+<startGoto>NEW_QUEST_HEART</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Well met, [class]. I am Magnum Opus the first of Gelebron's sentinels and surely the greatest.\n\nGelebron has changed drastically since he created me and I must understand what has driven him mad. Yet you do not seem powerful enough to help me yet.\n\nReturn to me when you are Level 216 and we shall talk.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEW_QUEST_HEART</lineTag>
+<lineText>Well met, [class]. I am Magnum Opus the first of Gelebron's sentinels and surely the greatest, yet since that time Gelebron has gone through a drastic transformation worshipping the vile root Dradriel.\n\nI need to know the truth behind his transformation and decide whether I should help challenge his rule.\n\nCan you assist me in solving this puzzle, [class]?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1779</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Hearts of Darkness.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_HEART</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_HEART</lineTag>
+<lineText>There is much to do, [class]. First I need you to gather four Dark Hearts from the Terminal Soulsmashers that can be found east of here.\n\nThe Dark Hearts were used to breathe life into the new sentinels and ensure that they cannot break from their malevolent duties, aiding Gelebron in his shadowy magicks. By retrieving them I will be able to analyse their design and how it differs from mine.</lineText>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Terminal Soulsmashers.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_DARK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do what you ask.</choiceText>
+<choiceAction>QUEST_ADD 1779</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_HEART</lineTag>
+<lineText>I need you to gather four Dark Hearts from the Terminal Soulsmashers that can be found to the east of here.\n\nThey patrol the routes of the Deathclasp Extractors and the Elite Arcane Extractors so you may have to defeat them first to draw the Terminal Soulsmashers out.\n\nOnce you have all the Dark Hearts return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAND_IN_QUEST_HEART</lineTag>
+<lineText>You have bested the Terminal Soulsmashers, [name]?\n\nDo you have the Dark Hearts that I required?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1779 1</choiceAction>
+<choiceGoto>NEW_QUEST_CASK</choiceGoto>
+</choice>
+</line>
+<!--
+<line>
+<lineTag>HAND_IN_QUEST_HEART_2</lineTag>
+<lineText>I will need some time to analyse these Dark Hearts, [class].\n\nI thank you for your endeavours in finding them. Please return to me when you can engage in the next stage of my investigation.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+<line>
+<lineTag>NEW_QUEST_CASK</lineTag>
+<lineText>As I expected, [name], these Dark Hearts have been corrupted by shadow magick, each sealed with the sap of the evil root Dradriel.\n\nHowever I cannot discern the true nature of Gelebron's plans from these alone. His parchment is sealed in his Casket which stands in the midst of this floor.\n\nWill you retrieve Gelebron's Parchment and then return to me?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Smash and Grab.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CASK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_CASK</lineTag>
+<lineText>Alas, [class]. I do not have a key to the casket. You will need to break it open with your weapons but beware, the casket calls out to Gelebron's forces that surround it and they will come from far and wide to protect their masters belongings.\n\nSeek the casket in the middle of this floor, gain the parchment and then return to me.</lineText>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gelebron's Parchment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_PARCH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider it yours.</choiceText>
+<choiceAction>QUEST_ADD 1780</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_CASK</lineTag>
+<lineText>Seek the casket in the middle of this floor, destroy it to gain Gelebron's Parchment and then return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAND_IN_QUEST_CASK</lineTag>
+<lineText>I see you have been in a most ferocious fight hero.\n\nHave you managed to retrieve Gelebron's Parchment?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>It is in my hands.</choiceText>
+<choiceAction>STAGE_COMPLETE 1780 1</choiceAction>
+<choiceGoto>NEW_QUEST_GAZE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEW_QUEST_GAZE</lineTag>
+<lineText>This parchment is written in an ancient tongue, [name], with much of it scribed in the sap of Dradriel and therefore obscured to my eyes.\n\nHowever I feel the evil at the heart of that root is akin to that found in the most maniacal of the Abominax, the Nightmare Gazers. Defeat one of them to coat your hands in their sticky ichor, then return to me so we can smear it on this parchment.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Dirty Hands.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_GAZE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_GAZE</lineTag>
+<lineText>The harmless ichor the Nightmare Gazer's call their blood will flow from their remains, coating your hands and, if I am correct, it will reveal the words written on this parchment in Dradriel's sap.\n\nThey are found near the vast octagonal chamber to the south of this floor. You may have to clear out Dream Creepers or Deathknell Shadows before the Gazers will be revealed. Defeat one and return to me.</lineText>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Abominax.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ABOM</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Well... alright.</choiceText>
+<choiceAction>QUEST_ADD 1781</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_GAZE</lineTag>
+<lineText>The Nightmare Gazer's are rare but can be found near the vast octagonal chamber to the south of this floor. You may have to clear some of the Dream Creepers away before the Gazers will reveal themselves. Defeat one and return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAND_IN_QUEST_GAZE</lineTag>
+<lineText>So [name], you have returned again.\n\nAre your hands smeared with the Nightmare Gazer's ichor?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, unfortunately.</choiceText>
+<choiceAction>STAGE_COMPLETE 1781 1</choiceAction>
+<choiceGoto>NEW_QUEST_SOUL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEW_QUEST_SOUL</lineTag>
+<lineText>Now smear those dirty hands across this parchment... ah, good, good. The words are becoming clear. Gelebron's secrets are...\n\nWait, no this cannot be. This just can't be. Both Dradriel and the Abominax are agents of Crom himself. It is imperative that we discover what they plan so we can warn others and attempt to stop them.\n\nI have a plan. Will you carry out one final task for me, [name]?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Horrible Truth.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SOUL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SOUL</lineTag>
+<lineText>There is a Dying Soul standing at the Northern Gate, left as an example of those who defied Gelebron's power. Yet this Soul uncovered something so secret that it is not even mentioned in the parchment you gathered for me.\n\nWill you travel to this soul to uncover this horrible truth and then return to me?</lineText>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Dying Soul.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SEAL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do what you ask.</choiceText>
+<choiceAction>QUEST_ADD 1782</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_SOUL</lineTag>
+<lineText>Find the soul at the Northern Gate of this floor and discover the secrets it holds.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAND_IN_QUEST_SOUL</lineTag>
+<lineText>What information have you gleaned from that poor wretch, [name].\n\nWhat hidden secrets did he reveal to you? Tell me now!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>He said six words?</choiceText>
+<choiceAction>STAGE_COMPLETE 1782 3</choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>No! Those are the six seals that imprison Crom in Rath Parras. That vile root Dradriel has infested Gelebron's mind with a lust for greed; tricked him into destroying further seals, making him think he can defeat Crom and seize his dark magick.\n\nGelebron must be defeated so no further seals are broken but I fear, now three are damaged, that Crom's release will be inevitable. Tell everyone hero. Everyone! The dark god will arise once more!</lineText>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Hear more.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will let all know.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Information -->
+
+<line>
+<lineTag>INFO_ALL</lineTag>
+<lineText>What do you seek knowledge of, [name].</lineText>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Dradriel's Sentinels.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_DARK_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gelebron's Plans.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_PARCH_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Crom's Abominax.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ABOM_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Six Seals.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SEAL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Rath Parras.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_RATH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition> </choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Crom.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_CROM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1782</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DARK</lineTag>
+<lineText>Gelebron built his sentinels to replace the base golems found outside the tower, yet by granting them intelligence they began to question his orders. At first this was in hushed meetings but then, as more and more died to achieve Gelebron's plans, I stood and spoke for all the sentinels; arguing that Gelebron was misguided in some way.\n\nGelebron reacted angrily to this forming a new order led by Sigma Deathsbane and his Terminal Soulsmashers. Any objections from the others were silenced, or they were destroyed.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1779</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_HEART</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DARK_2</lineTag>
+<lineText>It is clear that although Gelebron believed the Terminal Soulsmashers were his alone to command that actually Dradriel had tricked him into allowing its sap to bond and seal their Dark Hearts. Thus they were agents of Dradriel and Crom, locked away from Gelebron's overall control.\n\nThey must be placed here to ensure that Gelebron does not falter from his course and to ensure no-one else will stop him.</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1782</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_PARCH</lineTag>
+<lineText>Gelebron noted his plans down on a single parchment, crossed and crossed again with his notes, descriptions and machinations. Changed over the centuries so that what was originally written has been erased or crossed through to hide that intention.\n\nNow his purpose seems set, the parchment is locked away in its casket and only Gelebron knows what secrets it contains. We need that knowledge too.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1780</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CASK</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_PARCH_2</lineTag>
+<lineText>Once the true secrets of the parchment had been uncovered it became clear that Gelebron's mind had been altered by Dradriel, the roots power poisoning his mind against Branwen and then tangling and twisting his thoughts with its evil.\n\nWhat remained on the parchment was the details of this malevolent alteration, with notes of good intentions erased to be replaced by ones of ego, greed and power.</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1782</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_ABOM</lineTag>
+<lineText>Long had we heard of these watchers, their fellows in Lir's Reach and The Otherworld being the underlings to the Abominax.\n\nLegend says that those horrific creatures were agents of a dark master, a significant force of evil and yet none had uncovered the truth.\n\nBe wary though as they are said to be able to steal thoughts, slip into your desires and turn your wishes, your dreams into nightmares.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1781</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_GAZE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_ABOM_2</lineTag>
+<lineText>Agents of Crom. Seeing for him whilst he was entrapped in his prison of Rath Parras.\n\nWatching, waiting for their plans to fall into place. For one who's ego would see them vie against the gods themselves and allow Dradriel to spin its lies and convert them.\n\nBe warned, they can see your thoughts and will use them against you in their ambition to see their master Crom released.</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1782</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_SEAL</lineTag>
+<lineText>The Dying Soul stood against Gelebron's rule, as its faith in the gods was so strong that it managed to break free of Gelebron's slavery, yet was still struck down by the wizards might.\n\nLeft to stand at the North Gate for an eternity as an example of those who sought freedom and yet, in its own way, a heroic symbol of that endeavour.\n\nWhen Gelebron entrapped it, it saw into his mind, saw his true purpose and remembered. But what?!</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1782</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SOUL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_SEAL_2</lineTag>
+<lineText>The six seals imprisoning Crom were sun, moon, oak, elm, crown and dragon; each forged by Gofannon to be unbreakable. Yet, as always, things change. The summoning of Aggragoth caused the dragon seal to crack allowing Crom's evil to spread into The Otherworld and now Gelebron seeks to destroy those of oak and elm, using Dradriel's own power to rend them asunder.\n\nShould an eclipse engulf the prison of Rath Parras then nothing could stop Crom from breaking free. Nothing!</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1782</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_RATH</lineTag>
+<lineText>Rath Parras was once the palace of the gods. A shining beacon of light surrounded by the mystical Otherworld where faeries played and the greatest of man and beast was invited to rest, when their life had ended.\n\nFollowing Crom's deception in the Age of Chaos the palace fell into darkness and when the dark God was captured it became a citadel and his prison, Gofannon creating six mystical seals to bind him there forever.\n\nYet now the seals are failing...</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1782</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_CROM</lineTag>
+<lineText>Crom is the evil god of murder, sacrifice and death, a child of the Morrigan who sought vengeance for his mothers fall by foully deceiving the gods, poisoning them in their palace of Rath Parras and sending the world into chaos.\n\nFingal, and the six heroes of legend, woke the gods, seeking to save their lands from the grip of evil and driving it back at the ancient battlefield of Magh Tuiread. There Crom was captured, Rath Parras became his prison and powerful seals were cast by the god of smithing, Gofannon himself, to bind him there.</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1782</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ALL</choiceGoto>
+</choice>
+</line>
+
+</xml>

@@ -1,0 +1,222 @@
+<!-- Cantorix the Totem Trainer -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_CURRENT 2606</startCondition>
+<startCondition>STAGE_AVAILABLE 2606 1</startCondition>
+<startGoto>DELIVER_FISH</startGoto>
+</start>
+
+<start>
+<startCondition>HAS_ABILITY 16</startCondition>
+<startGoto>ALREADY_HAS</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS DRUID</startCondition>
+<startCondition>HAS_COINS 100</startCondition>
+<startGoto>OPEN_CAN</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>OPEN_MONEY</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN_CANNOT</lineTag>
+<lineText>A club or axe is a simple tool. A crude, ugly thing.\n\nA totem is much more than that. A totem is a symbol of a druid's journey. A map of their path through life.</lineText>
+<choice>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Totem training.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CANNOT_TRAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CAN</lineTag>
+<lineText>A club or axe is a simple tool. A crude, ugly thing.\n\nA totem is much more than that. A totem is a symbol of a druid's journey. A map of their path through life.</lineText>
+<choice>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Totem training.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MONEY</lineTag>
+<lineText>A club or axe is a simple tool. A crude, ugly thing.\n\nA totem is much more than that. A totem is a symbol of a druid's journey. A map of their path through life.</lineText>
+<choice>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Totem training.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ALREADY_HAS</lineTag>
+<lineText>Your totem is a record of your life as a druid.\n\nRespect it as you would respect the land, and it will honour you in kind.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CAN_TRAIN</lineTag>
+<lineText>The oak is strong, but the willow can bend in the breeze. A druid must learn to embody both of these attributes.\n\nTotems allow you a flexibility that may prove useful in battle. I can train you in the use of totems, if you wish.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Train in Totem (100 Gold)</choiceText>
+<choiceAction>LEARN_ABILITY 16 100</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What is the Totem ability?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I don't want to train.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CAN_TRAIN_2</lineTag>
+<lineText>The oak is strong, but the willow can bend in the breeze. A druid must learn to embody both of these attributes.\n\nTotems allow you a flexibility that may prove useful in battle. I can train you in the use of totems, if you wish.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Train in Totem (100 Gold)</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NO_MONEY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What is the Totem ability?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I don't want to train.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CANNOT_TRAIN</lineTag>
+<lineText>I admire your enthusiasm, [class], but only a druid can learn to use totems effectively.\n\nMay I suggest instead that you take some time to calm yourself, listen to the sounds of the birds in the trees and feel the wind on your face.\n\nBecome one with nature. It'll do you good.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NO_MONEY</lineTag>
+<lineText>I must ask that you provide me with 100 gold, to show your dedication to being taught in the ways of the totem.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>The Totem ability makes your totem attacks more effective.\n\nThe more you use totems in combat, the more powerful you'll become with them in future as your ability increases.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>The Totem ability makes your totem attacks more effective.\n\nThe more you use totems in combat, the more powerful you'll become with them in future as your ability increases.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN_2</choiceGoto>
+</choice>
+</line>
+
+<!-- Carp for Cantorix -->
+
+<line>
+<lineTag>DELIVER_FISH</lineTag>
+<lineText>Well well [class], is that Fried Carp you've got there for me?\n\nI assume Thom sent you, he has a knack for knowing when I'm craving some of Shalemont's finest fish!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>He did indeed!</choiceText>
+<choiceAction>STAGE_COMPLETE 2606 1</choiceAction>
+<choiceGoto>DELIVER_FISH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DELIVER_FISH_2</lineTag>
+<lineText>Wonderful! I'll take it off your hands then if you don't mind?\n\nHead on back to Thom and he'll reimburse you, I'll be just here, finishing my food.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Will do!</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

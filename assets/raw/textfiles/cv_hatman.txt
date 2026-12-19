@@ -1,0 +1,923 @@
+<!-- Hatman -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 512 1</startCondition>
+<startGoto>GOT_PRESENTS_GREEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 512</startCondition>
+<startGoto>CURRENT_GREEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 512</startCondition>
+<startGoto>OPEN_QUEST_GREEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 511 1</startCondition>
+<startGoto>GOT_PRESENTS_RED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 511</startCondition>
+<startGoto>CURRENT_RED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 511</startCondition>
+<startGoto>OPEN_QUEST_RED</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_QUEST_RED</lineTag>
+<lineText>Greetings, [race], it's been two years since heroes like you came to the Celtic lands, so it's time to celebrate! I'd like to give you a special Red Party Crown so you can take part in the festivities, but maybe you could help me with something first?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Present Robbery</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_RED_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_RED_2</lineTag>
+<lineText>I brought lots of presents with me to celebrate the second anniversary of Celtic Heroes, but they've all gone missing. I know that my Red Anniversary Presents are here in Farcrag Castle. If you bring five of them back here to me, I'll give you your own Red Party Crown!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the presents.</choiceText>
+<choiceAction>QUEST_ADD 511</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_RED</lineTag>
+<lineText>Hello again, [name]. Have you found the Red Birthday Presents?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 511 1</choiceAction>
+<choiceGoto>GOT_PRESENTS_RED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_RED_2</lineTag>
+<lineText pageNext="Thank you.">Oh, well done! While you were gone, I found out who stole my presents - the mischevous Summermist Faeries have arrived in Lir's Reach and are causing all sorts of chaos, and it was they who stole my presents and scattered them around the castle. Thanks to you though, my presents are back where they belong. Here, take this Red Party Crown as a reward for your efforts.</lineText>
+
+<lineText>Now I have plenty of nice presents to go around to help everyone celebrate in style. I'll let you get back to joining in the festivities!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_GREEN</lineTag>
+<lineText>Nice to see you again [name]. I need your help once more. The Summermist Faeries are up to no good again. They've stolen all my Green Anniversary Presents and scattered them all over Lir's Reach, the Tavern and the Arena. I have lots of crowns to make, so I don't have any time to go and look for them myself. Perhaps you could help to recover these stolen presents?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Crowning Glory</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_GREEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_GREEN_2</lineTag>
+<lineText>If you can collect ten Green Birthday Presents and bring them back to me, I'll reward you with a Party Crown. I'll pull one from my crown box at random so I can't say which colour you'll get - some are rarer than others! Now, will you get those presents for me?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Party Crowns</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the presents.</choiceText>
+<choiceAction>QUEST_ADD 512</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAT_INFO</lineTag>
+<lineText>The pink Party Crown is the most common crown I have. The orange and yellow crowns are both quite common, and the green crown is the next most common after that. The turquoise crown is rare, the blue crown even more so. The purple crown is the second rarest crown I have and the white crown is the rarest - if you get one of those, you'll be very lucky!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Sparkling Crowns.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SPARKLING_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Black Party Crowns.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BLACK_CROWN_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 512</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_GREEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 512</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_GREEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SPARKLING_INFO</lineTag>
+<lineText>Some of my crowns are imbued with magical power which makes them emit a cascade of sparkling light. You may be lucky enough to get one of these sparkling crowns as a reward, but such a thing will be rare indeed!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAT_INFO</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BLACK_CROWN_INFO</lineTag>
+<lineText>There is only one colour of crown that I cannot give you - all my Black Party Crowns have been stolen by the fiendish Black Crown Gang for their own purposes. If you want a Black Party Crown, you will have to venture out into Lir's Reach and find one of the Black Crown Gang yourself.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAT_INFO</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_GREEN</lineTag>
+<lineText>Have you managed to find ten Green Birthday Presents, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here they are.</choiceText>
+<choiceAction>STAGE_COMPLETE 512 1</choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_GREEN_2</lineTag>
+<lineText>Good work, [name]! Please, take a Party Crown as a reward. There are still a lot of Green Birthday Presents out there though. Perhaps you'd like to help me again?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Crowning Glory</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_GREEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RED</lineTag>
+<lineText>I need you to recover five Red Birthday Presents, [name]. I'm sure they're here in Farcrag Castle - if you look carefully, I'm sure you'll find them! When you bring the presents back to me, I'll reward you with a Red Party Crown.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the presents.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GREEN</lineTag>
+<lineText>I need you to recover ten Green Birthday Presents, [name]. They were stolen by the mischevous Summermist Faeries and scattered all over Lir's Reach, the Tavern and the Arena - if you look carefully in those places, I'm sure you'll find them! When you bring the presents back to me, I'll reward you with a coloured Party Crown.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Party Crowns.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the presents.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+<!-- CH First Anniversary 2012
+<start>
+<startCondition>QUEST_COMPLETE 336</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 336 1</startCondition>
+<startGoto>GOT_PRESENTS_GREEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 335 1</startCondition>
+<startGoto>GOT_PRESENTS_GREEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 334 1</startCondition>
+<startGoto>GOT_PRESENTS_GREEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 333 1</startCondition>
+<startGoto>GOT_PRESENTS_GREEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 332 1</startCondition>
+<startGoto>GOT_PRESENTS_GREEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 331 1</startCondition>
+<startGoto>GOT_PRESENTS_GREEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 330 1</startCondition>
+<startGoto>GOT_PRESENTS_GREEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 328 1</startCondition>
+<startGoto>GOT_PRESENTS_RED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 336</startCondition>
+<startGoto>CURRENT_PURPLE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 335</startCondition>
+<startGoto>CURRENT_BLUE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 334</startCondition>
+<startGoto>CURRENT_TURQ</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 333</startCondition>
+<startGoto>CURRENT_GREEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 332</startCondition>
+<startGoto>CURRENT_YELLOW</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 331</startCondition>
+<startGoto>CURRENT_ORANGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 330</startCondition>
+<startGoto>CURRENT_PINK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 328</startCondition>
+<startGoto>CURRENT_RED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 336</startCondition>
+<startGoto>OPEN_QUEST_HATS_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 335</startCondition>
+<startGoto>OPEN_QUEST_HATS_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 334</startCondition>
+<startGoto>OPEN_QUEST_HATS_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 333</startCondition>
+<startGoto>OPEN_QUEST_HATS_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 332</startCondition>
+<startGoto>OPEN_QUEST_HATS_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 331</startCondition>
+<startGoto>OPEN_QUEST_HATS_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 330</startCondition>
+<startGoto>OPEN_PRESENTS_GREEN_QUEST</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Greetings, [race], we're celebrating the first anniversary of Celtic Heroes! I'd like to give you a special Red Party Hat to celebrate, but maybe you could help me with something first?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Present Hunt</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>I brought lots of presents with me to celebrate the first anniversary of Celtic Heroes, but they've all gone missing. I know that my Red Birthday Presents are here in Farcrag Castle. If you bring five of them back here to me, I'll give you your own Red Party Hat!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the presents.</choiceText>
+<choiceAction>QUEST_ADD 328</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_RED</lineTag>
+<lineText>Hello again, [name]. Have you found the Red Birthday Presents?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 328 1</choiceAction>
+<choiceGoto>GOT_PRESENTS_RED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_RED_2</lineTag>
+<lineText pageNext="Thank you.">Oh, well done! Now I have plenty of nice presents to go around to help everyone celebrate the Celtic Heroes birthday in style. Here, take this Red Party Hat as a reward for your efforts.</lineText>
+
+<lineText>Thanks to you, I now have all the Red Presents I need. I'll let you get back to joining in the festivities!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PRESENTS_GREEN_QUEST</lineTag>
+<lineText>Oh, hello [name], nice to see you again. I hope you're enjoying the festivities! As for me, I'm having a bit of trouble, to be honest.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What's up?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PRESENTS_GREEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PRESENTS_GREEN_QUEST_2</lineTag>
+<lineText pageNext="Oh no!">I had a whole load of Green Presents as well as the red ones you found for me, but I've learned that the fiendish Black Hat Gang - a no-good bunch of sourpuss party poopers who love to ruin everyone's birthday - have taken those presents and scattered them all over Lir's Reach, the Tavern, and the Arena.</lineText>
+
+<lineText>I don't want to go and look for them myself, for fear that the Black Hat Gang might attack me, but I'm sure that a [class] like you would be alright. I could do with your help again, but it's going to be a really big job since there are loads of Green Birthday Presents and they're hard to find.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 330</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Tell me anyway.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_PINK_HAT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_PINK_HAT</lineTag>
+<lineText>I'm glad you want to help. If you can find ten Green Birthday Presents and bring them back here to me, I'll reward you with a Pink Party Hat!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the presents.</choiceText>
+<choiceAction>QUEST_ADD 330</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_GREEN</lineTag>
+<lineText>Hello again, [name]. Have you found the Green Birthday Presents?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 330 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 330 1</choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_PINK_HAT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 331 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 331 1</choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_ORANGE_HAT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 332 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 332 1</choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_YELLOW_HAT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 333 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 333 1</choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_GREEN_HAT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 334 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 334 1</choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_TURQ_HAT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 335 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 335 1</choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_BLUE_HAT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 336 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 336 1</choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_PURPLE_HAT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_HATS_ALL</lineTag>
+<lineText>Hello again, [name]. Do you fancy earning another Party Hat?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 330</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Yes, tell me how!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PRESENTS_GREEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 331</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Yes, tell me how!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_PINK_HAT_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 332</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Yes, tell me how!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_ORANGE_HAT_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 333</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Yes, tell me how!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_YELLOW_HAT_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 334</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Yes, tell me how!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_GREEN_HAT_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 335</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Yes, tell me how!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_TURQ_HAT_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 336</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Yes, tell me how!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_BLUE_HAT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_GREEN_PINK_HAT</lineTag>
+<lineText>Oh, well done, [name]! Here's your Pink Party Hat as a reward. I still have lots of different kinds of hats to give away. Do you fancy earning an Orange Party Hat?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Orange Party Hat</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_PINK_HAT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_GREEN_PINK_HAT_2</lineTag>
+<lineText>There are still lots of Green Birthday Presents out there. If you can find twenty Green Birthday Presents and bring them back here to me, I'll reward you with an Orange Party Hat!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the presents.</choiceText>
+<choiceAction>QUEST_ADD 331</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_GREEN_ORANGE_HAT</lineTag>
+<lineText>Oh, well done, [name]! Here's your Orange Party Hat as a reward. I still have lots of different kinds of hats to give away. Do you fancy earning a Yellow Party Hat?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Yellow Party Hat</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_ORANGE_HAT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_GREEN_ORANGE_HAT_2</lineTag>
+<lineText>There are still lots of Green Birthday Presents out there. If you can find fifty Green Birthday Presents and bring them back here to me, I'll reward you with a Yellow Party Hat!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the presents.</choiceText>
+<choiceAction>QUEST_ADD 332</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_GREEN_YELLOW_HAT</lineTag>
+<lineText>Oh, well done, [name]! Here's your Yellow Party Hat as a reward. I still have lots of different kinds of hats to give away. Do you fancy earning a Green Party Hat?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Green Party Hat</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_YELLOW_HAT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_GREEN_YELLOW_HAT_2</lineTag>
+<lineText>There are still lots of Green Birthday Presents out there. If you can find one hundred Green Birthday Presents and bring them back here to me, I'll reward you with a Green Party Hat!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the presents.</choiceText>
+<choiceAction>QUEST_ADD 333</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_GREEN_GREEN_HAT</lineTag>
+<lineText>Oh, well done, [name]! Here's your Green Party Hat as a reward. I still have a few different kinds of hats to give away. Do you fancy earning a Turquoise Party Hat?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Turquoise Party Hat</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_GREEN_HAT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_GREEN_GREEN_HAT_2</lineTag>
+<lineText>There are still lots of Green Birthday Presents out there. If you can find one hundred and fifty Green Birthday Presents and bring them back here to me, I'll reward you with a Turquoise Party Hat!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the presents.</choiceText>
+<choiceAction>QUEST_ADD 334</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_GREEN_TURQ_HAT</lineTag>
+<lineText>Oh, well done, [name]! Here's your Turquoise Party Hat as a reward. I still have a couple of different kinds of hat to give away. Do you fancy earning a Blue Party Hat?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Blue Party Hat</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_TURQ_HAT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_GREEN_TURQ_HAT_2</lineTag>
+<lineText>There are still lots of Green Birthday Presents out there. If you can find two hundred Green Birthday Presents and bring them back here to me, I'll reward you with a Blue Party Hat!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the presents.</choiceText>
+<choiceAction>QUEST_ADD 335</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_GREEN_BLUE_HAT</lineTag>
+<lineText>Oh, well done, [name]! Here's your Blue Party Hat as a reward. I still have one more kind of hat to give away. Do you fancy earning a sparkling Purple Party Hat?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Purple Party Hat</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_BLUE_HAT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_GREEN_BLUE_HAT_2</lineTag>
+<lineText pagNext="I'm ready.">Well this is it, [name]. It's been a long journey, and now you're on the final stage. If you find the last batch of presents, my best hat - the rare and magical sparkling Purple Party Hat - will be yours. Are you ready?</lineText>
+
+<lineText>If you can find five hundred Green Birthday Presents and bring them back here to me, I'll reward you with a sparkling Purple Party Hat!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the presents.</choiceText>
+<choiceAction>QUEST_ADD 336</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_GREEN_PURPLE_HAT</lineTag>
+<lineText pageNext="Next.">Oh, well done, [name]! Here's your Purple Party Hat as a reward.</lineText>
+
+<lineText>Well, [name], that's it. You've now got all the hats I have to offer, and you've earned every last one. Thank you for helping to make the Celtic Heroes birthday celebration a success, and wear your hats with pride!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RED</lineTag>
+<lineText>I need you to find five Red Birthday Presents and then bring them back to me, [name]. You can find them in Farcrag Castle.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PINK</lineTag>
+<lineText>I need you to find ten Green Birthday Presents and then bring them back to me, [name]. You can find them in Lir's Reach, the Tavern, and the Arena.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ORANGE</lineTag>
+<lineText>I need you to find twenty Green Birthday Presents and then bring them back to me, [name]. You can find them in Lir's Reach, the Tavern, and the Arena.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_YELLOW</lineTag>
+<lineText>I need you to find fifty Green Birthday Presents and then bring them back to me, [name]. You can find them in Lir's Reach, the Tavern, and the Arena.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GREEN</lineTag>
+<lineText>I need you to find one hundred Green Birthday Presents and then bring them back to me, [name]. You can find them in Lir's Reach, the Tavern, and the Arena.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TURQ</lineTag>
+<lineText>I need you to find one hundred and fifty Green Birthday Presents and then bring them back to me, [name]. You can find them in Lir's Reach, the Tavern, and the Arena.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BLUE</lineTag>
+<lineText>I need you to find two hundred and fifty Green Birthday Presents and then bring them back to me, [name]. You can find them in Lir's Reach, the Tavern, and the Arena.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PURPLE</lineTag>
+<lineText>I need you to find five hundred Green Birthday Presents and then bring them back to me, [name]. You can find them in Lir's Reach, the Tavern, and the Arena.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thank you for helping to make the Celtic Heroes birthday celebration a success, [name]. Wear your hats with pride - you earned them!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+-->
+
+</xml>

@@ -1,0 +1,106 @@
+<!-- Conway the Tailor -->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 2000</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_NO_MONEY</lineTag>
+<lineText>Oh dear [class] You don't seem to have the coin required to get the latest fashions. Please come back when you have 2000 gold or more and you can celebrate by buying some of our classic Sunlit Clothing. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>Hello there noble [class]. My name is Conway the Tailor and between my sister Edana and I we trade in the finest Sunlit Fashions. Why not browse our shops and try something lighter for the summer? I can only carry ten items at a time, but every time an item is purchased I'll fetch another from my store.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Fashion Shop</choiceText>
+<choiceAction>SHOP 10018</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>SHOP_CLOSED</lineTag>
+<lineText>Oops, silly me! We haven't got this season's stock in yet. Come back soon and maybe we can dress you up in something nice.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any women's clothes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FEMALE_CLOTHES</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>AFTER</lineTag>
+<!--<lineText>Well I hope you enjoyed browsing my wares, [name]. Do tell your friends about our lovely Sunlit Fashions and please feel free to come back anytime.</lineText>-->
+<lineText>Make sure to check back often, I'm always getting in fresh stock and you never know what you might find.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Womens fashions?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FEMALE_CLOTHES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FEMALE_CLOTHES</lineTag>
+<lineText>For women's fashions you want to speak to my sister, Edana. She will be happy to help you, [name], and the female Sunlit Fashion is just as exquisite.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,260 @@
+<!-- Boris the Sneaky -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 177</startCondition>
+<startGoto>POSTCOMP_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 177 2</startCondition>
+<startGoto>POSTCOMP_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 272</startCondition>
+<startGoto>POSTCOMP_MORDEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 272 0</startCondition>
+<startCondition>HAVE_ITEM 15060 1</startCondition>
+<startGoto>GOT_MAP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 272</startCondition>
+<startGoto>CURRENT_MAP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 272</startCondition>
+<startGoto>GOT_ALE_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 271 0</startCondition>
+<startCondition>HAVE_ITEM 17996 3</startCondition>
+<startGoto>GOT_ALE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 271</startCondition>
+<startGoto>CURRENT_ALE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 177 0</startCondition>
+<startGoto>OPEN_QUEST_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 177 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 271</startCondition>
+<startGoto>OPEN_QUEST_3</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I've been spying on these Crookbacks for Clan MacLir, but they discovered me and I barely escaped with my life!\n\nI'll be alright, but you watch yourself in here, [class]. You never know what's lurking in the dark.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Oh, hello, [race]. Strange to see a [class] down here in Crookback Hollow. Who sent you?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Ranger McKay.</choiceText>
+<choiceAction>STAGE_COMPLETE 177 0</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Ah, I see - you must be hunting this Morden fellow she's been tracking.\n\nWell my friend, I believe I have seen Morden in these tunnels, but I am in a bit of a quandary myself.\n\nMaybe we can help each other out. </lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How so?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>Recently, casks of Lord MacLir's special Blackheath Ale have been going missing from the castle cellars. I've been tasked with finding out why, and I've finally tracked down the culprits.\n\nIt's the Crookbacks, [name] - somehow they've found a way into our cellars and have been stealing the ale. Well, it's time to get it back!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Blackheath Ale</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>If you help me recover the ale from the Crookbacks, I'll tell you where Morden is hiding.\n\nNow, the Crookbacks are storing the ale in the rooms just ahead of us. If you recover three casks of Blackheath Ale, that'll be enough for Lord MacLir and his guards until the next batch is brewed.\n\nOh, there is one more thing...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What's that?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_5</lineTag>
+<lineText>The Runts who are guarding the casks in the room ahead are very vigilant and will begin attacking you as soon as you get close.\n\nYou can tell when an enemy will do this because their name will be displayed in red, so be on your guard, [name]!\n\nWell, are you ready to recover the Blackheath Ale?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the ale.</choiceText>
+<choiceAction>QUEST_ADD 271</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ALE</lineTag>
+<lineText>You're back, [name]. Have you recovered the Blackheath Ale?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 271 1</choiceAction>
+<choiceGoto>GOT_ALE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ALE_2</lineTag>
+<lineText>Excellent work my brave companion, but the plot thickens!\n\nWhile you were recovering the ale, I glimpsed Grimbreath the Plunderer carrying a map of the sewers that lead to the castle!\n\nGrimbreath is too stupid to know its true value but if it fell into the hands of King Grotspew the whole castle would be in danger!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Grimbreath</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_ALE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ALE_3</lineTag>
+<lineText>[name], I need you to track down Grimbreath and recover the map he is carrying, so that we can stop the Crookbacks attacking the castle!\n\nIf you do this, [race], I will tell you where I have seen Morden.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the map.</choiceText>
+<choiceAction>QUEST_ADD 272</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_MAP</lineTag>
+<lineText>Welcome back, [name]. Do you have the map?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 272 1</choiceAction>
+<choiceGoto>GOT_MAP_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_MAP_2</lineTag>
+<lineText pageNext="Next.">Good work, [race].\n\nI wonder how Grimbreath got hold of the map? I mark it will have something to do with the Blackstone Cabal.</lineText>
+
+<lineText>Anyway, on to this Morden fellow. I saw him a little bit further into the tunnels. I'll mark it on your map so you can find him.\n\nOh, and be careful down here, [name], now you're in the Crookbacks' home, they'll all be after your head!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find Morden.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ALE</lineTag>
+<lineText>If you help me recover the ale from the Crookbacks, I'll tell you where Morden is hiding.\n\nNow, the Crookbacks are storing the ale in the rooms just ahead of us. If you recover three casks of Blackheath Ale, that'll be enough for Lord MacLir and his guards until the next batch is brewed.\n\nOh, there is one more thing...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What's that?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_ALE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ALE_2</lineTag>
+<lineText>The Runts who are guarding the casks in the room ahead are very vigilant and will begin attacking you as soon as you get close.\n\nYou can tell when an enemy will do this because their name will be displayed in red, so be on your guard, [name]!\n\nWell, are you ready to recover the Blackheath Ale?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the ale.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MAP</lineTag>
+<lineText>[name], I need you to track down Grimbreath and recover the map he is carrying, so that we can stop the Crookbacks attacking the castle!\n\nIf you do this, [race], I will tell you where I have seen Morden.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the map.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_MORDEN</lineTag>
+<lineText>I saw Morden a little further into the tunnels.\n\nKeep looking and you're sure to find him, but watch out for the Crookbacks!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_AFTER</lineTag>
+<lineText>Thanks for helping me out with recovering the Blackheath Ale, [race].\n\nThey'll be drinking a toast to you in Farcrag Castle tonight!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

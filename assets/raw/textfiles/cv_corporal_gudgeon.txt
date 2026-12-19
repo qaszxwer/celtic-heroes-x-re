@@ -1,0 +1,347 @@
+<!-- Corporal Gudgeon -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 77</startCondition>
+<startCondition>QUEST_COMPLETE 206</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 77 3</startCondition>
+<startGoto>FOUND_STONES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 77</startCondition>
+<startGoto>CURRENT_STONES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 77</startCondition>
+<startGoto>STONES_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 206 1</startCondition>
+<startGoto>CURRENT_SHALEMONT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 207 0</startCondition>
+<startGoto>SCOUTS_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 207 0</startCondition>
+<startGoto>CURRENT_SCOUTS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 206 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 207</startCondition>
+<startGoto>OPEN_QUEST_3</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!--
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Going to Shalemont Ravine are you [class]? I'm afraid that's not possible right now. I have received word of a rockslide that has blocked the pass some way to the south.\n\nPlease check back with me from time to time - I will tell you when the pass is open again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Going to Shalemont Ravine are you [class]? Well the pass is open now, but be warned - there's danger ahead.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What danger?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DANGER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>DANGER</lineTag>
+<lineText>We've just finished clearing a rockslide from the pass, so we sent a couple of scouts through to meet up with Clan MacCroin on the other side.\n\nWhen they got there though, they found not the peaceful valley they expected, but a war zone - an invasion force from Connacht!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Connacht?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CONNACHT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CONNACHT</lineTag>
+<lineText>Aye, Connacht lies across the sea to the west, a large realm ruled over by Queen Medb - a treacherous and deceitful harpy who has long had designs upon our fair land of Dal Riata.\n\nNow, it seems, the invasion that we long feared has begun!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be careful.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Thank Lir, reinforcements at last! You... you are here to reinforce my position, aren't you, [race]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Shalemont Ravine</choiceText>
+<choiceAction>STAGE_COMPLETE 206 0</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>You're travelling to Shalemont Ravine? Then no-one knows about the Connacht scouting party? What about the message I sent to Farcrag Castle?\n\nIt must have been intercepted... maybe we're being watched even as we speak!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Connacht</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>A Connacht army led by the vicious Queen Medb has invaded Shalemont Ravine, just beyond this pass to the south.\n\nWhile the MacLir soldiers were distracted by all the other problems we've been having a party of Connacht scouts has slipped into Lir's reach undetected.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What are they up to?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>There are a number of Connacht scouts in this area, watching the pass. As soon as anyone tries to go through they'll either be ambushed, or the Connacht forces in Shalemont Ravine will be alerted.\n\nAs more scouts arrive, they may even pave the way for a Connacht invasion of Lir's Reach!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Why didn't you stop them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_6</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>OPEN_QUEST_5</lineTag>
+<lineText> </lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_6</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>OPEN_QUEST_6</lineTag>
+<lineText>My orders are to watch this pass, [name]!\n\nMy sword is sharp, my heart willing, and I will hold this position if the Connacht scouts attack me, but if I pursue them, I'd leave this pass open for more of them to enter Lir's reach.\n\nWith a [class] like you to back me up though, we can turn the tide against these Connacht dogs!\n\nWill you [FFFF33]help me defeat four [FF3300]Connacht Scouts[-] on the hillside to the north-west[-] and secure this area, [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the scouts.</choiceText>
+<choiceAction>QUEST_ADD 207</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>SCOUTS_DEAD</lineTag>
+<lineText>Have you disposed of the Connacht Scouts, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 207 1</choiceAction>
+<choiceGoto>SCOUTS_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>SCOUTS_DEAD</lineTag>
+<lineText>I see you have disposed of the Connacht Scouts - you are a credit to [race]s everywhere, [name]! I would send you to Shalemont Ravine, but I have received word of a rockslide that has blocked the pass some way to the south.\n\nI am afraid I must ask you to remain here in Lir's Reach for now, but check back with me from time to time - I will tell you when the pass is open again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>SCOUTS_DEAD_2</lineTag>
+<lineText>Thank the gods! Without the scouts the Connacht can't launch an invasion of Lir's reach, and [FFFF33]you can now travel into Shalemont Ravine undetected[-].\n\n[FFFF33]When you get through the pass, you should seek out [00CC00]Commander Chase[-].[-] She's leading the MacLir troops that we sent down there to help. Good luck, and thank you for helping me. I hope you make it back again, some day.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on my way.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SCOUTS</lineTag>
+<lineText>Will you [FFFF33]help me defeat four [FF3300]Connacht Scouts[-] on the hillside to the north-west[-] and secure this area, [name]?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat the scouts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SHALEMONT</lineTag>
+<lineText>[FFFF33]Travel through the pass to Shalemont Ravine and seek out [00CC00]Commander Chase[-][-].\n\nShe's leading the MacLir troops that we sent down there to help fight the Connacht invasion.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm on my way.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+
+<line>
+<lineTag>STONES_QUEST</lineTag>
+<lineText>Connacht lies across the sea to the west, a large realm ruled over by Queen Medb - a treacherous and deceitful harpy who has long had designs upon our fair land of Dal Riata.\n\nNow that the invasion that we long feared has begun, we could use your help on an important scouting mission.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Reconnaisance Mission.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STONES_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>STONES_QUEST_2</lineTag>
+<lineText>Just travel to the three Leystones in Shalemont Ravine, then report back to us with their positions. Shalemont Ravine is Clan MacCroin territory, but when our land is invaded we all have to band together.\n\nIf we can learn more about the geography of Shalemont, we'll be better able to plan our strategy against the Connacht.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the Leystones.</choiceText>
+<choiceAction>QUEST_ADD 77</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FOUND_STONES</lineTag>
+<lineText>You're back, [name]. Have you traveled to all the Leystones in Shalemont Ravine?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 77 3</choiceAction>
+<choiceGoto>FOUND_STONES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FOUND_STONES_2</lineTag>
+<lineText>Good, good. With the information you've gathered about Shalemont Ravine, we'll have a much better idea of where to send our troops when we go to engage the Connacht. I'll take this information up to the castle as soon as I can. If you want to help more, [name], you should go and talk to Commander Chase in Shalemont Ravine. Oh, and please take this potion as a sign of gratitude from Clan MacLir, and from me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_STONES</lineTag>
+<lineText>You need to travel to the three Leystones in Shalemont Ravine. Be careful though, they may lie in enemy-held territory!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+-->
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>With your help, [name], those Connacht will rue the day they set foot on Dal Riatan soil.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

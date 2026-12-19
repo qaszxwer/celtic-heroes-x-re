@@ -1,0 +1,681 @@
+<xml>
+
+<start>
+	<startCondition>QUEST_COMPLETE 3456</startCondition>
+	<startCondition>QUEST_COMPLETE 3458</startCondition>
+	<startCondition>QUEST_COMPLETE 3460</startCondition>
+	<startCondition>QUEST_COMPLETE 3461</startCondition>
+	<startCondition>QUEST_NOT_AVAILABLE 3462</startCondition>
+	<startCondition>QUEST_NOT_COMPLETE 3462</startCondition>
+	<startCondition>QUEST_NOT_CURRENT 3462</startCondition>
+	<startGoto>ALL_DONE_BUT_WEEKLY</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_COMPLETE 3456</startCondition>
+	<startCondition>QUEST_COMPLETE 3458</startCondition>
+	<startCondition>QUEST_COMPLETE 3460</startCondition>
+	<startCondition>QUEST_COMPLETE 3462</startCondition>
+	<startGoto>ALL_DONE</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3462</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3462</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3461</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3461</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+	
+<start>
+	<startCondition>QUEST_CURRENT 3460</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3460</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3459</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3459</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3458</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3458</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3457</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3457</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3456</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3456</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3455</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3455</startCondition>
+	<startGoto>QUEST_WINDOW</startGoto>
+</start>
+
+<!-- ================================================================================================================ -->
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Your intent is clear, but the cycle will not bend for the unready. Return at level 60, and the path will open.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- ==================================== QUESTS POP UP ==================================================== -->
+
+<line>
+	<lineTag>QUEST_WINDOW</lineTag>
+	<lineText>We have been waiting for you. Time is short - a curse has taken hold, and spring itself is in peril.</lineText>
+
+	<!-- ========== QUEST 1 ========================== -->
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3455</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Whispers of Broken Fortune</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q1_STAGE_1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>STAGE_AVAILABLE 3455 1</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Whispers of Broken Fortune</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q1_STAGE_2</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3455</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3455 1</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Whispers of Broken Fortune</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q1_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<!-- ========== QUEST 3 ========================== -->
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3457</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>The Gloam Beneath the Green</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q3_STAGE_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3457</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>The Gloam Beneath the Green</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q3_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<!-- ========== QUEST 5 ========================== -->
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3459</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Luck Turned Bitter</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q5_STAGE_1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3459</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Luck Turned Bitter</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q5_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<!-- ========== QUEST 7 ========================== -->
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3461</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Remnants of the Corrupters</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q7_STAGE_1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3461</choiceCondition>
+		<choiceCondition>STAGE_AVAILABLE 3461 1</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Remnants of the Corrupters</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q7_STAGE_2</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3461</choiceCondition>
+		<choiceCondition>STAGE_AVAILABLE 3461 2</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Remnants of the Corrupters</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q7_STAGE_3</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3461</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3461 1</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3461 2</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Remnants of the Corrupters</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q7_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<!-- ==================================== -->
+
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Repeatable Quests</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_HUB</choiceGoto>
+	</choice>
+
+
+	<!-- ==================================== -->
+
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+
+</line>
+
+
+
+<!-- ========================================================================= -->
+<!-- QUEST 1 (3455) -->
+
+
+<line>
+	<lineTag>Q1_STAGE_1</lineTag>
+	<lineText>Gather the Eternal Flames. Each one returned helps the land remember how to renew.</lineText>
+	<choice>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>I will return with Eternal Flames.</choiceText>
+		<choiceAction>QUEST_ADD 3455</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STAGE 1 IS DONE - GOING INTO STAGE 2 -->
+
+
+<line>
+	<lineTag>Q1_STAGE_2</lineTag>
+	<lineText>You have done well. The fire remembers, and the land stirs. This is only the beginning.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Here are the Eternal Flames.</choiceText>
+		<choiceAction>STAGE_COMPLETE 3455 1</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STOPPER-->
+
+<line>
+	<lineTag>Q1_IN_PROGRESS</lineTag>
+	<lineText>How is it going with your task?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Working on it!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<!-- ========================= -->
+<!-- QUEST 3 (3457)  -->
+
+<line>
+	<lineTag>Q3_STAGE_1</lineTag>
+	<lineText>These are not mere beasts. They are willful defilers of the old rites. Cut down the Gloambound Corrupters, or luck itself will rot beyond repair.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will stop the Gloambound Corrupters.</choiceText>
+		<choiceAction>QUEST_ADD 3457</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STOPPER-->
+
+<line>
+	<lineTag>Q3_IN_PROGRESS</lineTag>
+	<lineText>The old rites are still bleeding. Have you dealt with the Gloambound Corrupters?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3457 1</choiceCondition>
+		<choiceText>Working on it!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<!-- ============================================================== -->
+<!-- QUEST 5 (3459)   -->
+
+<line>
+	<lineTag>Q5_STAGE_1</lineTag>
+	<lineText>To end this corruption, we must confront what it has twisted. Free the Cursed Leprechauns from their curse-by force if mercy fails.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will face the Cursed Leprechauns.</choiceText>
+		<choiceAction>QUEST_ADD 3459</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STOPPER-->
+
+<line>
+	<lineTag>Q5_IN_PROGRESS</lineTag>
+	<lineText>The air still sours where they wander. Have you confronted the Cursed Leprechauns?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Not yet.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- ========================= -->
+<!-- QUEST 7 (3461)            -->
+
+<line>
+	<lineTag>Q7_STAGE_1</lineTag>
+	<lineText>The corrupters are weakened, but their work is not undone. Their rites still smolder beneath the earth. Slay the Gloambound Corrupters who remain, and we may yet reclaim what they defiled.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will hunt the Gloambound Corrupters.</choiceText>
+		<choiceAction>QUEST_ADD 3461</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>Q7_STAGE_2</lineTag>
+	<lineText>Good. Now reclaim the Eternal Flames they defiled. Each flame you return weakens the corruption?s grip.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>I will return with the Eternal Flames.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>Q7_STAGE_3</lineTag>
+	<lineText>You have returned the fire to its rightful purpose. The land can begin to close its wounds.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Here are the Eternal Flames.</choiceText>
+		<choiceAction>STAGE_COMPLETE 3461 2</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STOPPER-->
+
+<line>
+	<lineTag>Q7_IN_PROGRESS</lineTag>
+	<lineText>How is it going with your task?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Working on it!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- ========== REP QUEST HUB =============== -->
+
+<line>
+	<lineTag>QUEST_HUB</lineTag>
+	<lineText>Here you will find all repeatable quests that I can offer to you! As rewards you will receive some of our special tokens.</lineText>
+	
+	<!-- ========================= -->
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3456</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: The Flame of Renewal</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q2_STAGE_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3456</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3456 1</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Daily: The Flame of Renewal </choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q2_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>STAGE_AVAILABLE 3456 1</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Daily: The Flame of Renewal </choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q2_STAGE_2</choiceGoto>
+	</choice>
+
+
+	<!-- ========================= -->
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3458</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: Severing the Gloam</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q4_STAGE_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3458</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3458 1</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Daily: Severing the Gloam</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q4_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<!-- ========================= -->
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3460</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: Echoes of Lost Fortune</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q6_STAGE_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3460</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3460 1</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Daily: Echoes of Lost Fortune</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q6_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<!-- ========================= -->
+
+ 	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3462</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Weekly: Stabilizing the Cycle</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q8_STAGE_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3462</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3462 1</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Weekly: Stabilizing the Cycle</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q8_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_WINDOW</choiceGoto>
+	</choice>
+</line>
+
+<!-- ========================= -->
+<!-- QUEST 2 (3456)  -->
+
+<line>
+	<lineTag>Q2_STAGE_1</lineTag>
+	<lineText>The land resists renewal, yet Eternal Flame remembers what the world has forgotten. Gather Eternal Flame, and bring it to me.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will gather Eternal Flame.</choiceText>
+		<choiceAction>QUEST_ADD 3456</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STOPPER-->
+
+<line>
+	<lineTag>Q2_IN_PROGRESS</lineTag>
+	<lineText>The fire must be tended. Have you gathered Eternal Flame?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Not yet.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>Q2_STAGE_2</lineTag>
+	<lineText>Good. The flame steadies the land, if only for a time.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Here is the Eternal Flame.</choiceText>
+		<choiceAction>STAGE_COMPLETE 3456 1</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- ========================= -->
+<!-- QUEST 4 (3458)  -->
+
+<line>
+	<lineTag>Q4_STAGE_1</lineTag>
+	<lineText>The Gloambound Corrupters persist, feeding on broken rites. Hunt the Gloambound Corrupters, and weaken their hold.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will hunt the Gloambound Corrupters.</choiceText>
+		<choiceAction>QUEST_ADD 3458</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STOPPER-->
+
+<line>
+	<lineTag>Q4_IN_PROGRESS</lineTag>
+	<lineText>Their presence still poisons the cycle. Have you dealt with the Gloambound Corrupters?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Not yet.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- ========================= -->
+<!-- QUEST 6 (3460)  -->
+
+<line>
+	<lineTag>Q6_STAGE_1</lineTag>
+	<lineText>Cursed Leprechauns spread decay where green should grow. Confront the Cursed Leprechauns, and restore what was lost.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will confront the Cursed Leprechauns.</choiceText>
+		<choiceAction>QUEST_ADD 3460</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STOPPER-->
+
+<line>
+	<lineTag>Q6_IN_PROGRESS</lineTag>
+	<lineText>Their curse still stains the ground. Have you confronted the Cursed Leprechauns?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Not yet.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- ========================= -->
+<!-- QUEST 8 Weekly (3460)  -->
+
+<line>
+	<lineTag>Q8_STAGE_1</lineTag>
+	<lineText>Beltane?s power was never meant to linger. End the Beltane Legacies, and the cycle may yet stabilize.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will face the Beltane Legacy Enemy.</choiceText>
+		<choiceAction>QUEST_ADD 3462</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- STOPPER-->
+
+<line>
+	<lineTag>Q8_IN_PROGRESS</lineTag>
+	<lineText>The breach still trembles. Have you confronted the Beltane Enemy?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3462 1</choiceCondition>
+		<choiceText>Not yet.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- ======== ALL REP QUESTS DONE ================= -->
+
+<line>
+	<lineTag>ALL_DONE</lineTag>
+	<lineText>Ops, seems this is all I have for you! Come back tomorrow for more.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Okay</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>ALL_DONE_BUT_WEEKLY</lineTag>
+	<lineText>Ops, seems this is all I have for you! But maybe if you become level 70 I can have one more ask of you.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Okay</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+</xml>

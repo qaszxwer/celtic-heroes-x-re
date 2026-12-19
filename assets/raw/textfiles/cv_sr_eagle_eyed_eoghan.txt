@@ -1,0 +1,62 @@
+<xml>
+
+<!-- Eagle-eyed Eoghan -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>You'd be amazed at what you can find just lying around on the ground, [class]. Walking around looking at your feet can be a surprisingly profitable endeavour...\n\nIf you ever lose or misplace something, I'm the man to talk to!</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 2458</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>I've lost a shining signet ring!</choiceText>
+<choiceAction>SHOP 15033</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2453</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>I've lost a twinkling signet ring!</choiceText>
+<choiceAction>SHOP 15032</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2451</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>I've lost a signet ring!</choiceText>
+<choiceAction>SHOP 15031</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll keep that in mind!</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Glad we could help each other out, [class], if you end up losing anything else, you know who to visit! </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be more careful!</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current -->
+
+<!-- Info -->
+
+
+</xml>

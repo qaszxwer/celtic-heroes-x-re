@@ -1,0 +1,2235 @@
+<xml>
+
+<!-- Mirain the Astral -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<!--
+
+<stringSub originalString="this_thing">
+<stringSubLine className="WARRIOR"  replacementString="AA"/>
+<stringSubLine className="DRUID" replacementString="BB"/>
+<stringSubLine className="RANGER" replacementString="CC"/>
+<stringSubLine className="MAGE" replacementString="DD"/>
+<stringSubLine className="ROGUE" replacementString="EE"/>
+</stringSub>
+
+-->
+
+
+<start>
+<startCondition>QUEST_COMPLETE 2557</startCondition>
+<startGoto>POSTCOMP_GATE_RATH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2530</startCondition>
+<startGoto>POSTCOMP_BITTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2529 3</startCondition>
+<startGoto>DONE_SCATHACH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2528 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2527 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2526 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2525 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2524 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2523 1</startCondition>
+<startGoto>DONE_SIXTH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2517 3</startCondition>
+<startGoto>DONE_TERROR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2516 3</startCondition>
+<startGoto>DONE_VAULT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2515 7</startCondition>
+<startGoto>DONE_DUNSKEIG</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2514 2</startCondition>
+<startGoto>DONE_ENEMY</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2511 4</startCondition>
+<startGoto>DONE_RITE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2510 1</startCondition>
+<startGoto>DONE_INSIGHT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2530</startCondition>
+<startGoto>CURRENT_BITTER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2529</startCondition>
+<startGoto>CURRENT_SCATHACH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2528</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2527</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2526</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2525</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2524</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2523</startCondition>
+<startGoto>CURRENT_SIXTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2517</startCondition>
+<startGoto>CURRENT_VAULT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2516</startCondition>
+<startGoto>CURRENT_VAULT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2512</startCondition>
+<startGoto>CURRENT_RITE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2511</startCondition>
+<startGoto>CURRENT_RITE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2510</startCondition>
+<startGoto>CURRENT_INSIGHT</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_LESS_THAN 97</startCondition>
+<startCondition>QUEST_COMPLETE 2529</startCondition>
+<startGoto>OPEN_BITTER_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2524</startCondition>
+<startCondition>QUEST_COMPLETE 2525</startCondition>
+<startCondition>QUEST_COMPLETE 2526</startCondition>
+<startCondition>QUEST_COMPLETE 2527</startCondition>
+<startCondition>QUEST_COMPLETE 2528</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2529</startCondition>
+<startGoto>OPEN_BITTER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2529</startCondition>
+<startGoto>OPEN_SCATHACH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2528</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2527</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2526</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2525</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2524</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2517</startCondition>
+<startGoto>OPEN_TERROR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2512</startCondition>
+<startCondition>QUEST_AVAILABLE 2516</startCondition>
+<startGoto>OPEN_VAULT_NOT_AVAILABLE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2516</startCondition>
+<startGoto>OPEN_VAULT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2512</startCondition>
+<startGoto>OPEN_RECIPE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2511</startCondition>
+<startGoto>OPEN_RITE</startGoto>
+</start>
+
+<!-- Quests -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>It is not the time for you to be standing here and speaking to me, [name].\n\nThe fates will draw us together when the time is right.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until that day!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Clear Insight -->
+
+<line>
+<lineTag>DONE_INSIGHT</lineTag>
+<lineText>[name], you may have guessed that I expected your arrival and much as before, as I help you you can help me.\n\nNow pass me over the item you are carrying and I shall tell you more.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here it is.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_INSIGHT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_INSIGHT_2</lineTag>
+<lineText>Yes, I thought as much, when Kester combined the parts together it sent a ripple across the astral plain which was unforgettable.\n\nA sense of something ancient and mythic, an accolade to those who impressed the gods with their feats of brilliance, whether that was in combat, weaving or fishing.\n\nThis is a [CC00FF]Targair![-]</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What's a Targair?</choiceText>
+<choiceAction>STAGE_COMPLETE 2510 1</choiceAction>
+<choiceGoto>OPEN_RITE</choiceGoto>
+</choice>
+</line>
+
+<!-- Rite Place, Rite Time -->
+
+<line>
+<lineTag>OPEN_RITE</lineTag>
+<lineText>In the [CC00FF]First Age of Man[-] tribes sought to honour the gods, gathering together in a Clan Meet, a great festival called the [CC00FF]Ostara[-], held when the winter snows had receded and the first buds of new growth split the earth.\n\nAt this tournament each clan would propose a tribesman to compete in each discipline; from fishing to fighting, spell-weaving to archery and more, the eventual victor being awarded a Targair, they would carry in honour until the next Ostara came and they gathered again.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Why did it change?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RITE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll come back later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_RITE_2</lineTag>
+<lineText>Mankind discovered fire, keeping him warm in the deep winter, allowing him to cook his food and provide light in the darkness and as the fires grew so did the sun become more powerful, [CC00FF]melting the Northern ices[-] where [CC00FF]The Morrigan[-] and her filthy brood had been [CC00FF]entrapped[-].\n\nAs she slithered free of her binds she swore to disrupt the Ostara and seeded tribes and clans with thoughts of trickery and deception, eventually causing such disruption that the event was no more and what you see today is a mere shadow of those games.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Rite Place, Rite Time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RITE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_RITE_3</lineTag>
+<lineText>I will explain more later but right now the energies that allow me to project my form are failing and we need to perform a new rite.\n\nIf you [FFFF33]collect five Cursed Coins from the [FF3300]Unsanctified Roamers[-], get a Gorn Toad Toxin from a [FF3300]Gorn Toad[-] and retrieve two sets of Tensile Silk from some [FF3300]Vault Spinners[-] then [00CC00]Logan Achdran[-][-], the rather cocky treasure hunter over there, should be able to perform the ritual to keep my form here.\n\nWill you get the ingredients, [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Indeed I will.</choiceText>
+<choiceAction>QUEST_ADD 2511</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_RITE</lineTag>
+<lineText>Better!\n\nThank you, [name], I can always rely on you to get the job done.\n\nNow, I assume you want to know more about this Targair and how it came to be split in twain.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I certainly do!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_RITE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_RITE_2</lineTag>
+<lineText>This is the [CC00FF]Targair of Legend[-], rewarded to those who told the best tales around the camp fires that burnt each long night at the Ostara.\n\nYet, whilst the Targair held all those stories at its heart it became something more, a far greater store of information about the worlds of man and the gods than many expected.\n\nSo, as all about mankind fell in [CC00FF]The Age of Chaos[-], the [CC00FF]six heroes[-] led by [CC00FF]Scathach[-] sought it out and used their powers to turn this Targair of Legend into a [CC00FF]skeleton key to The Otherworld[-].</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Why?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>END_RITE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_RITE</lineTag>
+<lineText>That story is indeed yours to learn but first you must do something for me.\n\n[FFFF33]You can either help me by gathering some more items required for the rite to keep my astral presence here or aid [00CC00]Logan Achdran[-] in his hunt around these vaults.[-]\n\nI feel what you discover may only reveal more of the mystery you are trying to uncover and I do so love it when heroes... true heroes, [name], dig up the past for themselves.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll gather more components?</choiceText>
+<choiceAction>STAGE_COMPLETE 2511 4</choiceAction>
+<choiceGoto>OPEN_RECIPE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll speak to Logan Achdran.</choiceText>
+<choiceAction>STAGE_COMPLETE 2511 4</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Rite Recipe - Repeatable -->
+
+<line>
+<lineTag>OPEN_RECIPE</lineTag>
+<lineText>I'm glad to hear your footsteps, [name], are you here to help collect more ingredients for the rite that allows me to remain in this place?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Rite Recipe</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RECIPE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_RECIPE_2</lineTag>
+<lineText>The energies that allow me to project my form are failing and we need to perform a new rite.\n\nIf you [FFFF33]collect five Cursed Coins from the [FF3300]Unsanctified Roamers[-], get a Gorn Toad Toxin from a [FF3300]Gorn Toad[-] and retrieve two sets of Tensile Silk from some [FF3300]Vault Spinners[-] then [00CC00]Logan Achdran[-][-], the rather cocky treasure hunter over there, should be able to perform the ritual to keep my form here.\n\nWill you get the ingredients, [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm off.</choiceText>
+<choiceAction>QUEST_ADD 2512</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Defeating the Enemy -->
+
+<line>
+<lineTag>DONE_ENEMY</lineTag>
+<lineText>So, [name], you have met the Skur. One of the Firbolg tribes that still remains in these vaults, as if they are still patrolling the citadel of old.\n\nYet even further back in time they used to be a human tribe, who happily competed with others to be honoured with a Targair at the ancient Ostara Festival.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What happened?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_ENEMY_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_ENEMY_2</lineTag>
+<lineText>The Firbolg tribes were one of the first to rise, worshipping the ancient fey-spirit [CC00FF]Bolg[-] who granted them unmatched strength and fighting prowess in return. Thus they honoured the gods at the Ostara by competing to win the [CC00FF]Warriors Targair[-] each time it was contested\n\nSo it was until The Morrigan saw an opportunity to spread jealousy throughout the other tribes, making them covet the Warriors Targair, eager to have it for themselves. Sending her dark servants out to tempt those tribes to cheat in order to win the honour.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Did they cheat?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>END_ENEMY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_ENEMY</lineTag>
+<lineText>Yes, mankind can easily be twisted when they feel injustice, even if the roots of that outrage are fed by an evil trickster.\n\nWith those feelings come treachery, betrayal and desire which made other tribes swindle and deceive the others to win the Warriors Targair and, when the Firbolg uncovered the deception, they left the Ostara, outraged, never to return.\n\nFollowing this the reasons for the Ostara faltered and the festival, designed to bring mankind together, ended up ripping them apart.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Is there more?</choiceText>
+<choiceAction>STAGE_COMPLETE 2514 2</choiceAction>
+<choiceGoto>END_ENEMY_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_ENEMY_2</lineTag>
+<lineText>Indeed, [name], there is... much more unfortunately.\n\nBut [FFFF33]I feel that [00CC00]Logan Achdran[-] has more pressing matters to hand at this time and you should help him as soon as you're able[-].</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2512</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll gather more rite components?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RECIPE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2512</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the rite components?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_RITE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to Logan.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Dunskeig -->
+
+<line>
+<lineTag>DONE_DUNSKEIG</lineTag>
+<lineText>Ah, [name], at times the onus is upon us to deliver the worst news to our friends and colleagues, to tell them a loved one has passed beyond the veil.\n\nThe way we deliver this burden speaks volumes about the respect we show to others and I have seen you deliver the news to Logan with grace and dignity, befitting a hero of your kind.\n\nI remember one of my students once showed similar qualities, taking on a subservient role to honour his mistake.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Who was that?</choiceText>
+<choiceAction>STAGE_COMPLETE 2515 7</choiceAction>
+<choiceGoto>DONE_DUNSKEIG_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_DUNSKEIG_2</lineTag>
+<lineText>It scarcely matters now, just one of a number who I was proud to teach and lead in times gone past.\n\nWe should focus more on the present, on finding those who ordered the deaths of Logan's friends, his wife, and ensuring that they pay for the evil deeds that have been wrought within these Murky Vaults this day.</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 2512</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I agree!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_VAULT_NOT_AVAILABLE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 2512</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I agree!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_VAULT</choiceGoto>
+</choice>
+</line>
+
+<!-- Vault of Terror -->
+
+<line>
+<lineTag>OPEN_VAULT_NOT_AVAILABLE</lineTag>
+<lineText>However, I see [FFFF33]you are still undertaking the quest to gather the ingredients for the Rite Recipe[-] to help me astrally project myself through these dank walls, [name].\n\n[FFFF33]Please undertake that task for me before returning to continue our fight within these Murky Vaults.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to prepare!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_VAULT</lineTag>
+<lineText>Even though the Firbolg were exploited at the Ostara the creatures that you see now do not deserve our pity, nor our sympathy.\n\nThey have been twisted by The Morrigan and, in doing so, have become a monstrosity that should be wiped from the face of the world.\n\nI have identified those of this Skur horde who hold the tribal warrants and by defeating them we shall cede disharmony amongst their ranks and drive them back further into these vaults.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Vault of Terror.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_VAULT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to prepare!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_VAULT_2</lineTag>
+<lineText>Three Skur carry the warrants of their kind. Medallions with plans and history etched across their surfaces by their clawed hands.\n\n[FFFF33]I need you to gather the Warrant of Stature from the [FF3300]Skur Blighted[-], the Warrant of Bloodoath from the [FF3300]Skur Bloodcursed[-] and the Warrant of Deceit from the [FF3300]Skur Rendmaster[-].[-]\n\nBring them back to me once you have them all and we shall see what secrets they uncover.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>The Warrants will be ours!</choiceText>
+<choiceAction>QUEST_ADD 2516</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_VAULT</lineTag>
+<lineText>This is like old times, [name], where I trained others to go and defeat monsters, retrieve valuable intelligence and rescue places from the desecration of evil, gaining advantage over our enemies.\n\nA wry smile crossed my lips as you retrieved the final warrant and, in some way, you took one of theirs for each of ours they slew; although Logan's losses cannot be valued so simply.\n\nEach step helps us free the lands from evil and you stride boldly.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Old times?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_VAULT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_VAULT_2</lineTag>
+<lineText>I was younger then, with more people who were ready to follow my leadership and do my bidding, respected for my skills and knowledge of my art. Yet the world is never quite how you left it when you return.\n\nThe face of evil though, it never changes and what has risen about us is due to mankind's own ego, allowing us to think we no longer needed the gods to guide us and being corrupted from within.\n\nThese Warrants, however, need the skills of someone who can see.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>See?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>END_VAULT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_VAULT</lineTag>
+<lineText>Yes, [name], much as my foresight allows me to sense much from these warrants, feel the Skur brutality and violence and almost imperceptibly touch the source of evil at their heart, I cannot see the markings, let alone read Skur text.\n\n[FFFF33]However I sense that [00CC00]Logan[-] knows a man who may have those skills[-] and in passing you this information we shall start on his road to recovery and, in time, will find something that will raise his passions again and let him heal.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I want to make more Skur pay!</choiceText>
+<choiceAction>STAGE_COMPLETE 2516 3</choiceAction>
+<choiceGoto>OPEN_TERROR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'll ask Logan.</choiceText>
+<choiceAction>STAGE_COMPLETE 2516 3</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- More Terror is Loosed -->
+
+<line>
+<lineTag>OPEN_TERROR</lineTag>
+<lineText>Like rats, there always seem to be more Firbolg rising from the depths of these Murky Vaults.\n\nWe should quell their advance as should they get a foothold they can gather more forces and threaten Lir's Reach itself.\n\nAre you ready to take on more of the Skur forces.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>More Terror is Loosed.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TERROR_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TERROR_2</lineTag>
+<lineText>Three Skur carry the warrants of their kind. Medallions with plans and history etched across their surfaces by their clawed hands.\n\n[FFFF33]I need you to gather the Warrant of Stature from the [FF3300]Skur Blighted[-], the Warrant of Bloodoath from the [FF3300]Skur Bloodcursed[-] and the Warrant of Deceit from the [FF3300]Skur Rendmaster[-].[-]\n\nBring them back to me once you have them all and we shall see what secrets they uncover.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>The Warrants will be ours!</choiceText>
+<choiceAction>QUEST_ADD 2517</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TERROR</lineTag>
+<lineText>Good to see you back, [name].\n\nI know you made the Skur scuttle back to their hideouts and gathered the fresh warrants.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Right as always, Mirain.</choiceText>
+<choiceAction>STAGE_COMPLETE 2517 3</choiceAction>
+<choiceAction>QUEST_COMPLETE 2517</choiceAction>
+<choiceGoto>END_TERROR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_TERROR</lineTag>
+<lineText>Then you are welcome to go back out and defeat some more Skur.\n\nOr there may be other tasks you have which are more pressing.</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 2523</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I want to make more Skur pay!</choiceText>
+<choiceAction>STAGE_COMPLETE 2517 3</choiceAction>
+<choiceGoto>OPEN_TERROR</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2521</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Let us continue.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be off!</choiceText>
+<choiceAction>STAGE_COMPLETE 2517 3</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Sixth Sense -->
+
+<line>
+<lineTag>DONE_SIXTH</lineTag>
+<lineText>So, you are carrying the Soul of a Wandering Soldier, a very ancient soul at that.\n\nPass it here and I shall free it from its torment and start to uncover the truth that surrounds The Otherworld, the Occulus and Crom</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>This is it.</choiceText>
+<choiceAction>STAGE_COMPLETE 2523 1</choiceAction>
+<choiceGoto>DONE_SIXTH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SIXTH_2</lineTag>
+<lineText>The path you are following now, [name], may change your perception of events forever, as it has been a long time since the past has been disturbed and oft, when we brush off the dust, what we find is not quite what we expected.\n\nHowever, I sense you are ready to take this step and learn this tale of six heroes, who gathered together in battle and felled the mighty enemies of this world.\n\nTheir tales have been suppressed by the forces of evil and we must free their emblems so the stories will flow free.</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 2517</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2522</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tell me more?</choiceText>
+<choiceAction>STAGE_COMPLETE 2523 1</choiceAction>
+<choiceGoto>QUEST_ALL_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2517</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2522</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tell me more?</choiceText>
+<choiceAction>STAGE_COMPLETE 2523 1</choiceAction>
+<choiceGoto>QUEST_ALL_NOT_SKUR</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2522</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2517</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tell me more?</choiceText>
+<choiceAction>STAGE_COMPLETE 2523 1</choiceAction>
+<choiceGoto>QUEST_ALL_NOT_BOUGHS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 2517</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2522</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tell me more?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<!-- Five Heroes -->
+
+<line>
+<lineTag>QUEST_ALL_NOT</lineTag>
+<lineText>Ah, [name], [FFFF33]before you proceed you need to loot the three warrants you agreed to earlier.[-]\n\nSo seek those cowardly Skur out to defeat them and then return to me and [FFFF33]also resolve your outstanding issues in The Otherworld, speak to [00CC00]Kester[-][-] about that.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Skur?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_VAULT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Kester!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ALL_NOT_SKUR</lineTag>
+<lineText>Ah, [name], [FFFF33]before you proceed you need to loot the three warrants you agreed to earlier.[-]\n\nSo seek those cowardly Skur out to defeat them and then return to me.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Skur?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_VAULT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ALL_NOT_BOUGHS</lineTag>
+<lineText>Ah, [name], before you proceed you need to resolve things in The Otherworld.\n\n[FFFF33]Speak to [00CC00]Arbiter Kester[-] and finish any quest you have that is outstanding for him.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Kester</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>Each hero has a Bane who holds one of the heroes Emblems, suppressing the tales of their great deeds.\n\nTell me which you wish to gather or return.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2524</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Fingal.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FINGAL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2524</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2524 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Fingal's Bane?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_FINGAL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2524 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Emblem of Fingal!</choiceText>
+<choiceAction>STAGE_COMPLETE 2524 1</choiceAction>
+<choiceGoto>DONE_FINGAL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2525</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Dian Cecht.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DIAN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2525</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2525 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Dian Cecht's Bane?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DIAN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2525 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Emblem of Dian Cecht!</choiceText>
+<choiceAction>STAGE_COMPLETE 2525 1</choiceAction>
+<choiceGoto>DONE_DIAN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2526</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Myrrdin.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MYRRDIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2526</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2526 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Myrrdin's Bane?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_MYRRDIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2526 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Emblem of Myrrdin!</choiceText>
+<choiceAction>STAGE_COMPLETE 2526 1</choiceAction>
+<choiceGoto>DONE_MYRRDIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2527</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Myrine.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MYRINE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2527</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2527 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Myrine's Bane</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_MYRINE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2527 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Emblem of Myrine!</choiceText>
+<choiceAction>STAGE_COMPLETE 2527 1</choiceAction>
+<choiceGoto>DONE_MYRINE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2528</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Cuhcullain.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CULLAIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2528</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2528 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Cuhcullain's Bane</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_CULLAIN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2528 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Emblem of Cuhcullain!</choiceText>
+<choiceAction>STAGE_COMPLETE 2528 1</choiceAction>
+<choiceGoto>DONE_CULLAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Fingal -->
+
+<line>
+<lineTag>OPEN_FINGAL</lineTag>
+<lineText>[00CC00]Fingal[-] was perhaps the greatest rogue who ever lived; both cunning and brilliant in battle he was trained by his aunt, [00CC00]Liath Luachra[-], in the artistry of the kill.\n\nHis father, [00CC00]Cumhal[-], had always wanted him to be a smith and so, not to disappoint him Fingal studied at his forge but his heart and soul were always enamoured by the excitement and reward of the rogues life.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What then?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FINGAL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FINGAL_2</lineTag>
+<lineText>Indeed by combining his cunning and smithing he hammered the [00CC00]Targair of Legend[-] into a key to The Otherworld.\n\nYet until his Bane is defeated I can tell you no more.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is his Bane?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FINGAL_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FINGAL_3</lineTag>
+<lineText>[FFFF33][FF3300]Fingal's Bane[-] can be found in Fingal's Cave, to the south of the mining camp but before the river.[-]\n\nBe wary, [name] as each Bane is a powerful enemy and you will need your wits and cunning to defeat them.\n\nOnce felled bring the Emblem of Fingal back to me and I can tell you more.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Emblem!</choiceText>
+<choiceAction>QUEST_ADD 2524</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FINGAL</lineTag>
+<lineText>Now the mists clear from the astral plane I sense the pure energy of the Emblem of Fingal. It is almost as if he were standing here beside me... as legend says he did by Scathach.\n\nPlease pass me the Emblem and I will tell you more of this brave hero.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Of course.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_FINGAL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FINGAL_2</lineTag>
+<lineText>Oh, Fingal, you were the king of rogues.\n\nCunning as a fox as you crept into the den of three dragons to liberate the [00CC00]Targair of Rogues[-]. Finding your magical dagger, [00CC00]Geur Skor[-], amongst the nest of gold and using it to defeat the scaly reptiles.\n\nTaking your fathers smithing hammer, [00CC00]Keldos[-], to forge a key to the Otherworld and then aiding the six in waking the gods from their slumber.\n\nYour stories, your legends are free once more to be told and remembered.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Is there more.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>END_FINGAL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_FINGAL</lineTag>
+<lineText>There is indeed, yet enough, for now, [name], as there is further work to be done to unravel our six heroes tales, letting them rejoin the Oran Mor, the great melody of the universe.\n\nAre you ready to seek your next challenge?</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2525</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2526</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2527</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2528</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What about Scathach?</choiceText>
+<choiceAction>STAGE_COMPLETE 2524 1</choiceAction>
+<choiceGoto>OPEN_SCATHACH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2529</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes. I am ready!</choiceText>
+<choiceAction>STAGE_COMPLETE 2524 1</choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall return!</choiceText>
+<choiceAction>STAGE_COMPLETE 2524 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Dian Cecht -->
+
+<line>
+<lineTag>OPEN_DIAN</lineTag>
+<lineText>It was said that [00CC00]Dian Cecht[-] was the only child in the world born under an ancient alignment of stars which foretold that he would be dominant in the powers of nature. The greatest Druid mankind would witness.\n\nEven as a young child he used his powers to help crops grow, bring favourable winds and to ensure that the weather was fair.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Sounds marvellous.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DIAN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DIAN_2</lineTag>
+<lineText>This allowed the clans to grow and prosper under his assistance showing even then he was wise beyond his years. \n\nI can sense no more until his bane is defeated, [name].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is his Bane?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DIAN_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DIAN_3</lineTag>
+<lineText>[FFFF33][FF3300]Dian Cecht's Bane[-] can be found in Fingal's Cave, to the south of the mining camp but before the river.[-]\n\nBe wary, [name] as each Bane is a powerful enemy and you will need your wits and cunning to defeat them.\n\nOnce felled bring the Emblem of Dian Cecht back to me and I can tell you more.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Emblem!</choiceText>
+<choiceAction>QUEST_ADD 2525</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_DIAN</lineTag>
+<lineText>It is almost as if Dian Cecht's merriment travels with the very Emblem you hold. The whole of the world seems to have become purer for the release.\n\nIt is almost as if... as if?\n\nQuickly, pass me the Emblem so I can see!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Here it is.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_DIAN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_DIAN_2</lineTag>
+<lineText>Oh blessed day, wonderful blessed day, he is watching over us through the very nature.\n\nIt was his great wisdom which provided the idea that a Targair could be formed into a key to unlock The Otherworld, his powerful defences that protected many tribesmen as they went into battle against The Morrigan's forces and his mighty control of natures forces that allowed him to heal the king of the gods, [00CC00]Nuada[-] himself.\n\nAnd now those stories are free again to be uttered by the mouths of men.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Is there more?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>END_DIAN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_DIAN</lineTag>
+<lineText>Indeed, [name], but we must first unravel all our six heroes tales, letting them flow with the Oran Mor, the great melody of the universe.\n\nAre you ready to seek your next challenge?</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2524</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2526</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2527</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2528</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What about Scathach?</choiceText>
+<choiceAction>STAGE_COMPLETE 2525 1</choiceAction>
+<choiceGoto>OPEN_SCATHACH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2529</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes. I am ready!</choiceText>
+<choiceAction>STAGE_COMPLETE 2525 1</choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall return!</choiceText>
+<choiceAction>STAGE_COMPLETE 2525 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Myrrdin -->
+
+<line>
+<lineTag>OPEN_MYRRDIN</lineTag>
+<lineText>[00CC00]Myrrdin[-] was left as sacrifice as a newborn within the cave of the great dragon [00CC00]Arach[-] and it is said that the child, already raw in magical power, absorbed the very nature of the dragons around him, suckling on the very energies that nurtured these ancient beasts.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>That's incredible.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MYRRDIN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MYRRDIN_2</lineTag>
+<lineText>Due to this Arach ordered that he should be allowed to grow and shown respect, as his delivery must have been part of the great song, the [00CC00]Oran Mor[-], and as such his part within the world was of the greatest importance.\n\nYet I can sense no more until his bane is defeated, [name].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is his Bane?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MYRRDIN_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MYRRDIN_3</lineTag>
+<lineText>[FFFF33][FF3300]Myrrdin's Bane[-] can be found near the entrance of the Carrowmore Tunnels, to the north of the human camp that resides there.[-]\n\nBe wary, [name] as each Bane is a powerful enemy and you will need your wits and cunning to fight them and win.\n\nThe Emblem of Myrrdin is what we need to learn more, so bring it back to me as soon as it is within your grasp.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Emblem!</choiceText>
+<choiceAction>QUEST_ADD 2526</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Carrowmore Tunnels?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MYRRDIN_CARROWMORE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MYRRDIN_3</lineTag>
+<lineText>To enter the [FFFF33]Carrowmore Tunnels[-], simply travel to Fingal's Cave and head westward from the MacLir's mining encampment.\n\nYou will come to a great ravine that you must traverse by use of the bridge. Do this, and you will find yourself within the tunnels you seek.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MYRRDIN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MYRRDIN</lineTag>
+<lineText>The magical powers of ice and fire are coursing through the Emblem, as if they are waiting to burst free and return to their source.\n\nLet me see the Emblem, release the powers within and allow the tales of Myrrdin to be free once more.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Be my guest.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_MYRRDIN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MYRRDIN_2</lineTag>
+<lineText>His intelligence is unparalleled, he is truly the greatest of all Arch Mages, defining the correct Targair needed to be forged into the key to unlock The Otherworld.\n\nAt the battle of [00CC00]Sior Amar[-], where The Morrigan's forces outnumbered humanity ten-to-one, he called upon the dragons breath to freeze the enemy in place as they forded the vast river, then summoning a flight of dragons to burn them to ash as they lay trapped.\n\nHe formed the [00CC00]Northern Clans[-] together into an army and led them to victory against the forces of chaos.\n\nA true hero.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Tell me more?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>END_MYRRDIN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_MYRRDIN</lineTag>
+<lineText>I will, [name], but we must first uncover all our six heroes tales, letting them return to the Oran Mor, the great melody of the universe.\n\nAre you ready to seek your next challenge?</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2524</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2525</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2527</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2528</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What about Scathach?</choiceText>
+<choiceAction>STAGE_COMPLETE 2526 1</choiceAction>
+<choiceGoto>OPEN_SCATHACH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2529</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes. I am ready!</choiceText>
+<choiceAction>STAGE_COMPLETE 2526 1</choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall return!</choiceText>
+<choiceAction>STAGE_COMPLETE 2526 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Myrine -->
+
+<line>
+<lineTag>OPEN_MYRINE</lineTag>
+<lineText>Little is known of [00CC00]Myrine[-], a powerful ranger from a distant land who was captured and brought to the Celtic lands as a slave.\n\nPassed between the courts of evil kings and queens she bided her time until the opportunity arose to escape, acting as if she had been broken so her captors would become negligent about shackling her.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How did she escape?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MYRINE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MYRINE_2</lineTag>
+<lineText>Fashioning all that was to hand into a bow, using her clothing as a rope, skewering her jailor and pulling his body to her so she could grasp his keys and escape.\n\nYou must seek out his Bane to know more.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is her Bane?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MYRINE_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MYRINE_3</lineTag>
+<lineText>[FFFF33][FF3300]Myrine's Bane[-] can be found near the entrance of the Carrowmore Tunnels, to the north of the human camp that resides there.[-]\n\nBe wary, [name] as each Bane is a powerful enemy and you will need your wits and cunning to beat them.\n\nBring the Emblem of Myrine back to me once you have defeated the Bane and I can tell you more.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Emblem!</choiceText>
+<choiceAction>QUEST_ADD 2527</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MYRINE</lineTag>
+<lineText>I can sense the powerful stories of Myrine bursting out of the Emblem you hold.\n\nPass it to me so I can spread them back into the very world itself so women and men shall can sing ballads and tell the tales.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Here it is.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_MYRINE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MYRINE_2</lineTag>
+<lineText>Once she had escaped she sought revenge on her captors, their raucous laughter pealing from the hall above as they celebrated their ill gotten gains.\n\nNotching eight arrows to her bowstring she kicked open the door, leasing them into her 'hosts' and leaving each one dead and routing their troops.\n\nThen freeing the other prisoners she taught them the ways of the bow creating a ranger army.\n\nIt was she who gathered the [00CC00]Targair of Legend[-] from [00CC00]Taranis' Fortress[-], but that is a story for later.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Why not now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>END_MYRINE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_MYRINE</lineTag>
+<lineText>As we have not uncovered all our six heroes tales, letting them return to the Oran Mor, the great melody of the universe.\n\nAre you ready to seek your next challenge?</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2524</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2525</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2526</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2528</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What about Scathach?</choiceText>
+<choiceAction>STAGE_COMPLETE 2527 1</choiceAction>
+<choiceGoto>OPEN_SCATHACH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2529</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes. I am ready!</choiceText>
+<choiceAction>STAGE_COMPLETE 2527 1</choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall return!</choiceText>
+<choiceAction>STAGE_COMPLETE 2527 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Cuhcullain -->
+
+<line>
+<lineTag>OPEN_CULLAIN</lineTag>
+<lineText>[00CC00]Cuhcullain[-] was one of the greatest warriors who ever lived and always sought the heart of battle.\n\nAt the young age of seven he provoked the great war hound Culann to attack him and slayed it using a large metal salve, taking responsibility for the death, having angered the dog, and becoming the guard of the house as its replacement, thus gaining his name as the [00CC00]Hound of Culann, or Cuhcullain[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What did he achieve?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CULLAIN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CULLAIN_2</lineTag>
+<lineText>He was as fierce a protector as any within the households forces and remained loyally at his post until the age of sixteen, when he had bought his freedom and went on to explore the world.\n\nBring the Emblem of Cuhcullain back to me once you have defeated the Bane and I can tell you more.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is his Bane?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CULLAIN_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CULLAIN_3</lineTag>
+<lineText>[FFFF33][FF3300]Cuhcullain's Bane[-] can be found near the entrance of the Carrowmore Tunnels, to the north of the human camp that resides there.[-]\n\nBe wary, [name] as each Bane is a powerful enemy and you will need your wits and cunning to drive them back.\n\nBring the Emblem of Cuhcullain here as soon as you have defeated the Bane and I can tell you more.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do as you ask!</choiceText>
+<choiceAction>QUEST_ADD 2528</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CULLAIN</lineTag>
+<lineText>Cuhcullain's spirit is strong within the Emblem. A Warrior of wit and guile, a powerful leader and a symbol against oppression for many.\n\nOne who was strong enough to fight [00CC00]The Morrigan[-] herself to a standstill in a day long battle and who died rallying his troops.\n\nHis is the bitterest tale.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>You sound sad.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_CULLAIN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CULLAIN_2</lineTag>
+<lineText>How can I not be, [name].\n\nWhat price greatness then to be cursed by the [00CC00]Mallacht Baktha[-], who worshipped the insidious [00CC00]Balor[-], drawing him away from his army and binding him to the ancient standing stone of [00CC00]Cnoic Bhrid[-] where he was ambushed, their long black knives cutting into him so hideous poisons took hold.\n\nYet still Cuhcullain stood his ground and beating them back again and again, until a raven flew before him, distracting his eyes and the final Mallacht assassin drove their blade deep into his abdomen.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Did you know... Cuhcullain?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_CULLAIN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CULLAIN_3</lineTag>
+<lineText>Seek not to know what you should not, [name].\n\nThere is danger there, anicent secrets that have been locked away and should never be revealed.\n\nThere is more to do!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I respect your wishes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>END_CULLAIN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_CULLAIN</lineTag>
+<lineText>As we have not uncovered all our six heroes tales, letting them return to the Oran Mor, the great melody of the universe.\n\nAre you ready to seek your next challenge?</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 95</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2524</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2525</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2526</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2527</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What about Scathach?</choiceText>
+<choiceAction>STAGE_COMPLETE 2528 1</choiceAction>
+<choiceGoto>OPEN_SCATHACH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 96</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2524</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2525</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2526</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2527</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What about Scathach?</choiceText>
+<choiceAction>STAGE_COMPLETE 2528 1</choiceAction>
+<choiceGoto>OPEN_SCATHACH_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2529</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes. I am ready!</choiceText>
+<choiceAction>STAGE_COMPLETE 2528 1</choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall return!</choiceText>
+<choiceAction>STAGE_COMPLETE 2528 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Scathach's Tale -->
+
+<line>
+<lineTag>OPEN_SCATHACH_NOT</lineTag>
+<lineText>Ah yes, [name], Scathach.\n\nI would tell you more but feel you have not quite gained the skills required to handle this task.\n\n[FFFF33]Return to me when you are [00CCFF]Level 96[-] and we shall talk.[-]</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Scathach's Tale.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SCATHACH_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SCATHACH</lineTag>
+<lineText>Ah yes, [name], [00CC00]Scathach[-]. Well she was their leader and it is only fitting that we should deal with her last. Notwithstanding the fact that in this case she doesn't have an Emblem to seek, the forces of darkness never managing to suppress her tales.\n\nThe one who brought the other five heroes together against the maelstrom of chaos, [00CC00]The Morrigan[-], had caused, bringing her bloody reign to an end.\n\nYes, let us talk about Scathach.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Scathach's Tale.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SCATHACH_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SCATHACH_2</lineTag>
+<lineText>Following the fall of [00CC00]The Morrigan[-] at [00CC00]Magh Tuiread[-], Scathach was called before [00CC00]Nuada[-] and given the honour of forming and leading the [00CC00]Wardens[-], those tasked with guarding [00CC00]Crom[-], now imprisoned by six mighty chains within the dungeons of [00CC00]Rath Parras[-].\n\nHe forged a final Targair to be worn by her and all that lead after her. The [00CC00]Targair of Scathach[-].\n\nYet when the gods were lost to us, when the wardens were torn apart by Crom's evil the Targair of Scathach was lost.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Do you know where it is?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SCATHACH_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SCATHACH_3</lineTag>
+<lineText>Yes, it has been torn asunder by the Blackstone Cabal and given to three mighty Knightfall, unhallowed knights who have risen from the grave.\n\nIt is one of the reasons we are here in these vaults, as this is where the three of them lurk, each carrying a piece of the Targair.\n\nIf you gather all of them and bring them to me it may be within my powers to unite them together and for a new hero to take on the vestment.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Knightfall?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SCATHACH_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SCATHACH_4</lineTag>
+<lineText>[FFFF33]The [FF3300]Knightfall of Curses[-] is located to the east of here. Take the northern exit and follow the path to the east and you will find him before a vast chamber like this one.\n\nThe [FF3300]Knightfall of Ruin[-] is on the Western path, then take the second right passage to the north and stick to the left hand wall.\n\nThe [FF3300]Knightfall of Terror[-] is on the North path in the large room in the in the North-Western corner.\n\nThey should all be shown clearly on your map if you need further guidance and return here once you have the three pieces.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's fell these knights.</choiceText>
+<choiceAction>QUEST_ADD 2529</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SCATHACH</lineTag>
+<lineText>Again you achieve more than is expected and honour the heroes of old with your deeds, as each task you complete takes you on the next step to greatness.\n\nNow pass me these three pieces so that I can bind them together and pass the honour of the Targair of Scathach onto one worthy to carry it.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Here they are.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SCATHACH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SCATHACH_2</lineTag>
+<lineText>Much as the Blackstone Cabal clumsily dismantled it I have brought it back and it is good to see it intact, a representation of our victory against the forces of evil, indeed, a happier time.\n\nThe sense of honour to be awarded such a thing, a feeling of hope. It has been too long.\n\nYet there is almost too much history here, too much pain, as the gods seemed to abandon us and the Wardens fell through foul betrayal.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Were you a warden?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SCATHACH_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SCATHACH_3</lineTag>
+<lineText>The past is the past, [name], and sometimes appearances are deceptive; much as I am blind but can still see.\n\nIndeed it seems to me the [FFFF33]Targair of Scathach[-] has already chosen its new owner, has decided who should carry it next.\n\nIt is time to carry this honour yourself, [name], and wear the Targair proudly as it will help protect you on the coming adventures and those who spy it upon your person will be filled with hope.\n\nPerhaps this is the start of a new age?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Me! Am I head of the wardens now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SCATHACH_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SCATHACH_4</lineTag>
+<lineText>No, [class], I would not pass you those problems.\n\nYou are a true hero and, much as those who wore the Targair before you, your heart and passion are true to the peoples of this land, your actions have driven back evil and you stand on the side of the gods.\n\nWho is better than you to wear this.</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 97</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceAction>STAGE_COMPLETE 2529 3</choiceAction>
+<choiceGoto>OPEN_BITTER_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 96</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceAction>STAGE_COMPLETE 2529 3</choiceAction>
+<choiceGoto>OPEN_BITTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll leave for now.</choiceText>
+<choiceAction>STAGE_COMPLETE 2529 3</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Bitter and Twisted -->
+
+<line>
+<lineTag>OPEN_BITTER_NOT</lineTag>
+<lineText>A bit more training for you, my new hero, to be able to face the challenges that are coming.\n\n[FFFF33]Return to me when you are [00CCFF]Level 97[-] and ready and we shall proceed.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall return!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BITTER</lineTag>
+<lineText>Now, [name], it is time to learn more about this [00CC00]Occulus[-], The Otherworld and the forces that surround the gates of Rath Parras.\n\nA path that will lead you back to my pupil, Arbiter Kester, to the dark tunnels of Carrowmore and to the very gates themselves.\n\nIf you would first like to speak of the Six Heroes I am more than happy to, yet tarry not long as there is evil to be smited.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Six Heroes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Bitter and Twisted.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BITTER_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Hold that thought, I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BITTER_2</lineTag>
+<lineText>It's time to root out how Crom's evil spread so quickly, what this means for us all and how we can drive it back, slowing his escape.\n\nYou must [FFFF33]go to the kelpie swamp in The Otherworld and retrieve a Kelpie Horn.\n\nEach time you defeat a [FF3300]kelpie[-] there is a chance one will be left intact but often they shatter and will be useless to [00CC00]Arbiter Kester[-].[-]\n\nOnce you have one take it to him and he will know what to do.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll deliver a horn to Kester!</choiceText>
+<choiceAction>QUEST_ADD 2530</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_BITTER</lineTag>
+<lineText>Are those the footsteps of, [name], I hear. Of course they are.\n\nIt is good to be in your presence again and although the next time of our meeting is not yet upon us I am always happy to talk.\n\nWould you hear more about the Six Heroes?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Six Heroes</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>We shall meet again!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Gates of Rath Parras -->
+
+<line>
+<lineTag>POSTCOMP_RATH_PARRAS</lineTag>
+<lineText>You know I will always be aware of your presence, [name], yet this time I feel you will ask a question I will not answer.\n\nWould you still be tempted to ask it, or will you simply ask something other and then step away?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Are you, Scathach?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP_RATH_PARRAS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Six Heroes</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>We shall meet again!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_RATH_PARRAS_2</lineTag>
+<lineText>Would you ask that of any female who is blind, [name], is it something that you desperately need to know?\n\nJust be aware that I am your friend, I have faith in you and I am aware of your abilities.\n\nWhen the time is right and the forces of darkness enter the open, when the dragon has been beaten and the cold heart of The Occulus has been revealed. Then we may talk truths.\n\nYou are a hero, go be one!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Six Heroes</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Always mysterious.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_INSIGHT</lineTag>
+<lineText>Hmmm, [name], something tells me you've been told to [FFFF33]defeat two [FF3300]Curators of Death[-] who lurk on the other side of this chamber.[-]\n\nTo protect me from their attack, so I guess you'd better hurry.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Oh yes, sorry!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RITE</lineTag>
+<lineText>The energies that allow me to project my form are failing and we need to perform a new rite.\n\n[FFFF33]If you collect five Cursed Coins from the [FF3300]Unsanctified Roamers[-], get a Gorn Toad Toxin from a [FF3300]Gorn Toad[-] and retrieve two sets of Tensile Silk from some [FF3300]Vault Spinners[-] then [00CC00]Logan Achdran[-][-], the rather cocky treasure hunter over there, should be able to perform the ritual to keep my form here.\n\nWill you get the ingredients, [name]?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the items!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_VAULT</lineTag>
+<lineText>Three Skur carry the warrants of their kind. Medallions with plans and history etched across their surfaces by their clawed hands.\n\n[FFFF33]I need you to gather the Warrant of Stature from the [FF3300]Skur Blighted[-], the Warrant of Bloodoath from the [FF3300]Skur Bloodcursed[-] and the Warrant of Deceit from the [FF3300]Skur Rendmaster[-].[-]\n\nBring them back to me once you have them all and we shall see what secrets they uncover.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the items!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SIXTH</lineTag>
+<lineText>I know that your path is to seek me out but I feel you have missed one vital part.\n\n[FFFF33]Bring me the Soul of the Wandering Soldier, who can be found near the Ashborn Nightsaps in The Otherworld.[-]\n\nOnce you have it then return it to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the soul.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FINGAL</lineTag>
+<lineText>[FFFF33][FF3300]Fingal's Bane[-] can be found in Fingal's Cave, to the south of the mining camp but before the river.[-]\n\nBe wary, [name] as each Bane is a powerful enemy and you will need your wits and cunning to defeat them.\n\nOnce felled bring the Emblem of Fingal back to me and I can tell you more.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Emblem!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DIAN</lineTag>
+<lineText>[FFFF33][FF3300]Dian Cecht's Bane[-] can be found in Fingal's Cave, to the south of the mining camp but before the river.[-]\n\nBe wary, [name] as each Bane is a powerful enemy and you will need your wits and cunning to defeat them.\n\nOnce felled bring the Emblem of Dian Cecht back to me and I can tell you more.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Emblem!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MYRRDIN</lineTag>
+<lineText>[FFFF33][FF3300]Myrrdin's Bane[-] can be found near the entrance of the Carrowmore Tunnels, to the north of the human camp that resides there.[-]\n\nBe wary, [name] as each Bane is a powerful enemy and you will need your wits and cunning to fight them and win.\n\nThe Emblem of Myrrdin is what we need to learn more, so bring it back to me as soon as it is within your grasp.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Emblem!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MYRINE</lineTag>
+<lineText>[FFFF33][FF3300]Myrine's Bane[-] can be found near the entrance of the Carrowmore Tunnels, to the north of the human camp that resides there.[-]\n\nBe wary, [name] as each Bane is a powerful enemy and you will need your wits and cunning to beat them.\n\nBring the Emblem of Myrine back to me once you have defeated the Bane and I can tell you more.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Emblem!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CULLAIN</lineTag>
+<lineText>[FFFF33][FF3300]Cuhcullain's Bane[-] can be found near the entrance of the Carrowmore Tunnels, to the north of the human camp that resides there.[-]\n\nBe wary, [name] as each Bane is a powerful enemy and you will need your wits and cunning to drive them back.\n\nBring the Emblem of Cuhcullain here as soon as you have defeated the Bane and I can tell you more.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do as you ask!</choiceText>
+<choiceAction>QUEST_ADD 2528</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SCATHACH</lineTag>
+<lineText>[FFFF33]The [FF3300]Knightfall of Curses[-] is located to the east of here. Take the northern exit and follow the path to the east and you will find him before a vast chamber like this one.\n\nThe [FF3300]Knightfall of Ruin[-] is on the Western path, then take the second right passage to the north and stick to the left hand wall.\n\nThe [FF3300]Knightfall of Terror[-] is on the North path in the large room in the in the North-Western corner.\n\nThey should all be shown clearly on your map if you need further guidance and return here once you have the three pieces.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll fell these knights.</choiceText>
+<choiceAction>QUEST_ADD 2529</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BITTER</lineTag>
+<lineText>It's time to root out how Crom's evil spread so quickly, what this means for us all and how we can drive it back, slowing his escape.\n\nYou must [FFFF33]go to the kelpie swamp in The Otherworld and retrieve a Kelpie Horn.\n\nEach time you defeat a [FF3300]kelpie[-] there is a chance one will be left intact but often they shatter and will be useless to [00CC00]Arbiter Kester[-].[-]\n\nOnce you have one take it to him and he will know what to do.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the horn.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+<line>
+<lineTag>INFO_HEROES</lineTag>
+<lineText>Ah. It is always good to speak of those who helped liberate the lands from the evil of The Morrigan but let me tell you one tale of each of the heroes for now.\n\nWho would you like to know about?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Fingal.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_FINGAL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Dian Cecht.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_DIAN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Myrrdin.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_MYRRDIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Myrine.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_MYRINE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Cuhcullain.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_CULLAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Scathach.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SCATHACH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2530</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Let's talk about what's next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BITTER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2530</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye, my friend.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_FINGAL</lineTag>
+<lineText>Fingal was perhaps the greatest rogue who ever lived; both cunning and brilliant in battle he was trained by his aunt, Liath Luachra, in the artistry of the kill.\n\nHis father, Cumhal, had always wanted him to be a smith and so, not to disappoint him Fingal studied at his forge but his heart and soul were always enamoured by the excitement and reward of the rogues life and to this end he sought out the Targair of Rogues, long lost when the Ostara had ended.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where did he find it?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_FINGAL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_FINGAL_2</lineTag>
+<lineText>Fingal learnt it was part of the assembled hoard of three dragons and so he snuck into their cave, using the shadows as his disguise, so he had time to find his prize.\n\nYet he wasn't foolish, as dragons are keen in sight and memory, and so he stole treasures from one dragons treasures and moved them to another, then standing back to see what had happened.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>So cunning! Then?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_FINGAL_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_FINGAL_3</lineTag>
+<lineText>As the dragons noticed their losses they became enraged spying them, where Fingal had left them in clear sight, on another dragons trove and accusing each other of theft.\n\nSo the dragons took to the skies in battle, giving Fingal time to find the remains of the long dead holder of the Targair, grasping the necklace he coveted and then spying a magical dagger, in the corpses grip.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Did he get it?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_FINGAL_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_FINGAL_4</lineTag>
+<lineText>He reached for it, the pommel awash with power, its poisoned blade glistening in the darkness, and it accepted his touch. Releasing from the crumbling grasp of its old owner to thrill its new one, whispering its name, 'Geur Skor', to him as his hand closed about it.\n\nYet Fingal's desire had played against him as realizing his deception the furious dragons returned, hunting Fingal through the twisted shafts of their lair and one cornering him while he tried to escape through a fissure.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Did he fight or run?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_FINGAL_5</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_FINGAL_5</lineTag>
+<lineText>As the dragon cornered its prey, Fingal, spied a weak point on its underbelly and feinted to the right.\n\nThe dragon bore down on him with such ferocity that Fingal sidestepped and, quick as a flash, rolled beneath its vast torso forcing Geur Skor deep into the abdomen so it writhed with agony and, with a final blow, he darted forward stabbing the dragons neck. Its voice silenced, so it could not call upon its comrades for aid, Fingal made good his escape.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DIAN</lineTag>
+<lineText>Ah, Dian Cecht, was said to have grown up to the south, where rolling fields of wheat grew, which he played amongst as a child. It was said that each place he ran would become infused with life, the heads hanging heavy with the rich kernels to be hulled, wild flowers leading from beneath his very feet and fair weather blessing those who farmed and fished.\n\nEven when a storm broke it seemed to benefit the clans and communities that lived in this great valley and all were content... Well almost all.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What happened.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_DIAN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DIAN_2</lineTag>
+<lineText>In a crack in the high rocks of [00CC00]Mount Yarann[-] a monster dwelled, a haunted revenant who was once a man; twisted by The Morrigan's evil he was a miserley king and died alone, descending into [00CC00]Donn's[-] realm of [00CC00]Yoch-Darach[-].\n\nWhen Donn saw the churlish soul enter his realm he called him forth, asking his name. Yet the spirit was so ignoble he didn't even state that. Clapping his dusty hands with glee Donn named him the [00CC00]Ashen Man[-] and cast him back to the world, where all he touched would become dust.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Sounds horrific!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_DIAN_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DIAN_3</lineTag>
+<lineText>The Ashen Man's orders were to seek out places where nature was abundant and to destroy it and he had seen the valley bloom under the young druids hand, felt the power and resented it, his rasping sneer driving everything from him as he moved down towards the valley, ready to turn all he could to dust.\n\nThose below saw his dark trail of destruction approach from the high mountain, as all in his path was blown away by the wind and as he reached the fields they quickly were destroyed by his presence.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What did Dian Cecht do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_DIAN_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DIAN_4</lineTag>
+<lineText>Dian Cecht himself was wakened by the cries of nature itself and so, with no fear the young boy stood, gathered his staff, and went out to face the monstrosity that sought to lay the valley to waste.\n\nHe bade the Ashen Man, 'Stop', and saw the roots of the earth merely rot away as they touched his skin and so he thought, considering that the smallest flying creature may be able to avoid his powers.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>And then?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_DIAN_5</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DIAN_5</lineTag>
+<lineText>Calling on the bees who pollinated the very flowers, and drawing them together in abundance before driving them towards natures very enemy, his grasp unable to touch each and every one.\n\nAs the vast swarm defeated the Ashen Man, Dian Cecht, called upon the very nature of the earth to bring new life to all that had been destroyed.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_MYRRDIN</lineTag>
+<lineText>When Myrrdin first left the deep caves which had been his home for his formative years he came out into the bright sunlight, yet his eyes which glowed with dragon embers did not flinch from the glare.\n\nHe stood in the mountain ice of [00CC00]Lochlannach[-], yet the tundra did not blister his feet as he descended to the lands below, his ragged cloak wrapped about his naked body.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What then?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_MYRRDIN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_MYRRDIN_2</lineTag>
+<lineText>The first people he met took him under their wing, a folk with a simple life of fishing who did not question the boy but fed and clothed him and made him one of their own.\n\nAs the song of the world ran ever on the child grew, never quite understanding the humans about him but helping and tolerating them. Aiding them in their tasks and bringing fire and warmth to their homes until his actions were sensed by that most dangerous of spirits, the [00CC00]Havoc Frost[-], which some distant tribes call the [00CC00]Wendigo[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Did he fight it?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_MYRRDIN_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_MYRRDIN_3</lineTag>
+<lineText>As winter gathered its force, enfolding all in ice, the Havoc Frost came and stole the villagers hunters as they searched for valued food, closing in upon the small settlement in order to destroy it all and wipe the young man from the world.\n\nAs the creeping claws of the Havoc Frost got ever closer and the village starved, desperate and brave clans people sought to solve their troubles but so too disappeared into the blizzard and were lost to the spirit.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What next!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_MYRRDIN_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_MYRRDIN_4</lineTag>
+<lineText>When Myrrdin found his powers dwindling under the power of the great beast he turned to those who remained, gathered his grimoire, said his goodbyes and travelled into the icy wastes to face the Havoc Frost, sending fires into the sky to draw the spirit out to face him and wandering ever deeper into the tempest.\n\nYet the creature would not come out and suddenly Myrrdin knew it could not defeat him, merely drawing out to feed on the fears of the village and turning back he arrived to see the villagers had slain each other at the Havoc Frosts behest.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Did he claim revenge?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_MYRRDIN_5</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_MYRRDIN_5</lineTag>
+<lineText>Let me tell you that then the creature turned to face him, sated, Myrrdin raised his hands and whispered his revenge as flames were wrought about the spirit, and it writhed in agony as the youth empowered it, banished it to the very northern wastes where, it could do no harm and gave the tribes in that place an eternal flame to protect them. Mourning the loss of his village but swearing to aid mankind against these ancient enemies.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_MYRINE</lineTag>
+<lineText>Once Myrine and her followers had escaped enslavement they travelled to the western isles of [00CC00]Hiort[-] where she set up a school to train her followers in the ways of the Ranger.\n\nHiort was such a remote place that none disturbed them and few could sail the treacherous waters to reach the isles, either being dashed on the rocks or being lost in the vast ocean beyond. Those making the journey being deemed worthy to join.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Sound like a heroic group.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_MYRINE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_MYRINE_2</lineTag>
+<lineText>As her rangers gained her talents with the bow they started to travel from the isles, aiding tribes who had been served injustice; each achievement raising their status. Seeding agents across the land, each keeping a low profile and listening for tales of woe.\n\nAiding those in trouble and restoring the balance where evil and chaos reigned and, should they not be able to deal with the threat individually, they would call upon the others, a homing pigeon winging its way back to Hiort to call for reinforcements.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Did Myrine just train them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_MYRINE_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_MYRINE_3</lineTag>
+<lineText>The weak knew these brave archers were like their guardians, disappearing from view until the next time they sensed trouble and there was once that, in a land to the far east, a great ogre terrorised the local villagers, demanding sacrifice in order for him to be satisfied and bringing torment to the people of the lands.\n\nMyrine heard of the tales whilst she was travelling, capturing a wild steed from the [00CC00]Plains of Com-Sholas[-] and riding like the wind to the region and gathering the tales of where the ogre's lair was.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>And then?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_MYRINE_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_MYRINE_4</lineTag>
+<lineText>As she made her way up the rocky scree to his home she saw the discarded bones and spurred her horse on, only to find the ogre hidden amongst the rocks, his club unseating her and killing her mare in one sweep.\n\nThe ogre laughed as he advanced on the stricken ranger, licking his lips at the thought of a free meal, laughing as she drew her bolas.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Did she fell the monster?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_MYRINE_5</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_MYRINE_5</lineTag>
+<lineText>"Your tiny rocks and leather won't hurt me girl", he roared and was suddenly surprised as the weapon was cast towards him entangling his legs, causing him to bend to rip the tethers apart. Raising back up he turned to finish the task but found the angry ranger had drawn a single arrow upon him.\n\nThinking nothing of this tiny maiden he raised his club and watched her loose the arrow, which struck him true - in the temple - and killed him in a single shot.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_CULLAIN</lineTag>
+<lineText>When Cuhcullain bought his freedom he headed out into the world to seek his fortune, oft fighting for others rights and freedom in exchange for the most simple repast, not desiring gold or favours but simply a warm bed to rest at once the deed was done. Always welcomed back to any village or stronghold he had aided as a friend and a wise one at that, keeping a watchful eye on important deals to settle ancient tribal confrontations, brought to the fore when The Morrigan had seeded her chaos and evil into the Ostara.\n\nAlways fair in his decisions.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What a guy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_CULLAIN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_CULLAIN_2</lineTag>
+<lineText>I could tell the tale of his single handed fight with The Morrigan, but let us save that for later and speak of when he saw the [00CC00]Connacht[-] for what they truly were, uncovering their deception.\n\nAt the time their leader was [00CC00]Tain Mor[-], a king who hid his tyranical nature well but one whose great grandfather had fallen beneath the spell of The Morrigan, tempting him with tales of power and binding his people to the [00CC00]Eirinn Dragons[-]!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>To dragons!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_CULLAIN_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_CULLAIN_3</lineTag>
+<lineText>Yes. Their kind always sought fresh kills to satisfy their indignant temperament and would take them from the Connacht themselves if they were not at war. Yet they were valuable allies in any invasion by the Connacht!\n\nTain Mor led a troop of two hundred and fifty trained soldiers, disguised as a cortege with trade for the men of the Cooley Clan, a foul deception to poison the well of the clan's citadel and take it and its prized livestock for their own.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What of Cuhcullain?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_CULLAIN_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_CULLAIN_4</lineTag>
+<lineText>As morning broke Cuhcullain, who had been out hunting and had drunk water from his flask filled from a local brook, awoke to find the Cooley Clan sick to their stomachs and unable to stand up to the Connacht army who demanded their surrender at their gates. Their lord about to give the order to surrender, unaware the Eirinn Dragons would be ready to rip them apart.\n\nCuhcullain stayed his hand and drew his sword, vaulting the citadel walls.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Against them all!?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_CULLAIN_5</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_CULLAIN_5</lineTag>
+<lineText>Indeed. The Connacht forces laughed at the lone figure who ran towards their battlelines, but their laughter turned to terror as they found they could not lay a sword upon him and his impenetrable armour.\n\nEven those who landed blows on him seemed to find they drew little blood as Cuhcullain fought through the ranks, holding his ground at one point and letting them surround him so he could bring many of them down with one stroke, until they ran. Realising they were beaten and becoming victims to their own dragons, who despised failure. Celebrated by the Cooley Clan in ballad and song and a mortal enemy of the Connacht.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>INFO_SCATHACH</lineTag>
+<lineText>You want to know about Scathach, eh, [name]. She was the one who bandied the other five heroes together.\n\nHer parents killed in a pirate raid when she was just a small child and then taken under the wing of the pirate captain, who looked into the child's tear filled, bitter eyes and realised if he did not rue the pain he had caused this girl that he would wake, one night in older age with her weapon at his throat.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How did she learn?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SCATHACH_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_SCATHACH_2</lineTag>
+<lineText>His crew was from the many lands they raided, each well versed in a different fighting style and Scathach herself seemed drawn to learn them all, quickly mastering each skill and stroke until she could best them all.\n\nI heard she left the crew at the age of sixteen, to find her own path developing her own unique fighting styles combining weapons, magic, nature and mysticism. Some of the pirates, whom she bested in combat, joining her band until they reached a mercenary fortress of [00CC00]Dun Scaith[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Who ruled that citadel?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SCATHACH_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_SCATHACH_3</lineTag>
+<lineText>Here she fought their leader bare handed, a vast muscular man called Grix, using her slight frame to defeat him and gaining his great respect.\n\nShe was almost prescient in her decisions, as if she sensed everything about her or was one with the Oran Mor itself, and Grix became her lieutenant until he died as they defended a caravan against an ice dragon from Morn.\n\nScathach, carrying his lifeless body back to their fortress so that all may lament his loss and naming her spear after him, in his honour.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>A noble gesture!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SCATHACH_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_SCATHACH_4</lineTag>
+<lineText>With her mercenary band they went out into the lands, seeking out the corruption of The Morrigan and stopping it in its tracks; Scathach seeking the god [00CC00]Camulus[-], as he was the only one who could teach her anything new.\n\nIt was at this time where she met a peasant on the path who asked for alms, which she gladly passed on but then told her she could not continue on her path until he bested her in battle. Her band laughed at this challenge but, Scathach, always fair in judgement, agreed and she fought as her challenger with no weapon.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Did she beat him?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SCATHACH_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_SCATHACH_5</lineTag>
+<lineText>As the battle was joined the peasant seemed unusually spry and the two danced about trading blows for some time until he bested her, so she challenged him again. Fighting with identical weapons, so each were equal to the other, yet losing a second time.\n\nFor the whole day they fought, her never besting him once, yet learning from each encounter until at last the peasant called a halt and revealed himself to be Camulus.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The god himself!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SCATHACH_6</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_SCATHACH_6</lineTag>
+<lineText>Scathach fell to the ground and asked for forgiveness for her ignorance.\n\n"Your senses are most powerful, Scathach", said the god, "but I travel amongst mankind in secret, to observe. You are my most worthy opponent, especially given your birthright and it has been an honour to duel!"</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The other heroes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_HEROES</choiceGoto>
+</choice>
+</line>
+
+</xml>

@@ -1,0 +1,532 @@
+<xml>
+
+<!-- Druid Of Danu -->
+
+<!-- Meeting of the Minds -->
+
+<start>
+<startCondition>STAGE_AVAILABLE 2318 1</startCondition>
+<startGoto>CURRENT_MEETING</startGoto>
+</start>
+
+<!-- Rest of Quests -->
+
+<start>
+<startCondition>QUEST_COMPLETE 1465</startCondition>
+<startGoto>POSTCOMP_C</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1464</startCondition>
+<startGoto>POSTCOMP_B</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1463</startCondition>
+<startGoto>POSTCOMP_A</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1465 1</startCondition>
+<startGoto>TURN_IN_FOURTH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1464 1</startCondition>
+<startGoto>TURN_IN_FOURTH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1463 1</startCondition>
+<startGoto>TURN_IN_FOURTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1462</startCondition>
+<startGoto>GOTO_SHRINE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1462 1</startCondition>
+<startGoto>TURN_IN_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1462</startCondition>
+<startGoto>CURRENT_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1462</startCondition>
+<startGoto>OPEN_QUEST_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1461</startCondition>
+<startGoto>OPEN_QUEST_THIRD_LOW_LEVEL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1460</startCondition>
+<startGoto>CURRENT_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1460</startCondition>
+<startGoto>CURRENT_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1460</startCondition>
+<startGoto>OPEN_QUEST_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1459</startCondition>
+<startGoto>OPEN_QUEST_SECOND_LOW_LEVEL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1459 3</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1459</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1459</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<!--<lineText>Welcome to Stonevale, [class].</lineText>-->
+<lineText>Welcome to Stonevale, [class]. I am [00CC00]Pedrek[-], and like by fellow druids [00CC00]Rhona[-], [00CC00]Cantorix[-] and [00CC00]Brothag[-], I am a member of the Druids of Danu.\n\nWe are sworn to protect Stonevale, and ensure it retains its natural beauty, free from the excesses that human habitation so often brings.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MEETING</lineTag>
+<lineText>A message! Something fun I warrant!\n\nOh no, that's quite... quite worrying.\n\nMy answer is, "I shall not get in the way!"  Right I think that's quite enough of you, [class], for now.\n\nGo away.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>You're quite rude.</choiceText>
+<choiceAction>STAGE_COMPLETE 2318 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<!--<lineText>For a long time now we've been under attack from the Bloodgrove Druids. We're safe here in Stonevale Farm, but I've heard that they're planning something big, and I want to find out more. I need your help, [class].</lineText>-->
+<lineText>Perhaps Danu has brought you to me, [race], for I could certainly use the help of a capable [class].\n\nWe've been under attack from the [FF3300]Bloodgrove Druids[-], and although we're safe here in Stonevale Farm, I have heard tell that they are massing for a final decisive strike again us. I must find out more, and determine if what I have heard is true.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bloodgrove Druids?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_DRUIDS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Bear With Me</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<!--<lineText>I need a copy of Falgren's Grimoire, but the only person who has one - outside of the Bloodgrove Druds themselves - is Brith the Shepherd, who said he found one on the road. Timan is refusing to help, though, until we have helped him. I need you to go to him and help him, and get him to give me the copy of Falgren's Grimoire.</lineText>-->
+<lineText>I need a copy of [FFFF33]Falgren's Grimoire[-], that details the [FF3300]Bloodgrove Druids'[-] plans for this region. The only person who has one outside of Druids themselves is [00CC00]Brith the Shepherd[-], who said he found one on the road.\n\nHe is refusing to help until we have helped him.\n\nI need you to aid [00CC00]Brith[-] and get him to lend me his copy of the Grimoire.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to Brith.</choiceText>
+<choiceAction>QUEST_ADD 1459</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN</lineTag>
+<!--<lineText>Did you help Brith the Shepherd, [name]? Did he agree to turn his copy of Falgren's Grimoire over to me for study?</lineText>-->
+<lineText>You're back, [class].\n\nDid you convince [00CC00]Brith[-] to turn his copy of [FFFF33]Falgren's Grimoire[-] over to me for study?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I did.</choiceText>
+<choiceAction>STAGE_COMPLETE 1459 3</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_2</lineTag>
+<!--<lineText>Well done! Here is some gold and XP as a reward. I will need your help again, so return to me again soon. Goodbye for now, [class].</lineText>-->
+<lineText>Thank you, [name]! I hope [00CC00]Brith[-] did not present too arduous a task.\n\nIn any case, now I have access to [FFFF33]Falgren's Grimoire[-], I should be able to determine truth from rumour, and the nature of the threat that is levelled against us. \n\nReturn to me soon, friend, for I have no doubt I will have need of your assistance again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<!--<lineText>I need you to talk to Brith the Shepherd and convince him to turn his copy of Falgren's Grimoire over to me for study.</lineText>-->
+<lineText>Oh, hello again [name]. I need you to talk to [00CC00]Brith the Shepherd[-] and convince him to turn his copy of [FFFF33]Falgren's Grimoire[-] over to me for study.\n\nAre you having trouble finding [00CC00]Brith[-]? He's right here in Stonevale Farm.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bloodgrove Druids?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_DRUIDS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Brith.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DRUIDS</lineTag>
+<!--<lineText>The Bloodgrove Druids are very naughty.</lineText>-->
+<lineText pageNext = "Next.">Where shall I begin... Many years ago now, we were led by a mighty Druid known as Falgren Greenleaf.\n\nNever was there one so dedicated to the ways of [FF33CC]Danu[-], to preserving the balance of nature in this land. Under Falgren's ministrations, Stonevale blossomed into a veritable haven, where man and nature existed in harmony.</lineText>
+
+<lineText pageNext = "Next.">There was only one imperfection - a large oak tree near the ancient portal northwest of here. This tree was sickly, as if stricken by a strange disease, and though Falgren tried every spell he knew to cure the tree, nothing seemed to work.\n\nAs failure mounted upon failure, the tree's sickness grew in Falgren's mind, turning into an abcess in the very core of the land that simply could not be ignored.</lineText>
+
+<lineText pageNext = "Next.">Eventually, Falgren moved to the tree to live next to it as a hermit, hoping that he would divine a cure. Though he relinquished his position as our leader, we hoped that one day he would return.\n\nWell, return he did, but not in the form that we had anticipated. Gone was Falgren Greenleaf, and in his place was Falgren Bloodbinder, a man reborn into strange and dark powers.</lineText>
+
+<lineText pageNext = "Next.">Falgren claimed that [FF33CC]Danu[-] had betrayed us, and that rather than seeking balance, we Druids should eliminate all traces of mankind from Stonevale, and in doing so, the land would be cured.\n\nHe founded a new order - the [FF3300]Bloodgrove Druids[-] - dedicated to wiping out the people of Stonevale.</lineText>
+
+<lineText pageNext = "Next.">Since then, we've been locked in a constant conflict with the [FF3300]Bloodgrove Druids[-], and though I don't like to say it, they are winning. The wild creatures seem to be under their command somehow, as do the Fae that inhabit this region.\n\nThe only place left that is still safe is about this farm, and that is only due to the protection we gain from [FF33CC]Danu[-].</lineText>
+
+<lineText>When Falgren rejected [FF33CC]Danu[-], something unexpected happened - he found that neither he, nor his followers, nor any of the creatures under their command were able to come near to our shrine - the Statue of Danu that looks out across the lake.\n\nThrough the shrine, [FF33CC]Danu[-] was keeping the evil at bay. I only hope that she continues to do so.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1459</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1459</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SECOND_LOW_LEVEL</lineTag>
+<!--<lineText>Welcome back, [class]. I need your help once more, but I'm worried that you are too inexperienced. Please come back when you're level 60.</lineText>-->
+<lineText>It's good to see you again, [name], though I fear I will not be as welcoming as you might like, for although I need your help once again, I fear what I ask of you would mean sending you to your death.\n\nReturn to me once you reach level 60, and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SECOND</lineTag>
+<!--<lineText>Welcome back, [class]. I am once again in need of your help. I've had news that a group of refugees from Clan MacCroin is making their way here, fleeing the conflict in Shalemont Ravine. Unfortunately, I've not had any news of them.</lineText>-->
+<lineText>It's good to see you again, [name], for once again I find myself in need of your help.\n\nI've had word that a group of refugees from Clan MacCroin is making their way here, fleeing the conflict in Shalemont Ravine.\n\nUnfortunately, I've not had any news of them, and I need someone to seek them out and see that no harm has befallen them.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Finding the Refugees</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SECOND_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SECOND_2</lineTag>
+<!--<lineText>Cross the bridge over the stream and follow the road south. That's the direction the MacCroin refugess will be coming from. Seek out the MacCroin Leader and find out what's taking them so long.</lineText>-->
+<lineText>I need you to seek out the leader of these refugees and see that they are alright.\n\nBegin by crossing the bridge over the stream, then follow the road south. That's the direction the MacCroin refugees will be coming from.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find them.</choiceText>
+<choiceAction>QUEST_ADD 1460</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help you now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SECOND</lineTag>
+<!--<lineText>I need you to find the party of MacCroin refugees who are supposed to be making their way here. Talk to their leader and find out if they've run into any difficulties. They should be somewhere on the road south of here that leads to Shalemont Ravine.</lineText>-->
+<lineText>I need you to seek out the leader of these refugees and see that they are alright.\n\nBegin by crossing the bridge over the stream, then follow the road south. That's the direction the MacCroin refugees will be coming from.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_THIRD_LOW_LEVEL</lineTag>
+<!--<lineText>I'm glad you found the MacCroin Refugees, [name]. With luck, we'll be able to welcome them to Stonevale Farm soon enough. I'm in need of your help once again, but you're not experienced enough for what I have in mind. Return to me when you reach level 70 and we'll talk again.</lineText>-->
+<lineText>Praise Danu that you found the MacCroin refugees, [name]. With luck, we'll be able to welcome them to Stonevale Farm soon enough.\n\nI'm in need of your help once again, but I'm afraid you lack the necessary experience for what I have in mind.\n\nReturn to me when you reach level 70 and we'll talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_THIRD</lineTag>
+<!--<lineText>I'm glad you found the MacCroin Refugees, [name]. With luck, we'll be able to welcome them to Stonevale Farm soon enough. Now, I am in need of your help once again. I have finally deciphered Falgren's Grimoire. It seems that they plan to enact a dark ritual to disrupt our link with Danu, our patron goddess who watches over this village and keeps it safe.</lineText>-->
+<lineText>Praise [FF33CC]Danu[-] that you found the refugees, [name], though I am now in need of your help once again.\n\nI have deciphered Falgren's Grimoire, and it seems that the [FF3300]Bloodgrove Druids[-] plan to enact a dark ritual to disrupt our link with [FF33CC]Danu[-], our patron goddess, who watches over this village and keeps it safe.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Ritual?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_RITUAL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Bloodgrove Ritual</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_THIRD_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_THIRD_2</lineTag>
+<!--<lineText>The Bloodgrove Acolytes - the lowest tier of Falgren's followers - are preparing for their part in the ritual which, unfortunately for them, involves being used as human sacrifices. We're going to make sure it doesn't happen. I need you to defeat five Bloodgrove Acolytes and then return to me.</lineText>-->
+<lineText>The [FF3300]Bloodgrove Acolytes[-] are the lowest tier of Falgen's followers and, sadly for them, their part in the ritual involves being sacrificed to whatever dark powers the [FF3300]Bloodgrove Druids[-] now follow.\n\nI need you to deny them this opportunity by defeating five [FF3300]Bloodgrove Acolytes[-]. Will you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the Acolytes.</choiceText>
+<choiceAction>QUEST_ADD 1462</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_RITUAL</lineTag>
+<!--<lineText>We have a shrine to Danu here in Stonevale Farm. Through this shrine, the goddess protects this area, stopping any evil creatures from entering. When Falgren rejected Danu, he also found himself cast out, along with all his followers. If the Bloodgrove Druids can break the connection between the shrine and Danu, however, then we will be powerless to stop them entering this village and destroying it, along with everyone here.</lineText>-->
+<lineText>We have a shrine to [FF33CC]Danu[-], represented by the statue that looks out over the lake, and the ritual the [FF3300]Bloodgrove Druids[-] are planning will destroy the shrine.\n\nIf they succeed then we will be powerless to stop them entering this village, destroying all we have built here, and slaying everyone.\n\nI believe that you, [name], may now be our only hope for survival.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1462</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_THIRD</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1462</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_THIRD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_THIRD</lineTag>
+<lineText>I'm glad to see that you have returned, [name].\n\nHave you defeated the [FF3300]Bloodgrove Acolytes[-]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1462 1</choiceAction>
+<choiceGoto>TURN_IN_THIRD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_THIRD_2</lineTag>
+<!--<lineText>Well done! However, there is still one part of the ritual left to stop. The person leading the ritual must be defeated. It will be one of the Bloodgrove Mystics - Falgren's most trusted henchmen, who is given this task. I don't know which one it will be, but Danu can show you. Take this Offering that I've given you and present it to the Shrine of Danu. With luck, the goddess will show you what you need to know. Farewell for now, [name].</lineText>-->
+<lineText>Excellent work, but now the one who would lead the ritual must be defeated. It will be one of the [FF3300]Bloodgrove Mystics[-] - Falgren's most trusted henchmen - who is given this task. Alas, I do not know which of them it will be, but [FF33CC]Danu[-] can show you.\n\nTake this Offering and present it to the Statue of [FF33CC]Danu[-]. With luck, the goddess will show you what you need to know. Farewell for now, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go to Danu.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_THIRD</lineTag>
+<!--<lineText>The Bloodgrove Acolytes - the lowest tier of Falgren's followers - are preparing for their part in the ritual which, unfortunately for them, involves being used as human sacrifices. We're going to make sure it doesn't happen. I need you to defeat five Bloodgrove Acolytes and then return to me. You can find them in the large wooded area north of here.</lineText>-->
+<lineText>The [FF3300]Bloodgrove Acolytes[-] are the lowest tier of Falgen's followers and, sadly for them, their part in the ritual involves being sacrificed to whatever dark powers the [FF3300]Bloodgrove Druids[-] now follow.\n\nI need you to deny them this opportunity by defeating five [FF3300]Bloodgrove Acolytes[-]. You can find them in the large wooded area north of Stonevale Farm.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Ritual?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_RITUAL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat the Acolytes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOTO_SHRINE</lineTag>
+<!--<lineText>There is still one part of the ritual left to stop. The person leading the ritual must be defeated. It will be one of the Bloodgrove Mystics - Falgren's most trusted henchmen, who is given this task. I don't know which one it will be, but Danu can show you. Take the Offering that I' gave you and present it to the Shrine of Danu. With luck, the goddess will show you what you need to know.</lineText>-->
+<lineText>Take the Offering I gave you and present it to the Statue of Danu that overlooks the lake.\n\nWith luck, the goddess will show you what you need to know. Farewell for now, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll visit the Shrine.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FOURTH</lineTag>
+<!--<lineText>You're back, [name]. Have you managed to stop the ritual?</lineText>-->
+<lineText>I am glad to see you have returned safely, [name].\n\nHave you stopped the ritual?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1463 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated Scallathrax.</choiceText>
+<choiceAction>STAGE_COMPLETE 1463 1</choiceAction>
+<choiceGoto>TURN_IN_FOURTH_A</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1464 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated Vaarblad.</choiceText>
+<choiceAction>STAGE_COMPLETE 1464 1</choiceAction>
+<choiceGoto>TURN_IN_FOURTH_B</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1465 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated Kurzan.</choiceText>
+<choiceAction>STAGE_COMPLETE 1465 1</choiceAction>
+<choiceGoto>TURN_IN_FOURTH_C</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FOURTH_A</lineTag>
+<!--<lineText>Well done! Bloodgrove Mystic A was one of Falgren's most powerful followers, and his defeat will stike a severe blow to the Bloodgrove Druids. In time, another may rise to take his place and the ritual may be attempted again, but for now Stonevale is safe, and that is a fact worth celebrating. Here is some gold as a measure of our thanks. Farewell, [name].</lineText>-->
+<lineText>By [FF33CC]Danu[-]! Scallathrax the Mystic is one of the greatest of the [FF3300]Bloodgrove Druids[-], and his defeat will strike them a severe blow. In time another may rise to take his place and attempt the ritual again, but for now Stonevale is safe.\n\nOn behalf of the Druids of Danu and all who call Stonevale their home, you have our thanks.\n\nFarewell, [name], and may the goddess watch over you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FOURTH_B</lineTag>
+<lineText>By [FF33CC]Danu[-]! [FF3300]Vaarblad the Mystic[-] is one of the greatest of the [FF3300]Bloodgrove Druids[-], and his defeat will strike them a severe blow. In time another may rise to take his place and attempt the ritual again, but for now Stonevale is safe.\n\nOn behalf of the Druids of Danu and all who call Stonevale their home, you have our thanks.\n\nFarewell, [name], and may the goddess watch over you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>TURN_IN_FOURTH_C</lineTag>
+<lineText>By [FF33CC]Danu[-]! [FF3300]Kurzan the Mystic[-] is one of the greatest of the [FF3300]Bloodgrove Druids[-], and his defeat will strike them a severe blow. In time another may rise to take his place and attempt the ritual again, but for now Stonevale is safe.\n\nOn behalf of the Druids of Danu and all who call Stonevale their home, you have our thanks.\n\nFarewell, [name], and may the goddess watch over you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_A</lineTag>
+<!--<lineText>Well done, [name]! You've stopped the ritual and for now, Stonevale is safe. It's only a matter of time until someone rises from the ranks of the Bloodgrove Druids to take Bloodgrove Mystic A's place, but for now, Stonevale is safe.</lineText>-->
+<lineText>By stopping the [FF3300]Bloodgrove Druids'[-] ritual, [name], you achieved everything I could have hoped for. Although in time another may rise to take the place of [FF3300]Scallathrax the Mystic[-], for now, Stonevale is safe.\n\nOn behalf of the Druids of Danu and all who call Stonevale their home, you have our thanks.\n\nFarewell, [class], and may the goddess watch over you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_B</lineTag>
+<lineText>By stopping the [FF3300]Bloodgrove Druids'[-] ritual, [name], you achieved everything I could have hoped for. Although in time another may rise to take the place of [FF3300]Vaarblad the Mystic[-], for now, Stonevale is safe.\n\nOn behalf of the Druids of Danu and all who call Stonevale their home, you have our thanks.\n\nFarewell, [class], and may the goddess watch over you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_C</lineTag>
+<lineText>By stopping the [FF3300]Bloodgrove Druids'[-] ritual, [name], you achieved everything I could have hoped for. Although in time another may rise to take the place of [FF3300]Kurzan the Mystic[-], for now, Stonevale is safe.\n\nOn behalf of the Druids of Danu and all who call Stonevale their home, you have our thanks.\n\nFarewell, [class], and may the goddess watch over you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

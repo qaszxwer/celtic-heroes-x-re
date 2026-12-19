@@ -1,0 +1,229 @@
+<!-- Eustace the Scout -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 170</startCondition>
+<startGoto>OPEN_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 170 0</startCondition>
+<startGoto>CURRENT_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 170 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+-->
+
+<line>
+<lineTag>OPEN_BEFORE</lineTag>
+<lineText>Are you going to Farcrag Castle, [class]?\n\nThen there is a Postern Gate on the south wall, you can see it from here.\n\nWhen you get close to it, you'll be asked if you want to enter. Answer 'Yes', and you'll find yourself in Farcrag Castle.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Greetings, [race].\n\nAre you [name], the [class] I have been instructed to meet with?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I am.</choiceText>
+<choiceAction>STAGE_COMPLETE 170 0</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Then welcome, [class].\n\nThis is the [FFFF33]Western Road which leads to Crookback Hollow, where you should meet with [00CC00]Ranger McKay[-][-].\n\nShe is keeping an eye on the entrance and can help you get into the caves and I've added a [FFFF33]'?'[-] to your [00CCFF]Map[-] and [00CCFF]Compass[-] so you can find her.\n\nCrookback's are a hardy breed though, so you may want to equip things from your [00CCFF]Inventory[-].</lineText>
+<!--
+<choice>
+<choiceCondition>SERVER_LEVEL_LESS_THAN 21</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Inventory.</choiceText>
+<choiceAction>UI_TUTORIAL INVENTORY</choiceAction>
+<choiceGoto>QUEST_REMINDER</choiceGoto>
+</choice>
+-->
+<choice>
+<!--
+<choiceCondition>SERVER_LEVEL_GREATER_THAN 20</choiceCondition>
+-->
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find Ranger McKay.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_REMINDER</lineTag>
+<lineText>You need to head to [FFFF33]Crookback Hollow, where you should meet with [00CC00]Ranger McKay[-][-]. She is keeping an eye on the entrance and can help you get into the caves.\n\nI've added a [FFFF33]'?'[-] to your [00CCFF]Map[-] and [00CCFF]Compass[-] so you can find her.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find Ranger McKay.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>Before you enter Crookback Hollow you should speak to Ranger McKay. She is there keeping an eye on the entrance to the Hollow and can help you to sneak into the caves undetected.\n\nYou can use your compass at the bottom left of your screen to help locate her.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Compass.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>The compass is in the lower-left corner of the screen surrounding the joystick you use to move with.\n\nAs well as showing the direction you are facing, the compass has markers indicating nearby points of interest. The larger a marker is, the closer it is to you.\n\nTo travel towards a marker just move the joystick towards that marker.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Types of marker</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_5</lineTag>
+<lineText>There are markers above the heads of certain people and creatures.\n\nMerchants and trainers are marked with a 'Coin' symbol.\n\nWhen someone has a quest for you, they are marked with a '!', and if someone wants you to talk to them as part of a quest you're on, you'll see a '?' symbol over their head.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_6</lineTag>
+<lineText>The markers also appear on your map. You can get to your map by tapping the menu button in the upper-left corner of the screen and navigating to the Map Page. </lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_7</lineTag>
+<lineText>Why don't you give it a try now - I will add a '?' symbol to your compass that corresponds to the location of Ranger McKay. You can then just point your joystick at the symbol to travel to her.\n\nDon't forget, you can always check the symbol on your map as well if you think you're getting lost. Well, [name], are you all ready to go?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find Ranger McKay.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+-->
+
+<line>
+<lineTag>OPEN_AFTER</lineTag>
+<lineText>Hello again, [name]. Are you lost?\n\nWould like me to tell you how to use your [00CCFF]Compass[-]?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Compass.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_AFTER_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_AFTER_2</lineTag>
+<lineText>The [00CCFF]Compass[-] is in the lower-left corner of the screen surrounding the joystick you use to move with.\n\nAs well as showing the direction you are facing, the [00CCFF]Compass[-] has markers indicating nearby points of interest. The larger a marker is, the closer it is to you.\n\nTo travel towards a marker just move the joystick towards that marker.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Types of marker.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_AFTER_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_AFTER_3</lineTag>
+<lineText>There are markers above the heads of certain people and creatures.\n\nMerchants and trainers are marked with a [FFFF33]'Coin'[-] symbol.\n\nWhen someone has a quest for you, they are marked with a [FFFF33]'!'[-], and if someone wants you to talk to them as part of a quest you're on, you'll see a [FFFF33]'?'[-] symbol over their head.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_AFTER_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_AFTER_4</lineTag>
+<lineText>The markers also appear on your [00CCFF]Map[-]. You can get to your map by tapping the [00CCFF]Menu[-] button in the upper-left corner of the screen and navigating to the [00CCFF]Map[-] page.\n\nWell, I think that just about covers it. Take a look at your [00CCFF]Compass[-] if you get lost - out in the wilds it's one of the best friends you'll have.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RANGER</lineTag>
+<lineText>You should speak to [00CC00]Ranger McKay[-] before entering Crookback Hollow.\n\n[FFFF33]You'll find her if you head north from here[-] and she is marked with a [FFFF33]'?'[-] symbol.\n\nWould like a reminder of how to use your [00CCFF]Compass[-]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_AFTER_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

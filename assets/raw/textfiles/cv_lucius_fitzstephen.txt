@@ -1,0 +1,212 @@
+<!-- Lucius Fitzstephen Dialogue
+Occupation: Assassin
+Location: Oban Coast
+Associated Quests: 10 (Herbal Healing) - Find the Deadly Nightshade for Lucius
+Faction: Assassins
+-->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 10</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 10 1</startCondition>
+<startGoto>DONE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 10</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Good day friend, can I help you?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>You're not a monk.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LOOK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LOOK</lineTag>
+<lineText>I was attacked on the road by a group of bandits, who left me for dead while I was in the course of a rather important mission. The monks took me in. I wonder, would you care to help me?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Healing Herbs</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Who are you?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>I require you to gather a certain species of plant for me. Deadly Nightshade. I saw some growing in the woods nearby, and I need some to make a potion that would... aid my recovery.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I can do that.</choiceText>
+<choiceAction>QUEST_ADD 10</choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Isn't that poisonous?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POISON</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Deadly what? No chance!</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POISON</lineTag>
+<lineText>Only in large quantities, my friend. If you know what you're doing, it can be quite effective. And I assure you, I know what I'm doing. Was there anything else?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What do I get from this?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REWARD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>No, that's all.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REWARD</lineTag>
+<lineText>I rather think that depends on what you do. Some coin is one option, certainly. My trust is another. Why don't you bring the plants to me, and we'll work something out.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>I'm a salesman. I trade in salted fish, it's very popular with the castle guard. Sadly the bandits who attacked me took all my fish. For what it's worth, I hope they're enjoying it. Now, will you help me?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Healing Herbs</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I may have additional tasks for you in the future, if you wish them. Forgive the obfuscation in my words, my friend, but it may yet transpire that current condition is most profitable for you.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>-->
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>Please, do not tarry overlong. I may recover more quickly than you had expected, and this little adventure may elude you completely. Imagine that.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE</lineTag>
+<lineText>Ah the Nightshade, excellent. A small amount of coin is in order for your efforts, I believe. You have my thanks.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>You're welcome.</choiceText>
+<choiceAction>QUEST_COMPLETE 10</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Not so hasty my friend. You may still help me further if you wish, but let us wait a while before our next move.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto> </choiceGoto>
+</choice>
+</line>
+
+
+<!--<line>
+<lineTag>DONE</lineTag>
+<lineText>Ah the Nightshade, excellent. A small amount of coin is in order for your efforts, I believe, as well as a little more of my trust. What say you to another task?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Reactive</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>-->
+
+</xml>

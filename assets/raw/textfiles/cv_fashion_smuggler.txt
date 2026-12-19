@@ -1,0 +1,144 @@
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 507 2</startCondition>
+<startGoto>GOT_CHEST_LOCKPICK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_NOT_COMPLETE 507 0</startCondition>
+<startCondition>STAGE_COMPLETE 507 1</startCondition>
+<startGoto>CURRENT_GOT_LOCKPICK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 507 0</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 507 1</startCondition>
+<startGoto>CURRENT_GOT_CHEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 507</startCondition>
+<startGoto>CURRENT_NONE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 507</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Be careful in Dunskeig Sewers, [name]. The villainous Hawkhurst Gang love to prey upon unwary [class]s.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Welcome, [race]. Our enemies, the Hawkhurst Gang, have been smuggling chests full of fine clothing through these sewers. They plan on selling these items and using the proceeds to further fund their villainy. With your help, [class], we can scupper their plans.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Hawkhurst Chests.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>We need to seize those chests from the Hawkhust Gang as soon as possible. If you loot a Chest from the Hawkhurst Gang and bring me a Hawkhurst Lockpick from Aedhan the Locksmith, in Fingal's Cave, I'll open the chest and you can have whatever piece of clothing is inside. Will you help?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the chest.</choiceText>
+<choiceAction>QUEST_ADD 507</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHEST_LOCKPICK</lineTag>
+<lineText>You have a Hawkhurst Chest and a Hawkhurst Lockpick, I see. Just so you know, the lockpicks are only good for one use, so your lockpick will be used up when I open the chest - I can't say what's inside of course, but whatever's in here, it's yours. Shall I open it now?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Open the chest.</choiceText>
+<choiceAction>STAGE_COMPLETE 507 2</choiceAction>
+<choiceGoto>GOT_CHEST_LOCKPICK_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHEST_LOCKPICK_2</lineTag>
+<lineText>There we are, that's the chest unlocked. I hope you're pleased with what's inside! Farewell, [name], and if you want to seek out another chest, just come back and talk to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_NONE</lineTag>
+<lineText>If you bring me a Hawkhurst Chest and a Hawkhurst Lockpick, I can open the chest and you can take whatever's inside. If you need a Hawkhurst Lockpick, you can get one from Aedhan the Locksmith in Fingal's Cave.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GOT_CHEST</lineTag>
+<lineText>You've got a Hawkhurst Chest, I see, but I can't open it without a Hawkhurst Lockpick! If you bring both a Hawkhurst Chest and a Hawkhurst Lockpick to me, I can open the chest and you can have whatever's inside. If you need a Hawkhurst Lockpick, you can get one from Aedhan the Locksmith in Fingal's Cave.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GOT_LOCKPICK</lineTag>
+<lineText>I see you've got a Hawkhurst Lockpick, but that's no good to me without a Hawkhurst Chest. If you loot a Chest from the Hawkhurst Gang, I can open the chest with the lockpick you have and you can have whatever's inside. Just so you know, the lockpicks are only good for one use, so your lockpick will be used up when I open the chest.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

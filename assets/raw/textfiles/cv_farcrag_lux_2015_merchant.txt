@@ -1,0 +1,93 @@
+<!-- Eldon the Luxury Merchant 2015-->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 8000</startCondition>
+<startGoto>OPEN_ENOUGH</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Oh... you're one of those [class]s, aren't you? I've traveled across the land to acquire the most prized, ancient and expensive items. I'm afraid, I don't think your budget will be sufficient to purchase the luxury items I have for sale.\n\nCome back with at least 8,000 gold and maybe we can do business.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+<line>
+<lineTag>OPEN_ENOUGH</lineTag>
+<lineText>Well hello, my dear [class]... or... may I call you [name]? I can tell from the sheer nobility of your bearing, that you are an adventurer who enjoys the finer things in life.\n\nTell me, would a mighty hero like you be interested in purchasing items that no common thug would wear?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Offhand Weapons</choiceText>
+<choiceAction>SHOP 1086</choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Shields and Armour</choiceText>
+<choiceAction>SHOP 1088</choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Jewellery</choiceText>
+<choiceAction>SHOP 1087</choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+</line>
+
+
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>It has been a pleasure and a privilege doing business with you, my friend.  Please visit any time you wish to add to your fine colletion, [name]. I am always willing to provide you with the finest of goods.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

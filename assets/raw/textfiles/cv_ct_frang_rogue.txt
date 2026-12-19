@@ -1,0 +1,199 @@
+<!-- Frang the Rogue -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1906</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1906 5</startCondition>
+<startGoto>GOTO_MACLIR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1906 4</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1906 0</startCondition>
+<startCondition>STAGE_COMPLETE 1906 1</startCondition>
+<startGoto>TRAINING</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1906 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1906 1</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>OPEN_ROGUE</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings, [race]. I'm afraid the Rogue skills I offer would be of little use to a [class] like you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ROGUE</lineTag>
+<lineText>Greetings, [race]. My name is Frang. I'm responsible for guiding new [class]s in learning their Sneaky Attack and Hide skills. If you haven't learned Sneaky Attack and Hide yet, don't worry - I'm sure you'll be coming along to see me again soon.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Welcome, [class]. I'm responsible for guiding [class]s in learning new skills. Hide allows you to hide from opponents who are hostile towards you, making them non-hostile, while Sneaky attack is a devastating strike that you can only use against a non-hostile opponent - that's an opponent whose name is displayed in yellow, not red. Using both of these skills together is a powerful combination.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next. </choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>I have Sneaky Attack and Hide training manuals for you - would you like to buy them now?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 12</choiceAction>
+<choiceGoto>TRAINING</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TRAINING</lineTag>
+<lineText>Now you have the right training manuals, you should learn the Hide and Sneaky Attack skills, then try using them.\n\nUse Hide first, then use Sneaky Attack on the training dummies nearby. When you've used both skills at least once, come back and see me.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Learning a skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEARNING_SKILLS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEARNING_SKILLS</lineTag>
+<lineText>You can learn new skills by reading skill books, like the one I just gave you.\n\nTo read a skill book, find the book in the 'other' section of your inventory, tap on it, and then tap the 'use' button.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Inventory.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEARNING_SKILLS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEARNING_SKILLS_2</lineTag>
+<lineText>You can access the inventory by tapping the menu button in the upper-left corner of the screen, and then tapping the 'Inventory' button. Once you have learned the skill, you can equip it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Equipping a Skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEARNING_SKILLS_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEARNING_SKILLS_3</lineTag>
+<lineText>To equip a new skill, go to your Skills menu page. Here you'll see the skills you have are displayed on the right, while the skills you have equipped appear in the Hotbar on the left. Drag your new skill from right to left into an empty space in the Hotbar, and it's ready to use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What do I do now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TRAINING</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL</lineTag>
+<lineText>Have you practiced your Hide and Sneaky Attack skills, [race]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1906 4</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_2</lineTag>
+<lineText>Well done, but don't forget, learning a technique is not the same as mastering it. To become truly proficient in a skill takes a great deal of practice.\n\nYou should go back and talk to Lord MacLir now. He'll guide you on to the next step in your adventure.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I hope your Hide and Sneaky Attack skills comes in useful on your adventures, [name]. Make sure you get everything you need here in Farcrag Castle before you head out into the wild - it can be dangerous out there.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOTO_MACLIR</lineTag>
+<lineText>You should go back and talk to Lord MacLir now. He'll guide you on to the next step in your adventure.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

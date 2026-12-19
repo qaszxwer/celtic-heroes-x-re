@@ -1,0 +1,202 @@
+<!-- Reaver Battlemaster Lagavul 1 -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2987</startCondition>
+<startCondition>FACTION_LESS_THAN 4 2</startCondition>
+<startGoto>OPEN_INITIAL_UNDER_FACTION_LEVEL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2987</startCondition>
+<startCondition>FACTION_LESS_THAN 4 0</startCondition>
+<startGoto>OPEN_DISLIKED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3090</startCondition>
+<startCondition>STAGE_CURRENT 3090 0</startCondition>
+<startGoto>CURRENT_CAMPAIGN_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3090</startCondition>
+<startCondition>STAGE_CURRENT 3090 1</startCondition>
+<startGoto>CURRENT_CAMPAIGN_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3090</startCondition>
+<startCondition>STAGE_CURRENT 3090 2</startCondition>
+<startGoto>CURRENT_CAMPAIGN_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3090</startCondition>
+<startCondition>STAGE_CURRENT 3090 3</startCondition>
+<startGoto>CURRENT_CAMPAIGN_1</startGoto>
+</start>
+
+
+<start>
+<startCondition>QUEST_COMPLETE 3090</startCondition>
+<startGoto>POST_COMPLETE_CAMPAIGN_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 3004</startCondition>
+<startCondition>FACTION_GREATER_THAN 4 1</startCondition>
+<startGoto>OPEN_INITIAL</startGoto>
+</start>
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The lich stares through you, as if you do not exist. For whatever reason it hasn't attacked you.\n\n[FFFF33]You are overcome by a prophetic feeling that perhaps now is not the time to approach this creature, and it may be best to seek other avenues of progression for the time being.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Post-Intro Quest Master -->
+
+<line>
+<lineTag>OPEN_INITIAL_UNDER_FACTION_LEVEL</lineTag>
+<lineText>Please refrain from approaching me on unimportant matters, [class]. If you wish to bother someone, perhaps you should seek the audience of Thuzian.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DISLIKED</lineTag>
+<lineText>If you wish to to be soon departed from this world, [class], I dare you to remain in my presence. That goes for any who openly align themselves against us. Begone from my sight.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_INITIAL</lineTag>
+<lineText>Thuzian has informed me of your continued assistance, [name]. Perhaps you may be of aid to me after all.\n\nTell me, are you aware of the enigmatic Spires that reside in this land? Three have been accounted for thus far, each one an artifact of immense power with individual characteristics.\n\nHowever, we have one obstacle that keep us from obtaining them, and the secrets they hold. Those baseless mongrels that adorn themselves in red; Reavers.</lineText>
+
+<!-- C1  Options-->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3090</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Acquisition of the Eastern Spire.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CAMPAIGN_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Campaign 1 Pages -->
+<line>
+<lineTag>OPEN_CAMPAIGN_1</lineTag>
+<lineText>Fortune would have that one of these Spires is currently in our possession, the Spire of Strife. A structure that currently resides at the centre of the eastern wall. However, we find ourselves in an embarrasing predicament.\n\nDespite securing the position of the Spire itself via the central rampart, those flailing brutes have somewhat compromised our defences by funneling forces from the south.\n\nI must admit, perhaps we underestimated the tenacity of our enemy. But this is a temporary nuisance.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do you plan to proceed?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN_CAMPAIGN_1_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CAMPAIGN_1_2</lineTag>
+<lineText>Fear not, [name], we have already begun to conjure wards of protection around the Spire site.\n\nWith these additional defences, it will keep their aerial units at bay whilst we swat them down like the insignificant insects that they are.\n\nThere is but one problem. The Reavers have forced our most valuable asset in said campaign further north beyond our defensive lines, Grand Sorceress Drecna.\n\nIn order for our plan to work, it is essential that you regroup with her, and ensure she is brought back into the fray.\n\nHer last known location was at the northern rampart of the wall, you must find her.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll regroup with Drecna now.</choiceText>
+<choiceAction>QUEST_ADD 3090</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CAMPAIGN_1</lineTag>
+<lineText>We currently do not have time for idle conversation, [name].\n\nI also distain having to repeat myself, but as mentioned previously, regroup with Grand Sorceress Drecna. She is key to this campaign's success.</lineText>
+<choice> 
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll head there now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_CAMPAIGN_1</lineTag>
+<lineText>I heard the commotion from here, [name].\n\n What happened? Give me a full report.</lineText>
+
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The Assault has ended.</choiceText>
+<choiceGoto>COMPLETE_CAMPAIGN_2</choiceGoto>
+<choiceAction>STAGE_COMPLETE 3088 4</choiceAction>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_CAMPAIGN_1_2</lineTag>
+<lineText>It's not the best result, [name], but denying control of the Spire to those finger wigglers is a close second.\n\n Now that General Caedun has a stronger foothold on the wall, we may be able to push the lines of the lich back even further.\n\nHowever, more pressing matters are at hand. We've successfully secured the Spire to the West, but the Lichborne are beginning to send reinforcements.\n\nOnce you've recovered, come back and speak to me about our next campaign.</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Campaign 1 Complete -->
+
+<line>
+<lineTag>POST_COMPLETE_CAMPAIGN_1</lineTag>
+<lineText>I can't say I wasn't dissapointed about not acquiring the Spire of Strife, [name], but denying control of the Spire to those finger wigglers was the more preferable option.\n\nOnce you've recovered, come back and speak to me about our next campaign.</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

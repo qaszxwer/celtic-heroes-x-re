@@ -1,0 +1,48 @@
+<!-- Crazy Jock -->
+
+<xml>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[FF33CC]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Are you a fish! Tee-hee-hee.\n\nI pretend to be a fish made of pure gold, but I always sink.\n\nStole this spot off [00CC00]Piranus[-], so now I own this backwater of the castle. It's mine all mine.\n\nOoh look over there! Invisible dragons!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Where's Piranus gone?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PIRANUS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>You're crazy. Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PIRANUS</lineTag>
+<lineText>He wasn't as crazy as old Jock. That's me you know! A-ha ha ha ha ha ha!\n\nAh right, sorry, you're serious. It's all an act.\n\n[00CC00]Piranus[-] said he had to go to [FF33CC]Stonevale[-], [FF9900][class][-]. You'll find him there.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks for the information.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

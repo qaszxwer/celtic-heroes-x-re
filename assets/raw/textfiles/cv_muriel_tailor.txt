@@ -1,0 +1,105 @@
+<!-- Muriel the Tailor -->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 1000</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_NO_MONEY</lineTag>
+<lineText>Ah... I think you might have come to the wrong shop, yes? Certainly, no one with less that 1000 gold could afford the finery I have for sale. Bogan the Ragged sells things that are a little bit more in your price range. You'll find him skulking somewhere in Farcrag Castle.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>Ah, hello, [class]. Thanks for dropping by - and look at this armour they've got you dressed up in, you poor thing! Can Muriel sort you out with something a little more 'this season'?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Fashion Shop</choiceText>
+<choiceAction>SHOP 1015</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>SHOP_CLOSED</lineTag>
+<lineText>Oops, silly me! We haven't got this season's stock in yet. Come back soon and maybe we can dress you up in something nice.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any men's clothes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MALE_CLOTHES</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Mmm... just look at you, [name]. High cheekbones, lithe muscles... a suggestion of maturity and beauty combined. Do come back if ever you'd like to try on something else.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any men's clothes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MALE_CLOTHES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MALE_CLOTHES</lineTag>
+<lineText>For men's fashions you should speak to my assistant, Sandy. I tell you though, [name], sometimes he seems to act like I'm HIS assistant!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,491 @@
+<xml>
+
+<start>
+	<startCondition>QUEST_COMPLETE 3441</startCondition>
+	<startCondition>QUEST_COMPLETE 3442</startCondition>
+	<startCondition>QUEST_COMPLETE 3443</startCondition>
+	<startCondition>QUEST_COMPLETE 3444</startCondition>
+	<startGoto>COME_BACK_NEXT_DAY</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3444</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3444</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3443</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3443</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3442</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3442</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3441</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3441</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3440</startCondition>
+	<startGoto>STILL_HUNTERS_IN_PROGRESS</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3440</startCondition>
+	<startGoto>QUEST_WITCH_HUNTERS</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_CURRENT 3439</startCondition>
+	<startGoto>STILL_HOUNDS_IN_PROGRESS</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3439</startCondition>
+	<startGoto>QUEST_HOUNDS</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_CURRENT 3438</startCondition>
+	<startGoto>STILL_APPLE_IN_PROGRESS</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3438</startCondition>
+	<startGoto>STORY_THE_OFFERING</startGoto>
+</start>
+
+
+
+
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>You seek answers not yet earned. The final thread is mine to weave - but only when you've heard the first two, from Aislinn and Rhona. Return when your ears are full, your strength is above level 65 and your heart understands what came before "The Offering".</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STORY_THE_OFFERING</lineTag>
+	<lineText>So? you?ve come to hear the end of the tale?</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Yes!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STORY_THE_OFFERING_1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STORY_THE_OFFERING_1</lineTag>
+	<lineText>Owen returned at dawn, trembling as he buried the charm beneath his threshold. By sundown, fate had changed. The village elder was dead, lands without heir. The council named Owen caretaker, then lord.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>He gained everything he wished for?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STORY_THE_OFFERING_2</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STORY_THE_OFFERING_2</lineTag>
+	<lineText>Gold, horses, servants, a proper house - yes. But not his son. Rhys fell ill, fevered, then slipped into silence. No healer could save him.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>What happened next?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STORY_THE_OFFERING_3</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STORY_THE_OFFERING_3</lineTag>
+	<lineText>Owen returned, desperate and angry. He confronted me, accusing the spell of taking his son. I told him the spell took what he valued most. Without a mother, his son was all his to lose.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Could you not do something?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STORY_THE_OFFERING_4</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STORY_THE_OFFERING_4</lineTag>
+	<lineText>Spells of such kind could not be controlled even by their creators. Power cannot be held with clean hands. He wished and the price was paid.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>What did Owen do then?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STORY_THE_OFFERING_5</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STORY_THE_OFFERING_5</lineTag>
+	<lineText>Owen lived in wealth but never peace. He took up a blade, rallied the village - fearing witches stole his son, they formed the witch hunter order. Their hounds are already sniffing the wind, drawn by the pulse of the ritual.\n\nWould you help us out complete the ritual and save our lives?</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>I will!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_APPLE</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_APPLE</lineTag>
+	<lineText>I fear steel alone will not see you through. You?ll need a touch of my magic. I planted a tree long ago - fed with my blood and the earth?s marrow. Its Crimson Apples hold a sliver of my power. Take one. Eat it beneath its shadow, and you?ll have the strength to bring down the hunters and their hounds.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Okay.</choiceText>
+		<choiceAction>QUEST_ADD 3438</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- QUEST APPLE IN PROGRESS -->
+
+<line>
+	<lineTag>STILL_APPLE_IN_PROGRESS</lineTag>
+	<lineText>Did you manage to find tree and eat the apple?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Not yet, still searching.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+
+<!-- QUEST APPLE COMPLETE -->
+
+<line>
+	<lineTag>QUEST_HOUNDS</lineTag>
+	<lineText>Ah? you?ve returned and I feel my magic pulsing in your veins, good. The witch hunters keep hounds - beasts bred to scent our kind across miles of shadow. They must be the first to die. Tear out their fangs, silence their howls? and the hunters will stumble in the dark.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Then I?ll cut their howls from the night!</choiceText>
+		<choiceAction>QUEST_ADD 3439 </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- QUEST HOUNDS IN PROGRESS -->
+
+<line>
+	<lineTag>STILL_HOUNDS_IN_PROGRESS</lineTag>
+	<lineText>Did you manage to slay the hounds?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Not yet, working on it!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- WITCH HUNTERS -->
+
+<line>
+	<lineTag>QUEST_WITCH_HUNTERS</lineTag>
+	<lineText>With some of the hounds gone, the hunters will come for you themselves. Good? I need their blood on your hands. Slay them, but do not come to me empty-handed, bring me their hats, those still whole. Stained with the scent of fear and steel, they will serve as offerings to open the portal.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will come back with the hats you want!</choiceText>
+		<choiceAction>QUEST_ADD 3440</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- QUEST HUNTERS IN PROGRESS -->
+
+<line>
+	<lineTag>STILL_HUNTERS_IN_PROGRESS</lineTag>
+	<lineText>Did you manage to slay the Witch Hunters and gather their hats?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3440 1</choiceCondition>
+		<choiceText>Not yet, working on it!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceCondition>STAGE_AVAILABLE 3440 1</choiceCondition>
+		<choiceText>Yes, I did. Here they are.</choiceText>
+		<choiceAction>STAGE_COMPLETE 3440 1 </choiceAction>
+		<choiceGoto>QUEST_HUNTERS_COMPLETE</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_HUNTERS_COMPLETE</lineTag>
+	<lineText>Good work. But I fear there is much more to be done!</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Like what?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_HUB</choiceGoto>
+	</choice>
+</line>
+
+<!-- QUEST HUB -->
+
+<line>
+	<lineTag>QUEST_HUB</lineTag>
+	<lineText>The ritual drinks slowly, and its thirst is far from quenched. More hounds must fall, more hunters must bleed. And there are other tasks I will set before you - each as vital as the last. Until their numbers are ash and bone, and my circle stands unbroken, your work is far from done.</lineText>
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3441</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: Hounds to the Gallows</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>QUEST_DAILY_HOUNDS</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3441</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3441 1</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: Hounds to the Gallows</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STILL_HOUNDS_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3442</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: End the Hunt</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_DAILY_HUNTERS</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3442</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3442 1</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: End the Hunt</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STILL_HUNTERS_IN_PROGRESS</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3442</choiceCondition>
+		<choiceCondition>STAGE_AVAILABLE 3442 1</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: End the Hunt</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>HUNTER_HATS_DONE</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3443</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Weekly: The Fire Ends Here</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>OWEN_QUEST</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3443</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3441 1</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Weekly: The Fire Ends Here</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STILL_OWEN_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3444</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Weekly: Starving the Cursed</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>BOSSES_QUEST</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3444</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3444 1</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Weekly: Starving the Cursed</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STILL_BOSSES_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+
+</line>
+
+
+<line>
+	<lineTag>OWEN_QUEST</lineTag>
+	<lineText>Owen?s hunger for power cost him dearly. This time, he seeks not strength, but life itself.\n\nHe?s turned to Morrigan, the dark goddess scorned by our kind, for a potion of unlife. Drink it, and death becomes no end to him. Each time you strike him down, he will rise again, driven by wrath and vengeance.\n\nYou must hunt Owen without cease. Slay him again and again, until the potion?s power fades, and his cursed heart finally stills.\n\nComplete the task and you can get your hands on a Red, Pink, Orange, Yellow Gealach Veil or get some Golden Witchmarks.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>I will!.</choiceText>
+		<choiceAction>QUEST_ADD 3443</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STILL_OWEN_IN_PROGRESS</lineTag>
+	<lineText>I still feel his eyes watching me. Did you manage to slay him?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Not yes. Working on it!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>HUNTER_HATS_DONE</lineTag>
+	<lineText>Well done. These hats carry the scent of their fear, the mark of their end. With each offering, the portal?s veil grows thinner. Rest now, come back tomorrow for more</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Okay.</choiceText>
+		<choiceAction>STAGE_COMPLETE 3442 1</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<line>
+	<lineTag>QUEST_DAILY_HOUNDS</lineTag>
+	<lineText>You?ll find the Witch-eater Hounds prowling in Lir?s Reach, lurking in Stonevale, and stalking the darkness of the Otherworld. Seek them out, and end them. In return you will get our most priced possessions Golden Witchmarks. </lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I?ll track them down and see none survive.</choiceText>
+		<choiceAction>QUEST_ADD 3441</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_DAILY_HUNTERS</lineTag>
+	<lineText>The witch hunters hide in Shalemont Ravine, roam Stonevale, and prowl the Otherworld. Bring me their hats, those still intact. They will serve as offerings for the portal. In return you will get our most priced possessions Golden Witchmarks. </lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I?ll take their hats and return with every one I can find.</choiceText>
+		<choiceAction>QUEST_ADD 3442</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>BOSSES_QUEST</lineTag>
+	<lineText>The witch hunters, in their cruelty, have fed the bodies of fallen witches to the Legacy creatures, monstrous beasts that feast on our bloodline. These abominations grow stronger with each sacrifice. You must hunt them down and slay them, lest their power consume us all.\n\nComplete the task and you can get your hands on a Red, Pink, Orange, Yellow Gealach Veil or get some Golden Witchmarks.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>I will!.</choiceText>
+		<choiceAction>QUEST_ADD 3444</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STILL_BOSSES_IN_PROGRESS</lineTag>
+	<lineText>Tell me, have you struck down the Legacy bosses yet, or do their shadows still linger?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Not yes. Working on it!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+
+<!-- QUESTS ARE DONE -->
+
+<line>
+	<lineTag>COME_BACK_NEXT_DAY</lineTag>
+	<lineText>I will await you in the next breath of night.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+
+
+</xml>

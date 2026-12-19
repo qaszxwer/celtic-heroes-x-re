@@ -1,0 +1,86 @@
+<!-- Thornir Clan Banker -->
+
+<xml>
+
+<!--
+
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<start>
+<startCondition>CAN_SEE_CLAN_BANK</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<line>
+<lineTag>NO_CLAN</lineTag>
+<lineText>Welcome to Thornir's Clan Bank, [class].\n\nOnce you join the ranks of a clan. The Ambassador services will become available to you and other clan members. Come back when you're part of a clan.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Ok.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>Thornir is welcoming you [class], to [clan_name] Clan Bank.\n\nAs an ambassador coming from a forgotten land, Thornir's services are one of a kind in all known and unknown lands! Here your clan can safely store items, helping eachother and boosting your ranks. As Farcrag Castle is always [00CCFF]free travel[-] you can come back at anytime to share things that you find with other clan members.\n\nOr perhaps you'd like to see what the Clan has already stored for you?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>CLAN_BANK</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Thank you for your custom, [name].\n\nWould you like to make another deposit?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>CLAN_BANK</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

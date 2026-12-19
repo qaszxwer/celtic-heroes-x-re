@@ -1,0 +1,160 @@
+<xml>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3282</startCondition>
+		<startGoto>SHOP_UNLOCKED</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3282 1</startCondition>
+		<startGoto>SHOP_UNLOCKED</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3282 1</startCondition>
+		<startGoto>SHOP_UNLOCKED</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3282 0</startCondition>
+		<startGoto>EXPAC_5_QUEST_9</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3280 2</startCondition>
+		<startGoto>EXPAC_5_QUEST_8_POST</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3280 2</startCondition>
+		<startGoto>EXPAC_5_QUEST_8</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]The merchant is busying himself with the arrangement of his inventory.[/i]\n\nThings to do, things to clean, and...Sorry, Stranger. Not open for business.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave him be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_8</lineTag>
+		<lineText>Hey, there. Yea, you. Lost stranger, aren't you?\n\nThe name's Morcan, merchant of the village. Welcome. Sort of.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Why won't the others talk to me?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q8_2_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q8_2_1</lineTag>
+		<lineText>Have you looked around you? Nothing in this entire Valley is untouched by something sinister.\n\nIt's the practiced paranoia, the healthy caution, that keeps the villagers alive.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>You're talking. Not at risk of exile?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q8_2_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q8_2_2</lineTag>
+		<lineText>Ha! And then what? They're going to manage their own stocks, sell stuff to each other competently?\n\nMake me laugh, stranger. Everyone's here's forgotten pieces of themselves. I'm just luckily enough to keep my best qualities. Sociability and entrepreneurship!</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I need information. I'm looking for the Seer.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q8_2_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q8_2_3</lineTag>
+		<lineText>Hrm...Bit of a tall order, that. Afraid only the chief can give you authority, friend.\n\nYou're gonna have to earn their trust, but I can advise you: look for their routine. Something they hold important.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>I'll look around.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3280 2</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_8_POST</lineTag>
+		<lineText>Afraid only the chief can give you authority to see the Seer, friend.\n\nYou're gonna have to earn their trust, but I can advise you: look for their routine. Something they hold important.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>I'll look around.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_9</lineTag>
+		<lineText>[i]The merchant smiles like he's ready to take credit for your success.[/i]\n\nSee? Follow my advice, and we get what we want. You: information or whatever you were looking for, and me: a customer!</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>You mentioned the Valley had 'something sinister' earlier?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q9_0</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q9_0</lineTag>
+		<lineText>Sounds like I did. I probably said that.\n\nWe've not always been this isolated, you know? There are more of us in the mountain proper, but after...certain divine affairs, folks start losing bits of themselves, start thinking strange, talking strange.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I've noticed something similar in Lir's Reach.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q9_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q9_1</lineTag>
+		<lineText>Lir's Reach? Hmm...Believe I've heard of such a place. Maybe that's the part I lost, too. Can't recall much outside of buying, selling, making a cut.\n\nSo, you buying, or what?</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>I need a Token of the Eye.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3282 0</choiceAction>
+			<choiceGoto>SHOP_UNLOCKED</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>SHOP_UNLOCKED</lineTag>
+		<lineText>Sure, sure, you need stuff, I have stuff. That's the basis of every conversation.\n\nMy inventory's yours to peruse now that you've earned yourself some esteem around here.</lineText>
+		<choice>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Morcan's Shop.</choiceText>
+			<choiceAction>SHOP 16006</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>AFTER</lineTag>
+		<lineText>Always a pleasure to deal with some new faces.\n\nYou come back soon, hear? It's a bit of a bore selling the same things to the same people.</lineText>
+		<choice>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Let me see your shop again.</choiceText>
+			<choiceAction>SHOP 16006</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>	
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Goodbye.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

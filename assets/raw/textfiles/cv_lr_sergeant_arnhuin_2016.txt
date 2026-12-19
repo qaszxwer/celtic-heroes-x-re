@@ -1,0 +1,302 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2432</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2432</startCondition>
+<startGoto>QUEST_CURRENT_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1306 1</startCondition>
+<startGoto>QUEST_CURRENT_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1306</startCondition>
+<startGoto>QUEST_CURRENT_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1306</startCondition>
+<startGoto>OPEN_QUEST_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1304 0</startCondition>
+<startGoto>TURN_IN_PREVIOUS</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[FF33CC]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome to Lir's Reach, [class]. I guard this road to ensure travellers are safe.\n\nYou're no enemy, but you look like you have unfinished business behind you. [FFFF33]You should retrace your steps and talk to [00CC00]Captain Ross[-].[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Captain Ross.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_PREVIOUS</lineTag>
+<lineText>Welcome to Lir's Reach, [class]. My duty is to guard this Crossroads and sound the alarm if any enemies are sighted. You're no enemy though, you're a [race]!\n\nI've heard many tales of your people and their noble exploits.\n\nDid Captain Ross send you to me?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>He did indeed.</choiceText>
+<choiceAction>STAGE_COMPLETE 1304 0</choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FIRST</lineTag>
+<lineText>There have been reports Dark Wolves have been attacking travellers in the area and I was hoping you would aid me and dispatch a few of them?\n\n[FFFF33]Defeating three Dark Wolves should be enough to drive them off[-] and keep friendly visitors safe.\n\nThen [FFFF33]head up the path behind me and [FFFF33]find [00CC00]Mara the Hunter[-][-] who was out hunting for tonights feast. I heard her cry out earlier and wondered if you could see if she is alright.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Lir's Reach.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the wolves.</choiceText>
+<choiceAction>QUEST_ADD 1306</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_CURRENT_FIRST</lineTag>
+<lineText>I need you to [FFFF33]defeat three Dark Wolves[-] who can be found nearby.\n\nThen [FFFF33]Head up the path behind me and [FFFF33]find [00CC00]Mara the Hunter[-][-].\n\nI know she was out hunting the royal stags for tonights feast but I heard her cry out earlier and wondered if you could see if she is alright.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Lir's Reach.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do as you ask.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_CURRENT_SECOND</lineTag>
+<lineText>[FFFF33]Head up the path behind me and find [00CC00]Mara the Hunter[-][-].\n\nI know she was out hunting the royal stags for tonights feast but I heard her cry out earlier and wondered if you could see if she is alright.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Lir's Reach.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go to help Mara.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thank you for helping with those Dark Wolves, [name]. Travellers on the road will be a lot safer now thanks to you... and I feel a lot safer too!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Lir's Reach.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_1</lineTag>
+<lineText>My family has always lived in Lir's Reach, working hard to aid [FF33CC]Clan MacLir[-] in bringing peace to the lands of Dal Riata.\n\nThe Clan's fortress, the mighty Farcrag Castle, stands behind me. A symbol of the forces of good against the evil that once beset the lands and nobly ruled by Lord MacLir, our leader.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tell me more.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1306</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1306</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CURRENT_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2432</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CURRENT_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2432</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>The clan was formed following the great war between the king of the gods, [FF33CC]Nuada[-], who led mankind against [FF33CC]The Morrigan[-] and her evil hordes.\n\nLir, the god of the sea, who fills our nets with fish, raised a huge tidal wave to wash the evil from this place, destroying the dark citadel of Dunskeig that stood here; leaving the land ready for the victors to gather their forces and form a new clan, dedicated to driving the remaining evil from these lands.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>And now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1306</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1306</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CURRENT_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2432</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CURRENT_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2432</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_3</lineTag>
+<lineText>Yet now a new evil seems to be stirring, [name]. The Draken invasion is merely the start.\n\nI hear rumours that Crookbacks have left their hollow and plot Farcrag's downfall and even more worrying is that the druids of [FF33CC]Belenus[-] seem to have fallen silent.\n\nNow people speak in hushed whispers about ancient legends and once strong pacts and friendships seem strained.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_4</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1306</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1306</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CURRENT_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2432</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CURRENT_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2432</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>INFO_4</lineTag>
+<lineText>It is a good time for a [class] of your ilk to arrive and you should speak to Lord MacLir as soon as you have finished here.\n\nMaybe in time one of my descendents will be standing here telling tales about the great hero [name], eh?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1306</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1306</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CURRENT_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2432</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CURRENT_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2432</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

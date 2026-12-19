@@ -1,0 +1,254 @@
+<!-- Quartermaster Rigvald -->
+
+<xml>
+
+<start>
+<startCondition>FACTION_GREATER_THAN 5 3</startCondition>
+<startGoto>OPEN_HIGH_WARLORD</startGoto>
+</start>
+
+<start>
+<startCondition>FACTION_GREATER_THAN 5 2</startCondition>
+<startGoto>OPEN_ILLUSTRIOUS</startGoto>
+</start>
+
+<start>
+<startCondition>FACTION_GREATER_THAN 5 1</startCondition>
+<startGoto>OPEN_DIGNIFIED</startGoto>
+</start>
+
+<start>
+<startCondition>FACTION_GREATER_THAN 5 0</startCondition>
+<startGoto>OPEN_FRIENDLY</startGoto>
+</start>
+
+<start>
+<startCondition>FACTION_GREATER_THAN 5 -1</startCondition>
+<startGoto>OPEN_NEUTRAL</startGoto>
+</start>
+
+<start>
+<startCondition>FACTION_GREATER_THAN 5 -2</startCondition>
+<startGoto>OPEN_DISLIKED</startGoto>
+</start>
+
+<start>
+<startCondition>FACTION_GREATER_THAN 5 -3</startCondition>
+<startGoto>OPEN_HOSTILE</startGoto>
+</start>
+
+<start>
+<startCondition>FACTION_GREATER_THAN 5 -4</startCondition>
+<startGoto>OPEN_NEMESIS</startGoto>
+</start>
+
+<start>
+<startCondition>FACTION_GREATER_THAN 5 -5</startCondition>
+<startGoto>OPEN_ARCH_NEMESIS</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+<!--
+<line>
+<lineTag>OPEN_WRONG</lineTag>
+<lineText>This is a test, and it has gone wrong!</lineText>
+<choice>
+<choiceText>[X]Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+<line>
+<lineTag>OPEN_NEUTRAL</lineTag>
+<lineText>We know of you in passing [class], but that's as far as we go. Before I can give you access to our stores and stockpiles, I must ask you to earn more favour with our forces.\n\nReturn to me when you are Friendly with our forces and I will provide you access to our stockpiles of treasures!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Understood.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HIGH_WARLORD</lineTag>
+<lineText>Ah, our esteemed High Warlord returns! A pleasure to see you as always.\n\nWill you be requisitioning anything from us today?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>High Warlord Shop.</choiceText>
+<choiceAction>SHOP 15083</choiceAction>
+<choiceGoto>OPEN_HIGH_WARLORD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Illustrious Shop.</choiceText>
+<choiceAction>SHOP 15082</choiceAction>
+<choiceGoto>OPEN_HIGH_WARLORD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Dignified Shop.</choiceText>
+<choiceAction>SHOP 15081</choiceAction>
+<choiceGoto>OPEN_HIGH_WARLORD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Friendly Shop.</choiceText>
+<choiceAction>SHOP 15080</choiceAction>
+<choiceGoto>OPEN_HIGH_WARLORD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ILLUSTRIOUS</lineTag>
+<lineText>An Illustrious member of our forces returns from the battlefield! Hopefully you have many fine tales to tell of the combat you have been involved in?\n\nWill you be requisitioning anything from us today?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Illustrious Shop.</choiceText>
+<choiceAction>SHOP 15082</choiceAction>
+<choiceGoto>OPEN_ILLUSTRIOUS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Dignified Shop.</choiceText>
+<choiceAction>SHOP 15081</choiceAction>
+<choiceGoto>OPEN_ILLUSTRIOUS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Friendly Shop.</choiceText>
+<choiceAction>SHOP 15080</choiceAction>
+<choiceGoto>OPEN_ILLUSTRIOUS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DIGNIFIED</lineTag>
+<lineText>A Dignified member of our forces, a pleasure to see you as always!\n\nSurely a great [class] like yourself could do with requisitioning some of our wares today?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Dignified Shop.</choiceText>
+<choiceAction>SHOP 15081</choiceAction>
+<choiceGoto>OPEN_DIGNIFIED</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Friendly Shop.</choiceText>
+<choiceAction>SHOP 15080</choiceAction>
+<choiceGoto>OPEN_DIGNIFIED</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FRIENDLY</lineTag>
+<lineText>Hail [class], a friend of our forces is always welcome here!\n\nWould you like to requisition anything from us today? There is only so much I can offer you, but you're welcome to have a look and see if it takes your fancy.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Friendly Shop.</choiceText>
+<choiceAction>SHOP 15080</choiceAction>
+<choiceGoto>OPEN_FRIENDLY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_NEUTRAL</lineTag>
+<lineText>We know of you in passing [class], but that's as far as we go. Before I can give you access to our stores and stockpiles, I must ask you to earn more favour with our forces.\n\nReturn to me when you are Friendly with our forces and I will provide you access to our stockpiles of treasures!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Understood.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DISLIKED</lineTag>
+<lineText>You are unwise to cross us, [class]. I advise you atone for your misdeeds and actions before they land you in even more trouble.\n\nSuffice to say, you are currently Disliked by our forces.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Understood.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HOSTILE</lineTag>
+<lineText>You are unwise to cross us, [class]. I advise you atone for your misdeeds and actions before they land you in even more trouble.\n\nSuffice to say, you are currently Hostile to our forces.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Understood.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_NEMESIS</lineTag>
+<lineText>You are unwise to cross us, [class]. I advise you atone for your misdeeds and actions before they land you in even more trouble.\n\nSuffice to say, you are currently a Nemesis of the Reavers.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Understood.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ARCH_NEMESIS</lineTag>
+<lineText>You are unwise to cross us, [class]. I advise you atone for your misdeeds and actions.\n\nAn Arch Nemesis of the Reavers is certainly not welcome here. Leave at once.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Understood.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

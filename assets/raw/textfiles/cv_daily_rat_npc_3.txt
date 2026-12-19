@@ -1,0 +1,179 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 414</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 8</startCondition>
+<startGoto>CURRENT_NPC_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 7</startCondition>
+<startGoto>MICE_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 6</startCondition>
+<startGoto>CURRENT_MICE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 5</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 4</startCondition>
+<startGoto>NOT_DONE_PREVIOUS_HAMISH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 3</startCondition>
+<startGoto>NOT_DONE_PREVIOUS_HAMISH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 2</startCondition>
+<startGoto>NOT_DONE_PREVIOUS_HAMISH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 1</startCondition>
+<startGoto>NOT_DONE_PREVIOUS_DRUMMOND</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 414 0</startCondition>
+<startGoto>NOT_DONE_PREVIOUS_DRUMMOND</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>These worm-tailed vermin have driven me over the edge, [class]. They've found the bread I've been baking and are filling their furry bellies as we speak!\n\nIf only we had a rat-catcher to help deal with these foul beasts!\n\n[FFFF33]You should speak to [00CC00]Drummond the Quartermaster[-] in Farcrag Castle[-] about rat-catching.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Are you the rat-catcher? Thank the gods as the rats in the cellar are a tinsy-tiny bit bigger than the ones you have dealt with up to now!\n\nPerhaps it's my marvellous bread which is making them so big, although I didn't think that yeast had the same effect on rats!\n\n[FFFF33]The Fat Evil Rats are just down the stairs[-] to my right but [FFFF33]I only need you to defeat one of them[-]. Come back to me when you're done.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'll defeat a Giant Rat.</choiceText>
+<choiceAction>STAGE_COMPLETE 414 5</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MICE_DEAD</lineTag>
+<lineText>You're back, [name].\n\nHave you driven off that Giant Rat?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>That was big and mean!</choiceText>
+<choiceAction>STAGE_COMPLETE 414 7</choiceAction>
+<choiceGoto>MICE_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MICE_DEAD_2</lineTag>
+<lineText>Erm... yes. I'm not sure how they got so... huge and... vicious, but you have my thanks.\n\nNow I can get on with baking my bread without having to worry about those horrible rats for another day.\n\nMy father, [00CC00]Drummond the Quartermaster[-], will reward you well for the help you've given our family.\n\n[FFFF33]You should return to Farcrag Castle and talk to him[-] as soon as you can.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Drummond.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MICE</lineTag>
+<lineText>[FFFF33]I need you to defeat [FFFF33]a Fat Evil Rat[-] and return to me.\n\n[FFFF33]You can find them down the stairs to my right.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat the Fat Evil Rat.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_NPC_1</lineTag>
+<lineText>[FFFF33]My father, [00CC00]Drummond the Quartermaster[-], has your payment.\n\nReturn to Farcrag Castle and talk to him.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Drummond.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_PREVIOUS_DRUMMOND</lineTag>
+<lineText>Are you [name], the rat-catcher?\n\nA [class] and a slayer of rats, eh? It would seem that you are a [race] of many talents.\n\nI am glad that you have come to my aid, but you should help my father, Drummond, before you help me.\n\nYou can find him in Farcrag Castle.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_PREVIOUS_HAMISH</lineTag>
+<lineText>Are you [name], the rat-catcher?\n\nA [class] and a slayer of rats, eh? It would seem that you are a [race] of many talents.\n\nI am glad that you have come to my aid, but you should help my brother, [00CC00]Hamish the Miller[-], before you help me.\n\n[FFFF33]You can find him in Highshore Village.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have my thanks, [name].\n\nA [class] and a slayer of rats, eh? It would seem that you are a [race] of many talents.\n\nOf course, it's only a matter of time before the Giant Rats replenish their numbers. Perhaps I'll be seeing you again soon, friend.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

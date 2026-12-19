@@ -1,0 +1,183 @@
+<!-- Gate Captain Grun -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 164</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 164</startCondition>
+<startGoto>CURRENT_LORD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 163 0</startCondition>
+<startGoto>CURRENT_TOUR_A</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 163</startCondition>
+<startGoto>CURRENT_TOUR_B</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 2432 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2432</startCondition>
+<startGoto>OPEN_QUEST_4</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1306</startCondition>
+<startGoto>OPEN_QUEST_2</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail [class]. You are safe here in Farcrag Castle.\n\nI feel you may not have done everything you need to before speaking to me. If you go back into Lir's Reach any [FFFF33]'?'[-] on your [00CCFF]Map[-] or [00CCFF]Compass[-] should show you where you should be questing.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hail, [class], I am Gate Captain Grun. Sworn to protect the gates of Farcrag Castle from our mortal enemies!\n\nIs that the delivery of Royal Venison I was expecting for tonights feast?\n\nI do hope so.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>As ordered!</choiceText>
+<choiceAction>STAGE_COMPLETE 2432 1</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>A clever adventurer of your kind is always a welcome sight.\n\nNow [FFFF33]quickly go to [00CC00]Nairn the Guard[-][-] who will prepare you to meet Lord MacLir,\n\nHe's awaiting heroes like you.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>An Audience with the Lord</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<!--
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Well, even hardened soldiers have been struck by a strange fever, and not a day after that, the fever gives way to horrible visions.\n\nThey start rambling nonsense about a monstrous creature from another world... I don't know why they're affected and I'm not though, it's very strange.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Lord MacLir.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>You have a message for Lord MacLir? He's in front of the great Keep in the south of the castle, but his court isn't in session yet. I'll let you know when Lord MacLir's ready to hold court, and I've got a good idea for you while you wait.</lineText>
+<lineText>Lord MacLir awaits heroes like you, [class].\n\nHe's in front of the great Keep in the south of the castle and [00CC00]Nairn the Guard[-] will prepare you for an audience with him and tell you a little more about The Arena and Courtyard where heroes hone their skills.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>An Audience with the Lord</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+-->
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>Farcrag Castle is a hub of activity, especially for a [class] like you.\n\nYou should come back regularly to see if new quests have become available, visitors have arrived from distant lands or to talk to the various people here, who can help you learn new skills and talents.\n\n[FFFF33][00CC00]Nairn the Guard[-], who is standing just south of here[-], will prepare you for Lord MacLir and remember that a [FFFF33]'!'[-] on your Map means a quest is available while a [FFFF33]'?'[-] means a quest can be advanced.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to Nairn.</choiceText>
+<choiceAction>QUEST_ADD 163</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TOUR_A</lineTag>
+<lineText>Farcrag Castle is a hub of activity, especially for a [class] like you.\n\nYou should come back regularly to see if new quests have become available, visitors have arrived from distant lands or to talk to the various people here, who can help you learn new skills and talents,\n\n[FFFF33][00CC00]Nairn the Guard[-], who is stationed straight ahead[-], will prepare you for Lord MacLir and remember that a [FFFF33]'!'[-] on your Map means a quest is available while a [FFFF33]'?'[-] means a quest can be advanced.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Nairn.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TOUR_B</lineTag>
+<lineText>I think it is time to go and meet [00CC00]Lord MacLir[-] but you can also check your [00CCFF]Quest[-] log.\n\nYou can get to your [00CCFF]Quest[-] log by tapping the [00CCFF]Menu[-] button, and then selecting the [00CCFF]Quests[-] page.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LORD</lineTag>
+<lineText>[00CC00]Lord MacLir[-] is ready for an audience with you. It seems that he's heard about the new [race] in Farcrag who wants to see him.\n\n[FFFF33][00CC00]Lord MacLir[-] is holding court just outside the keep in the south of the great courtyard, near the grand fountain.[-]\n\nHe's waiting to meet you, [class], you should get going.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Lord MacLir.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You're safe enough in Farcrag Castle, but the further away from here you get, the more dangerous this land can be.\n\nAlways keep a weapon to hand, [name], and may Lir watch over you on your adventures.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

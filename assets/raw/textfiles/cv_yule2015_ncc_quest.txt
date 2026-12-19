@@ -1,0 +1,484 @@
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2348 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2348</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2348</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2347 3</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2347</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2347</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2346 3</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2346</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2346</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2345 3</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2345</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2345</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2344 2</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2344</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2344</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2343 2</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2343</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2343</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2342 1</startCondition>
+<startGoto>GOT_ITEMS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2342</startCondition>
+<startGoto>CURRENT_FLIGHT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2342</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!-- Flesh and Bone Quest! -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ah [race], you seem to have approached me a little too early, I feel you don't have the experience.\n\nCome back when you are Level 5 and I'm sure I can find something for you to do.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>My name is Tira Snowfeld of the Cranfir, a tribe of mountain dwellers who have arrived in your lands to help drive Taranis' imps far from your world.\n\nIn order to do that we bring gifts you can quest for and it is my hope that they will aid you in your ongoing adventures.\n\nWill you help me?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Flight of Guarding</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>Please collect Twenty-Five Red Cranfir Presents, which have been looted by the nasty imps and in return I shall give you a consumable Flight of Guarding.\n\nIf you complete this quest you may quest for a reusable Flight of Guarding and the presents have been hidden around and about the lands of Dal Riata.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Flight of Guarding?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_GUARDING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Presents?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_PRESENTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the presents.</choiceText>
+<choiceAction>QUEST_ADD 2342</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FLIGHT</lineTag>
+<lineText>The presents you seek can be found in Farcrag Castle, Lirs Reach, Shalemont, Stonevale, the Otherworld and Dunskeig Sewers..\n\nAlthough you just need red ones at the moment both blue and purple ones will be valuable if you decide to seek out one of the indestructible Flight's of Guarding.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS</lineTag>
+<lineText>Hello, [name]. Have you returned with all the presents I was expecting to receive?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2342 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here are the presents!</choiceText>
+<choiceAction>STAGE_COMPLETE 2342 1</choiceAction>
+<choiceGoto>COMPLETE_FLIGHT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_FLIGHT</lineTag>
+<lineText>That's wonderful, [name]. Such an honour to work with you.\n\nI reward you with one of the Flights of Guarding that is eventually consumed.\n\nI hope you will return soon to seek out another consumable Flight of Guarding or the rarer indestructible ones.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Non Consumable Flight of Guarding -->
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>Have you returned to gather more presents and gain another type of Flight of Guarding, [name]? All the types are now available!</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2348</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Flight of Guarding</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_FLIGHT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2348 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here are the presents.</choiceText>
+<choiceAction>STAGE_COMPLETE 2348 1</choiceAction>
+<choiceGoto>COMPLETE_FLIGHT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2343</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Perpetual Flight of Guarding</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_PERPETUAL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2343 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here are the presents</choiceText>
+<choiceAction>STAGE_COMPLETE 2343 2</choiceAction>
+<choiceGoto>COMPLETE_FLIGHT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2344</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Enduring Flight of Guarding</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ENDURING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2344 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here are the presents</choiceText>
+<choiceAction>STAGE_COMPLETE 2344 2</choiceAction>
+<choiceGoto>COMPLETE_FLIGHT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2345</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Everlasting Flight of Guarding</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_EVERLASTING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2345 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here are the presents</choiceText>
+<choiceAction>STAGE_COMPLETE 2345 3</choiceAction>
+<choiceGoto>COMPLETE_FLIGHT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2346</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Ageless Flight of Guarding</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_AGELESS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2346 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here are the presents</choiceText>
+<choiceAction>STAGE_COMPLETE 2346 3</choiceAction>
+<choiceGoto>COMPLETE_FLIGHT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2347</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Eternal Flight of Guarding</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ETERNAL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2347 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here are the presents</choiceText>
+<choiceAction>STAGE_COMPLETE 2347 3</choiceAction>
+<choiceGoto>COMPLETE_FLIGHT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Flight of Guarding?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_GUARDING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Presents?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_PRESENTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now. Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_FLIGHT</lineTag>
+<lineText>So you seek another of the consumable Flight's of Guarding, [name]. There are five types, Key, Sure, Certain, Strong and Hearty.\n\nI cannot tell which one the gods will bless you with on your return but each protects you to a different degree.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the presents.</choiceText>
+<choiceAction>QUEST_ADD 2348</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I'll choose another.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_PERPETUAL</lineTag>
+<lineText>So you seek a Perpetual Flight of Guarding, [name]. This one offers the basic amount of armour defence but the presents you need to collect to receive it are easier to find.\n\nIs the Perpetual Flight of Guarding the one you would like to quest for?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the presents.</choiceText>
+<choiceAction>QUEST_ADD 2343</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I'll choose another.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ENDURING</lineTag>
+<lineText>So you seek an Enduring Flight of Guarding, [name]. This one offers a better amount of armour defence but the presents you need to collect to receive it are a little more tricky to find.\n\nIs the Enduring Flight of Guarding the one you would like to quest for?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the presents.</choiceText>
+<choiceAction>QUEST_ADD 2344</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I'll choose another.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_EVERLASTING</lineTag>
+<lineText>So you seek an Everlasting Flight of Guarding, [name]. This one offers a reasonable amount of armour defence but the presents you need to collect to receive it are difficult to find.\n\nIs the Everlasting Flight of Guarding the one you would like to quest for?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the presents.</choiceText>
+<choiceAction>QUEST_ADD 2345</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I'll choose another.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_AGELESS</lineTag>
+<lineText>So you seek an Ageless Flight of Guarding, [name]. This one offers a fair amount of armour defence but the presents you need to collect to receive it are more difficult to find.\n\nIs the Ageless Flight of Guarding the one you would like to quest for?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the presents.</choiceText>
+<choiceAction>QUEST_ADD 2346</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I'll choose another.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ETERNAL</lineTag>
+<lineText>So you seek an Eternal Flight of Guarding, [name]. This one offers the best amount of armour defence but the presents you need to collect to receive it are the most difficult to find.\n\nIs the Eternal Flight of Guarding the one you would like to quest for?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the presents.</choiceText>
+<choiceAction>QUEST_ADD 2347</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I'll choose another.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_FLIGHT</lineTag>
+<lineText>That's wonderful, [name]. Such an honour to work with you.\n\nI hope you will return soon to seek out another consumable Flight of Guarding or the rarer indestructible ones.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+<line>
+<lineTag>INFO_PRESENTS</lineTag>
+<lineText>The presents you seek can be found in Farcrag Castle, Lirs Reach, Shalemont, Stonevale, the Otherworld and Dunskeig Sewers..\n\nThose nasty imps tend to hide them away so they can get damp in the wintry weather and their contents are ruined.\n\nFind them and bring them back to me and they shall reach their rightful owners.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2342</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2342</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_GUARDING</lineTag>
+<lineText>The Flight of Guarding is one of my tribes mystical items. A kite which is released into the sky and which bathes us in the light of the great tree Irminsul, which entwines our whole culture.\n\nThe staves of the kite are made from the wood taken from the branches of our mystical oaks, its power released as the kite is suffused with the energy of a winter sun.\n\nI hope any you gain aid you in your quests.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2342</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Interesting.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2342</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Interesting.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

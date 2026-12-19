@@ -1,0 +1,498 @@
+<xml>
+
+<!-- Old Masek -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<start>
+<startCondition>STAGE_AVAILABLE 2507 2</startCondition>
+<startGoto>DONE_MONSTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2506 1</startCondition>
+<startGoto>DONE_BILE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2505 1</startCondition>
+<startGoto>DONE_BLOOD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2504 1</startCondition>
+<startGoto>DONE_BARREL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2503 2</startCondition>
+<startGoto>DONE_PIRATE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2503 0</startCondition>
+<startGoto>NEXT_PIRATE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2507</startCondition>
+<startGoto>CURRENT_MONSTER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2506</startCondition>
+<startGoto>CURRENT_BILE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2505</startCondition>
+<startGoto>CURRENT_BLOOD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2504</startCondition>
+<startGoto>CURRENT_BARREL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2503</startCondition>
+<startGoto>CURRENT_PIRATE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2504</startCondition>
+<startGoto>OPEN_BARREL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2505</startCondition>
+<startGoto>OPEN_BLOOD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2505</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2506</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2507</startCondition>
+<startGoto>OPEN_BILE_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2506</startCondition>
+<startGoto>OPEN_BILE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2507</startCondition>
+<startGoto>OPEN_MONSTER</startGoto>
+</start>
+
+<!-- Quests -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>'Ullo, [class]. I's here to ensure no questionable sorts sneaks into the pirate bay.\n\nBut don't y' look very nice, bedecked in all your...shiny rags.\n\nI reckon that you'll be alright!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>That's nice!?!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Pirate Bay -->
+
+<line>
+<lineTag>NEXT_PIRATE</lineTag>
+<lineText>Friend or... or... enema, eh, [class]?\n\nI's Owl Massuk, a pirate left with the huge task of guarding this bit o' rock.\n\nI's really quite good at it too, so I's been told.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Hmm... You heard of Arbiter Kester?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_PIRATE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_PIRATE_2</lineTag>
+<lineText>No... Oh, hang on me chum. I's can feel the name floating somewhere deep in me head.\n\nAye, that's right. Me family owes him respect n' favours as he helped me great, great, great and older still grandpappy ages past, and the pirate code say I should helps you, right!\n\nSo, Ol' Muzak can help his new chums. Excellent!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Anyone else to speak to?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_PIRATE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_PIRATE_3</lineTag>
+<lineText>You doubt Old Mashup is the pirate for the... erm... job?\n\nI can skuttle their timbers and shivver me bacon as well as the rest of them other pirates... Oh aye, me maties.\n\nNow how can I help y', sandlubber?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I need to find some treasures!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_PIRATE_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_PIRATE_4</lineTag>
+<lineText>Aye, I know about them there treasures. Now listen close.\n\n[FFFF33]The first be with a cove named [FF3300]Bosun Coldheart[-][-], a crazed pirate who surrounds himself with his shipmates. I's seen part of a trinket dangling from his belt, a [FFFF33]Broken Surround[-].\n\n[FFFF33]Y' can find him at the spit of land with the wee jolly boat on it[-], [name], though he's awful precious about his baubles, so I don't think he'll part with it easy, like!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the trinket!</choiceText>
+<choiceAction>STAGE_COMPLETE 2503 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_PIRATE</lineTag>
+<lineText>Yarrggh! Who are you?...\n\nOh I remember. You were going to speak to Bosun Coldheart about that thingumyjig he had.\n\nRemind us what were that again, you scurvy cat?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>This Broken Surround!</choiceText>
+<choiceAction>STAGE_COMPLETE 2503 2</choiceAction>
+<choiceGoto>OPEN_BARREL</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Roll out the Barrel -->
+
+<line>
+<lineTag>OPEN_BARREL</lineTag>
+<lineText>Ah... that be the piece... me hearty.\n\nNow, I know where I can tell ye where the last shiny treasure y's after lies too. Yet to get that trophy Ol' Majek thinks you'll need to help me retrieve me ring.\n\nAn' that's a special ring at that, all mysterious, with magic.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Roll out the Barrel.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BARREL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BARREL_2</lineTag>
+<lineText>So, the last treasure y' seek be trapped in the belly of a great beast.\n\nOne which swallowed many a stupid pirate who wasn't payin' attention. Though not Oor Maseek as I was guarding this rock.\n\nYet me Da's, Da had a ring, the likes you has never seen, me smarty.\n\nA ring that'll protect ye from the foul bite of that beast.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Where's the ring?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BARREL_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BARREL_3</lineTag>
+<lineText>Well, 'tis a tale of woe, [name], I can tell ye! As [FFFF33]this valuable Ophidian Ring was lost to me as I was rooting round the Barrels of Grog in the cave to the east.[-]\n\nIs you is givin' me funny looks, [class]... I was just sweeping up there when it slipped off, not trying to get a taste of that, there grog... Yaarrgghh!\n\n[FFFF33]Ye needs to smash them barrels to find the ring.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the ring!</choiceText>
+<choiceAction>QUEST_ADD 2504</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BARREL</lineTag>
+<lineText>Has ye got that ring, [name]? Ah, I can see me ring in thy grasp.\n\n'Tis a rare beauty ain't it... and Ill Masek be givin' it to you if you can help gather the blood we needs to charge this thing.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Charge it?</choiceText>
+<choiceAction>STAGE_COMPLETE 2504 1</choiceAction>
+<choiceGoto>OPEN_BLOOD</choiceGoto>
+</choice>
+</line>
+
+<!-- Blood Born -->
+
+<line>
+<lineTag>OPEN_BLOOD</lineTag>
+<lineText>That's the way with this ring, [name], my Da told us many tales to lull us to sleep.\n\nTales of the oceans he never sailed upon, due to his seas sickness; tales of the Seven Seas, a local tavern he used to hang around and amazing stories other people had told him... which he'd never remember.\n\nAye, [name], me family were well known for being a bit dull.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Blood Born.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BLOOD_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Be back in a minute!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BLOOD_2</lineTag>
+<lineText>But I... I's rambling ain't I, me matie. Don't let it not be said that Ow Mashup don't get to the point... Now, what were we saying?\n\nOh aye! To charge this ring [FFFF33]y' need to fight three of them there [FF3300]Mire Vipers[-] in the south of Loch Dorcha, bringing me three samples of Serpents Blood.[-]\n\n'Tis the blood that the ring feeds on, but once charged it will last a lifetime.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Serpents Blood!</choiceText>
+<choiceAction>QUEST_ADD 2505</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BLOOD</lineTag>
+<lineText>Och, [name], y' look all wet. Y' haven't been swimming in that there Loch Dorcha has y'.\n\n'Tis said it has vast sea serpents within, eager to pull the toes off any man or woman.\n\nWhich fool suggested y' do something as stupid as that?</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 80</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>You did, Masek!</choiceText>
+<choiceAction>STAGE_COMPLETE 2505 1</choiceAction>
+<choiceGoto>OPEN_BILE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 81</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>You did, Masek!</choiceText>
+<choiceAction>STAGE_COMPLETE 2505 1</choiceAction>
+<choiceGoto>OPEN_BILE_NOT</choiceGoto>
+</choice>
+</line>
+
+<!-- Bile Duct -->
+
+<line>
+<lineTag>OPEN_BILE_NOT</lineTag>
+<lineText>Did I? Oh aye, that I did.\n\nI sees you has the Serpents Blood I need and now, let my wiggle me fingers about... like them mages do in them fables and cast a powerful spell.\n\nOh, masters of the grog and scraps I call ye out to me. Let it be this ring is charged now, so I can get a cuppa tea!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Was the ring already charged?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BILE_NOT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BILE_NOT_2</lineTag>
+<lineText>Well, [name], you ask no secrets and Ooh Moshpit will say sommat else.\n\nMoving on however it seems ye is a bit weak to fight the Dorcha Beast just yet.\n\n[FFFF33]Can ye return to me when ye are level... level... [00CCFF]Level 81[-] and I'll send ye on your quest.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BILE</lineTag>
+<lineText>Did I? Oh aye, that I did.\n\nI sees you has the Serpents Blood I need and now, let my wiggle me fingers about... like them mages do in them fables and cast a powerful spell.\n\nOh, masters of the grog and scraps I call ye out to me. Let it be this ring is charged now, so I can get a cuppa tea!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Was the ring already charged?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BILE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Be back in a minute!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BILE_2</lineTag>
+<lineText>Well... 'tis true, Old Mothballs cannae lie! I's just wanted to see some Mire Vipers beat as they is always eating me lunch.\n\nNow y' have the ring though 'tis time to face off the Dorcha Beast for y' true prize and that there Ophidian Ring I has just returned to you is a key to doing that.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Bile Duct.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BILE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BILE_3</lineTag>
+<lineText>That [FF3300]Dorcha Beast[-] is a powerful sea snake with a [FF3300]Serpent Sting[-] that's pure evil, [name].\n\nYa ring will protect ye from that Sting so ye can defeat the monster and she be found to the south of Loch Dorcha.\n\n[FFFF33]Make sure that Ophidian Ring is firmly on your finger to stop her Serpents Sting, [name].[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll vanquish the beast.</choiceText>
+<choiceAction>QUEST_ADD 2506</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BILE</lineTag>
+<lineText>Is that ye back, [name]? Did ye bring me anything?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here's the Mighty Chain</choiceText>
+<choiceAction>STAGE_COMPLETE 2506 1</choiceAction>
+<choiceGoto>POSTCOMP_BILE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_BILE</lineTag>
+<lineText>Ya didn't bring Old Music any vittles or grog, just this crummy chain.\n\nAye, [FFFF33]I shall see that [00CC00]Kester[-] gets these bits n bobs so he be ready for you when next ye speak and ye should head there soon.[-]\n\nHowever if ye wants to aid me further, [name], there is more sea serpents that need a beatin'.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's beat some more sea serpents.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MONSTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Monster Loch -->
+
+<line>
+<lineTag>OPEN_MONSTER</lineTag>
+<lineText>Aye, me heartie... have we met before?\n\nNo matter you look like a pirate to me so can ye help Odd Mothballs best some of the sea serpents that are loose in Loch Dorcha?\n\nOr [FFFF33]if you ain't caught up with [00CC00]Kester[-] yet I'd head to see the cove[-].</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Monster Loch.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MONSTER_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Loch Dorcha?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_DORCHA</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Be back later!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MONSTER_2</lineTag>
+<lineText>[FFFF33]I need ye to defeat three of them [FF3300]Mire Vipers[-] and then bring me a Mighty Chain from that [FF3300]Dorcha Beast[-].[-]\n\nRemember, [name], the Dorcha Beast is a powerful sea snake with a [FF3300]Serpent Sting[-] that's pure evil, [name]. Ye Ophidian Ring will protect ye from that bite so ye can defeat the monster.\n\nYou can find all them monstrosities to the south of Loch Dorcha and ye should make sure that ring is firmly on your finger.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll be back soon!</choiceText>
+<choiceAction>QUEST_ADD 2507</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MONSTER</lineTag>
+<lineText>Yaarrgghhh!!! Me piratical cove returns.\n\nHas you got me the treasures I was seekin' and are the Mire Vipers no more?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>It's all done!</choiceText>
+<choiceAction>STAGE_COMPLETE 2507 2</choiceAction>
+<choiceGoto>DONE_MONSTER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MONSTER_2</lineTag>
+<lineText>Then I shall reward y' with honour and some of these golden coin things which the rest o' my crew seem to treasure!\n\nI've no idea why, [name]. I'd be happier with a bottle of grog and a hearty scrap to eat.\n\nWould y' like to defeat some more monsters?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's go!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MONSTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do something else!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_PIRATE</lineTag>
+<lineText>[FFFF33]The first of the treasures y' be seeking be with a cove named [FF3300]Bosun Coldheart[-][-], a crazed pirate who surrounds himself with his shipmates. I's seen part of a trinket dangling from his belt, a [FFFF33]Broken Surround[-].\n\nY' can [FFFF33]find him at the spit of land with the wee jolly boat on it[-], [name], though he's awful precious about his baubles, so I don't think he'll part with it easy, like!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Broken Surround.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BARREL</lineTag>
+<lineText>Well, 'tis a tale of woe, [name], I can tell ye! As this valuable Ophidian Ring was lost to me as I was rooting round the Barrels of Grog in the cave to the east.\n\nIs you is givin' me funny looks, [class]... I was just sweeping up there when it slipped off, not trying to get a taste of that, there grog... Yaarrgghh!\n\n[FFFF33]Y' have to break the Barrels of Grog to find the ring.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the ring.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BLOOD</lineTag>
+<lineText>Oh aye! To charge this ring y' need to [FFFF33]fight three of them there [FF3300]Mire Vipers[-] in the south of Loch Dorcha, bringing me three samples of Serpents Blood.[-]\n\n'Tis the blood that the ring feeds on, but once charged it will last a lifetime.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the ring.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BILE</lineTag>
+<lineText>That [FF3300]Dorcha Beast[-] is a powerful sea snake with a [FF3300]Serpent Sting[-] that's pure evil, [name].\n\nYa ring will protect ye from that Sting so ye can [FFFF33]defeat the monster and she be found to the south of Loch Dorcha[-].\n\n[FFFF33]Make sure that Ophidian Ring is firmly on your finger to stop her Serpents Sting[-], [name].</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll vanquish the beast.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MONSTER</lineTag>
+<lineText>I need y' to [FFFF33]defeat three of them [FF3300]Mire Vipers[-] and then bring me a Mighty Chain from that [FF3300]Dorcha Beast[-][-].\n\nRemember, [name], the Dorcha Beast is a powerful sea snake with a [FF3300]Serpent Sting[-] that's pure evil, [name]. Y' Ophidian Ring will protect y' from that bite so y' can defeat the monster.\n\nYou can find all them monstrosities to the south of Loch Dorcha and ye should make sure that ring is firmly on your finger.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll vanquish the beast.</choiceText>
+<choiceAction>QUEST_ADD 2506</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Info -->
+
+<line>
+<lineTag>INFO_DORCHA</lineTag>
+<lineText>Loch Dorcha you say... ye wants to know about Loch Dorcha, me cove.\n\nWhere's that then?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Never mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MONSTER</choiceGoto>
+</choice>
+</line>
+
+
+
+</xml>

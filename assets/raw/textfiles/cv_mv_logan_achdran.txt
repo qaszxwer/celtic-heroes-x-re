@@ -1,0 +1,667 @@
+<xml>
+
+<!-- Logan Achdran -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<!--
+
+<stringSub originalString="this_thing">
+<stringSubLine className="WARRIOR"  replacementString="AA"/>
+<stringSubLine className="DRUID" replacementString="BB"/>
+<stringSubLine className="RANGER" replacementString="CC"/>
+<stringSubLine className="MAGE" replacementString="DD"/>
+<stringSubLine className="ROGUE" replacementString="EE"/>
+</stringSub>
+
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 2557</startCondition>
+<startGoto>POSTCOMP_GATE_RATH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2529</startCondition>
+<startGoto>POSTCOMP_SCATHACH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2518</startCondition>
+<startGoto>POSTCOMP_DECODE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2512 3</startCondition>
+<startCondition>QUEST_COMPLETE 2515</startCondition>
+<startGoto>DONE_RECIPE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2512</startCondition>
+<startCondition>QUEST_COMPLETE 2515</startCondition>
+<startGoto>CURRENT_RITE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2515 6</startCondition>
+<startGoto>NEXT_DUNSKEIG</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2514 1</startCondition>
+<startGoto>NEXT_ENEMY</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2513 3</startCondition>
+<startGoto>DONE_KEY</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2512 3</startCondition>
+<startGoto>DONE_RECIPE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2511 3</startCondition>
+<startGoto>NEXT_RITE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 2515 6</startCondition>
+<startGoto>CURRENT_DUNSKEIG_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 2514 1</startCondition>
+<startGoto>CURRENT_ENEMY_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2518</startCondition>
+<startGoto>CURRENT_DECODE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2515</startCondition>
+<startGoto>CURRENT_DUNSKEIG</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2514</startCondition>
+<startGoto>CURRENT_ENEMY</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2513</startCondition>
+<startGoto>CURRENT_KEY</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_LESS_THAN 90</startCondition>
+<startCondition>QUEST_COMPLETE 2516</startCondition>
+<startGoto>OPEN_DECODE_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2518</startCondition>
+<startGoto>OPEN_DECODE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2515</startCondition>
+<startGoto>POSTCOMP_DUNSKEIG</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2515</startCondition>
+<startGoto>OPEN_DUNSKEIG</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2514</startCondition>
+<startGoto>OPEN_ENEMY</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2511</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2513</startCondition>
+<startGoto>OPEN_KEY_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2513</startCondition>
+<startGoto>OPEN_KEY</startGoto>
+</start>
+
+
+<!-- Quests -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Alright, [class], what brings you to the Murky Vaults?\n\nI've heard the place is filled with nefarious creatures who would happily pick the flesh from your bones so I wouldn't linger.\n\nOh, and rumours about treasure... hogwash I tell you, all hogwash.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>We'll see!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Rite Place, Rite Time -->
+
+<line>
+<lineTag>NEXT_RITE</lineTag>
+<lineText>Yes, [class], I'm a busy man with some plans to hatch.\n\nWhat are you after?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Mirain told me to give you these.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_RITE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_RITE_2</lineTag>
+<lineText>Ah, yes. Suppose the lady wants me to recast the rite to ensure she can project her image into these vaults.\n\nWell I'm not one to look a gift horse in the mouth, [name].\n\nMirain is a powerful ally to have with us, even in her astral form, the ritual shall be performed.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll tell Mirain.</choiceText>
+<choiceAction>STAGE_COMPLETE 2511 3</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Rite Recipe - Repeatable -->
+
+<line>
+<lineTag>DONE_RECIPE</lineTag>
+<lineText>I recognise that look, [name].\n\nYou've got some more of the ingredients I can use to ensure Mirain can retain her astral projection in the Murky Vaults.\n\nPass them here.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>There you go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_RECIPE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_RECIPE_2</lineTag>
+<lineText>[FFFF33]I have reinforced the rite but if you wish to gather more of the items you should talk to [00CC00]Mirain[-] again, so she can remind you of what she requires.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll keep that in mind.</choiceText>
+<choiceAction>STAGE_COMPLETE 2512 3</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Skeleton Key -->
+
+<line>
+<lineTag>OPEN_KEY_NOT</lineTag>
+<lineText>Well, [name], you certainly appear to be becoming part of the team but the next thing I had planned for you is a little tougher than I think you can handle.\n\n[FFFF33]Please come back when you are [00CCFF]Level 87[-] and I'll have more for you to do and I'm sure Mirain has some tasks you can be doing in the meantime, to gain some experience.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks, Logan.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_KEY</lineTag>
+<lineText>Well, [name], you seem to be becoming a feature in this little band of adventurers I've gathered together.\n\nTo be honest I'm always happy to have someone of your abilities along for the ride, and with Mirain also guiding us with her foresight and premonitions I have to assume we're going to uncover something of value, wouldn't you think?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Band of Adventurers?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_TREASURE_HUNTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Mirain said to help you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KEY_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_KEY_2</lineTag>
+<lineText>Yes. she knew you would be here, said that you had to understand more about the nature of this place before, 'she could proceed with preparing you for what is to come', whatever that means.\n\nAnyway, the first thing you can do for me is gather some plants that grow in these dank depths.\n\nWhen combined in the correct amounts they allow us to see better in the darkness, meaning we can identify those relics we are looking for.\n\nWill you help us get them?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What relics are you looking for?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_RELIC</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Skeleton Key.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KEY_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_KEY_3</lineTag>
+<lineText>[FFFF33]I need you to find two Murk Vines, three Silt Flowers and a rare Grime Blossom.[-]\n\nThey all grow in the same spots but the Grime Blossom is the rarest to find.\n\n[FFFF33]You can find them all in the tunnels to the west of the camp[-] but ensure you do not stray into danger, they should be in areas suited to your current capability, [name].</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find those plants.</choiceText>
+<choiceAction>QUEST_ADD 2513</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_KEY</lineTag>
+<lineText>You manage to gather all those plants without too much trouble, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I did.</choiceText>
+<choiceAction>STAGE_COMPLETE 2513 3</choiceAction>
+<choiceGoto>DONE_KEY_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_KEY_2</lineTag>
+<lineText>Good news indeed. My band of antique hunters will be glad of the benefits the poultice provides and we'll share any information we find in return.\n\nMirain has warned us to be careful, saying the next quest you do for me will start to uncover the truth behind these [CC00FF]Murky Vaults[-], the reason the [CC00FF]Targair of Legends[-] was rent asunder and more.\n\nI'm not a fan of her cryptic sayings to be honest, as she also warned me that embarking on this adventure would carry a curse of death.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Curse of Death!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ENEMY</choiceGoto>
+</choice>
+</line>
+
+<!-- Revealing the Enemy -->
+
+<line>
+<lineTag>OPEN_ENEMY</lineTag>
+<lineText>Yes. As much as she knew I was destined to embark on this adventure, as this hunt would uncover ancient mysteries relating to my own past, she also told me that I would pay a price for uncovering this knowledge.\n\nWhen I asked her what that price would be she told me that I would be shrouded by a pall of death and once that was lifted from my bones, I would finally uncover the truth.\n\nMuch as I wish to doubt her premonitions I have never known her to be wrong.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>So what is next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ENEMY_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return soon.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ENEMY_2</lineTag>
+<lineText>There's an archer in the gloom who has been taking pot-shots at my people as they explore the vaults. It stands like a human but its form is distorted from our own.\n\nIt seems intent on killing us but is not so bold that it comes out to hunt us down and I would ask if you can head deeper into the Murky Vaults and stop this creature before one of us is mortally injured.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Revealing the Enemy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ENEMY_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ENEMY_3</lineTag>
+<lineText>[FFFF33]The blue skinned creature can be found to the west of here[-]. It is a lone archer with a significantly powerful shot, its [FF3300]Razor Arrows[-] can not only strike for significant damage but cause you to lose more health due to the serrated wound they leave.\n\nBe careful hunting out this [FF3300]Skur Outrunner[-], [name]. I feel this may be the start of mysteries, we both want answered, unfolding.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the Skur Outrunner.</choiceText>
+<choiceAction>QUEST_ADD 2514</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_ENEMY</lineTag>
+<lineText>Did you defeat that Skur Outrunner, [name]?\n\nCan I tell my people they don't have to worry about him sniping at them from the shadows?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, he's gone.</choiceText>
+<choiceAction>STAGE_COMPLETE 2514 1</choiceAction>
+<choiceGoto>NEXT_ENEMY_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_ENEMY_2</lineTag>
+<lineText>I am very grateful for your help, [name]. These vaults are fraught with danger.\n\nWhilst you were gone, Mirain, seemed to perceive what you encountered and asked to see you on your return.\n\nPerhaps your actions have changed how the future will unfold in some way.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll speak to Mirain.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Dunskeig -->
+
+<line>
+<lineTag>OPEN_DUNSKEIG</lineTag>
+<lineText>A welcome return, [name], I hope you are well.\n\nI cannot truly say the same as some of my crew, sent deep into the tunnels to the west have not returned and Mirain has told me she can no longer sense them.\n\nMy people are tough but the curse upon this place has created some monstrosities they cannot handle, would you be prepared to travel deep into the Murky Vaults to find them and, if things are amiss, do your best to retrieve the information they were gathering.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Dunskeig!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DUNSKEIG_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not quite yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DUNSKEIG_2</lineTag>
+<lineText>[FFFF33]There are three of them missing and three items I need you to gather.[-]\n\nThe first is my dear wife, [00CC00]Lara the Relic Finder[-], who carried the [FFFF33]Vault Plans[-] with her. The second is my cousin, [00CC00]Alan Quickfingers[-], who carried [FFFF33]Vault Notes[-] at all times and the final one is my childhood friend, [00CC00]Henry Whiplash[-], who carries the [FFFF33]Vault Map[-].\n\nI hope they return with you but, if the worst has happened, the items they had are invaluable to our cause.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll leave at once!</choiceText>
+<choiceAction>QUEST_ADD 2515</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_DUNSKEIG</lineTag>
+<lineText>You return without my comrades, my friends...\n\n...my wife.\n\nPlease don't say it is so!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'm sorry, Logan!</choiceText>
+<choiceAction>STAGE_COMPLETE 2515 6</choiceAction>
+<choiceGoto>NEXT_DUNSKEIG_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_DUNSKEIG_2</lineTag>
+<lineText>A curse... of death...\n\nShe told me my search would end in loss but not this... not Lara!\n\nWhat type of truth can I uncover which was worth my wife's... my cousin, nay my friends deaths.\n\nPlease leave me now, I need to think, pray to the gods that they will not fall into [CC00FF]Yoch Darach, the realm of Donn[-] and simply mourn their loss... Oh, Lara!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to Mirain.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_DUNSKEIG</lineTag>
+<lineText>I simply cannot speak, [name].\n\nPlease leave me!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Decoding Evil -->
+
+<line>
+<lineTag>OPEN_DECODE_NOT</lineTag>
+<lineText>You return, [name], but I am none the happier since my loss. Hardly knowing what to do or say. Barely tasting the food that I eat.\n\nYour eyes show compassion but also the eagerness to explore further, a passion I also had until Lara was lost to me.\n\nMy mood will pass eventually, everything passes on does it not.\n\n[FFFF33]Yet at this time you are not ready to proceed and you should return to me when you reach [00CCFF]Level 90[-].[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not quite yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_DECODE</lineTag>
+<lineText>You return, [name], but I am none the happier since my loss. Hardly knowing what to do or say. Barely tasting the food that I eat.\n\nYour eyes show compassion but also the eagerness to explore further, a passion I also had until Lara was lost to me.\n\nMy mood will pass eventually, everything passes on does it not. Let me aid you as best I can.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Can you translate Firbolg?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DECODE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not quite yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DECODE_2</lineTag>
+<lineText>That I cannot do, yet... let me wrack my brain... there was one who could! A man who is now steeped in legend, who translated the warrants of the Firbolg and aided our allies against The Morrigan in the Age of Chaos.\n\nHe must be long gone now as that was aeons ago, at the time when the six heroes rose to help the gods drive back the evil of [CC00FF]The Morrigan[-] and the final battle at [CC00FF]Magh Tuirhead[-].\n\nI am sorry I cannot be of greater help.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What was his name?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DECODE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DECODE_3</lineTag>
+<lineText>[00CC00]Arbiter Kester![-] I heard that he was [CC00FF]trained by Scathach[-] herself, a man who [CC00FF]followed her to The Otherworld to become a Warden[-] and guardian over Crom's Prison.\n\nHe was a fair man by all accounts, noble and pure. Yet when the portals to The Otherworld fell, closed by some mysterious force, he and many of the other Wardens were lost to us and the lore surrounding them also passed into legend.\n\nI hope that his teachings somehow survived as his passing was a loss to the world.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Decoding Evil!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DECODE_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DECODE_4</lineTag>
+<lineText>Does he still live! Ah, I see in your eyes he really does.\n\nNo time to waste then, [name], you must quickly take the Warrants you seized to him, let him read what is there, understand their plans and history and then... perhaps just then Lara's death will not have been for vain.\n\nHe is in The Otherworld as you said, now quick, away and I am sure our paths will cross again.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll speak to Kester.</choiceText>
+<choiceAction>QUEST_ADD 2518</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_DECODE</lineTag>
+<lineText>Although I can see that you are still progressing with your investigations I still cannot fathom how my Lara's death plays a part in this story.\n\nAlthough I was warned I carried on with this damnable treasure hunt for my own personal gain, only to see it result in the loss of the treasure I held closest to my heart.\n\nI thank you for coming back to speak to me, [name]. Your time means much to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Take care, Logan.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Has Targair of Scathach -->
+
+<line>
+<lineTag>POSTCOMP_SCATHACH</lineTag>
+<lineText>What is that you carry, [name], is that a Targair?\n\nYe gods, I have seen drawings of this very one in ancient texts as we sought guidance on how to gain access to other crypts. It is the Targair of Scathach.\n\nWhilst my heart is heavy it fills me with hope that someone else wears this symbol of the just and honourable.\n\nIf the efforts of Lara helped lead you to this discovery then perhaps her death was not in vain.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>She was vital, Logan.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Gates of Rath Parras -->
+
+<line>
+<lineTag>POSTCOMP_GATE_RATH</lineTag>
+<lineText>Something has changed, [name], why have you returned?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Lara's death was not in vain.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP_GATE_RATH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_GATE_RATH_2</lineTag>
+<lineText>I appreciate you taking the time to tell me.\n\nThe first warden's items retrieved! The order ready to be reborn!\n\nWhilst this still does not account for my loss, you will appreciate, it does give it a more fundamental reason and I hope this is something you will act upon, to aid drive back the darkness.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I hope so.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+OR
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceCondition></choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_RITE</lineTag>
+<lineText>Mirain needs you to collect five Cursed Coins from the [FF3300]Unsanctified Roamers[-], get a Gorn Toad Toxin from a [FF3300]Gorn Toad[-] and retrieve two sets of Tensile Silk from some [FF3300]Vault Spinners[-].\n\nThen I should be able to perform the ritual to keep her astral form here.\n\nWill you get the ingredients, [name]?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the items!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_KEY</lineTag>
+<lineText>I need you to find two Murk Vines, three Silt Flowers and a rare Grime Blossom.\n\nThey all grow in the same spots but the Grime Blossom is the rarest to find.\n\nYou can find them all in the tunnels to the west of the camp but ensure you do not stray into danger, they should be in areas suited to your current capability, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find those plants.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ENEMY</lineTag>
+<lineText>The blue skinned creature can be found to the west of here. It is a lone archer with a significantly powerful shot, its [FF3300]Razor Arrows[-] can not only strike for significant damage but cause you to lose more health due to the serrated wound they leave.\n\nBe careful hunting out this [FF3300]Skur Outrunner[-], [name]. I feel this may be the start of mysteries, we both want answered, unfolding.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat the Skur Outrunner.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ENEMY_2</lineTag>
+<lineText>You need to speak to Mirain as soon as possible, [name].\n\nShe says she has more to to explain now that you have encountered one of the Skur!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to her.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DUNSKEIG</lineTag>
+<lineText>You need to search for my three colleagues to the west of this location.\n\n[00CC00]Lara the Relic Finder[-], [00CC00]Alan Quickfingers[-] and [00CC00]Henry Whiplash[-] are somewhere out there in the Vaults, you need to [FFFF33]find out what happened to them and retrieve the Vault Plans, Notes and Map that will be stored in chests near their location.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find those items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DUNSKEIG_2</lineTag>
+<lineText>I cannot talk further, [name], I must reconcile myself with the fact that I have sentenced my wife... my friends to death.\n\nYou need to speak to Mirain about what you found whilst I come to terms with the results of my actions.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm sorry for your loss.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DECODE</lineTag>
+<lineText>[FFFF33]You need to return to The Otherworld and speak to [00CC00]Arbiter Kester[-].[-]\n\nIf he can comprehend the writing on these Firbolg Warrants then we may gain some insight into what they are hoping to achieve both here and in Carrowmore Tunnels.\n\nPerhaps the knowledge gained will be of such consequence that my wife's life will not have been lost in vain, yet at this time I seriously doubt that.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm sorry for your loss.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+<line>
+<lineTag>INFO_TREASURE_HUNTER</lineTag>
+<lineText>Yes, all of my team have taken part in numerous adventures throughout the land. If there's profit to be had though, all the better.\n\nSome disingenuous people might call us grave robbers but I prefer to think of us as hunters of ancient antiquities, getting them to the 'right people' for the correct price.\n\nOf course, sometimes the 'right people' aren't exactly the best people to gain such treasures so, in that case, we ensure they go to a good source, never one corrupted by evil.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll take your word for it.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KEY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_RELIC</lineTag>
+<lineText>It's a good question, [name]. In some ways I'm not sure.\n\nA strange set of stones was revealed whilst labourers were working on the west wall of Farcrag Castle, something from a previous age, with markings that some vaguely recognised. We saw the potential opportunity, of course, and were advised to speak to Mirain about them.\n\nAs soon as she sensed them she knew they were related to this place... I reckon she knew even more than that, to be honest. That's why she joined us by astrally projecting herself to this place.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Interesting job.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KEY_2</choiceGoto>
+</choice>
+</line>
+
+</xml>

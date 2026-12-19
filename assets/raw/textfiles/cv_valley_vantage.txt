@@ -1,0 +1,94 @@
+<xml>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3281</startCondition>
+		<startGoto>OPEN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3281 0</startCondition>
+		<startGoto>EXPAC_5_QUEST_8</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3281 0</startCondition>
+		<startGoto>EXPAC_5_QUEST_8</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]From this spot, you can see the village's idol of worship in the courtyard. It's unattended and unused as of now, and there's no information you can make use of.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_8</lineTag>
+		<lineText>[i]From this spot, you can see the village's idol of worship in the courtyard.[/i]\n\n[i]A man walks up to the altar...[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Ready yourself to memorise.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q8_0_1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave the vantage.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q8_0_1</lineTag>
+		<lineText>[i]He dumps the murky water to the soil.[/i]\n\n[i]With the clean water, he washes his face, his hands, then his boots.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Keep watching.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q8_0_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q8_0_2</lineTag>
+		<lineText>[i]From the well he draws a new bowl of murky water.[/i]\n\n[i]A few flower petals are placed in the ladle, and he fills the ladle with murky water.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Keep watching.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q8_0_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q8_0_3</lineTag>
+		<lineText>[i]The ladle is poured out into the second bowl. The flower has filtered the mud, and the water is crystal clear.[/i]\n\n[i]He cups his hands in the clean water, and splashes it forward to wash the statue.[/i]\n\n[i]Finished with the ritual, he bows his head and leaves.[/i]</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3281 0</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]You've memorised it. Time to emulate.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3281 0</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Stay and watch the next.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q8_0_4</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_COMPLETE 3281 0</choiceCondition>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]You've got it this time.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		
+	</line>
+
+</xml>

@@ -1,0 +1,180 @@
+<!--FISHING ABILITY TRAINER-->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2594</startCondition>
+<startGoto>OPEN_TRAINED</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2594 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_NOT_AVAILABLE 2594 0</startCondition>
+<startGoto>NO_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 2594</startCondition>
+<startGoto>NO_QUEST</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Ah, [name], welcome to Lir's Pier. My name is Cilean Asgair and I have been fishing these waters for many years. \n\nWas it my friend the [00CC00]Old Seafarer[-] that sent you to speak with me? </lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Yes it was.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>I'm glad to see another adventurer learning the ancient art of Fishing. Please take this Beginner's Fishing Rod to get you started. \n\nIf you have any other questions about Fishing please come and speak to me at any time and make sure to visit with everybody here on the Pier.  </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank You!</choiceText>
+<choiceAction>STAGE_COMPLETE 2594 0</choiceAction>
+<choiceAction>LEARN_ABILITY 26 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!--INFO-->
+
+<line>
+<lineTag>OPEN_TRAINED</lineTag>
+<lineText>Welcome back to the Lir's Pier [name]! \n\nIs there anything that I can help you with?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do I fish?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>FISHING_EXPLAINATION</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where do I start Fishing?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>FISHING_START</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is my Fishing Level?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>FISHING_STATS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What is Concentration?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>FISHING_CONCENTRATION</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What do I do with my fish?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>FISHING_FISH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FISHING_EXPLAINATION</lineTag>
+<lineText>Firstly, to catch a fish you will need to equip your [FFFF33]Fishing Rod[-] in the weapon slot in your inventory. \n\nNext, look in the water to find a [FFFF33]Fishing Spot[-] which is close to your [00CCFF]Fishing Level.[-] If a Fishing Spot's level is a lot higher than yours then it will be much harder to catch from it. \n\n[00CCFF]Lastly, you must either double click on the Fishing Spot, or click once and then click the action button.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TRAINED</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FISHING_START</lineTag>
+<lineText>For Heroes like you, who have just begun their journey along the path of mastering the art of Fishing, will find Fishing Spots to start training on around the Pier you're standing on right now!\n\nOnce you have gained more experience there are other Fishing Spots around other parts of the Pier and on the nearby beach. \n\nWhen you're a high enough level you will find other spots throughout Lir's Reach, can you find them all?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TRAINED</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FISHING_STATS</lineTag>
+<lineText>If you would like to check your Fishing Stats then go to the Menu and choose the Abilities page and you will find it at the top of the page. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TRAINED</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FISHING_CONCENTRATION</lineTag>
+<lineText>[FFFF33]Concentration[-] works similarly to how Health works in combat. \n\nYour Concentration will go down as your character "grows tired" from fishing. [FFFF33]If you run out of Concentration before you catch your fish the cast will be cancelled and the fish will escape.[-]\n\nYour Concentration will regenerate if you take a break from casting. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TRAINED</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FISHING_FISH</lineTag>
+<lineText>Fish can be used in many useful ways! \n\nFirst of all there are many quest givers in Dal Riata that will reward you with Fishing Experience in exchange for certain fish, so make sure to check these quests first. \n\nSecondly, these fish can also be combined with certain spices to create new foods that provide many different benifits, so make sure to speak with [00CC00]James Sandford[-] to see what you can make! \n\nAlso fish can be sold to other players looking for that special catch, or to a nearby shop!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TRAINED</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>NO_QUEST</lineTag>
+<lineText>Ah, [name], welcome to the Lir's Pier. My name is Cilean Asgair and I have been fishing these waters for many years. \n\nWhy dont you speak with [00CC00]Old Seafarer[-] first and then we can talk about your training. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

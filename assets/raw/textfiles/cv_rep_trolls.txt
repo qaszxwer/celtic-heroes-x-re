@@ -1,0 +1,107 @@
+<xml>
+
+    <start>
+    <startCondition>QUEST_COMPLETE 3354</startCondition>
+    <startGoto>POSTCOME</startGoto>
+    </start>
+    
+    
+    <start>
+    <startCondition>QUEST_CURRENT 3354</startCondition>
+    <startGoto>HAND_OVER</startGoto>
+    </start>
+    
+    <start>
+    <startCondition>QUEST_AVAILABLE 3354</startCondition>
+    <startGoto>OPEN_QUEST</startGoto>
+    </start>
+    
+    <!--
+    <start>
+    <startCondition></startCondition>
+    <startGoto></startCondition>
+    </start>
+    -->
+    
+    <line>
+    <lineTag>OPEN</lineTag>
+    <lineText>The word Yule and trolls don't sound too good in one sentence, right? You?ll need more than courage to face them if you meet one. Get back when you are level 70 and maybe I can tell you more.</lineText>
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Goodbye.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>-1</choiceGoto>
+    </choice>
+    </line>
+    
+    
+    <line>
+    <lineTag>OPEN_QUEST</lineTag>
+    <lineText>Deep within the frozen covered lands of Dal Riata, malevolent Trolls have awoken from their slumber, drawn to the power of Yule. These ancient trolls are known to hoard treasures and have the strength to smash anything in their path. </lineText>
+    <choice>
+    <choiceOptions>[Q]</choiceOptions>
+    <choiceText>Trolls of the Frozen Scapes</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>CONVO_1</choiceGoto>
+    </choice>
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Leave.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>-1</choiceGoto>
+    </choice>
+    </line>
+    
+    <line>
+    <lineTag>CONVO_1</lineTag>
+    <lineText>I seek adventurers defeat these giant creatures and collect their Troll Trophies, proof of their triumph over the beasts that threaten the season of Yule. In return of the trophy you will receive a Yule Mystery Bag full of all kinds of goods.\n\nDo you accept the challenge to help us defeat them? </lineText>
+    <choice>
+    <choiceOptions>[C]</choiceOptions>
+    <choiceText>Yes!</choiceText>
+    <choiceAction>QUEST_ADD 3354</choiceAction>
+    <choiceGoto>-1</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Maybe later.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>-1</choiceGoto>
+    </choice>
+    </line>
+    
+    
+    <line>
+    <lineTag>HAND_OVER</lineTag>
+    <lineText>Did you retrieve some trophies?</lineText>
+    
+    <choice>
+    <choiceCondition>STAGE_AVAILABLE 3354 1</choiceCondition>
+    <choiceOptions>[P]</choiceOptions>
+    <choiceText>Yes! Here it is.</choiceText>
+    <choiceAction>STAGE_COMPLETE 3354 1 </choiceAction>
+    <choiceGoto>POSTCOME</choiceGoto>
+    </choice>
+    
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Working on it!</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>-1</choiceGoto>
+    </choice>
+    </line>
+    
+    
+    <line>
+    <lineTag>POSTCOME</lineTag>
+    <lineText>Thank you for helping us! Feel free to open the your rewards!</lineText>
+    
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Leave.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>-1</choiceGoto>
+    </choice>
+    </line>
+    
+    </xml>

@@ -1,0 +1,113 @@
+<!-- Ranger Louarn -->
+
+<xml>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Keep your eyes open when you're travelling these roads, friend. When the wolves here get hungry they may even go for a [class] like you, and a hungry wolf is not to be underestimated.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hail, [class]. It's been some time since I've had the pleasure of speaking to a [race]. You look like you're on an errand of some importance though. What quarry is it that you seek?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Assassins.</choiceText>
+<choiceAction>STAGE_COMPLETE 181 0</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Assassins, eh? And you say they are in an encampment in the hills? The only place I can think of that matches that description would be the Flintblade Bandit camp.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Flintblade Camp.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>The Flintblade Bandits are a scourge on Lir's Reach that grow stronger with each passing season. They were formed by a man named Harry Flint, who used to be a respected guard here in Lir's Reach. However, he was corrupted by his lust for gold, and decided that he could gain more by despoiling Lir's Reach than protecting it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>The Bandits  have a camp in the lower reaches of the Cloudscar Hills to the southeast of here. Their camp is fortified with wooden spikes and defended by frequent patrols - it would take a determined [class] indeed to assault that place.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_5</lineTag>
+<lineText>You see where the hills rise above us to the southwest? Find your way into those hills, and at their centre you will find the Flintblade Bandit Camp - look for your assassins there. Good luck to you, [race]. I will ask Cernos, the patron god of Rangers, to watch over you on your journey.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the camp.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ASSASSINS_RETURNING</lineTag>
+<lineText>Did you defeat the assassins? You should let your friend Mirain the Seer know. I'm sure she's waiting for you back in Highshore Village.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Good job dealing with those assassins, [name]. Lir's Reach is a little bit safer now, thanks to you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

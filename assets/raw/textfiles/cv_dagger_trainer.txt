@@ -1,0 +1,166 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 284</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 284</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 284 7</startCondition>
+<startCondition>HAVE_ITEM 19527 1</startCondition>
+<startCondition>HAVE_ITEM 19528 1</startCondition>
+<startCondition>HAVE_ITEM 19529 1</startCondition>
+<startCondition>HAVE_ITEM 19530 1</startCondition>
+<startCondition>HAVE_ITEM 19531 1</startCondition>
+<startCondition>HAVE_ITEM 19567 1</startCondition>
+<startCondition>HAVE_ITEM 19568 1</startCondition>
+<startGoto>GOT_PAGES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 284</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>OPEN_CLASS</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome to Farcrag Castle, [race]. You're safe here, but be wary if you step outside these walls. The Celtic lands are dangerous for those who are not prepared.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CLASS</lineTag>
+<lineText>Welcome to Farcrag Castle, [race]. I've heard tell of a book written by a famous [class] that can grant you a powerful new skill. I would tell you of this legend, but I do not want to see an inexperienced [class] like you embarking on such a dangerous quest. Come back to me when you are level 45, and I will tell you more.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Ah, [class]. I've seen you here in Farcrag Castle before. You bear the marks of a seasoned adventurer now, but still I see that you are keen for more. Tell me, have you ever heard of Krest the Nightmaster?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Krest the Nightmaster?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Krest the Nightmaster was a peerless assassin, and one of the most powerful Rogues Dal Riata has even known. In an age long past, it is said he defeated the supposedly unbeatable Kesshek the Lich by having his accomplice, Veltissa the Cunning, steal the Lich's Gem of Immortality before using his trademark 'Assassinate' skill to slay the monster.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Assassinate</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText pageNext="What did he say?">Krest wrote the details of the Assassinate skill in his Codex, a mighty book that was for many years kept in the library of Bromhold Keep - Clan MacCroin's castle in Shalemont Ravine. I was speaking to a traveller coming from Shalemont just the other day, and do you know what he said?</lineText>
+
+<lineText pageNext="A twist?">He told me that an army of Connacht soldiers has invaded Shalemont Ravine and stormed the keep. Apparently the Connacht champion, a giant of a man named Atrisal, let the assault on the great library himself and took Krest the Nightmaster's Codex for himself. Now, there's a twist to the tale.</lineText>
+
+<lineText pageNext="Next.">Aye, it seems that Atrisal and his retinue were taking the Codex back to the Connacht lands, and their path took them through Stonevale. Now Stonevale has long been a land of magic and mystery. It seems that the Connacht soldiers were set upon by all sorts of magical beasts, with only Atrisal himself surviving the encounter. His attackers ripped the pages from Krest the Nightmaster's Codex, leaving only the cover and bindings in Atrisal's possession.</lineText>
+
+<lineText>We need to ensure that the Connacht do not learn Krest's secret techniques and use them against us, so we have to recover the Manuscript. If you can find the pages of Krest the Nightmaster's Codex, along with the cover and bindings, I believe I will be able to bind them back together so that you can learn the devastating Assassinate skill, and once again use it to lay waste to our enemies.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the pages.</choiceText>
+<choiceAction>QUEST_ADD 284</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PAGES</lineTag>
+<lineText>Have you recovered everything I need to repair Krest the Nightmaster's Codex?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 284 7</choiceAction>
+<choiceGoto>GOT_PAGES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PAGES_2</lineTag>
+<lineText>Good work, [name]! Now, let's see what we have here. All the pages seem to be in order... let's join them together, add the cover and bindings... and there we go! Krest the Nightmaster's Codex is yours, my friend, as are the secrets of the Assassinate skill. Use it well, to defend your friends and bring ruin to your enemies!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will, thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>We need to ensure that the Connacht do not learn Krest's secret techniques and use them against us, so we have to recover the Manuscript. If you can find the pages of Krest the Nightmaster's Codex, along with the cover and bindings, I believe I will be able to bind them back together so that you can learn the devastating Assassinate skill, and once again use it to lay waste to our enemies.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the pages.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Hail, [race]. Good to see you in Farcrag Castle once again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

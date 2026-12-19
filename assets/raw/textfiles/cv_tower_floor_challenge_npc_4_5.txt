@@ -1,0 +1,661 @@
+<xml>
+
+<!--
+<stringSub originalString "">
+<stringSubLine replacementString ""/>
+</stringSub>
+-->
+
+<stringSub originalString = "TASK_MINE_A">
+<stringSubLine replacementString = "defeat Erebon the Learned"/>
+</stringSub>
+
+<stringSub originalString = "TASK_MINE_B">
+<stringSubLine replacementString = "defeat Moonclaw"/>
+</stringSub>
+
+<stringSub originalString = "TASK_MINE_C">
+<stringSubLine replacementString = "defeat Terminus the Undying"/>
+</stringSub>
+
+<stringSub originalString = "TURN_IN_TEXT_PLAYER_A">
+<stringSubLine replacementString = "I defeated Erebon"/>
+</stringSub>
+
+<stringSub originalString = "TURN_IN_TEXT_PLAYER_B">
+<stringSubLine replacementString = "I defeated Moonclaw"/>
+</stringSub>
+
+<stringSub originalString = "TURN_IN_TEXT_PLAYER_C">
+<stringSubLine replacementString = "I defeated Terminus"/>
+</stringSub>
+
+<stringSub originalString = "LEVEL">
+<stringSubLine replacementString = "172"/>
+</stringSub>
+
+<stringSub originalString = "THIS_FLOOR">
+<stringSubLine replacementString = "Summoning Chambers"/>
+</stringSub>
+
+<stringSub originalString = "NEXT_FLOOR">
+<stringSubLine replacementString = "Forbidden Halls"/>
+</stringSub>
+
+<stringSub originalString = "UNLOCK_NPC">
+<stringSubLine replacementString = "Shyla"/>
+</stringSub>
+
+<stringSub originalString = "TOWER_NAME">
+<stringSubLine replacementString = "Tower of Gallan Marrak"/>
+</stringSub>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 1773</startCondition>
+<startCondition>QUEST_COMPLETE 1772</startCondition>
+<startCondition>QUEST_COMPLETE 1771</startCondition>
+<startGoto>POSTCOMP_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1773 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1772 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1771 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1773</startCondition>
+<startGoto>CURRENT_C</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1772</startCondition>
+<startGoto>CURRENT_B</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1771</startCondition>
+<startGoto>CURRENT_A</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1773</startCondition>
+<startGoto>QUEST_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1772</startCondition>
+<startGoto>QUEST_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1771</startCondition>
+<startGoto>QUEST_SECOND</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition>QUEST_NOT_CURRENT 1721</startCondition>
+<startCondition>QUEST_NOT_COMPLETE 1721</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+
+<start>
+<startCondition>QUEST_COMPLETE 1721</startCondition>
+<startGoto>POSTCOMP_DONE_OTHER</startGoto>
+</start>
+
+
+<start>
+<startCondition>QUEST_COMPLETE 1724</startCondition>
+<startGoto>POSTCOMP_NOT_DONE_OTHER</startGoto>
+</start>
+-->
+
+<start>
+<startCondition>STAGE_AVAILABLE 1724 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1723 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1722 1</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1724</startCondition>
+<startGoto>CURRENT_C</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1723</startCondition>
+<startGoto>CURRENT_B</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1722</startCondition>
+<startGoto>CURRENT_A</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1724</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 1724</startCondition>
+<startCondition>QUEST_COMPLETE 1723</startCondition>
+<startGoto>TOO_LOW_2_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1723</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 1723</startCondition>
+<startCondition>QUEST_COMPLETE 1722</startCondition>
+<startGoto>TOO_LOW_1_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1722</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 1722</startCondition>
+<startGoto>TOO_LOW_0_1</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>What manner of creature disturbs the great Sentinel Beta? Oh, a [class], on a quest to climb the tower.\n\nDo not disturb me again, [class], until you have spoken to [UNLOCK_NPC]. Now, go, and leave me in peace.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FROM_OTHER</lineTag>
+<lineText>What manner of creature disturbs the great Sentinel Beta? Oh, a [class], on a quest to climb the tower.\n\nVery well, if you truly seek the same fate so many others have met in the [THIS_FLOOR], you can undertake my challenges. What is your name, [class]?</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 1722</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I am [name].</choiceText>
+<choiceAction>STAGE_COMPLETE 1721 6</choiceAction>
+<choiceGoto>TOO_LOW_0_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1722</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I am [name].</choiceText>
+<choiceAction>STAGE_COMPLETE 1721 6</choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>You have come a long way to meet your end, [race].\n\nIf you seek to reach the [NEXT_FLOOR], you must first slay three mighty opponents on this floor of the [TOWER_NAME]. Only then will I allow you to pass.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The [TOWER_NAME].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1722</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Erebon the Learned</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_A</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1723</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Moonclaw</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_B</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1724</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Terminus the Undying</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_C</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>The Otherworld was once the gods' home, but in ages past the children of the Morrigan came to the gods in peace, offering a brew that was secretly laced with poison.\n\nThe gods drank of this and fell into a deep and timeless slumber. The brew slipped from their hands, poisoned the Otherworld, and allowed the seed of Dradriel to settle in the rich soil, where it grew in size and power.</lineText>
+<choice>
+<!--
+<choiceCondition>QUEST_NOT_COMPLETE 1721</choiceCondition>
+-->
+<choiceCondition>QUEST_NOT_COMPLETE 1771</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 1772</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 1773</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1771</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 1772</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 1773</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP_SECOND</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_SECOND</lineTag>
+<lineText>The Otherworld was once the gods' home, but in ages past the children of the Morrigan came to the gods in peace, offering a brew that was secretly laced with poison.\n\nThe gods drank of this and fell into a deep and timeless slumber. The brew slipped from their hands, poisoned the Otherworld, and allowed the seed of Dradriel to settle in the rich soil, where it grew in size and power.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SECOND</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_A</lineTag>
+<lineText>All who come here think they will make it to the [NEXT_FLOOR], and many are punished for their hubris. Are you any different, [name]?\n\nFor your first challenge, then, you must [TASK_MINE_A], then return to me. Will you accept this challenge?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat him.</choiceText>
+<choiceAction>QUEST_ADD 1722</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't do this now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_B</lineTag>
+<lineText>You have passed my first challenge, but now your time is at an end.\n\nFor your second challenge, you must [TASK_MINE_B], then return to me. Do you accept these terms?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat him.</choiceText>
+<choiceAction>QUEST_ADD 1723</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't do this now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_C</lineTag>
+<lineText>You have been fortunate so far, [name], but now your luck runs out.\n\nFor your final challenge, you must [TASK_MINE_C], then return to me. Will you take this challenge that I lay before you?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat him.</choiceText>
+<choiceAction>QUEST_ADD 1724</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't do this now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_A</lineTag>
+<lineText>To complete your current challenge, you must [TASK_MINE_A], then return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_B</lineTag>
+<lineText>To complete your current challenge, you must [TASK_MINE_B], then return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_C</lineTag>
+<lineText>To complete your current challenge, you must [TASK_MINE_C], then return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_ALL</lineTag>
+<lineText>My disappointment in your survival, [name], is soothed by the knowledge that your overconfidence will lead to your death.\n\nTell me of your challenge, [name], and the fate that befell your opponent.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1722 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TURN_IN_TEXT_PLAYER_A].</choiceText>
+<choiceAction>STAGE_COMPLETE 1722 1</choiceAction>
+<choiceGoto>TURN_IN_A</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1723 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TURN_IN_TEXT_PLAYER_B].</choiceText>
+<choiceAction>STAGE_COMPLETE 1723 1</choiceAction>
+<choiceGoto>TURN_IN_B</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1724 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TURN_IN_TEXT_PLAYER_C].</choiceText>
+<choiceAction>STAGE_COMPLETE 1724 1</choiceAction>
+<choiceGoto>TURN_IN_C</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1771 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TURN_IN_TEXT_PLAYER_A].</choiceText>
+<choiceAction>STAGE_COMPLETE 1771 1</choiceAction>
+<choiceGoto>TURN_IN_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1772 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TURN_IN_TEXT_PLAYER_B].</choiceText>
+<choiceAction>STAGE_COMPLETE 1772 1</choiceAction>
+<choiceGoto>TURN_IN_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1773 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[TURN_IN_TEXT_PLAYER_C].</choiceText>
+<choiceAction>STAGE_COMPLETE 1773 1</choiceAction>
+<choiceGoto>TURN_IN_SECOND</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_A</lineTag>
+<lineText>Then I deem your first challenge complete, but know it only gets more difficult from here.\n\nPlease take some time to rest, then return to me for the second challenge.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_B</lineTag>
+<lineText>Very well - against my expectations you have also completed your second challenge.\n\nPlease take some time to reflect on your good fortune, then return to me for your final challenge.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_C</lineTag>
+<lineText>I have to say I am impressed, [name] - the [NEXT_FLOOR] are now open to you.\n\nFew have come this far, [class] - I wonder if you have what it takes to climb to the very top of the tower?\n\nAlas, it is something I will never see. I must stay here, while you go onwards.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_DONE_OTHER</lineTag>
+<lineText>Its duties complete, Sentinel Beta lies dormant, and there is little you can do to rouse it from its slumber.\n\nYou can now proceed to the [NEXT_FLOOR].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The [TOWER_NAME].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_NOT_DONE_OTHER</lineTag>
+<lineText>You should return to [UNLOCK_NPC] now and take the final steps towards the [NEXT_FLOOR].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TOO_LOW_0_1</lineTag>
+<lineText>Without more experience as a [class], [name], you will be crushed by the challenges that I set before you.\n\nReturn to me when you reach level 202 and we will speak again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TOO_LOW_1_2</lineTag>
+<lineText>You're keen, [name], I'll give you that, but without more experience as a [class] you will be crushed by the challenges that I set before you.\n\nReturn to me when you reach level 204 and we will speak again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TOO_LOW_2_3</lineTag>
+<lineText>I admire your enthusiasm, [name], but without more experience as a [class] you will be crushed by the challenges that I set before you.\n\nReturn to me when you reach level 205 and we will speak again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SECOND</lineTag>
+<lineText>Although you have gained access to the [NEXT_FLOOR], [class], there is value in repeating the challenges of the [THIS_FLOOR] as they will give valuable experience.\n\nWould you like to face these challenges again?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The [TOWER_NAME].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1771</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Erebon the Learned</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SECOND_A</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1772</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Moonclaw</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SECOND_B</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1773</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Terminus the Undying</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SECOND_C</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SECOND_A</lineTag>
+<lineText>You seem quite determined, [name].\n\nFor this task, you must [TASK_MINE_A], to ensure he cannot summon more monsters to this floor and then return to me.\n\nDo you accept this challenge?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat him.</choiceText>
+<choiceAction>QUEST_ADD 1771</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't do this now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SECOND_B</lineTag>
+<lineText>Do you seek to best the powerful wyvern again, [name]?\n\nYou must [TASK_MINE_B], see his wings beat for their last time and then return to me.\n\nDo you accept the task as I have spoken it?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat him.</choiceText>
+<choiceAction>QUEST_ADD 1772</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't do this now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SECOND_C</lineTag>
+<lineText>By enduring mighty battles we can attain to be better, [name].\n\nFor this challenge, you must [TASK_MINE_C], and free his tormented soul into the ether, then return here.n\n\Are you strong enough for this task?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat him.</choiceText>
+<choiceAction>QUEST_ADD 1773</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't do this now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_SECOND</lineTag>
+<lineText>Well done, [name], your skill and determination impresses even me.\n\nReturn to me tomorrow, and you will be able to take this challenge anew.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_SECOND</lineTag>
+<lineText>I have heard that bards are writing songs of your endeavours [class], [name].\n\nI have no more challenges for you today, but return to me tomorrow, and you will be able to take all my challenges anew.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The [TOWER_NAME].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,921 @@
+<!-- Roarke the Blacksmith -->
+
+<xml>
+
+    <stringSub originalString="class_warden_weapon">
+        <stringSubLine className="WARRIOR"  replacementString="Sword of the Shining Sun"/>
+        <stringSubLine className="RANGER" replacementString="Bow of the Four Winds"/>
+        <stringSubLine className="DRUID" replacementString="Totem of the Midnight Stars"/>
+        <stringSubLine className="MAGE" replacementString="Wand of the Silver Moon"/>
+        <stringSubLine className="ROGUE" replacementString="Dagger of the Darkest Night"/>
+    </stringSub>
+
+<!-- Warrior, has completed 'Meteoric Might' -->
+<start>
+<startCondition>QUEST_COMPLETE 101</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<!-- Druid, has completed 'Meteoric Might' -->
+<start>
+<startCondition>QUEST_COMPLETE 102</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<!-- Ranger, has completed 'Meteoric Might' -->
+<start>
+<startCondition>QUEST_COMPLETE 103</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<!-- Mage, has completed 'Meteoric Might' -->
+<start>
+<startCondition>QUEST_COMPLETE 104</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<!-- Rogue, has completed 'Meteoric Might' -->
+<start>
+<startCondition>QUEST_COMPLETE 105</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<!-- Warrior, on 'Meteoric Might', hand-in interrupted (2) -->
+<start>
+<startCondition>STAGE_COMPLETE 101 3</startCondition>
+<startCondition>STAGE_AVAILABLE 101 4</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GOT_ITEMS_WARRIOR</startGoto>
+</start>
+
+<!-- Druid, on 'Meteoric Might', hand-in interrupted (2) -->
+<start>
+<startCondition>STAGE_COMPLETE 102 3</startCondition>
+<startCondition>STAGE_AVAILABLE 102 4</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GOT_ITEMS_DRUID</startGoto>
+</start>
+
+<!-- Ranger, on 'Meteoric Might', hand-in interrupted (2) -->
+<start>
+<startCondition>STAGE_COMPLETE 103 3</startCondition>
+<startCondition>STAGE_AVAILABLE 103 4</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GOT_ITEMS_RANGER</startGoto>
+</start>
+
+<!-- Mage, on 'Meteoric Might', hand-in interrupted (2) -->
+<start>
+<startCondition>STAGE_COMPLETE 104 3</startCondition>
+<startCondition>STAGE_AVAILABLE 104 4</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GOT_ITEMS_MAGE</startGoto>
+</start>
+
+<!-- Rogue, on 'Meteoric Might', hand-in interrupted (2) -->
+<start>
+<startCondition>STAGE_COMPLETE 105 3</startCondition>
+<startCondition>STAGE_AVAILABLE 105 4</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GOT_ITEMS_ROGUE</startGoto>
+</start>
+
+<!-- Warrior, on 'Meteoric Might', hand-in interrupted (1) -->
+<start>
+<startCondition>STAGE_COMPLETE 101 2</startCondition>
+<startCondition>STAGE_AVAILABLE 101 3</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startCondition>HAVE_ITEM 17338 1</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GOT_ITEMS_WARRIOR</startGoto>
+</start>
+
+<!-- Druid, on 'Meteoric Might', hand-in interrupted (1) -->
+<start>
+<startCondition>STAGE_COMPLETE 102 2</startCondition>
+<startCondition>STAGE_AVAILABLE 102 3</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startCondition>HAVE_ITEM 17342 1</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GOT_ITEMS_DRUID</startGoto>
+</start>
+
+<!-- Ranger, on 'Meteoric Might', hand-in interrupted (1) -->
+<start>
+<startCondition>STAGE_COMPLETE 103 2</startCondition>
+<startCondition>STAGE_AVAILABLE 103 3</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startCondition>HAVE_ITEM 17339 1</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GOT_ITEMS_RANGER</startGoto>
+</start>
+
+<!-- Mage, on 'Meteoric Might', hand-in interrupted (1) -->
+<start>
+<startCondition>STAGE_COMPLETE 104 2</startCondition>
+<startCondition>STAGE_AVAILABLE 104 3</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>HAVE_ITEM 17341 1</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GOT_ITEMS_MAGE</startGoto>
+</start>
+
+<!-- Rogue, on 'Meteoric Might', hand-in interrupted (1) -->
+<start>
+<startCondition>STAGE_COMPLETE 105 2</startCondition>
+<startCondition>STAGE_AVAILABLE 105 3</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startCondition>HAVE_ITEM 17340 1</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GOT_ITEMS_ROGUE</startGoto>
+</start>
+
+<!-- Warrior, on 'Meteoric Might', returning with weapon and Enchanted Sky Iron -->
+<start>
+<startCondition>STAGE_AVAILABLE 101 2</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startCondition>HAVE_ITEM 17338 1</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GOT_ITEMS_WARRIOR</startGoto>
+</start>
+
+<!-- Druid, on 'Meteoric Might', returning with weapon and Enchanted Sky Iron -->
+<start>
+<startCondition>STAGE_AVAILABLE 102 2</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startCondition>HAVE_ITEM 17342 1</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GOT_ITEMS_DRUID</startGoto>
+</start>
+
+<!-- Ranger, on 'Meteoric Might', returning with weapon and Enchanted Sky Iron -->
+<start>
+<startCondition>STAGE_AVAILABLE 103 2</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startCondition>HAVE_ITEM 17339 1</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GOT_ITEMS_RANGER</startGoto>
+</start>
+
+<!-- Mage, on 'Meteoric Might', returning with weapon and Enchanted Sky Iron -->
+<start>
+<startCondition>STAGE_AVAILABLE 104 2</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>HAVE_ITEM 17341 1</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GOT_ITEMS_MAGE</startGoto>
+</start>
+
+<!-- Rogue, on 'Meteoric Might', returning with weapon and Enchanted Sky Iron -->
+<start>
+<startCondition>STAGE_AVAILABLE 105 2</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startCondition>HAVE_ITEM 17340 1</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GOT_ITEMS_ROGUE</startGoto>
+</start>
+
+<!-- Warrior, currently on 'Meteoric Might' -->
+<start>
+<startCondition>QUEST_CURRENT 101</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!-- Druid, currently on 'Meteoric Might' -->
+<start>
+<startCondition>QUEST_CURRENT 102</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!-- Ranger, currently on 'Meteoric Might' -->
+<start>
+<startCondition>QUEST_CURRENT 103</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!-- Mage, currently on 'Meteoric Might' -->
+<start>
+<startCondition>QUEST_CURRENT 104</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!-- Rogue, currently on 'Meteoric Might' -->
+<start>
+<startCondition>QUEST_CURRENT 105</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!-- Warrior, can accept 'Meteoric Might', has Sword of the Shining Sun -->
+<start>
+<startCondition>QUEST_AVAILABLE 101</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startCondition>HAVE_ITEM 17338 1</startCondition>
+<startGoto>OPEN_QUEST_WARRIOR</startGoto>
+</start>
+
+<!-- Druid, can accept 'Meteoric Might', has Totem of the Midnight Stars -->
+<start>
+<startCondition>QUEST_AVAILABLE 102</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startCondition>HAVE_ITEM 17342 1</startCondition>
+<startGoto>OPEN_QUEST_DRUID</startGoto>
+</start>
+
+<!-- Ranger, can accept 'Meteoric Might', has Bow of the Four Winds -->
+<start>
+<startCondition>QUEST_AVAILABLE 103</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startCondition>HAVE_ITEM 17339 1</startCondition>
+<startGoto>OPEN_QUEST_RANGER</startGoto>
+</start>
+
+<!-- Mage, can accept 'Meteoric Might', has Sceptre of the Silver Moon -->
+<start>
+<startCondition>QUEST_AVAILABLE 104</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>HAVE_ITEM 17341 1</startCondition>
+<startGoto>OPEN_QUEST_MAGE</startGoto>
+</start>
+
+<!-- Rogue, can accept 'Meteoric Might', has Dagger of the Darkest Night -->
+<start>
+<startCondition>QUEST_AVAILABLE 105</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startCondition>HAVE_ITEM 17340 1</startCondition>
+<startGoto>OPEN_QUEST_ROGUE</startGoto>
+</start>
+
+<!-- Warrior over level 70, but doesn't have their weapon -->
+<start>
+<startCondition>QUEST_AVAILABLE 101</startCondition>
+<startGoto>OPEN_NO_ITEM</startGoto>
+</start>
+
+<!-- Druid over level 70, but doesn't have their weapon -->
+<start>
+<startCondition>QUEST_AVAILABLE 102</startCondition>
+<startGoto>OPEN_NO_ITEM</startGoto>
+</start>
+
+<!-- Ranger over level 70, but doesn't have their weapon -->
+<start>
+<startCondition>QUEST_AVAILABLE 103</startCondition>
+<startGoto>OPEN_NO_ITEM</startGoto>
+</start>
+
+<!-- Mage over level 70, but doesn't have their weapon -->
+<start>
+<startCondition>QUEST_AVAILABLE 104</startCondition>
+<startGoto>OPEN_NO_ITEM</startGoto>
+</start>
+
+<!-- Rogue over level 70, but doesn't have their weapon -->
+<start>
+<startCondition>QUEST_AVAILABLE 105</startCondition>
+<startGoto>OPEN_NO_ITEM</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 9</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 3</startCondition>
+<startGoto>OPEN_LOW_LEVEL_2</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN_LOW_LEVEL_1</lineTag>
+<lineText>Good day, [class]. I assume you're looking for weapons, or armour? I sell pricey items for experienced adventurers. I'm happy to show them to you, but you may find the items that Aislin the Trader sells more to your budget. You can find her just north of the Lighthouse in Lir's Reach.</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2028</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2029</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2030</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2031</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2032</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me everything.</choiceText>
+<choiceAction>SHOP 11008</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll seek out Aislin.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_LOW_LEVEL_2</lineTag>
+<lineText>Good day, [class]. I assume you're looking for weapons, or armour? I sell pricey items for experienced adventurers. I'm happy to show them to you, but you may find the items that Fergus the Blacksmith sells in Farcrag Castle more to your liking.</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2028</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2029</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2030</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2031</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2032</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me everything.</choiceText>
+<choiceAction>SHOP 11008</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll seek out Fergus.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Good day, [class]. I assume you're looking for weapons, or armour? I've long since retired as a blacksmith, but I still have a few items in my workshop that might be of interest to a [class] like you. Would you like to see them?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Retired?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RETIRED</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2028</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2029</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2030</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2031</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2032</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me everything.</choiceText>
+<choiceAction>SHOP 11008</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Look after your weapons, [name], and they'll look after you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETIRED</lineTag>
+<lineText>Aye, I used to be the best blacksmith in Lir's Reach. Some even said I was the best in all of Dal Riata, but that fellow Fergus can knock out ten cheap blades in the time it takes me to make one. People don't want artistry in their weapons any more, they only want value. If I ever fire up my forge again, it would only be to make a truly great weapon.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_NO_ITEM</lineTag>
+<lineText>A Falling Star fell on Lir's Reach last night - do you know what a Falling Star is made from? Sky Iron - a gift from the gods! If you bring me a [class_warden_weapon], maybe I can use the Sky Iron to reforge it into something even more powerful! Anything else I can do for you, [class]?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy weapons.</choiceText>
+<choiceAction>SHOP 11008</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_WARRIOR</lineTag>
+<lineText>A Falling Star fell on Lir's Reach last night - a portent if ever I saw one! It's been a long time since I laid down my tools, but the time has come for this to end - do you know what a Falling Star is made from? Sky Iron - a gift from the gods! I could make the finest weapon I've ever made from such material, all I'd need is a powerful [class] to wield it!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Meteoric Might</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_WARRIOR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_WARRIOR</lineTag>
+<lineText>I see you wield a powerful weapon, [class]. An ancient relic, am I right? I can reforge that weapon for you, use the Sky Iron in that Falling Star to make it even more powerful. This will be my final weapon, my greatest achievement. A weapon to rival those of Goffannon the Smith-god himself! All I need from you is your Sword of the Shining Sun, and a piece of Enchanted Sky Iron.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Enchanted Sky Iron?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2_WARRIOR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2_WARRIOR</lineTag>
+<lineText>Aye. The Sky Iron from the Falling Star must be enchanted by a powerful mage before I can use it to make a new weapon. Broon the Mage is an old friend of mine, and will gladly do the enchanting. You should talk to him. You'll need to find the Falling Star as well. I don't know where it would be, but maybe Broon knows about that as well. So, do you want to help me make this weapon?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes, I do.</choiceText>
+<choiceAction>QUEST_ADD 101</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>No, not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_WARRIOR</lineTag>
+<lineText>Do you have the Enchanted Sky Iron, [name]? Would you like me to reforge your Sword of the Shining Sun with the power of the heavens?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, let's do it!</choiceText>
+<choiceAction>STAGE_COMPLETE 101 2</choiceAction>
+<choiceAction>STAGE_COMPLETE 101 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 101 4</choiceAction>
+<choiceGoto>GOT_ITEMS_2_WARRIOR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2_WARRIOR</lineTag>
+<lineText>This is a unique metal, strange, almost alien in its lustre... see how the light plays across its surface. Yes, this will be a fine weapon. A fine weapon for a fine [class]. My work as a smith is done, for this is truly the greatest weapon I have ever made. Here, [name], behold the Meteoric Sword - take it, and wield it with pride!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_DRUID</lineTag>
+<lineText>It's been a long time since I laid down my tools, but the time has come for this to end - a Falling Star fell on Lir's Reach last night... a portent if ever I saw one. Do you know what a Falling Star is made from? Sky Iron - a gift from the gods! I could make the finest weapon I've ever made from such material, all I'd need is a powerful [class] to wield it!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Meteoric Might</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_DRUID</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_DRUID</lineTag>
+<lineText>I see you wield a powerful weapon, [class]. An ancient relic, am I right? I can reforge that weapon for you, use the Sky Iron in that Falling Star to make it even more powerful. This will be my final weapon, my greatest achievement. A weapon to rival those of Goffannon the Smith-god himself! All I need from you is your Totem of the Midnight Stars, and a piece of Enchanted Sky Iron.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Enchanted Sky Iron?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2_DRUID</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2_DRUID</lineTag>
+<lineText>Aye. The Sky Iron from the Falling Star must be enchanted by a powerful mage before I can use it to make a new weapon. Broon the Mage is an old friend of mine, and will gladly do the enchanting. You should talk to him. You'll need to find the Falling Star as well. I don't know where it would be, but maybe Broon knows about that as well. So, do you want to help me make this weapon?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes, I do.</choiceText>
+<choiceAction>QUEST_ADD 102</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>No, not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_DRUID</lineTag>
+<lineText>Do you have the Enchanted Sky Iron, [name]? Would you like me to reforge your Totem of the Midnight Stars with the power of the heavens?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, let's do it!</choiceText>
+<choiceAction>STAGE_COMPLETE 102 2</choiceAction>
+<choiceAction>STAGE_COMPLETE 102 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 102 4</choiceAction>
+<choiceGoto>GOT_ITEMS_2_DRUID</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2_DRUID</lineTag>
+<lineText>This is a unique metal, strange, almost alien in its lustre... see how the light plays across its surface. Yes, this will be a fine weapon. A fine weapon for a fine [class]. My work as a smith is done, for this is truly the greatest weapon I have ever made! Here, [name], behold the Meteoric Totem - take it, and wield it with pride!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_RANGER</lineTag>
+<lineText>It's been a long time since I laid down my tools, but the time has come for this to end - a Falling Star fell on Lir's Reach last night... a portent if ever I saw one. Do you know what a Falling Star is made from? Sky Iron - a gift from the gods! I could make the finest weapon I've ever made from such material, all I'd need is a powerful [class] to wield it!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Meteoric Might</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_RANGER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_RANGER</lineTag>
+<lineText>I see you wield a powerful weapon, [class]. An ancient relic, am I right? I can reforge that weapon for you, use the Sky Iron in that Falling Star to make it even more powerful. This will be my final weapon, my greatest achievement. A weapon to rival those of Goffannon the Smith-god himself! All I need from you is your Bow of the Four Winds, and a piece of Enchanted Sky Iron.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Enchanted Sky Iron?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2_RANGER</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2_RANGER</lineTag>
+<lineText>Aye. The Sky Iron from the Falling Star must be enchanted by a powerful mage before I can use it to make a new weapon. Broon the Mage is an old friend of mine, and will gladly do the enchanting. You should talk to him. You'll need to find the Falling Star as well. I don't know where it would be, but maybe Broon knows about that as well. So, do you want to help me make this weapon?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes, I do.</choiceText>
+<choiceAction>QUEST_ADD 103</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>No, not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_RANGER</lineTag>
+<lineText>Do you have the Enchanted Sky Iron, [name]? Would you like me to reforge your Bow of the Four Winds with the power of the heavens?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, let's do it!</choiceText>
+<choiceAction>STAGE_COMPLETE 103 2</choiceAction>
+<choiceAction>STAGE_COMPLETE 103 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 103 4</choiceAction>
+<choiceGoto>GOT_ITEMS_2_RANGER</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2_RANGER</lineTag>
+<lineText>This is a unique metal, strange, almost alien in its lustre... see how the light plays across its surface. Yes, this will be a fine weapon. A fine weapon for a fine [class]. My work as a smith is done, for this is truly the greatest weapon I have ever made! Here, [name], behold the Meteoric Bow - take it, and wield it with pride!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_MAGE</lineTag>
+<lineText>It's been a long time since I laid down my tools, but the time has come for this to end - a Falling Star fell on Lir's Reach last night... a portent if ever I saw one. Do you know what a Falling Star is made from? Sky Iron - a gift from the gods! I could make the finest weapon I've ever made from such material, all I'd need is a powerful [class] to wield it!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Meteoric Might</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MAGE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_MAGE</lineTag>
+<lineText>I see you wield a powerful weapon, [class]. An ancient relic, am I right? I can reforge that weapon for you, use the Sky Iron in that Falling Star to make it even more powerful. This will be my final weapon, my greatest achievement. A weapon to rival those of Goffannon the Smith-god himself! All I need from you is your Sceptre of the Crescent Moon, and a piece of Enchanted Sky Iron.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Enchanted Sky Iron?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2_MAGE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2_MAGE</lineTag>
+<lineText>Aye. The Sky Iron from the Falling Star must be enchanted by a powerful mage before I can use it to make a new weapon. Broon the Mage is an old friend of mine, and will gladly do the enchanting. You should talk to him. You'll need to find the Falling Star as well. I don't know where it would be, but maybe Broon knows about that as well. So, do you want to help me make this weapon?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes, I do.</choiceText>
+<choiceAction>QUEST_ADD 104</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>No, not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_MAGE</lineTag>
+<lineText>Do you have the Enchanted Sky Iron, [name]? Would you like me to reforge your Wand of the Silver Moon with the power of the heavens?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, let's do it!</choiceText>
+<choiceAction>STAGE_COMPLETE 104 2</choiceAction>
+<choiceAction>STAGE_COMPLETE 104 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 104 4</choiceAction>
+<choiceGoto>GOT_ITEMS_2_MAGE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2_MAGE</lineTag>
+<lineText>This is a unique metal, strange, almost alien in its lustre... see how the light plays across its surface. Yes, this will be a fine weapon. A fine weapon for a fine [class]. My work as a smith is done, for this is truly the greatest weapon I have ever made! Here, [name], behold the Meteoric Sceptre - take it, and wield it with pride!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_ROGUE</lineTag>
+<lineText>It's been a long time since I laid down my tools, but the time has come for this to end - a Falling Star fell on Lir's Reach last night... a portent if ever I saw one. Do you know what a Falling Star is made from? Sky Iron - a gift from the gods! I could make the finest weapon I've ever made from such material, all I'd need is a powerful [class] to wield it!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Meteoric Might</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ROGUE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ROGUE</lineTag>
+<lineText>I see you wield a powerful weapon, [class]. An ancient relic, am I right? I can reforge that weapon for you, use the Sky Iron in that Falling Star to make it even more powerful. This will be my final weapon, my greatest achievement. A weapon to rival those of Goffannon the Smith-god himself! All I need from you is your Dagger of the Darkest Night, and a piece of Enchanted Sky Iron.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Enchanted Sky Iron?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2_ROGUE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2_ROGUE</lineTag>
+<lineText>Aye. The Sky Iron from the Falling Star must be enchanted by a powerful mage before I can use it to make a new weapon. Broon the Mage is an old friend of mine, and will gladly do the enchanting. You should talk to him. You'll need to find the Falling Star as well. I don't know where it would be, but maybe Broon knows about that as well. So, do you want to help me make this weapon?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes, I do.</choiceText>
+<choiceAction>QUEST_ADD 105</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>No, not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_ROGUE</lineTag>
+<lineText>Do you have the Enchanted Sky Iron, [name]? Would you like me to reforge your Dagger of the Darkest Night with the power of the heavens?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, let's do it!</choiceText>
+<choiceAction>STAGE_COMPLETE 105 2</choiceAction>
+<choiceAction>STAGE_COMPLETE 105 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 105 4</choiceAction>
+<choiceGoto>GOT_ITEMS_2_ROGUE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2_ROGUE</lineTag>
+<lineText>This is a unique metal, strange, almost alien in its lustre... see how the light plays across its surface. Yes, this will be a fine weapon. A fine weapon for a fine [class]. My work as a smith is done, for this is truly the greatest weapon I have ever made! Here, [name], behold the Meteoric Dagger - take it, and wield it with pride!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>Do you have the Enchanted Sky Iron, [name]? You'll have to find the Falling Star and take it to Broon the Mage, so he can enchant it. You should go and talk to Broon, he'll know what to do. Oh, and don't forget to bring me your weapon as well - I'm going to use the Enchanted Sky Iron to reforge it!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I still have some weapons to sell, but I doubt you'd have much use for them now you're wielding that new weapon we made. Still, would you like to take a look at what I have?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2028</choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2029</choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2030</choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2031</choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 2032</choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me everything.</choiceText>
+<choiceAction>SHOP 11008</choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

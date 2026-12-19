@@ -1,0 +1,345 @@
+<!-- Gideon the Bookbinder -->
+
+<xml>
+
+<stringSub originalString="class_book">
+<stringSubLine className="WARRIOR"  replacementString="Journal of Zalza"/>
+<stringSubLine className="DRUID" replacementString="Manuscript of Sveltina"/>
+<stringSubLine className="RANGER" replacementString="Almanac of Drogan"/>
+<stringSubLine className="MAGE" replacementString="Lexicon of Mathulus"/>
+<stringSubLine className="ROGUE" replacementString="Codex of Veltissa"/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 285</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 286</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 287</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 288</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 289</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 285 7</startCondition>
+<startGoto>GOT_PAGES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 286 7</startCondition>
+<startGoto>GOT_PAGES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 287 7</startCondition>
+<startGoto>GOT_PAGES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 288 7</startCondition>
+<startGoto>GOT_PAGES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 289 7</startCondition>
+<startGoto>GOT_PAGES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 285</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 286</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 287</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 288</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 289</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 285</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 286</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 287</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 288</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 289</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>My name is Gideon, and I travel the lands in search of rare tomes. I've heard tell of a powerful book written by a legendary [class] that can grant you a powerful new skill. Alas, the book was lost in the Otherworld many years ago. I would tell you how to find it, but I do not want to see you embarking on such a dangerous quest until you have gained more experience. Come back to me when you are level 55, and I will tell you more.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText pageNext="Next.">Hm..? Oh, I'm sorry, [race], I didn't see you there. I was absorbed in my books again. My name is Gideon, and I spend most of my time travelling the lands in search of rare tomes. I've made a detour to Lir's Reach to look at the books here in the Smuggler's Rest Inn. I've heard that Lord MacLir is keen to offer knowledge to travellers, which is why he keeps this library well stocked.</lineText>
+
+<lineText>That's a most commendable attitude of course, but I find myself a little disappointed. Many of these books I've read before... I was hoping to find something a little more unique. Now, as luck would have it, I have heard of one book in Dal Riata that might be of interest to me. Perhaps, [class], it might even be of interest to both of us.</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Enduring Guard</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Nature's Breath</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Defensive Spikes</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Incinerate</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Play Dead</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText className="WARRIOR">Legend tells that Zalza the Blade Queen, a famous Dal Riatan Warrior, once fought alongside the mighty Ranger, Drogan the Beastlord, to hold the gates of Farcrag Castle against an entire army of Norsemen using her famous 'Enduring Guard' technique.</lineText>
+
+<lineText className="DRUID">Legend tells that Sveltina the Moonseer, a famous Dal Riatan Druid, fought in the second battle of Moytura, the last time the Fomorian demons were seen on Celtic lands, and there healed many of her allies with her famous 'Nature's Breath' spell.</lineText>
+
+<lineText className="RANGER">Legend tells that Drogan the Beastlord, a famous Dal Riatan Ranger, once fought alongside the mighty Warrior, Zalza the Blade Queen, to hold the gates of Farcrag Castle against an entire army of Norsemen using his famous 'Defensive Spikes' technique.</lineText>
+
+<lineText className="MAGE">Legend tells that Mathulus the Scholar, a famous Dal Riatan Mage, fought in the second battle of Moytura, the last time the Fomorian demons were seen on Celtic lands, and there defeated many foes with his famous 'Incinerate' spell.</lineText>
+
+<lineText className="ROGUE">Legend tells that Veltissa the Cunning, a famous Dal Riatan Rogue, defeated the supposedly unbeatable Kesshek the Lich by using her famous 'Play Dead' technique to infiltrate the Lich's temple comlex and steal his Gem of Immortality, before her accomplice, Krest the Nightmaster, finally slew the monster.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText className="WARRIOR">Zalza wrote down instructions for the Enduring Guard technique in her Journal, and it is said that this ancient and valued book ended up in the Otherworld, where it was guarded by the Wardens of Dal Riata.</lineText>
+
+<lineText className="DRUID">Sveltina wrote down instructions for the Nature's Breath spell in her Manuscript, and it is said that this ancient and valued tome ended up in the Otherworld, where it was guarded by the Wardens of Dal Riata.</lineText>
+
+<lineText className="RANGER">Drogan wrote down instructions for the Defensive Spikes technique in his Almanac, and it is said that this ancient and valued book ended up in the Otherworld, where it was guarded by the Wardens of Dal Riata.</lineText>
+
+<lineText className="MAGE">Mathulus wrote down instructions for the Incinerate spell in his Lexicon, and it is said that this ancient and valued tome ended up in the Otherworld, where it was guarded by the Wardens of Dal Riata.</lineText>
+
+<lineText className="ROGUE">Veltissa wrote down instructions for the Play Dead technique in her Codex, and it is said that this ancient and valued book ended up in the Otherworld, where it was guarded by the Wardens of Dal Riata.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText pageNext = "Next.">Now I hear that the Wardens have fallen to some dark force, and that the ancient books in their collection have been scattered. Perhaps, though, we can save what we can, and gain something that would benefit both of us into the bargain.</lineText>
+
+<lineText>I need a brave [class] to travel to the Otherworld and retreive all five pages of the [class_book], along with the cover and bindings so that I can bind them back together and restore this little piece of history. I will gain the joy of restoring the book, and gazing on its ancient pages as I do so. The book itself, and the knowledge within, will be yours... if you help me.</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help.</choiceText>
+<choiceAction>QUEST_ADD 285</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help.</choiceText>
+<choiceAction>QUEST_ADD 286</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help.</choiceText>
+<choiceAction>QUEST_ADD 287</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help.</choiceText>
+<choiceAction>QUEST_ADD 288</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help.</choiceText>
+<choiceAction>QUEST_ADD 289</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PAGES</lineTag>
+<lineText>You're back, [name]. What's that you're carrying - have you found the missing pages of the [class_book]? And the cover and bindings as well?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 285 7</choiceAction>
+<choiceGoto>GOT_PAGES_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 286 7</choiceAction>
+<choiceGoto>GOT_PAGES_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 287 7</choiceAction>
+<choiceGoto>GOT_PAGES_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 288 7</choiceAction>
+<choiceGoto>GOT_PAGES_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 289 7</choiceAction>
+<choiceGoto>GOT_PAGES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PAGES_2</lineTag>
+<lineText>Oh, what excellent news my friend. Just wait there, it won't take me a second to bind this book together and restore it to its former glory... there we go, good as new! Ah, I tell you, [name], what a work this is, and what a worthy [class] you are to inherit it. Well, enough talk - I present you with the complete [class_book]. May it help you in your adventures as you have helped me in mine. Farewell, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>You need to find all five pages of the [class_book], along with the Blue Cover and Bindings. I suggest looking for them in the Otherworld. When you have everything, bring it back to me and I'll bind the pages together. I will gain the joy of restoring the book, and gazing on its ancient pages as I do so. The book itself, and the knowledge within, will be yours.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I'm sure that the [class_book] will prove invaluable to you. Who knows - maybe you'll even write a memoir of your own adventures one day - '[name]: A [class]s Tale', it might be called. Anyway, be sure to send me a copy when you do.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

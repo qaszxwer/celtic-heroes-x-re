@@ -1,0 +1,390 @@
+<!-- Lilas the Healer -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 160</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 160 0</startCondition>
+<startGoto>CURRENT_GUARD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 159</startCondition>
+<startCondition>HAS_ABILITY 14</startCondition>
+<startGoto>PRACTICED_SKILL_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 159</startCondition>
+<startGoto>PRACTICED_SKILL_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 159 2</startCondition>
+<startGoto>PRACTICED_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 159 2</startCondition>
+<startGoto>CURRENT_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 159 1</startCondition>
+<startGoto>GOT_BOOK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 159 0</startCondition>
+<startGoto>CURRENT_BOOK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 159</startCondition>
+<startGoto>OPEN_ROSS_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 158 0</startCondition>
+<startGoto>OPEN_ROSS</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings, [race]. I'm busy tending to the Clan MacLir soldiers who have been injured fighting the Draken invaders. A hardy [race] like you should be able to take care of yourself well enough. You should talk to Captain Ross before talking to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ROSS</lineTag>
+<lineText>Greetings, [race]. I've just arrived here from Farcrag Castle, where I've been trying to help those who have been affected by the curse. Now I'm in Lir's Reach, all I've heard about are the brave exploits of the [class] who saved the Lighthouse. Has Sergeant Ross sent you to see me?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About the Curse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURSE_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>He has.</choiceText>
+<choiceAction>STAGE_COMPLETE 158 0</choiceAction>
+<choiceGoto>OPEN_ROSS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURSE_INFO_QUEST</lineTag>
+<lineText>The first symptoms are feverish sweats. Then the fear and visions begin - visions of monsters and madness  from another world. There is little my healing arts can do for them, I can only hope that this curse will be ended before our land lies in ruins.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ROSS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ROSS_2</lineTag>
+<lineText>I thought so. You look like you've been through a few battles. It's time to learn how to tend to your own injuries. To do this, you'll have to learn how to use a healing skill called Bandage Wounds.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Bandage Wounds</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ROSS_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ROSS_3</lineTag>
+<lineText>Aislin the Trader sells a training manual for the useful healing skill, Bandage Wounds. I've given you enough gold to cover the cost of the manual, so now you should go to Aislin the Trader and buy a manual from her. Read the manual to learn the skill, and then come back to me and we will continue your training. Aislin is close by to me, standing near the road by her horse.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Training manuals.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILL_BOOK_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the manual.</choiceText>
+<choiceAction>QUEST_ADD 159</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SKILL_BOOK_INFO_QUEST</lineTag>
+<lineText>Training Manuals - which are sometimes known as 'Spell Tomes' - are books that you can read to learn a new skill. Once you have a Training Manual, go to your inventory and select the Training Manual by tapping on it, then choose the 'Use' option from the window that appears to learn the skill contained within the manual's pages. Don't forget to equip this skill after you've learned it!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Equipping skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILL_EQUIP_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 159</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ROSS_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 159 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BOOK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 159 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_BOOK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 159 2</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SKILL_EQUIP_INFO_QUEST</lineTag>
+<lineText>You have to equip new skills to your hotbar before you can use them. To equip a skill, go to your Skills menu page. Here you'll see the skills you have are displayed on the right, while the skills you have equipped appear in the Hotbar on the left. Drag your new skill from right to left into an empty space in the Hotbar, and it's ready to use.</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 159</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ROSS_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 159 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BOOK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 159 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_BOOK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 159 2</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SKILL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_BOOK</lineTag>
+<lineText>Welcome back, [name]. I see you have acquired the Bandage Wounds training manual, but now it is time to master the technique. If you haven't read your Bandage Wounds training manual yet, you'll have to do so before you can practice the skill.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Training manuals.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILL_BOOK_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Bandage Wounds</choiceText>
+<choiceAction>STAGE_COMPLETE 159 1</choiceAction>
+<choiceGoto>GOT_BOOK_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_BOOK_2</lineTag>
+<lineText>Practice bandaging your own wounds a few times, and then come back and talk to me again.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PRACTICED_SKILL</lineTag>
+<lineText>Welcome back, have you had enough time to practice your Bandage Wounds skill?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 159 3</choiceAction>
+<choiceGoto>PRACTICED_SKILL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PRACTICED_SKILL_2</lineTag>
+<lineText>I'm impressed, [name]. You have a natural talent for healing, but perhaps I can teach you even more. As a reward for your assistance to Lir's Reach, I'll train you in the First Aid ability. This useful ability increases the effect of your Bandage Wounds skill, and the more you use this skill the better you will become at it...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>First Aid Ability</choiceText>
+<choiceAction>LEARN_ABILITY 14 0</choiceAction>
+<choiceGoto>PRACTICED_SKILL_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PRACTICED_SKILL_3</lineTag>
+<lineText>Let's begin your First Aid training... very good, [name]. The arts of healing come naturally to you. Don't forget that you can use Bandage Wounds to heal an ally as well as yourself. Simply select the ally you want to heal, then tap the Bandage Wounds button. Now, I believe you are headed south, to Farcrag Castle? If so, you should first speak to Sergeant Arnhuin by the Crossroads, and he'll point you in the right direction.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction>QUEST_ADD 160</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BOOK</lineTag>
+<lineText>Aislin the Trader just south of here sells a training manual for a useful healing skill, Bandage Wounds. I've already given you some gold to cover the cost of the manual. I need you to go to Aislin the Trader and buy a manual from her. Read the manual to learn the skill, and then come back to me and we will continue your training.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Training manuals.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILL_BOOK_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the manual.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL</lineTag>
+<lineText>I need you to practice bandaging your own wounds a few times, and then come back and talk to me again. Make sure you have first learned your Bandage Wounds skill by using the Bandage Wounds training manual, and have equipped it to your hotbar, then just tap the Bandage Wounds icon to use the skill on yourself.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Training manuals.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILL_BOOK_INFO_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll practice the skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>HAS_BOOK</lineTag>
+<lineText>You've got the Bandage Wounds training manual I see, but maybe you haven't learned your Bandage Wounds skill yet. Would you like me to tell you how to learn and equip skills?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAS_BOOK_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction>STAGE_COMPLETE 159 1</choiceAction>
+<choiceGoto>GOT_BOOK_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAS_BOOK_2</lineTag>
+<lineText>You can learn new skills by reading skill books, like the one I just gave you. To read a skill book, find the book in the 'other' section of your inventory, tap on it, and then tap the 'use' button.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Inventory.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAS_BOOK_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAS_BOOK_3</lineTag>
+<lineText>You can access the inventory by tapping the menu button in the upper-left corner of the screen, and then tapping the 'Inventory' button. Once you have learned the skill, you can equip it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Equipping a Skill.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAS_BOOK_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAS_BOOK_4</lineTag>
+<lineText>To equip a new skill, go to your Skills menu page. Here you'll see the skills you have are displayed on the right, while the skills you have equipped appear in the Hotbar on the left. Drag your new skill from right to left into an empty space in the Hotbar, and it's ready to use. Would you like me to tell you about skills again, or shall we move on?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Tell me again.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAS_BOOK_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Let's move on.</choiceText>
+<choiceAction>STAGE_COMPLETE 159 1</choiceAction>
+<choiceGoto>GOT_BOOK_2</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>CURRENT_GUARD</lineTag>
+<lineText>I believe you are headed south, to Farcrag Castle? If so, you should first speak to Sergeant Arnhuin by the Crossroads, and he'll point you in the right direction.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Good luck on your travels, [class].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

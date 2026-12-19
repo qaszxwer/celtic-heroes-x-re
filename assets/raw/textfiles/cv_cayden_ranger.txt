@@ -1,0 +1,220 @@
+<!-- Cayden the Ranger
+Quest 35 
+Quest 36 -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 36 1</startCondition>
+<startCondition>HAVE_ITEM 15099 2</startCondition>
+<startGoto>GOT_TORCHES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 36</startCondition>
+<startGoto>CURRENT_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>HAVE_ITEM 15105 2</startCondition>
+<startCondition>HAVE_ITEM 15106 2</startCondition>
+<startCondition>HAVE_ITEM 15107 2</startCondition>
+<startCondition>QUEST_CURRENT 35</startCondition>
+<startGoto>GOT_PLANTS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 35</startCondition>
+<startGoto>CURRENT_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 36</startCondition>
+<startGoto>OPEN_QUEST_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 35</startCondition>
+<startGoto>OPEN_QUEST_FIRST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The Skullcrushers came this morning by ship. I fought with their scouts, but was injured in the battle. Don't worry, [class], 'tis just a flesh wound, but I doubt I'll be able to wield my sword or my bow for a little while...</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FIRST</lineTag>
+<lineText>Hail friend, would you assist me? I saw the Skullcrushers land this morning, but was injured in battle with their scouts. I'll survive, but I must treat the wound lest infection takes hold. Will you help me?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Herbal Healing</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_FIRST</lineTag>
+<lineText>In the meadow to the south, there are plants I can use to make a healing salve that will prevent the infection while I rest. If you bring me two pieces each of mugwort, thyme and nettle, I can make one for myself, and one for you as well, to use if you are ever injured yourself.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the plants.</choiceText>
+<choiceAction>QUEST_ADD 35</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PLANTS</lineTag>
+<lineText>Do you have the plants?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I've got them.</choiceText>
+<choiceAction>STAGE_COMPLETE 35 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 35 4</choiceAction>
+<choiceAction>STAGE_COMPLETE 35 5</choiceAction>
+<choiceGoto>GOT_PLANTS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PLANTS_2</lineTag>
+<lineText>Good work, [name]. This will stop any infection while I recover my strength. Here's the salve that I promised for you. It'll help you recuperate your strength if you're injured, but it does require time to work. While I rest here though, the  Skullcrushers make ready to march on Lir's Reach. Our work is not at an end yet!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What can I do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Actually, mine is.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SECOND</lineTag>
+<lineText>The Skullcrushers have arrived by ship, but where is that longboat now? I'll tell you where - it's gone back to their homeland to bring reinforcements! I've been injured in a fight with their scouts, and I can't get back to Captain Faolan to ask for help, but we've got to stop that longboat from returning!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Signal</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SECOND</lineTag>
+<lineText>They'll be using flaming torches to signal where the longboat should return to drop off the reinforcements. I need you to head down to the beach on the peninsula and take out the signal bearers there, then bring their torches back to me. Be careful though, friend, I imagine they'll be well guarded.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get those torches.</choiceText>
+<choiceAction>QUEST_ADD 36</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't do it right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_TORCHES</lineTag>
+<lineText>Have you got the torches?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have, here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 36 1</choiceAction>
+<choiceGoto>GOT_TORCHES_2</choiceGoto>
+</choice>>
+</line>
+
+<line>
+<lineTag>GOT_TORCHES_2</lineTag>
+<lineText>Good work, [name]. That should stop their reinforcements getting to the peninsula. Here, take this ring. It was given to me long ago for my accomplishments in Lir's Rangers, but I think you should have it for what you've done today. Its enchantments enhance the damage you do in combat. May it help you, as it has me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you, and farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FIRST</lineTag>
+<lineText>The plants I need will be in the fields south of here. I need two each of mugwort, thyme and nettle.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SECOND</lineTag>
+<lineText>You need to eliminate the two Skullcrusher Signallers and bring their signal torches back to me. You'll find the Signallers on the beach on the near side of the headland.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,188 @@
+
+<xml>
+
+
+<start>
+<startCondition>QUEST_COMPLETE 3288</startCondition>
+<startGoto>DONE_QUEST_REQ_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 3288 1</startCondition>
+<startGoto>DONE_QUEST_REQ</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3288</startCondition>
+<startGoto>OPEN_QUEST_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 3288</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+
+<!--
+<start>
+<startCondition> </startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hello, I am Faye Priestess of Ceridwen. Is Yule close? It doesn't feel like it. No decorations, no candles, no presents.\n\nI'm selling some things you may be interested in. But if you wish to see them you must do something for me...</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Tell me more!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>With your help I think we can save Yule. Today I got the horrible news that the Yulefather had an accident with his reindeers. Presents are a very improtant part of the holiday, right? Go and help him and I will allow you to see my shop!</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3288</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help the Yulefather.</choiceText>
+<choiceAction>QUEST_ADD 3288</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3288</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm working on it.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3288</choiceCondition>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_QUEST_REQ</lineTag>
+<lineText>Have you helped the Yulefather gather all his reindeers?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 3288 1</choiceAction>
+<choiceGoto>DONE_QUEST_REQ_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+    <lineTag>DONE_QUEST_REQ_2</lineTag>
+    <lineText>You have earned the right to look at what I am selling. Don't forget, to obtain something from my stock I would need some candles! They can be retrieved from Seasonal Mystery Chests or by collecting enough Red Yuletide Presents scattered over the lands.</lineText>
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Yule Beoite Fashion.</choiceText>
+    <choiceAction></choiceAction>
+    <choiceGoto>OPEN_2</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Yule Supply Shop.</choiceText>
+    <choiceAction>TOKENVENDOR 501</choiceAction>
+    <choiceGoto>AFTER</choiceGoto>
+    </choice>
+        
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Exchange your Candles!</choiceText>
+    <choiceAction>TOKENVENDOR 500</choiceAction>
+    <choiceGoto>AFTER</choiceGoto>
+    </choice>
+        
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Goodbye.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>-1</choiceGoto>
+    </choice>
+</line>
+        
+<line>
+    <lineTag>OPEN_2</lineTag>
+    <lineText>Choose wisely!</lineText>
+    
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Beoite Yule Hats</choiceText>
+    <choiceAction>TOKENVENDOR 497</choiceAction>
+    <choiceGoto>AFTER</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Beoite Snowflake Frostguard Fashion</choiceText>
+    <choiceAction>TOKENVENDOR 498</choiceAction>
+    <choiceGoto>AFTER</choiceGoto>
+    </choice>
+            
+            
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Novelty and Charms</choiceText>
+    <choiceAction>TOKENVENDOR 499</choiceAction>
+    <choiceGoto>AFTER</choiceGoto>
+    </choice>
+            
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Goodbye.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>-1</choiceGoto>
+    </choice>
+</line>
+            
+<line>
+    <lineTag>AFTER</lineTag>
+    <lineText>Thanks again for helping me with my Yule task, [name].\n\nI hope to see you again soon.</lineText>
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Keep trading?</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>DONE_QUEST_REQ_2</choiceGoto>
+    </choice>
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Goodbye.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>-1</choiceGoto>
+    </choice>
+</line>
+        
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

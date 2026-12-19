@@ -1,0 +1,181 @@
+<!-- Weekly Fishing Quest for Stonevale -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2691</startCondition>
+<startGoto>OPEN_QUEST_COMPLETE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2691</startCondition>
+<startGoto>OPEN_QUEST_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2691</startCondition>
+<startGoto>OPEN_QUEST_AVAILABLE</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN_QUEST_UNAVAILABLE</lineTag>
+<lineText>Hmm, what's that? Sorry, I was lost in thought.\n\n I've got a problem that needs the attention of a skilled angler, you see.\n\nPerhaps you'd like to help? Come back when you're fishing level 100 and I'll have a task for you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_COMPLETE</lineTag>
+<lineText>Thank you for all your help, [name]. We're back to fishing as normal.\n\n Do check back later, though... I have a feeling we've not seen the last of these [CC00FF]Morthar[-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_CURRENT</lineTag>
+<lineText>Good to see you again, [name]. How can I help you?</lineText>
+<choice>
+<choiceCondition>STAGE_COMPLETE 2691 4</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I caught the Invasive Morthar.</choiceText>
+<choiceAction>STAGE_COMPLETE 2691 5</choiceAction>
+<choiceGoto>END_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 2691 0</choiceCondition>
+<choiceCondition>STAGE_NOT_COMPLETE 2691 1</choiceCondition>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>I've got the spoiled meat.</choiceText>
+<choiceAction>TOKENVENDOR 129</choiceAction>
+<choiceAction>STAGE_COMPLETE 2691 1</choiceAction>
+<choiceGoto>POST_CHUM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 2691 1</choiceCondition>
+<choiceCondition>STAGE_NOT_COMPLETE 2691 4</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Where do I find the Morthar?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POST_CHUM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 2691 1</choiceCondition>
+<choiceCondition>STAGE_NOT_COMPLETE 2691 4</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Can I get more chum?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MORE_CHUM</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_AVAILABLE</lineTag>
+<lineText>Ah, [name]! Yes, I've heard of you. They say you are both a powerful [class] and a skilled angler.\n\nCould I ask a favour of you? Stonevale has need of someone with your abilities.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Hostile Waters.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GET_QUEST_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GET_QUEST_1</lineTag>
+<lineText>Ever since the monsters drove us off the farm, the people of Stonevale have had to fish for food. But now, even that source of food is under threat!\n\nA few days ago a strange, shimmering fish appeared in the lake. I do not know where it came from, but the villagers started to call it a [CC00FF]Morthar[-] - after the mythical fish of the Otherworld.\n\nThe problem is - this invader is eating all the fish before we can catch them!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Then we must catch it.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GET_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GET_QUEST_2</lineTag>
+<lineText>Indeed. But that's where we ran into trouble. This [CC00FF]Morthar[-] rarely leaves the deep water in which it hunts. To catch it, we will need to draw it to the surface.\n\nLuckily, I have a plan. There are still some [FF3300]Barrels of Spoiled Meat[-] around the village. We can't eat the stuff, but we could use it to make [FFFF33]Chum[-].\n\nUse that when you fish, and the smell should draw the fish to you!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the barrels!</choiceText>
+<choiceAction>QUEST_ADD 2691</choiceAction>
+<choiceGoto>GET_QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GET_QUEST_3</lineTag>
+<lineText>Thank you! You'll need to search for the barrels. They should be scattered around the farm - just on the other side of the bridge.\n\nSmash three [FF3300]Barrels of Spoiled Meat[-] and bring me the [FFFF33]Spoiled Meat[-] inside. Then I'll make you some [FFFF33]Chum[-].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POST_CHUM</lineTag>
+<lineText>First, make sure you use the [FFFF33]Chum[-] before you go fishing. Without it, catching the fish will be almost impossible.\n\nYou can catch the [CC00FF]Morthar[-] at the [FF3300]Still Waters[-], at the hidden beach on the north side of Stonevale Lake.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MORE_CHUM</lineTag>
+<lineText>Have you used the [FFFF33]Chum[-] I gave you?\n\nI can make more, but you'll need to bring three pieces of [FFFF33]Spoiled Meat[-].</lineText>
+<choice>
+<choiceCondition>NOT_HAVE_ITEM 59919 1</choiceCondition>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>I need some more.</choiceText>
+<choiceAction>TOKENVENDOR 129</choiceAction>
+<choiceGoto>OPEN_QUEST_CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find the meat.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_QUEST</lineTag>
+<lineText>Well done [name]! Seems I bet on the right [class]. Take this reward on behalf of the whole village.\n\nI only wish I knew where this invader came from. I fear this may not be the last we've seen of these [CC00FF]Morthar[-].\n\nPlease, would you come back to check on the situation next week?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you, I will.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

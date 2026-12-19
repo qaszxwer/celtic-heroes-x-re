@@ -1,0 +1,299 @@
+<!-- Torch Druid -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 514 4</startCondition>
+<startGoto>GOT_ITEMS_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 514</startCondition>
+<startGoto>CURRENT_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 514</startCondition>
+<startGoto>OPEN_QUEST_SECOND_ENTRY</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 513</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 514</startCondition>
+<startGoto>OPEN_QUEST_SECOND_LOW_LEVEL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 513 1</startCondition>
+<startGoto>GOT_ITEMS_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 513</startCondition>
+<startGoto>CURRENT_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 513</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings, [class]. It is Beltane, festival of the sun god Belenus. As a Druid of Belenus, it is my duty to honour my protector by casting certain sacred plants into the great fire you see beside me. Alas, mischievous faeries have stolen these items - I would ask for your help in recovering them, [race], but I fear that you lack the experience for this challenge. Return when you reach level 13 and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Greetings, [class]. It is Beltane, festival of the sun god Belenus. As a Druid of Belenus, it is my duty to honour my protector by burning the last remnants of winter: pine cones, berries from the juniper tree, leaves of ivy and mistletoe. In this way we ask Belenus for a prosperous summer. Alas, mischievous faeries have stolen these items - if we are to receive Belenus' blessing this year, they must be recovered!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Sacred Summertime</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help you now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>You should begin with the Pine Cones, for these are the most important ingredients. They have been stolen from under my very nose by the Summermist Faeries. These faeries lurk just east of here. They hide in the long grass but run away whenever I get close. If you chase down these bothersome pests and recover three Pine Cones, then I will give you a special Sacred Torch as a reward. Will you aid me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the cones.</choiceText>
+<choiceAction>QUEST_ADD 513</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help you now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_FIRST</lineTag>
+<lineText>I've seen the little terrors running all over the place, and I've had to be especially vigilant for them coming near the fire! Tell me, have you recovered the Pine Cones?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 513 1</choiceAction>
+<choiceGoto>GOT_ITEMS_FIRST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_FIRST_2</lineTag>
+<lineText>Ah, the sun smiles on us, it seems! Thank you for returning these items to me, [name]. Please accept this Sacred Torch as a reward. With your help, this bonfire will burn brightly in devotion to Belenus!</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 29</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SECOND_STRAIGHT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 30</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SECOND_LOW_LEVEL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SECOND_STRAIGHT</lineTag>
+<lineText>Alas, the Summermist Faeries were not working alone, for their allies have come to assist them in their wickedness. Pixies have stolen the Juniper Berries, Imps have taken the Ivy Leaves, while my Mistletoe lies in the hands of the mischievous Sprites!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Rites of Summer</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SECOND_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help you now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SECOND_LOW_LEVEL</lineTag>
+<lineText>Alas, the Summermist Faeries were not working alone, for their allies have come to assist them in their wickedness. I would ask for your help, but the Faeries' leader, Shimmersun the Trickster would, I fear, be too great a challenge for you. Return to me when you are level 30 and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SECOND_ENTRY</lineTag>
+<!--<lineText>It is good to see you, [name], for once again I am in need of your help. The Summermist Faeries were not working alone, for their allies have come to assist them in their wickedness. Pixies have stolen the Juniper Berries, Imps have taken the Ivy Leaves, while my Mistletoe lies in the hands of the mischievous Sprites!</lineText>-->
+<lineText>It is good to see you, [name], for once again I am in need of your help. The Summermist Faeries were not working alone, for their allies have come to assist them in their wickedness. Pixies, Imps and Sprites have stolen my other items, while the Faerie's leader, Shimmersun the Trickster, commands the chaos. They must be stopped!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Rites of Summer</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SECOND_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help you now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SECOND_2</lineTag>
+<lineText>I need you bring to me three Juniper Berries, three Ivy Leaves and three branches of Mistletoe. You must also defeat the Faeries' leader Shimmersun the Trickster. If you do this then I will reward you with another special torch used for lighting the sacred fires of Belenus. Will you aid me?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where do I get the items?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ITEM_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the items.</choiceText>
+<choiceAction>QUEST_ADD 514</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help you now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ITEM_INFO</lineTag>
+<lineText>The Juniper Berries are found on the Summermist Pixies, in the southwest of Lir's Reach. The Ivy Leaves are carried by the Summermist Imps just east of Highshore Village. The Mistletoe has been taken by the Summermist Sprites, in the northeast of Lir's Reach. Shimmersun the Trickster is near Highshore Village.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Torch Rarity</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TORCH_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 514</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SECOND_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 514</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SECOND</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TORCH_INFO</lineTag>
+<lineText>The Festival Torch is the most common torch I have. The Fiery and Ritual Torches are both quite common, and the Burning Torch is the next most common after that. The Midsummer and Blazing Torches are rare, the Torch of Ceremony and Torch of the Magister even more so. The Torch of Sunlight is the second rarest torch I have, and the Torch of Belenus is the rarest - if you get one of those, you'll be very lucky!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ITEM_INFO</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_SECOND</lineTag>
+<lineText>You're back, [name]. The sun is shining, and I feel that good news is coming my way. You have the sacred items I asked for, yes? The Juniper Berries, Ivy Leaves and Mistletoe?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 514 4</choiceAction>
+<choiceGoto>GOT_ITEMS_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_SECOND_2</lineTag>
+<lineText pageNext="Thank you.">Truly, you must be blessed by the sun god himself, [name]! I have no doubt that these offerings will please Belenus, and ensure a prosperous summer for us all. Now for your reward - I have a number of different torches, so I'll just pick one at random... ah, this is a nice torch, please accept it, with thanks from all the Druids of Belenus.</lineText>
+
+<lineText>There is still more work to be done though, for many of my Juniper Berries, Ivy and Mistletoe are still missing. If you would like to help recover more of these items in return for another torch, you need only say.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Rites of Summer</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SECOND_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I've helped enough.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FIRST</lineTag>
+<lineText>I need you to loot three Pine Cones from the Summermist Faeries. You can find them hiding just east of here, and running from cover to cover, so you'll have to stay alert! If you bring me three Pine Cones I'll reward you with a special Torch of Belenus, to show that you have helped honour the sun god.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the cones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SECOND</lineTag>
+<lineText>I need you to bring me three Juniper Berries, three Ivy Leaves and three branches of Mistletoe. You must also defeat the Faeries' leader Shimmersun the Trickster, who can be found in the hills just south of here. If you do this, then I will reward you with a Summer Torch, chosen at random from the selection I have on me. This signifiers you as a true friend of Belenus.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where do I get the items?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ITEM_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

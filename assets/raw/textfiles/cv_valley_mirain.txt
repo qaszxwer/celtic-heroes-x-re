@@ -1,0 +1,408 @@
+<xml>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3357</startCondition>
+		<startGoto>POST_EX6</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_CURRENT 3357</startCondition>
+		<startGoto>POST_EX6</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3356</startCondition>
+		<startGoto>EX6_Q2_2_5</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3356 2</startCondition>
+		<startGoto>EX6_Q2_2</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3322</startCondition>
+		<startGoto>EX5_Q15_3_3</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3322 3</startCondition>
+		<startGoto>EX5_Q15_3</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3284</startCondition>
+		<startGoto>EX5_Q11_2_2</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3284 1</startCondition>
+		<startGoto>EX5_Q11_2_2</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3284 1</startCondition>
+		<startGoto>EX5_Q11_2</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_CURRENT 3283</startCondition>
+		<startGoto>EX5_Q9_4_1</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3282</startCondition>
+		<startGoto>EX5_Q9_4</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3282 2</startCondition>
+		<startGoto>EXPAC_5_QUEST_9</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3282 2</startCondition>
+		<startGoto>EXPAC_5_QUEST_9</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3275 4</startCondition>
+		<startGoto>EX5_Q2_4</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_CURRENT 3275</startCondition>
+		<startGoto>OPEN</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]Mirain is practically trembling. It's hard to tell if she's in awe or in fear as she looks upon the valley.[/i]\n\nThis...This is the domain of the gods. I did not expect thrones and halls, but...not this, either. Not broken stones and empty arches.</lineText>
+		<choice>
+			<choiceCondition>QUEST_CURRENT 3275</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>What does this mean?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EXPAC_5_QUEST_2</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave her be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_2</lineTag>
+		<lineText>Take a look around, [name]. See what you can find while I...While I try to look in my own way.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>You don't sound too sure.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EXPAC_5_QUEST_2_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_2_2</lineTag>
+		<lineText>I've yet to test the waters. I cannot say how much I would be able to sense here, and with what clarity...\n\n[i]She trails off, her attention no doubt drawn to the alien flow of power here.[/i]\n\nLet me know what you see, [name]. Spare no details.\n\nI'll try to breakthrough what hides my farsight here, but somehow I don't think I'll have much success.</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3275 0</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>I'll look around.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3275 0</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3275 4</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I've checked nearby.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q2_2</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>I'll explore.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q2_2</lineTag>
+		<lineText>[i]Mirain has gained her bearings somewhat. Her turns and the motions of her hands are more directional, her breathing steady.[/i]\n\n[i]She nods, but doesn't pull away from her 'studies', as if to maintain concentration while listening.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Tell her of the sphere and the arches.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q2_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q2_3</lineTag>
+		<lineText>The Occulus stone and the arches. I suspect they are portals. Ones we've yet to earn the right to enter - or ensure the safety therein.\n\nI'm not certain we can perform the usual methods of slaying for ingredients here. Seems I am out of my elements here, and of my depths...</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>But...?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q2_4</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q2_4</lineTag>
+		<lineText>Somewhere deeper in this valley is a presence, [name]. A presence similar to mine. Someone with the powers of a Seer.\n\nBut be warned...Crom is closer. Closer than it seems. His poison tinges this valley too.\n\nCross the valley, [name]. Seek the hidden Seer here. But be careful and be swift. I do not think we can remain here for too long and escape Crom's influence.</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3275 4</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I'm always careful.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3275 4</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>STAGE_COMPLETE 3275 4</choiceCondition>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>I will return with news.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_9</lineTag>
+		<lineText>[i]Mirain responds to your approach faster and from farther than usual. Looks like she's sufficiently familiarised herself with the Valley's magic, far more powerful than the mortal realm's.[/i]\n\n[i]She 'looks' to you as if you were accompanied by someone, and she offers an short bow of her head at the invisible guest.[/i]\n\nYou've found her, [name]. The Valley's Seer?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I have token of the Seer. Is she watching?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q9_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q9_2</lineTag>
+		<lineText>Perhaps she is. I bowed, just in case she is. Peer respect, yes?\n\nThe Token is one of Connection. Like a letter to the mind. May I?\n\n[i]She takes it in hand, and begins to draw from it whatever she can. The process is extremely brief.[/i]\n\nShe approves of your arrival, and she offers help, so long as we aid her in return.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Hardly surprising. What do we need?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q9_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q9_3</lineTag>
+		<lineText>She wants our help warding against Crom's influence, though that much is obvious, but this 'warding' extends to the reinforcement of Crom's prison, that consumed castle in the mountain. Fortunately, we've some experience in the matter.\n\nShe also wants you to know this: She may approve of our mission, but not of the means by which we reached her.\n\nHow did you find her, [name]?</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Recount your journey in the valley.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3282 2</choiceAction>
+			<choiceGoto>EX5_Q9_4</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q9_4</lineTag>
+		<lineText>Exiled Dwellers who cared for the realm...ritual worship...and ruins connected to Crom.\n\nThere will be time enough to mull over these. The discovery of the Valley is grand news. We must inform a few people.\n\nLet us meet in Highshore. I require aid to pen some letters.</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>It's All in Your Head</choiceText>
+			<choiceAction>QUEST_ADD 3283</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		
+	</line>
+
+	<line>
+		<lineTag>EX5_Q9_4_1</lineTag>
+		<lineText>Exiled Dwellers who cared for the realm...ritual worship...and ruins connected to Crom.\n\nThere will be time enough to mull over these. The discovery of the Valley is grand news. We must inform a few people.\n\nLet us meet in Highshore. I require aid to pen some letters.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Meet you there.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+
+	<line>
+		<lineTag>EX5_Q11_2</lineTag>
+		<lineText>There you are. You've arrived safely, I trust.\n\nAdamant Cian's aptitude with projection was...surprising. He took to it well, something I'd attribute to his familiarity with enchantment.\n\nNot to tell him this, but when his projection arrived, I felt a tinge of...Anger? Some sort of territorial response ring out from the mountains.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>He's arrived safely?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q11_2_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q11_2_1</lineTag>
+		<lineText>In spite of that response, yes, nothing has attempted to eject him yet. As projections, our presence is thin, and our influence is severely limited. It enables us to pass nearly unnoticed.\n\nHe has taken up a position near the Vestibule, at the consumed castle. See that he has all he needs, please?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>What's his purpose?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q11_2_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q11_2_2</lineTag>
+		<lineText>The Seer here seeks to ward the influence of Crom, and for that, Adamant Cian's expert eye shall be of great service to first make sense of the castle, then to reinforce it.\n\nIn what communication I could establish, I've touched on our plan to reawaken the slumbering gods. Pray, once you see her, politely ensure she understands our cause.</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3284 1</choiceCondition>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>I'll get going, then.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3284 1</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!--Quest 3322 "Arcane Arts & Crafts" ending-->
+
+	<line>
+		<lineTag>EX5_Q15_3</lineTag>
+		<lineText>I feel the Hiddenfolks' Seer has taken a liking to you, [name]. How goes our quest?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>They're warming to us, but their Seer doubts our plan.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q15_3_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q15_3_1</lineTag>
+		<lineText>I suspected she might. No matter, it is - from the Villagers' standpoint - quite an absurd notion, I admit.\n\nWe will continue on when and how we can.\n\nWhat is she like, their Seer? I have the impression she's quite powerful in spirit.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Describe the Faerie-Seer.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q15_3_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q15_3_2</lineTag>
+		<lineText>A faerie? Truly? That explains her strength and what challenge it is to simply hold a straightforward mental conversation with her...\n\nPerhaps her behavior is exascerbated by proximity to the castle. None are exempt, it seems. Nevertheless...</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Our work continues.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3322 3</choiceAction>
+			<choiceGoto>EX5_Q15_3_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q15_3_3</lineTag>
+		<lineText>Our work continues, indeed. For now, content yourself with garnering their favour inch-by-inch. What they have to offer may be of great use to us. And to you, especially.\n\nSeek out their envoy whenever they've an outstanding task for you, and you shall rise in their opinion in due time.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Till next time.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+<!-- 6.0.0 Quest -->
+
+	<line>
+		<lineTag>EX6_Q2_2</lineTag>
+		<lineText>[i]For a moment there, it looked like Mirain perceived you as some kind of dangerous presence. She calms down when she recognises you.[/i]\n\nWhat happened to you, [name]? You've corruption, and...anguish, and torture clung on to you like a cloud.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Speak of the Seething Leystone.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q2_2_1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>I'll explain later.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q2_2_1</lineTag>
+		<lineText>I see...There is no mistaking it. That presence is Crom, but perhaps...mutated from how he is meant to be. Demonic as he may be, he is still a god, and the imprisonment should not have changed him so drastically.\n\nAnd this talk of a betraying mother? Had the Morrigan done something to him?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>What are you thinking?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q2_2_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q2_2_2</lineTag>
+		<lineText>That if even a child of the Morrigan could be broken so, then the divine gods...No. I will not allow myself this fear. This only furthers my conviction.\n\nPray, tell me how fares you alliance with the Hiddenfolks?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Speak of the Hiddenfolks' view.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q2_2_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q2_2_3</lineTag>
+		<lineText>[i]The lines in Mirain's face creases over with worry.[/i].\n\nSo their Seer has gone mad and reckless. How excellent. At least their Artificer remains open with her assistance.\n\nAnd Cian? How is he faring? I worry I've let him project too close to the Castle...</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Speak of Adamant Cian.[/i]</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX6_Q2_2_4</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q2_2_4</lineTag>
+		<lineText>He is of the same opinion, then. I daresay he and I are of the same mind, too, on the matter of Crom's influences.\n\nIf he so recklessly and desperately reach out to the monsters of the Valley, then we must stem his tide where he looms.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>The direct approach, then?</choiceText>
+			<choiceAction>STAGE_COMPLETE 3356 2</choiceAction>
+			<choiceGoto>EX6_Q2_2_5</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX6_Q2_2_5</lineTag>
+		<lineText>We cannot fight a god, but his feebler agents and his corporeal avatar...perhaps.\n\nOnce again we must rely on your might as a [class], [name].</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>What am I hunting?</choiceText>
+			<choiceAction>STAGE_COMPLETE 3356 2</choiceAction>
+			<choiceGoto>POST_EX6</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>POST_EX6</lineTag>
+		<lineText>Seek out these great fiends in the valley and slay them where they stand.\n\nMeanwhile, I will take advantage of the Faerie-Seer's infuriating whimsy to probe further.\n\nShould Crom soon appear in an avatar form, you may yet stand a chance. Good hunting to you.</lineText>
+		<choice>
+			<choiceCondition>QUEST_AVAILABLE 3357</choiceCondition>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Bleeding Stone.</choiceText>
+			<choiceAction>QUEST_ADD 3357</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>This will have to wait.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

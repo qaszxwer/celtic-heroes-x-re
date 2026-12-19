@@ -1,0 +1,145 @@
+<xml>
+
+<!-- Magic Carpet Trader -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ah, a [race]! Never in my life had I seen one of your kind before I came here. I am Rasool the Mystic, a wanderer from the Great Desert far to the... well, I cannot tell you where it is from here. I was flying on my magic carpet, and was blown off course by a fell wind. I quite lost my bearings. When the summer ends I will take to the skies once again, but while I am here I might as well make the most of my time.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>I am selling a small selection of magic carpets in a range of colours, that will allow you too to fly over this land in style. Perhaps you would like to take a look at what I have?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yellow Carpets</choiceText>
+<choiceAction>SHOP 1021</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Green Carpets</choiceText>
+<choiceAction>SHOP 1022</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Pink Carpets</choiceText>
+<choiceAction>SHOP 1023</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More colours</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_3</lineTag>
+<lineText>I am selling a small selection of magic carpets in a range of colours, that will allow you too to fly over this land in style. Perhaps you would like to take a look at what I have?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Turquoise Carpets</choiceText>
+<choiceAction>SHOP 1024</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Blue Carpets</choiceText>
+<choiceAction>SHOP 1025</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Purple Carpets</choiceText>
+<choiceAction>SHOP 1026</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More colours</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_4</lineTag>
+<lineText>I am selling a small selection of magic carpets in a range of colours, that will allow you too to fly over this land in style. Perhaps you would like to take a look at what I have?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Red Carpets</choiceText>
+<choiceAction>SHOP 1027</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Black Carpets</choiceText>
+<choiceAction>SHOP 1028</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>More colours</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>May the desert winds always guide you home, friend.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Can I see the carpets again?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

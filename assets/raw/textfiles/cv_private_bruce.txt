@@ -1,0 +1,119 @@
+<!-- Private Bruce -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2349</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+	
+<start>
+<startCondition>QUEST_CURRENT 2349</startCondition>
+<startGoto>CURRENT_ROLLING</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2349</startCondition>
+<startGoto>OPEN_ROLLING</startGoto>
+</start>
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>You're doing some great work for Clan MacCroin, [class]. It's great to have a hero of your ability helping us out and driving the Connacht back from Shalemont and our clan lands.\n\nI may need your help soon but I'd pay heed to [00CC00]Mage Fallon[-] until he suggests you speak to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ROLLING</lineTag>
+<lineText>Nice work with Marshal Gannon, [name].\n\nYou're getting quite a name for yourself here and I was wondering if you could do something else for Clan MacCroin?</lineText>
+<choice>
+<choiceOptions>[Q][H]</choiceOptions>
+<choiceText>Rolling Stone.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ROLLING_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ROLLING_2</lineTag>
+<lineText>We told a number of people to escape into [FFFF33]Stonevale[-], to avoid the bloodshed that always comes with war, and I would like to know they are alright.\n\nThere was a druid of Cernunnos with them, a lady called [00CC00]Ula Thistlethorn[-], and she said she would stay near the [FFFF33]Northern Woods Leystone[-] to report anything that happened.\n\nCould you see they are all well.</lineText>
+<choice>
+<choiceOptions>[Y][H]</choiceOptions>
+<choiceText>I'll find Ula.</choiceText>
+<choiceAction>QUEST_ADD 2349</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ROLLING</lineTag>
+<lineText>I need you to go and speak with [00CC00]Ula Thistlethorn[-].\n\nShe is in the [FFFF33]Northern Woods Leystone[-], close to the entrance to [FFFF33]Stonevale[-]  itself.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find Ula.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thank you for finding Ula Thistelthorn, [name], I know you'll be of help to her as you continue your adventures.\n\nWell met hero, travel safe.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Halloween 2014 Quest Line
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail, [class]. I can see you know how to handle yourself, but don't underestimate these Connacht soldiers. I can take a hit with the best of them, but we only just escaped across the bridge with our lives. Watch out for the Blademasters in the valley below, they're partic... ah! Ooh, sorry about that. I think I've broken a rib.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FALL2014_QUEST</lineTag>
+<lineText>Ooh... that was very strange. I remember being bitten by a spider, then everything is a blur.\n\nAll I can recall after that is a swimming sensation in my head, and the sound of hundreds of tiny legs all scuttling together... then suddenly, you're standing in front of me with some sort of talisman.\n\nI don't know what you did, but I'm certainly feeling better.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm glad you're better.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+-->
+
+</xml>

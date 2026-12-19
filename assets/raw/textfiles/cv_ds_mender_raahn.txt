@@ -1,0 +1,227 @@
+<xml>
+
+<!-- Mender Raahn -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<!-- Logic -->
+
+<start>
+<startCondition>QUEST_COMPLETE 2673</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2673 2</startCondition>
+<startGoto>CURRENT_DEATHMUTE_4</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2673 1</startCondition>
+<startGoto>CURRENT_DEATHMUTE_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2673 0</startCondition>
+<startGoto>CURRENT_DEATHMUTE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2670</startCondition>
+<startGoto>CURRENT_SNAKE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2670</startCondition>
+<startGoto>OPEN_SNAKE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2669</startCondition>
+<startCondition>LEVEL_LESS_THAN 121</startCondition>
+<startGoto>OPEN_SNAKE_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2922</startCondition>
+<startGoto>CURRENT_DOUBLE</startGoto>
+</start>
+
+<!-- Open -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Oh, hello there.\n\nIf you don't mind, I'm a bit busy tending to some rather important work. Perhaps we could talk another time, when I'm not quite so focused on things.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- The Talented Snake -->
+
+
+<line>
+<lineTag>OPEN_SNAKE_NOT</lineTag>
+<lineText>Ah, [name] was it? Finlow has told me all about the aid you've provided to us.\n\nI have something you could help me with, but I fear at this stage you aren't ready.\n\n[FFFF33]Return and speak with me when you reach [00CCFF]level 121[-] and we can get on with things.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What should I do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SNAKE_NOT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SNAKE_NOT_2</lineTag>
+<lineText>From what I hear, [FFFF33]Danil the Fleet still requires assistance cleaning up the dregs of resistance in the western part of the sewers.[-]\n\nPerhaps you should pay him a visit and assist him until you're feeling stronger?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SNAKE</lineTag>
+<lineText>Such perfect timing [name]!\n\nI need your assistance with a...delicate matter, that requires discretion. It's something I'd rather keep hidden from the others here...</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Talented Snake</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SNAKE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SNAKE_2</lineTag>
+<lineText>I've been reading through Drevin's manual, the one you recovered, seeking for a way to reverse engineer the poison that the Hawkhurst use. I suspect that is what ails Denwal...\n\nHowever, I have reached the peak of my ability. I am no alchemist, but I know of someone who is...and who is particularly talented when it comes to poisons.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Who?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SNAKE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SNAKE_3</lineTag>
+<lineText>A man called [00CC00]Delph the Poisoner[-], who makes his home in Fingal's Cave. Normally I'd be above asking for his help, but this is a dire situation.\n\n[FFFF33]I want you to head to Fingal's Cave and speak with [00CC00]Delph[-] about assisting us here. Show him my notes, he'll be able to do the rest.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2670</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not comfortable with this.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Deathmute -->
+
+<line>
+<lineTag>CURRENT_DEATHMUTE</lineTag>
+<lineText>Ah, you've returned!\n\nDid he help? He didn't make too many outlandish requests did he? Do you have the cure?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Relax, I do.</choiceText>
+<choiceAction>STAGE_COMPLETE 2673 0</choiceAction>
+<choiceGoto>CURRENT_DEATHMUTE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DEATHMUTE_2</lineTag>
+<lineText>Such a dark colour, but if he's sure that this will help, then I trust him.\n\n[FFFF33]Administer the antidote to Denwal the Mad, and see if you can get any sense out of him.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DEATHMUTE_3</lineTag>
+<lineText>Quick as you can, [name], [FFFF33]administer the antidote to Denwal the Mad and see if you can get any sense out of him.[-]\n\nHopefully it won't be too late...</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DEATHMUTE_4</lineTag>
+<lineText>You managed to speak with Denwal? The antidote worked? Incredible!\n\n[FFFF33]I'm sure Boone will want to hear your report on the matter, you should speak with him.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thank you for your help with Denwal, [name].\n\nI'll be monitoring his condition and making sure he gets the best treatment possible as he recovers.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_SNAKE</lineTag>
+<lineText>What are you doing back so soon [name]?\n\nUnless you've had some sort of alchemical epiphany, [FFFF33]I want you to head to Fingal's Cave and speak with [00CC00]Delph the Poisoner[-] about our situation here.[-]\n\nI'm not happy about it, but that's the situation I'm stuck in right now.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DOUBLE</lineTag>
+<lineText>I'm still poring over this book that Finlow passed over, [name], you did a fine job bringing it here.\n\n[FFFF33]You'll need to finish any quests that you're currently on for [00CC00]Danil the Fleet[-] before I can send you on your next questline![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+
+</xml>

@@ -1,0 +1,93 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 458</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 458 6</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 458 5</startCondition>
+<startGoto>CURRENT_MINER</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<!--<lineText>Aaargh, I'm so ill.</lineText>-->
+<lineText>*Cough*... urgh... stay back, [race]! I know not when the madness will take me...</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 458 5</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Offer purified water.</choiceText>
+<choiceAction>STAGE_COMPLETE 458 5</choiceAction>
+<choiceGoto>GIVE_WATER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 458 5</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GIVE_WATER</lineTag>
+<!--<lineText>Ah, thank you, [class], now I feel much better. You should go and talk to the next miner now.</lineText>-->
+<lineText>Ah... I can feel my thoughts becoming my own once again. Thank you, [race]. You should go and give that water to the other afflicted miners now.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MINER</lineTag>
+<lineText>You should go and give that water to the other afflicted miners now.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<!--<lineText>I feel much better now, [class], thanks to you.</lineText>-->
+<lineText>My thoughts are my own once again. Thank you, [race]. Soon I shall be well enough to move, and then we shall return to the Expedition Encampment.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

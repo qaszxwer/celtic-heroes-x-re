@@ -1,0 +1,188 @@
+<xml>
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome, [name]. Are you looking to get yourself a new pet? \n\nYou have come to the right place! I will take your old pet and find him a good home, then I can trade you some Pet Tokens in return. So which pets interest you today?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Hares.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HARE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Mastiffs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MASTIFF</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Wolves.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Spirits.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIRIT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing, thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_HARE</lineTag>
+<lineText>Welcome [name]. So you're looking to exchange your Hare? Which type of Hare do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Brown Hare.</choiceText>
+<choiceAction>TOKENVENDOR 114</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>White Hare.</choiceText>
+<choiceAction>TOKENVENDOR 115</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Hare.</choiceText>
+<choiceAction>TOKENVENDOR 116</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Golden Hare.</choiceText>
+<choiceAction>TOKENVENDOR 117</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_MASTIFF</lineTag>
+<lineText>Welcome [name]. So you're looking to exchange your Mastiff? Which type of Mastiff do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Brown Mastiff.</choiceText>
+<choiceAction>TOKENVENDOR 118</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Tan Mastiff.</choiceText>
+<choiceAction>TOKENVENDOR 119</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Mastiff.</choiceText>
+<choiceAction>TOKENVENDOR 120</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Silver Mastiff.</choiceText>
+<choiceAction>TOKENVENDOR 121</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WOLF</lineTag>
+<lineText>Welcome [name]. So you're looking to exchange your Wolf? Which type of Wolf do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Brown Wolf.</choiceText>
+<choiceAction>TOKENVENDOR 122</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Grey Wolf.</choiceText>
+<choiceAction>TOKENVENDOR 123</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Wolf.</choiceText>
+<choiceAction>TOKENVENDOR 124</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Red Wolf.</choiceText>
+<choiceAction>TOKENVENDOR 125</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SPIRIT</lineTag>
+<lineText>Welcome [name]. So you're looking to exchange your Spirit? Which type of Spirit do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Magic Spirit.</choiceText>
+<choiceAction>TOKENVENDOR 126</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Nature Spirit.</choiceText>
+<choiceAction>TOKENVENDOR 127</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- After -->
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Thanks for trading with me.\n\nIs there anything else I can help you with?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Keep trading?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

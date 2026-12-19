@@ -1,0 +1,343 @@
+<!-- Faolan MacDougall Dialogue
+Occupation: Second in command of the Dunstaffnage Guard
+Location: Dunstaffnage Castle
+Associated Quests: Defector, Talk to Alan, Message
+Faction: Clan MacDougall
+-->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 3 0</startCondition>
+<startGoto>MESSAGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail, warrior. In troubled times like these, it's good to see Scots with a blade at their side. How may I help you?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What should I do now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PURPOSE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Who are you?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I'm looking for work.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WORK</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>PURPOSE</lineTag>
+<lineText>Your destiny, my friend, is your own. You're safe here in the confines of the castle, and you can buy weapons and armour here as well. Outside these walls lies a world of danger, but also, of adventure.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Who are you?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I'm looking for work.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WORK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>WORK</lineTag>
+<lineText>If you want to assist the guards, you should speak to Alan MacDougall. He's on patrol in the courtyard at the moment. If your purse is feeling a little light, I'm sure he'll have some tasks for you.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction>QUEST_ADD 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any other work?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OTHER_WORK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Who are you?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Hello again warrior. Can I help you?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any other work?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OTHER_WORK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Who are you?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OTHER_WORK</lineTag>
+<lineText>There are many people here in the Oban Coast looking to hire warriors like yourself, and many groups and guilds looking for new recruits. You'll have to ask around. Just be sure you keep on the right side of the law.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction>QUEST_ADD 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>My name is Faolan MacDougall, and I command the castle guard in lieu of Captain Donnan. I would bid you welcome, but you have, alas, come at a time fraught with peril.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What do you mean?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Peril? I'm out of here!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_3</lineTag>
+<lineText>Clan MacDougall is the strongest clan in the Isles, and so the task of repelling the Viking invaders falls largely on our shoulders. Shoulders which, though broad, feel the weight of their responsibilies.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Continue.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Skip to the end.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DESERT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I have to go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_4</lineTag>
+<lineText>At the moment our Clan Chief Ewan MacDougall is away to the South, and Captain Donnan our commander has gone east to tackle an incursion of raiders.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Continue.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_5</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Skip to the end.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DESERT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I have to go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_5</lineTag>
+<lineText>However, Captain Donnan and his men should have returned yesterday evening. Which can only mean things have not gone well.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>So what's happened?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_6</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Skip to the end.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DESERT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I have to go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_6</lineTag>
+<lineText>Donnan is no fool. I've served under him for years. I assumed the Captain would have enjoyed an easy victory against these Norsemen, which is why the lack of news makes me... uneasy.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What will you do now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_7</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Skip to the end.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DESERT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I have to go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_7</lineTag>
+<lineText>The castle is woefully undermanned, I can't spare any men. What I need is someone to track where the Captain went, and find out what happened to him.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DESERT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Well it won't be me.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>EXIT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DESERT</lineTag>
+<lineText>Truly? I must tell you warrior, this will likely be long and dangerous journey that you are about to embark upon.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I'm ready.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DESERT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Actually, not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>DESERT_2</lineTag>
+<lineText>Then I want you to follow Captain Donnan's trail and find out what happened to him. Report back to me when you know anything. And of course, try not to get yourself killed.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Yes sir!</choiceText>
+<choiceAction>QUEST_ADD 7</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>And I get paid... when?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PAID</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I've changed my mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>EXIT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PAID</lineTag>
+<lineText>Yes, you'll get an ample reward. In time though, you may come to understand that Scotland's worth cannot be measured in gold and silver. Now, will you do this task?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 7</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I'm not doing it.</choiceText>
+<choiceAction>EXIT</choiceAction>
+</choice>
+</line>
+
+<line>
+<lineTag>EXIT</lineTag>
+<lineText>I'm not here to force you into service warrior, but I would value your help. I look forward to speaking with you again.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MESSAGE</lineTag>
+<lineText>Hello there warrior. How can I help you?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Tell him the message.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MESSAGE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MESSAGE_2</lineTag>
+<lineText>Winter has passed and Spring draws near... I see. Give Katherine this coin in return. She'll know what it means.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I will. Farewell.</choiceText>
+<choiceAction>STAGE_COMPLETE 3 0</choiceAction>
+<choiceAction>REWARD 15029 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>
+

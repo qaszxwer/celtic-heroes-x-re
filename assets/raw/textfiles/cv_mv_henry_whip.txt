@@ -1,0 +1,72 @@
+<!-- Henry Whiplash -->
+ 
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2515</startCondition>
+<startGoto>INFO_DEAD_END</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 2515 4</startCondition>
+<startGoto>INFO_DEAD_END</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2515 4</startCondition>
+<startGoto>INFO_DEAD</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The anguish of defeat is scoured into this man's face.\n\nLeft alone in the dark to defeat the enemies from the shadows.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DEAD</lineTag>
+<lineText>Henry lies were he fought.\n\nBuying time for Lara and Alan to escape yet, unfortunately, in vain.\n\nOnce the last part is retrieved then Logan must be told the terrible news.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>The Skur shall pay!</choiceText>
+<choiceAction>STAGE_COMPLETE 2515 4</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DEAD_END</lineTag>
+<lineText>Henry fought bravely to try and save his comrades and friends.\n\nYou spend a moment to honour his life before moving on to take vengeance for his death.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

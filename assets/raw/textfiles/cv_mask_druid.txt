@@ -1,0 +1,695 @@
+<!-- High Druid of the Sun -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 347</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 347 1</startCondition>
+<startGoto>GOT_SUNSTONES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 346 1</startCondition>
+<startGoto>GOT_SUNSTONES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 345 1</startCondition>
+<startGoto>GOT_SUNSTONES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 344 1</startCondition>
+<startGoto>GOT_SUNSTONES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 343 1</startCondition>
+<startGoto>GOT_SUNSTONES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 342 1</startCondition>
+<startGoto>GOT_SUNSTONES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 341 1</startCondition>
+<startGoto>GOT_SUNSTONES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 340 1</startCondition>
+<startGoto>GOT_SUNSTONES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 339 1</startCondition>
+<startGoto>GOT_SUNSTONES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 347</startCondition>
+<startGoto>OPEN_QUEST_MASK_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 346</startCondition>
+<startGoto>OPEN_QUEST_MASK_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 345</startCondition>
+<startGoto>OPEN_QUEST_MASK_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 344</startCondition>
+<startGoto>OPEN_QUEST_MASK_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 343</startCondition>
+<startGoto>OPEN_QUEST_MASK_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 342</startCondition>
+<startGoto>OPEN_QUEST_MASK_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 341</startCondition>
+<startGoto>OPEN_QUEST_MASK_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 340</startCondition>
+<startGoto>OPEN_QUEST_MASK_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 347 0</startCondition>
+<startGoto>CURRENT_MASK_WHITE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 346 0</startCondition>
+<startGoto>CURRENT_MASK_PURPLE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 345 0</startCondition>
+<startGoto>CURRENT_MASK_BLUE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 344 0</startCondition>
+<startGoto>CURRENT_MASK_TURQUOISE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 343 0</startCondition>
+<startGoto>CURRENT_MASK_GREEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 342 0</startCondition>
+<startGoto>CURRENT_MASK_YELLOW</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 341 0</startCondition>
+<startGoto>CURRENT_MASK_ORANGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 340 0</startCondition>
+<startGoto>CURRENT_MASK_PINK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 339 0</startCondition>
+<startGoto>CURRENT_MASK_RED</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_QUEST_MASK_1</lineTag>
+<lineText pageNext="Next.">Greetings, [class]. My name is Bragen. I am a follower of the god Lugh, one of the Celtic gods of the sun. He ensures that summer stretches late into the year, so that the harvest will be good, and autumn and winter will not take a heavy toll on our lives. Of course, it is our duty to pay homage to Lugh, so that he sees that we are worthy and deigns to continue his protection of us.</lineText>
+
+<lineText>During the Midsummer festival, I play the role of messenger. People bring gifts to Lugh, and I bless them and store them in our stockpile, before we eventually dedicate them to Lugh at the end of the festival. It's an old tradition, and a popular one. Maybe you'd like to participate?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Sunstones for Lugh</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_MASK_1_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_MASK_1_2</lineTag>
+<lineText></lineText>
+<lineText pageNext="Next.">The gifts in question are called Sunstones, rocks that have some of the sun's light and warmth trapped within them. Every year these are scattered throughout Lir's Reach, and they must be retrieved. If we do not offer enough Sunstones to Lugh, he will turn his face from us and we will be in for a long, hard winter.</lineText>
+
+<lineText>Of course, Lugh is a generous and benevolent god. For everyone who brings Sunstones to Lugh, I have a special Mask of Lugh. If you bring me five Green Sunstones, I will give you a Red Mask of Lugh. Would you like to help gather Sunstones for Lugh, [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>QUEST_ADD 339</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SUNSTONES</lineTag>
+<lineText>Hello again, [name]. Do you have the Sunstones?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 339 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, offer them to Lugh.</choiceText>
+<choiceAction>STAGE_COMPLETE 339 1</choiceAction>
+<choiceGoto>GOT_SUNSTONES_RED</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 340 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, offer them to Lugh.</choiceText>
+<choiceAction>STAGE_COMPLETE 340 1</choiceAction>
+<choiceGoto>GOT_SUNSTONES_PINK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 341 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, offer them to Lugh.</choiceText>
+<choiceAction>STAGE_COMPLETE 341 1</choiceAction>
+<choiceGoto>GOT_SUNSTONES_ORANGE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 342 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, offer them to Lugh.</choiceText>
+<choiceAction>STAGE_COMPLETE 342 1</choiceAction>
+<choiceGoto>GOT_SUNSTONES_YELLOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 343 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, offer them to Lugh.</choiceText>
+<choiceAction>STAGE_COMPLETE 343 1</choiceAction>
+<choiceGoto>GOT_SUNSTONES_GREEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 344 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, offer them to Lugh.</choiceText>
+<choiceAction>STAGE_COMPLETE 344 1</choiceAction>
+<choiceGoto>GOT_SUNSTONES_TURQUOISE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 345 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, offer them to Lugh.</choiceText>
+<choiceAction>STAGE_COMPLETE 345 1</choiceAction>
+<choiceGoto>GOT_SUNSTONES_BLUE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 346 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, offer them to Lugh.</choiceText>
+<choiceAction>STAGE_COMPLETE 346 1</choiceAction>
+<choiceGoto>GOT_SUNSTONES_PURPLE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 347 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, offer them to Lugh.</choiceText>
+<choiceAction>STAGE_COMPLETE 347 1</choiceAction>
+<choiceGoto>QUEST_MASKS_END</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SUNSTONES_RED</lineTag>
+<lineText pageNext="Next.">Well done, [name]! Lugh will be pleased indeed with your offerings. Please accept this Red Mask of Lugh as a reward.</lineText>
+
+<lineText>There are still more masks that I have to offer to those who bring back more Sunstones for Lugh. You are required to do no more than you have already done, [class], but if you would like to aid us further you are welcome. What say you?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Pink Mask</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MASK_PINK</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SUNSTONES_PINK</lineTag>
+<lineText pageNext="Next.">Well done, [name]! Lugh will be pleased indeed with your offerings. Please accept this Pink Mask of Lugh as a reward.</lineText>
+
+<lineText>There are still more masks that I have to offer to those who bring back more Sunstones for Lugh. You are required to do no more than you have already done, [class], but if you would like to aid us further you are welcome. What say you?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Orange Mask</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MASK_ORANGE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SUNSTONES_ORANGE</lineTag>
+<lineText pageNext="Next.">Well done, [name]! Lugh will be pleased indeed with your offerings. Please accept this Orange Mask of Lugh as a reward.</lineText>
+
+<lineText>There are still more masks that I have to offer to those who bring back more Sunstones for Lugh. You are required to do no more than you have already done, [class], but if you would like to aid us further you are welcome. What say you?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Yellow Mask</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MASK_YELLOW</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SUNSTONES_YELLOW</lineTag>
+<lineText pageNext="Next.">Well done, [name]! Lugh will be pleased indeed with your offerings. Please accept this Yellow Mask of Lugh as a reward.</lineText>
+
+<lineText>There are still more masks that I have to offer to those who bring back more Sunstones for Lugh. You are required to do no more than you have already done, [class], but if you would like to aid us further you are welcome. What say you?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Green Mask</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MASK_GREEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SUNSTONES_GREEN</lineTag>
+<lineText pageNext="Next.">Well done, [name]! Lugh will be pleased indeed with your offerings. Please accept this Green Mask of Lugh as a reward.</lineText>
+
+<lineText>There are still more masks that I have to offer to those who bring back more Sunstones for Lugh. You are required to do no more than you have already done, [class], but if you would like to aid us further you are welcome. What say you?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Turquoise Mask</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MASK_TURQUOISE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SUNSTONES_TURQUOISE</lineTag>
+<lineText pageNext="Next.">Well done, [name]! Lugh will be pleased indeed with your offerings. Please accept this Turquoise Mask of Lugh as a reward.</lineText>
+
+<lineText>There are still more masks that I have to offer to those who bring back more Sunstones for Lugh. You are required to do no more than you have already done, [class], but if you would like to aid us further you are welcome. What say you?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Blue Mask</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MASK_BLUE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SUNSTONES_BLUE</lineTag>
+<lineText pageNext="Next.">Well done, [name]! Lugh will be pleased indeed with your offerings. Please accept this Blue Mask of Lugh as a reward.</lineText>
+
+<lineText>There are still more masks that I have to offer to those who bring back more Sunstones for Lugh. You are required to do no more than you have already done, [class], but if you would like to aid us further you are welcome. What say you?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Purple Mask</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MASK_PURPLE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SUNSTONES_PURPLE</lineTag>
+<lineText pageNext="Next.">Well done, [name]! Lugh will be pleased indeed with your offerings. Please accept this Purple Mask of Lugh as a reward.</lineText>
+
+<lineText>There are still more masks that I have to offer to those who bring back more Sunstones for Lugh. You are required to do no more than you have already done, [class], but if you would like to aid us further you are welcome. What say you?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>White Mask</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MASK_WHITE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_MASK_ALL</lineTag>
+<lineText>Lugh is pleased with your offerings, friend, but the sun god's benevolence is as wide as the endless ocean. There are still more masks that I have to offer to those who bring back more Sunstones for Lugh. You are required to do no more than you have already done, [class], but if you would like to aid us further you are welcome. What say you?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 340</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Pink Mask</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MASK_PINK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 341</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Orange Mask</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MASK_ORANGE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 342</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Yellow Mask</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MASK_YELLOW</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 343</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Green Mask</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MASK_GREEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 344</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Turquoise Mask</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MASK_TURQUOISE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 345</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Blue Mask</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MASK_BLUE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 346</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Purple Mask</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MASK_PURPLE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 347</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>White Mask</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MASK_WHITE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_MASK_PINK</lineTag>
+<lineText>Well, [name]. There are many rewards for those who choose to offer further gifts to Lugh. If you find ten Yellow Sunstones and bring them to me, you will have earned the right to wear a Pink Mask of Lugh. Do you wish to help find the Sunstones for Lugh?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the Sunstones.</choiceText>
+<choiceAction>QUEST_ADD 340</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_MASK_ORANGE</lineTag>
+<lineText>Well, [name]. There are many rewards for those who choose to offer further gifts to Lugh. If you find twenty Yellow Sunstones and bring them to me, you will have earned the right to wear an Orange Mask of Lugh. Do you wish to help find the Sunstones for Lugh?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the Sunstones.</choiceText>
+<choiceAction>QUEST_ADD 341</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_MASK_YELLOW</lineTag>
+<lineText>Well, [name]. There are many rewards for those who choose to offer further gifts to Lugh. If you find fifty Yellow Sunstones and bring them to me, you will have earned the right to wear a Yellow Mask of Lugh. Do you wish to help find the Sunstones for Lugh?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the Sunstones.</choiceText>
+<choiceAction>QUEST_ADD 342</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_MASK_GREEN</lineTag>
+<lineText>Well, [name]. There are many rewards for those who choose to offer further gifts to Lugh. If you find one hundred Yellow Sunstones and bring them to me, you will have earned the right to wear a Green Mask of Lugh. Do you wish to help find the Sunstones for Lugh?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the Sunstones.</choiceText>
+<choiceAction>QUEST_ADD 343</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_MASK_TURQUOISE</lineTag>
+<lineText>Well, [name]. There are many rewards for those who choose to offer further gifts to Lugh. If you find one hundred and fifty Yellow Sunstones and bring them to me, you will have earned the right to wear a Turquoise Mask of Lugh. Do you wish to help find the Sunstones for Lugh?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the Sunstones.</choiceText>
+<choiceAction>QUEST_ADD 344</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_MASK_BLUE</lineTag>
+<lineText>Well, [name]. There are many rewards for those who choose to offer further gifts to Lugh. If you find two hundred and fifty Yellow Sunstones and bring them to me, you will have earned the right to wear a Blue Mask of Lugh. Do you wish to help find the Sunstones for Lugh?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the Sunstones.</choiceText>
+<choiceAction>QUEST_ADD 345</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_MASK_PURPLE</lineTag>
+<lineText>Well, [name]. There are many rewards for those who choose to offer further gifts to Lugh. If you find five hundred Yellow Sunstones and bring them to me, you will have earned the right to wear a Purple Mask of Lugh. Do you wish to help find the Sunstones for Lugh?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the Sunstones.</choiceText>
+<choiceAction>QUEST_ADD 346</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_MASK_WHITE</lineTag>
+<lineText>Well, [name]. There are many rewards for those who choose to offer further gifts to Lugh. If you find one thousand Yellow Sunstones and bring them to me, you will have earned the right to wear a White Mask of Lugh. Do you wish to help find the Sunstones for Lugh?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the Sunstones.</choiceText>
+<choiceAction>QUEST_ADD 347</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_MASKS_END</lineTag>
+<lineText>I am astonished, [class]. With the Sunstones you have brought, you revere Lugh with a passion that would put even the most fervent of us to shame. Surely Lugh himself will take you to the Blessed Isles when your time in this land comes to an end. Here, [name], take this White Mask of Lugh, and wear it with pride. Farewell friend, may the sun always shine upon you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MASK_RED</lineTag>
+<lineText>If you find five Green Sunstones and bring them to me, you will have earned the right to wear a Red Mask of Lugh. You can find the Sunstones in Lir's Reach, the Tavern, and the Arena.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Sunstones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MASK_PINK</lineTag>
+<lineText>If you find ten Yellow Sunstones and bring them to me, you will have earned the right to wear a Pink Mask of Lugh. You can find the Sunstones in Lir's Reach, the Tavern, and the Arena.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Sunstones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MASK_ORANGE</lineTag>
+<lineText>If you find twenty Yellow Sunstones and bring them to me, you will have earned the right to wear an Orange Mask of Lugh. You can find the Sunstones in Lir's Reach, the Tavern, and the Arena.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Sunstones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MASK_YELLOW</lineTag>
+<lineText>If you find fifty Yellow Sunstones and bring them to me, you will have earned the right to wear a Yellow Mask of Lugh. You can find the Sunstones in Lir's Reach, the Tavern, and the Arena.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Sunstones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MASK_GREEN</lineTag>
+<lineText>If you find one hundred Yellow Sunstones and bring them to me, you will have earned the right to wear a Green Mask of Lugh. You can find the Sunstones in Lir's Reach, the Tavern, and the Arena.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Sunstones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MASK_TURQUOISE</lineTag>
+<lineText>If you find one hundred and fifty Yellow Sunstones and bring them to me, you will have earned the right to wear a Turquoise Mask of Lugh. You can find the Sunstones in Lir's Reach, the Tavern, and the Arena.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Sunstones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MASK_BLUE</lineTag>
+<lineText>If you find two hundred and fifty Yellow Sunstones and bring them to me, you will have earned the right to wear a Blue Mask of Lugh. You can find the Sunstones in Lir's Reach, the Tavern, and the Arena.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Sunstones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MASK_PURPLE</lineTag>
+<lineText>If you find five hundred Yellow Sunstones and bring them to me, you will have earned the right to wear a Purple Mask of Lugh. You can find the Sunstones in Lir's Reach, the Tavern, and the Arena.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Sunstones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MASK_WHITE</lineTag>
+<lineText>If you find one thousand Yellow Sunstones and bring them to me, you will have earned the right to wear a White Mask of Lugh. You can find the Sunstones in Lir's Reach, the Tavern, and the Arena.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Sunstones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I have no more masks to offer, [class]. Thanks to your help all the Sunstones we need have been gathered - our summer will be a long and prosperous one, and winter will no doubt be short and full or merriment. Farewell, [name], and may the sun always shine upon you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

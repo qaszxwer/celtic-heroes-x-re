@@ -1,0 +1,101 @@
+<xml>
+
+	<start>
+		<startCondition>QUEST_AVAILABLE 3280</startCondition>
+		<startGoto>EX5_Q5_2_3</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3279</startCondition>
+		<startGoto>EXPAC_5_QUEST_6_POST</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3279 2</startCondition>
+		<startGoto>EXPAC_5_QUEST_6_TURNIN</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]His weapon is leveled at your approach.[/i]\n\nThat's close enough. We were clear; we accept no villain's terms from the likes of you!\n\nBack to your masters!</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave him.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_6_TURNIN</lineTag>
+		<lineText>[i]His weapon is leveled at your approach.[/i]\n\nThat's close enough. We were clear; we accept no terms from the likes of you, traitor!\n\nBack to your masters!</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I'm not who you think I am.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q6_2_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q6_2_1</lineTag>
+		<lineText>[i]His stance does not change.[/i]\n\nSpeak plain. Who are you? Why are you here?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Tell him everything.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q5_2_2_v1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Keep some details out[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q5_2_2_v2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q5_2_2_v1</lineTag>
+		<lineText>You've an honestly about you, stranger. I can't imagine it serving you too well here.\n\nBut the sentinel you met is right. I do recognise strength. So long as it isn't the destructive, selfish kind. Show me the trophy.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Hand him the trophy.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3279 2</choiceAction>
+			<choiceGoto>EX5_Q5_2_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q5_2_2_v2</lineTag>
+		<lineText>Cautious, are you? Fine. Let your actions speak for you, then.\n\nI can recognise your strength, so long as it's directed in the right direction. Have you any proof?</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Hand him the trophy.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3279 2</choiceAction>
+			<choiceGoto>EX5_Q5_2_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q5_2_3</lineTag>
+		<lineText>Well, well...I'll be.\n\n[i]He contemplates for a good long while, alternating between you and the trophy, gleaning more than meets the eye from both things. At last, he lowers his guard.[/i]\n\nGo on. Behave yourself, hear? I'll be keeping an eye on you. Trust is not easily earned from the villagers, even less so from the Seer.</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>A Slice of Tir Na n”g</choiceText>
+			<choiceAction>QUEST_ADD 3280</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_6_POST</lineTag>
+		<lineText>Go on. Behave yourself, hear? I'll be keeping an eye on you. Trust is not easily earned from the villagers, even less so from the Seer.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>I'll behave.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

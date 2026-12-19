@@ -1,0 +1,290 @@
+<!-- Angus MacLir -->
+
+<xml>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 24</startCondition>
+<startGoto>OPEN_ENOUGH</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 17</startCondition>
+<startCondition>LEVEL_LESS_THAN 25</startCondition>
+<startGoto>OPEN_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 12</startCondition>
+<startCondition>LEVEL_LESS_THAN 18</startCondition>
+<startGoto>OPEN_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 10</startCondition>
+<startCondition>LEVEL_LESS_THAN 13</startCondition>
+<startGoto>OPEN_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 4</startCondition>
+<startCondition>LEVEL_LESS_THAN 11</startCondition>
+<startGoto>OPEN_TOO_LOW_2</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_TOO_LOW_1</lineTag>
+<lineText>My name's Angus MacLir, and I'm the head armourer of Clan MacLir. I make fine weapons and armour, but such items are only available for those who have proven their worth to our clan. Return to me when you reach level 11, [class], and I may be inclined to show you some of my wares. In the meantime, why not talk to Aislin the Trader, who sells a range of inexpensive items that might suit you. You can find her in Lir's Reach, just north of the Lighthouse.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Aislin.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TOO_LOW_2</lineTag>
+<lineText>My name's Angus MacLir, and I'm the head armourer of Clan MacLir. I make fine weapons and armour, but such items are only available for those who have proven their worth to our clan. Return to me when you reach level 11, [class], and I may be inclined to show you some of my wares. In the meantime, why not talk to Fergus the Blacksmith, who sells a range of inexpensive items that might suit you. He's standing right next to me, if you wish to speak to him.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Fergus.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FIRST</lineTag>
+<lineText>Hail, [race]. The armour I stock is the very best Clan MacLir has to offer, and is perfect for a [class]. Alas, it may still be too expensive for you. Roarke the Blacksmith in Highshore Village carries a range of reasonably-priced items. Why not seek him out instead?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1072</choiceAction>
+<choiceGoto>OPEN_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1073</choiceAction>
+<choiceGoto>OPEN_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1074</choiceAction>
+<choiceGoto>OPEN_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1075</choiceAction>
+<choiceGoto>OPEN_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1076</choiceAction>
+<choiceGoto>OPEN_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me everything.</choiceText>
+<choiceAction>SHOP 4</choiceAction>
+<choiceGoto>OPEN_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Roarke.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SECOND</lineTag>
+<lineText>Hail, [race]. The armour I stock is the very best Clan MacLir has to offer, and is perfect for a [class]. Alas, it may still be too expensive for you. Jaryn the Smuggler in the Tavern in Lir's Reach carries a range of reasonably-priced items. Why not seek him out instead?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1072</choiceAction>
+<choiceGoto>OPEN_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1073</choiceAction>
+<choiceGoto>OPEN_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1074</choiceAction>
+<choiceGoto>OPEN_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1075</choiceAction>
+<choiceGoto>OPEN_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1076</choiceAction>
+<choiceGoto>OPEN_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me everything.</choiceText>
+<choiceAction>SHOP 4</choiceAction>
+<choiceGoto>OPEN_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Jaryn.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_THIRD</lineTag>
+<lineText>Hail, [race]. The armour I stock is the very best Clan MacLir has to offer, and is perfect for a [class]. Alas, it may still be too expensive for you. Brodie the Opportunist in Dustwither Catacombs carries a range of reasonably-priced items. Why not seek him out instead?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1072</choiceAction>
+<choiceGoto>OPEN_THIRD</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1073</choiceAction>
+<choiceGoto>OPEN_THIRD</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1074</choiceAction>
+<choiceGoto>OPEN_THIRD</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1075</choiceAction>
+<choiceGoto>OPEN_THIRD</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1076</choiceAction>
+<choiceGoto>OPEN_THIRD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me everything.</choiceText>
+<choiceAction>SHOP 4</choiceAction>
+<choiceGoto>OPEN_THIRD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Brodie.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ENOUGH</lineTag>
+<lineText>Hail, [race]. I have a range of armour in stock made by the best smiths from the most expensive materials in the land. Now that you have proven yourself to our clan, [name], you have earned the right to see the very best that Clan MacLir has to offer. I have some armour perfect for a [class] like you - would you like to take a look?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1072</choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1073</choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1074</choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1075</choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1076</choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me everything.</choiceText>
+<choiceAction>SHOP 4</choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

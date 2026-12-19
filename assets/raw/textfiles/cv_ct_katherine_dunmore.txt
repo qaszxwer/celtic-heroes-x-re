@@ -1,0 +1,131 @@
+<!-- Katherine Dunmore -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1853</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1853</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1853</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Where better to keep an eye on the comings and goings of folk?\n\nJust minding my own business, that's me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hey... hey you. Can you spare a minute? This is first time I've seen you stranger, and I need some help from someone who is, at least currently... above suspicion.\n\nI think you might be just the person I need.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I'm listening.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NO_NAME</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>My name's Katherine Dunmore, purveyor of fine goods. My employer would ask a favour of you, [class]. Don't look like that, there's financial compensation.\n\nWe acquire certain items for people that are otherwise hard to come by... you know what I mean?\n\nAre you interested in earning some extra coin?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>A Secret Message.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I have to go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>My employer is just in the Smuggler's Rest Tavern here. His name's Erskine.\n\nHe'll ask a question of you, and you have to reply with the password. Now, are you listening? The password is: "The colour of stolen gold". After that, he'll tell you what we need doing.\n\nHave you got it?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Stolen gold. Got it.</choiceText>
+<choiceAction>QUEST_ADD 1853</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't do this now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>Talk to my colleague, Erkine in the Tavern behind me.\n\nWhen he asks you a question, answer with "the colour of stolen gold". Don't ask me why, he makes the passwords.\n\nNow, I've got to stay here and keep an eye on whose coming and going. If we get caught smuggling we'll be strung up from the castle walls!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I am grateful for your assistance, [name]. However, it would be unwise to spend too long talking to me, lest we attract some unwanted attention.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>
+

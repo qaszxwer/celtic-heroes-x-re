@@ -1,0 +1,56 @@
+<!-- Vevila the Armourer -->
+
+<xml>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>It's too wet to make good armour around here - iron rusts in the salty air and leather rots in the rain before it can be properly tanned. That's why I've travelled far and wide, bringing you the best armour I can find to those who deserve it most - that's people like you, [class]! Want to see what I have?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy armour.</choiceText>
+<choiceAction>SHOP 11007</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Far and wide?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TRAVEL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Good doing business with you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TRAVEL</lineTag>
+<lineText>That's right - I've brought metal armour from Rheged, leathers from Powys and cloth from the southern lands. It's been a long journey, but it's worth it to see the customers' eyes light up when they try on some of my wares. You won't want to go back to your old [class] armour when you've seen what I've got.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy armour.</choiceText>
+<choiceAction>SHOP 11007</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

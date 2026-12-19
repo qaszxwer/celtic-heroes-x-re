@@ -1,0 +1,72 @@
+<!-- Lara Relic finder -->
+ 
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2515</startCondition>
+<startGoto>INFO_DEAD_END</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 2515 0</startCondition>
+<startGoto>INFO_DEAD_END</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2515 0</startCondition>
+<startGoto>INFO_DEAD</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The woman's body is twisted by many blows from weapons.\n\nYou aren't sure how she got trapped here and she has nothing you can clearly identify her with.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DEAD</lineTag>
+<lineText>Lara's body is twisted by many blows from Skur weapons as she bravely fought for her life.\n\nClearly she battled to protect her comrades but you wonder how you can ever tell Logan that his wife is dead.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Damn the Skur.</choiceText>
+<choiceAction>STAGE_COMPLETE 2515 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DEAD_END</lineTag>
+<lineText>Lara's body is a testement to her bravery.\n\nYou wish you could carry her from this place for a proper burial but you know that you risk being ambushed by the evil Skur.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

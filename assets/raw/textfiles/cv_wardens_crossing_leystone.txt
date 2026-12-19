@@ -1,0 +1,130 @@
+<xml>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3270</startCondition>
+		<startGoto>OPEN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_AVAILABLE 3270</startCondition>
+		<startGoto>WRITTEN_IN_STONE</startGoto>
+	</start>
+
+
+<!--STANDARD LEYSTONE BLURB HERE-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Leystones are found across the Celtic lands.\n\nMany say they were forged by the king of the gods, Nuada himself, to allow them to quickly pass across the world.\n\nEtched on its surface are ancient runes that instruct you on its use.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Leystone travel.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Leystones are all linked together by powerful magic which allows heroes, like yourself, to instantaneously travel between any Leystones they previously discovered: This kind of travelling is known as [00CCFF]'Fast-travel'[-].\n\nTo fast-travel to another Leystone, first [00CCFF]Tap[-] the [00CCFF]Menu Button[-] and then select the [00CCFF]Maps[-] page. You'll see a map of the area that you're currently in.\n\nThe [00CCFF]Blue Dots[-] on the map represent Leystones that you have discovered and to fast travel between them simply [00CCFF]Tap[-] on one of the Leystone blue dots on the map.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What can I carry?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_3</lineTag>
+<lineText>Leystones have to be discovered before you can fast-travel to them and you can discover a Leystone by just getting close to it, so keep an eye out for them on your travels.\n\nHowever [FFFF33]fast-travel is initially limited to ten items in your Backpack[-].\n\nTo carry any more, you'll need either a [FFFF33]Leystone Fragment[-] or a [FFFF33]Backpack Expansion[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Fragments and Backpacks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_4</lineTag>
+<lineText>A [FFFF33]Leystone Fragment[-] is a single-use item that allows you to make one fast-travel regardless of the amount of items you are carrying.\n\nA [FFFF33]Backpack Expansion[-] permanently [FFFF33]adds five slots[-] to your backpack, so you can fast-travel with more items.\n\nYou can get [FFFF33]Leystone Fragments[-] and [FFFF33]Backpack Expansions[-] from the [00CCFF]Item Shop[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Free Travel.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_5</lineTag>
+<lineText>The Leystone, in Farcrag Castle, is the exception to this rule.\n\nIt is the most ancient and stable in all Dal Riata, meaning [FFFF33]you can fast-travel to the [00CCFF]Farcrag Castle Leystone[-] for free, no matter how many items you are carrying[-].\n\nLuckily [00CC00]Baldwin the Banker[-] is there too, so you can leave some items there to lighten your load.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I take my leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!--WRITTEN IN STONE-->
+
+<line>
+		<lineTag>WRITTEN_IN_STONE</lineTag>
+		<lineText>[i]The Leystone stands cold and monolithic. Patterns and textures indiscernable to the naked eye dance across its facets, awaiting rediscovery.[/i]</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Written in Stone</choiceText>
+			<choiceAction>QUEST_ADD 3270</choiceAction>
+			<choiceGoto>WRITTEN_IN_STONE_RUBBING</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Not again!</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+</line>
+
+<line>
+		<lineTag>WRITTEN_IN_STONE_RUBBING</lineTag>
+		<lineText>[i]You place a paper over the stone's warm sheen, and run a piece of charcoal across the surface. Artistic carvings of divine affairs are revealed.[/i]</lineText>
+		<choice>
+			<choiceOptions></choiceOptions>
+			<choiceText>[i]Look closely.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>WRITTEN_IN_STONE_RUBBING_2</choiceGoto>
+		</choice>
+</line>
+
+<line>
+		<lineTag>WRITTEN_IN_STONE_RUBBING_2</lineTag>
+		<lineText>[i]When the first goddesses Eiocha and Morrigan appeared, Eiocha ate from the Great Oak and sired divine children. Morrigan, in jealousy, poisoned the fruit and Eiocha gave birth to the Morrigan's brood of evil gods.[/i]</lineText>
+		<choice>
+			<choiceOptions></choiceOptions>
+			<choiceText>[i]Keep looking.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>WRITTEN_IN_STONE_RUBBING_3</choiceGoto>
+		</choice>
+</line>
+
+<line>
+		<lineTag>WRITTEN_IN_STONE_RUBBING_3</lineTag>
+		<lineText>[i]Eiocha did not survive the births, and in death her essence turned into the primordial tree Irminsul, from which the Yulmores - great and wise tree-peoople - were born.[/i]</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Move on to the next.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3270 0</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+</line>
+
+</xml>

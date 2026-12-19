@@ -1,0 +1,169 @@
+<!-- Sweyn the Messenger -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 94</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 94</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 94</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Well met, [class].\n\nI'm looking for an experienced hero to aid my benefactor.\n\nIn fact I have been looking for one like you, but you'll have to be at least Level 60 before I can pass on this message.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Ah! You must be [name], am I right? Your exploits are already becoming legendary.\n\nI bring a message from my benefactor - [00CC00]Oisin[-], leader of the Wardens, an order of heroes who have long stood in opposition to [FF33CC]The Morrigan[-], evil goddess of chaos.\n\nNow the Wardens seek the help of a noble [class] - a [class] like you, [name].</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Wardens</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>Although [FF33CC]The Morrigan[-] was defeated in The Age of Heroes, creatures bearing her Chaos Aura have recently been seen throughout Dal Riata.\n\nNow [00CC00]Oisin[-] has asked me to seek out a brave [class] to fight these creatures, and has promised powerful weapons and armour in return.\n\nHe awaits you in the Wardens Grove to the east, across the lake. Will you talk to him?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Chaos Aura.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAOS_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll speak to Oisin.</choiceText>
+<choiceAction>QUEST_ADD 94</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>You should go and speak to [00CC00]Oisin the Warden[-].\n\nYou can find [00CC00]Oisin[-] and the other Wardens in their Grove to the east, across the lake.\n\nIf you look carefully there is a path through the water leading to the grove.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About the Chaos Aura.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAOS_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Now that I've delivered my message my job is done.\n\nI've heard that there are dangerous boars, bears, imps and Fae on the road now that might block my way out of Stonevale.\n\nI think I might just stay here for a while until things have calmed down.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About the Chaos Aura.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAOS_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- INFO -->
+
+<line>
+<lineTag>CHAOS_INFO</lineTag>
+<lineText pageNext="Where does it come from?">Monsters or evil creatures that are imbued with the 'Chaos Aura', the power of Chaos, are extremely resistant to conventional attacks.\n\nYou'll find that most of your weapons and spells are of little use against such foes and regular armour offers little protection against their attacks - the blows of such a beast sunder armour and flesh with equal ease.</lineText>
+
+<lineText>It is said that in ancient times [FF33CC]The Morrigan[-], goddess of chaos, would imbue her greatest allies with a portion of her power, surrounding them like a dark fog.\n\nHowever [FF33CC]The Morrigan[-] was defeated during The Age of Heroes, so I have no idea why the Chaos Aura has resurfaced so strongly.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 94</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 94</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 94</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About Divine Damage.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DIVINE_INFO</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DIVINE_INFO</lineTag>
+<lineText>Following [FF33CC]The Morrigan's[-] fall, in The Age of Heroes, the gods singled out mortal heroes, Wardens, blessing their weapons with Divine Damage so that they could breach the protection of [FF33CC]The Morrigan's[-] Chaos Aura, and granting armour the ability to resist the Chaos Damage dealt by such foes.\n\nThese weapons and armour were to quell the final vestiges of [FF33CC]The Morrigan's[-] power but now act as valuable tools to combat the escalating number of creatures imbued with the Chaos Aura.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 94</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 94</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 94</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

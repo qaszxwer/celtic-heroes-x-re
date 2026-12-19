@@ -1,0 +1,167 @@
+<!-- Bogan the Ragged -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 337</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<start>
+<startCondition>HAVE_ITEM 15015 3</startCondition>
+<startCondition>STAGE_AVAILABLE 337 1</startCondition>
+<startGoto>GOT_SCRAPS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 337</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 337</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>'Ello, [race]. Normally I trade in some truly exclusive and stylish fashion..., well possibly not, but I'd have some nice rags for you to wear.\n\nHowever I'm all sold out, I can't get around like I used to, and it's hard to find the Old Cloth Scraps I need to make any new clothes.\n\nI need someone to 'elp me, but you need to [FFFF33]have an audience with [00CC00]Lord MacLir[-] first[-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>'Ello, [race]. Normally I trade in some truly exclusive and stylish fashion..., well possibly not, but I'd have some nice rags for you to wear.\n\nHowever I'm all sold out, I can't get around like I used to, and it's hard to find the [FFFF33]Old Cloth Scraps[-] I need to make any new clothes...</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>I can help you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>You'd help old Bogan would you? Bless your 'eart, [race].\n\nWell then, if you bring me [FFFF33]three Old Cloth Scraps[-], I'll have enough material to make some new clothes for you. 'Ow does that sound?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the scraps.</choiceText>
+<choiceAction>QUEST_ADD 337</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SCRAPS</lineTag>
+<lineText>Wot's that you got there, eh, [name]?\n\nGot some nice scraps, 'ave you?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 337 1</choiceAction>
+<choiceGoto>GOT_SCRAPS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SCRAPS_2</lineTag>
+<lineText>Ooh, these are some good scraps, nice and grubby just like they should be.\n\nJust gimme a minute with my needle and thread and I'll have some things to sell you...\n\nNow, how d'you fancy taking a little look at some of my nice fashion items?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Ragged 'Fashion'</choiceText>
+<choiceAction>SHOP 1016</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>'Ello, [race]. Looking for something nice for the weekend, eh?\n\nI've got just the thing. You'll be the envy of beggars and vagrants right across the land.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>'Fashion' Shop</choiceText>
+<choiceAction>SHOP 1016</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>I'm the only fashion vendor whose clothes come wiv built in perfume, you know that?\n\nThey smells like they looks, and at no extra charge.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I'll only have clothes to sell you once I have the materials I need to make them.\n\nThat's why I need you to find [FFFF33]three Old Cloth Scraps[-] and bring them back here to me.\n\nThe Old Cloth Scraps drop from a whole host of different humanoid enemies in Lir's Reach, Crookback Hollow and Dustwither Catacombs.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find the scraps.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

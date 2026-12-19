@@ -1,0 +1,155 @@
+<!-- Gate Captain Grun -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1892</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1892</startCondition>
+<startGoto>CURRENT_LORD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1891 0</startCondition>
+<startGoto>CURRENT_TOUR_A</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1891</startCondition>
+<startGoto>CURRENT_TOUR_B</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1890 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1890</startCondition>
+<startGoto>OPEN_QUEST_3</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail [class]. You are safe here in Farcrag Castle.\n\nMay the ancestral home of Clan MacLir welcome you with open arms.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hail, [class]. I am Gate Captain Grun, sworn to protect the gates of the mighty Farcrag Castle from our enemies, come rain or shine... and curse be damned!\n\nI've not been outside these gates since the curse struck, but I've seen the effects it's had on some of our men.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The Curse</choiceText>
+<choiceAction>STAGE_COMPLETE 1890 1</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Well, even hardened soldiers have been struck by a strange fever, and not a day after that, the fever gives way to horrible visions.\n\nThey start rambling nonsense about a monstrous creature from another world... I don't know why they're affected and I'm not though, it's very strange.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Lord MacLir.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<!--<lineText>You have a message for Lord MacLir? He's in front of the great Keep in the south of the castle, but his court isn't in session yet. I'll let you know when Lord MacLir's ready to hold court, and I've got a good idea for you while you wait.</lineText>-->
+<lineText>You seek an audience with Lord MacLir? He's in front of the great Keep in the south of the castle, but his court isn't in session yet.\n\nWhy not take a tour of the castle while you wait? By the time you're finished, Lord MacLir will be ready to see you.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Grand Tour</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>There's a lot to do in Farcrag Castle, especially for an industrious [class] like you. You should take a walk around the different districts and see the sights for yourself.\n\nSandow the Strong, who is standing just west of here, should be your first stop. He can tell you all about how you can become more powerful by putting points into your stats. Why don't you go and talk to him?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to Sandow.</choiceText>
+<choiceAction>QUEST_ADD 1891</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TOUR_A</lineTag>
+<lineText>Lord MacLir is in front of the great Keep in the south of the castle, but his court isn't in session yet. While you wait, you should take a walk around the different districts of Farcrag Castle and see the sights for yourself.\n\nSandow the Strong, who is standing just west of here, should be your first stop. Why don't you go and talk to him?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Sandow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TOUR_B</lineTag>
+<lineText>Having fun on your tour, [name]? If you're unsure of who to talk to next, you can always look in your quest log. You can get to your quest log by tapping the menu button, and then selecting the 'Quests' page.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LORD</lineTag>
+<lineText>I've just had news that Lord MacLir is ready to hold court. It seems that he's heard about the new [race] in Farcrag who wants to see him.\n\nLord MacLir is holding court just outside his home in the great keep which is built against the southernmost wall of the castle, near the grand fountain that stands in the courtyard. He's waiting to meet you, [class], you should get going.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Lord MacLir.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You're safe enough in Farcrag Castle, but the further away from here you get, the more dangerous this land can be.\n\nAlways keep a weapon to hand, [name], and may Lir watch over you on your adventures.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

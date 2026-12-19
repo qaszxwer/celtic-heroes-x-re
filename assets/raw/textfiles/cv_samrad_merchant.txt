@@ -1,0 +1,89 @@
+<!-- Samrad the Staff Merchant -->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 5000</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_NO_MONEY</lineTag>
+<lineText>Sorry brave [class]. I'd be delighted to sell you one of my amazing flying staffs but you simply don't have enough coin. Please come back when you have 5000 gold or more and you can experience what it's like to truly take the weight off your feet. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>Welcome brave [class]. My name is Samrad the Wizard. I have travelled many miles from my native lands to share my amazing magical Dragonstaffs! Each one has its own power and there are a wide range of prices so you can choose a Dragonstaff to suit your tastes.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Staff Shop</choiceText>
+<choiceAction>SHOP 10020</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>I hope one of my staffs suited your needs, [name]. At some point I must set sail for my homeland so make sure you visit me again before that day. Thank you.</lineText>
+
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Dragonstaffs?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DRAGONRIDER_STAFF</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+</line>
+
+<line>
+<lineTag>DRAGONRIDER_STAFF</lineTag>
+<lineText>Well, [name], it is said that long ago wizards were able to trap the souls of mighty dragons into vessels when they were slain. These rare and valuable items not only hold a power of the dragon itself but also allow flight. Our wizards have replicated the full power of these staffs, and I have a few to sell to a brave [class] such as yourself. Tarry not though, for I will only be in these lands 'til summer's end.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

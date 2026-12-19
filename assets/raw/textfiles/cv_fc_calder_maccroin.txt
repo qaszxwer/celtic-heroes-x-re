@@ -1,0 +1,391 @@
+<xml>
+
+<!-- Calder MacCroin -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<start>
+<startCondition>STAGE_AVAILABLE 2581 2</startCondition>
+<startGoto>DONE_DRAGON_REPEAT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2581</startCondition>
+<startGoto>CURRENT_DRAGON_REPEAT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2454</startCondition>
+<startGoto>POSTCOMP_DRAGON</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2454 3</startCondition>
+<startGoto>CURRENT_DONE_DRAGON</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2454 2</startCondition>
+<startGoto>NEXT_DONE_DRAGON</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2453 3</startCondition>
+<startGoto>DONE_SHARD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2452 0</startCondition>
+<startGoto>DONE_FINGALS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2454</startCondition>
+<startCondition>STAGE_NOT_AVAILABLE 2454 2</startCondition>
+<startGoto>CURRENT_DRAGON</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2453</startCondition>
+<startGoto>CURRENT_SHARD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2454</startCondition>
+<startGoto>OPEN_DRAGON</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2453</startCondition>
+<startGoto>OPEN_SHARD</startGoto>
+</start>
+
+
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail [class]! Do you bring news from Shalemont Ravine?\n\nWith the Connacht invading the lands, it's simply not safe for me to return. I hope that my fellow Lorema-uh...I mean, my friends, managed to escape the assault on Bromhold Keep...</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_DRAGON</lineTag>
+<lineText>Many thanks for your help [name], but I fear those wyverns may resurface if not kept under control!\n\nI could always use a hand keeping their numbers manageable.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: More Dragonfire!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DRAGON_REPEAT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Another time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- To Fingal's Cave -->
+
+<line>
+<lineTag>DONE_FINGALS</lineTag>
+<lineText>How can I help you, [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>The tome's bindings hold.</choiceText>
+<choiceAction>STAGE_COMPLETE 2452 0</choiceAction>
+<choiceGoto>END_FINGALS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_FINGALS</lineTag>
+<lineText>Ah! It is good to hear that other Loremasters still live, but I've been having a spot of trouble...\n\nThe Connacht arrived some time ago, and have been hunting for our buried relic caches ever since! I would have attempted to stop them, but there are an awful lot of them...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>How can I help?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHARD</choiceGoto>
+</choice>
+</line>
+
+<!-- Shard Stoppers -->
+
+<line>
+<lineTag>OPEN_SHARD</lineTag>
+<lineText>First things first, you need to deal with those damn Connacht interlopers! They've been digging around the place looking for the relic caches I've hidden within the cave, and I'm worried they've disturbed some of the cave's more ferocious predators while doing so!\n\nWe must act fast [name], I have no desire to see the Connacht's dark ritual.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Shard Stoppers</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHARD_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Connacht rituals</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_RITES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHARD_2</lineTag>
+<lineText>I want you to recover five [FFFF33]Dented Armour Fragments[-] from the [FF3300]Connacht Shardblades[-] to the east, and check on [00CC00]Loremaster Owain[-] who went to investigate a disturbance to the west.\n\n[FFFF33]Bring your Signet of Lir to me when you're finished, and I'll further enchant it, reinforcing it's arcane strengths.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider it done!</choiceText>
+<choiceAction>QUEST_ADD 2453</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SHARD</lineTag>
+<lineText>Ah, you've recovered the armour fragments for me [name]! Pass me your Signet of Lir and I'll bolster it's power as a token of my thanks.\n\nWhere is Owain? Shouldn't he be with you...?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Owain is dead.</choiceText>
+<choiceAction>STAGE_COMPLETE 2453 3</choiceAction>
+<choiceGoto>END_SHARD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_SHARD</lineTag>
+<lineText>What?! How?\n\nOwain was skilled with a blade, possibly the most capable Loremaster among us. The Connacht couldn't possibly have taken him down!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Disturbed wyverns.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>END_SHARD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_SHARD_2</lineTag>
+<lineText>Those damned Connacht disturbed a wyvern nest?! Owain was skilled, but a wyvern is much more deadly than the Connacht.\n\nDo something about this [name], before they overrun the camp!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>What's the plan?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DRAGON</choiceGoto>
+</choice>
+</line>
+
+<!-- Dragonfire -->
+
+<line>
+<lineTag>OPEN_DRAGON</lineTag>
+<lineText>The enchantment I've placed on your Signet of Lir will offer you some protection from the wyverns' scorching breath, boosting your [FFFF33]heat resistance[-].\n\nContain this violent outburst before it cascades out of control!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Dragonfire</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DRAGON_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DRAGON_2</lineTag>
+<lineText>[name], defeat eight [FF3300]Hypogean Neonates[-] and recover any remnants from the Connacht's reckless excavations in the area. If the [FFFF33]Relic Cache[-] is still present, bring it to me!\n\nStay away from the [FF3300]Hypogean Killers[-], they're much more vicious than the younger wyverns. I have no desire to see you burnt to a crisp!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Dragonfire doesn't scare me!</choiceText>
+<choiceAction>QUEST_ADD 2454</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Dragonfire? No thanks!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_DONE_DRAGON</lineTag>
+<lineText>You're a little singed [name], but at least you're still in one piece.\n\nThis cache has been ransacked, the lock's been shattered in a very precise manner, shady Connacht work for sure. A Connacht strike force must have already made off with the fragments within.\n\n[FFFF33][name], could you return to Sara MacCroin and tell her what has transpired here?[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>At once.</choiceText>
+<choiceAction>STAGE_COMPLETE 2454 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Repeatable: More Dragonfire! -->
+
+<line>
+<lineTag>OPEN_DRAGON_REPEAT</lineTag>
+<lineText>Those wyverns are still causing a problem [name].\n\nI need you to thin their ranks by defeating six [FF3300]Hypogean Neonates[-] and one [FF3300]Hypogean Killer[-].</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>At once!</choiceText>
+<choiceAction>QUEST_ADD 2581</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Another time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_DRAGON_REPEAT</lineTag>
+<lineText>A little singed once again [name], but back in one piece at least!\n\nHave you dealt with the wyverns?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I have indeed.</choiceText>
+<choiceAction>STAGE_COMPLETE 2581 2</choiceAction>
+<choiceGoto>DONE_DRAGON_REPEAT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_DRAGON_REPEAT_2</lineTag>
+<lineText>Excellent!\n\nThey're tenacious wyverns though. I could always do with your help keeping their numbers under control if you're ever passing through!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Of course.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_SHARD</lineTag>
+<lineText>I need you to recover five [FFFF33]Dented Armour Fragments[-] from the [FF3300]Connacht Shardblades[-] to the east, and check on [00CC00]Loremaster Owain.[-] He went to investigate a disturbance to the west of here.\n\n[FFFF33]Bring your Signet of Lir to me when you're finished and I'll enhance it further.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I've lost my Signet of Lir!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SIGNET_LOST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Connacht rituals</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_RITES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Of course!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DRAGON</lineTag>
+<lineText>You need to defeat eight [FF3300]Hypogean Neonates[-] to the west of here and recover the [FFFF33]Relic Cache[-] if it's still present.\n\nYou need to move fast [name], I don't want the wyverns finding us here!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>At once!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DONE_DRAGON</lineTag>
+<lineText>[FFFF33]You need to return to Loremaster Sara as a matter of urgency [name]![-]\n\nThe Connacht can't be allowed to see their dark plans come to fruition!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm off!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DRAGON_REPEAT</lineTag>
+<lineText>You need to defeat six [FF3300]Hypogean Neonates[-] and one [FF3300]Hypogean Killer[-] to the west of here to keep their numbers under control!\n\nWe're all counting on you [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>At once!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+<line>
+<lineTag>INFO_RITES</lineTag>
+<lineText>The Connacht have more than just military might behind them. They'll stoop to any level to crush their foes, and that includes dabbling in dark rites and evil rituals to further their goals.\n\nI fear I know of the rite they are trying to perform, it would explain their fixation on Cuhcullain's armour.\n\nThey're trying to conjure a shadow warrior, [name].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Shadow Warrior?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SHADOW_WARRIOR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_SHADOW_WARRIOR</lineTag>
+<lineText>Ancient texts speak of a dark rite that can conjure an imprint of great warriors from relics that were important to them or their followers. Baleful magics then twist this image, infusing it with overwhelming power and corrupting it into a literal shadow of what it once was.\n\nThat, I fear, is what the Connacht plan to attempt.</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_CURRENT 2453</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHARD</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2453</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SHARD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_SIGNET_LOST</lineTag>
+<lineText>You've misplaced your Signet of Lir? The priceless, ancient treasure granted to you by Lord MacLir?\n\n[FFFF33]If you've somehow managed to lose it, speak with Eagle-eyed Edmund in the MacCroin Encampment back in Shalemont Ravine, he has a knack for finding lost items!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SHARD</choiceGoto>
+</choice>
+</line>
+
+</xml>

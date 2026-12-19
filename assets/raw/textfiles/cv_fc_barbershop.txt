@@ -1,0 +1,76 @@
+<xml>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome to the Barbershop [name]. \n\nHave you ever fancied changing your appearance? Well I have many choices available for you today. \n\nAre you interested?</lineText>
+<choice>
+<choiceOptions>[BS]</choiceOptions>
+<choiceText>Yes Please.</choiceText>
+<choiceAction>BARBERSHOP</choiceAction>
+<choiceGoto> </choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How does it work?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No Thanks</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>The Barbershop allows you to change anything about the appearance of your character. \n\nThe preview screen lets you see the changes when you press the arrow buttons next to the options. </lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Are the changes permanent?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>[00CC00]Changes are only permanent when you select the PURCHASE button.[-] \n\nChanges on the preview screen are not permanent until you click the Purchase button, so you can test it out as much as you want. \n\nClicking on the back button will not change your appearance or charge you. </lineText>
+<choice>
+<choiceOptions>[BS]</choiceOptions>
+<choiceText>Change your Appearance?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

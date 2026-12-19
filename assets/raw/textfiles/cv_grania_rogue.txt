@@ -1,0 +1,150 @@
+<!-- Grania the Rogue -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 43</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 43 1</startCondition>
+<startCondition>HAVE_ITEM 15115 1</startCondition>
+<startGoto>GOT_KEY</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 43</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 43</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>This cavern seems to be safe. If you're hiding from the Crookbacks like I am, I think you'll be alright in here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>There were four of us: Zeuk, Corbin, Kayla and I. We thought we were tough, I guess. So we came in here try and get our hands on King Grotspew Crookback's fabled treasure hoard... but we were captured! We'd just passed a junction when they jumped us from a side tunnel - I was able to escape, but the others were hauled off to jail!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Jailbreak</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>I dread to think what'll happen to my friends unless I do something, so I'm going to spring them out of jail. There's only one Crookback who has the jail key - Lockjaw the Jailer. I've seen him gaurding the key in a cavern deeper within the tunnels, but often he lets one of his Henchmen gaurd the key instead. However, if you kill the Henchmen, eventually Lockjaw will appear, and then you can get the key from him. Can you help me, [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the key.</choiceText>
+<choiceAction>QUEST_ADD 43</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEY</lineTag>
+<lineText>You're back, [name]. I'm glad you're safe - were you able to get the key to the jail?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I got it.</choiceText>
+<choiceAction>STAGE_COMPLETE 43 1</choiceAction>
+<choiceGoto>GOT_KEY_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEY_2</lineTag>
+<lineText className="WARRIOR">That's great! Right, I've just got to pick my moment to sneak past these guards and then I'll find my friends and get out of this horrible place! Here, take these gloves. They belonged to Kayla, our warrior, but I think she'll want to stay at home for a while after this!</lineText>
+
+<lineText className="DRUID">That's great! Right, I've just got to pick my moment to sneak past these guards and then I'll find my friends and get out of this horrible place! Here, take these gloves. They belonged to Zeuk, our mage, but I don't think he'll be wanting to go adventuring again any time soon! I think they'll fit a [class] like you just fine.</lineText>
+
+<lineText className="RANGER">That's great! Right, I've just got to pick my moment to sneak past these guards and then I'll find my friends and get out of this horrible place! Here, take these bracers. They belonged to Corbin, our ranger, but I can't see him doing much adventuring for a while after this!</lineText>
+
+<lineText className="MAGE">That's great! Right, I've just got to pick my moment to sneak past these guards and then I'll find my friends and get out of this horrible place! Here, take these gloves. They belonged to Zeuk, our mage, but I don't think he'll be wanting to go adventuring again any time soon!</lineText>
+
+<lineText className="ROGUE">That's great! Right, I've just got to pick my moment to sneak past these guards and then I'll find my friends and get out of this horrible place! Here, take these bracers. They belonged to Corbin, our ranger, but I can't see him doing much adventuring for a while after this! I think they'll fit a [class] like you just fine.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thankyou. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>Have you found the Crookback Jail Key yet, [name]? It belongs to Lockjaw the Jailer - I've seen him wandering these tunnels in a big loop. He even comes past the entrance to this cavern from time to time... I hope he doesn't see me in here!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thanks for helping me get that key, [name]. I'm just waiting for the right moment, then I'll spring my friends and we'll get out of here!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+
+</xml>

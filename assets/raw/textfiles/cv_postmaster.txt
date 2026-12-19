@@ -1,0 +1,60 @@
+<xml> <!-- Postmaster Conversation -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings [race], how may I be of service?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Using Stamps.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>Stamps_01</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Stamps.</choiceText>
+<choiceAction>SHOP 1067</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[M]</choiceOptions>
+<choiceText>Check my Mail.</choiceText>
+<choiceAction>MAIL</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>That's all for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>Stamps_01</lineTag>
+<lineText>Postage Stamps are required for sending mail and can be purchased from Payton the Postmaster in the Farcrag Castle courtyard.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>Stamps_02</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>Stamps_02</lineTag>
+<lineText>Each mail requires one postage stamp, and attaching items requires an additional postage stamp for each attached item. Coin can be attached to mail without additional postage. </lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+</xml>

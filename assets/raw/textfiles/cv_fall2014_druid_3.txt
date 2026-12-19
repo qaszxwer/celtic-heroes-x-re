@@ -1,0 +1,238 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1625</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1624</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1623</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1625 10</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1624 6</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1623 3</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1625</startCondition>
+<startGoto>CURRENT_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1624</startCondition>
+<startGoto>CURRENT_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1623</startCondition>
+<startGoto>CURRENT_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1625</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1624</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1623</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome, [class]. I am Siofra, a druid of the Fianna. Urchaid's spiders have infected people around Dal Riata and now they harbour the eggs of her terrible brood.\n\nI need the help of a brave [class] to cleanse this infection before it is too late!\n\nUnfortunately, the places I need you to go would likely mean sending you to your death. Return to me when you are level 10 and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye then.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Welcome, [class]. I am Siofra, a druid of the Fianna.\n\nUrchaid's spiders have infected people around Dal Riata and now they harbour the eggs of her terrible brood.\n\nI need the help of a brave [class] to cleanse this infection before it is too late!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Infection?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1623</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 40</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Preventing a Plague</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1624</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 70</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Ending an Epidemic</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1625</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Curtailing a Contagion</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>The kin of Urchaid, the great spider, infect their victims by planting eggs into their bodies with their bite.\n\nAs they grow, these eggs control the mind of the host, so that they defend the terrible cargo they contain.\n\nWhen the eggs hatch, the host dies, and a new clutch of Urchaid's spiders are unleashed upon the world.\n\nThe only way to prevent this is to purge the body with magic before the eggs hatch.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>I need you to take an Icon of Danu from one of the chests beside me and use it to cleanse the infection from all the people we know to have been bitten so far - I'll write their names down in your quest log.\n\nWhen you have cured all of these stricken individuals, return to me, and I will reward you for your efforts.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1623</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 40</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll cure these people.</choiceText>
+<choiceAction>QUEST_ADD 1623</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1624</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 70</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll cure these people.</choiceText>
+<choiceAction>QUEST_ADD 1624</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1625</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll cure these people.</choiceText>
+<choiceAction>QUEST_ADD 1625</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't do this right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST</lineTag>
+<lineText>I need you to cure all the people who have been infected by Urchaid's spiders.\n\nTo do this, pick up an Icon of Danu from one of the chests beside me, equip it, and cast the Purification of Danu skill on the person stricken with the Spiders' infection.\n\nThe icon of Danu has unlimited charges, so you only need one to cure all those infected.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll cure these people.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN</lineTag>
+<lineText>Welcome back, [class]. I'm glad to see you avoided being infected yourself when you were away, though I've heard that [race]s have an incredible resistance to all kind of ailments.\n\nWere you able to cure those stricken with the Spiders' infection?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1623 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I cured them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1623 3</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1624 6</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I cured them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1624 6</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1625 10</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I cured them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1625 10</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_2</lineTag>
+<lineText>Well done, [name]! Although Urchaid's spiders are still at large in Dal Riata, you have saved these poor souls from their fate.\n\nStill, spiders like to return to those who have proven to be easy prey in the past. Return to me tomorrow, for I may have need of your assistance once again. In the meantime, please accept this potion as thanks for your aid. Farewell, [class].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thank you for your aid in curing those stricken with the spiders' infection - you have done Dal Riata a great service.\n\nPlease return to me tomorrow, when I may have need of your assistance once again. Farewell, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

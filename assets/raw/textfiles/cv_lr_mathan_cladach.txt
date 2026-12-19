@@ -1,0 +1,85 @@
+<xml>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome to Highsore Pier [name]! \n\nMy name is Mathan Cladach and I have many new things to offer those who are interested in Fishing.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Bears.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEAR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_BEAR_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing, thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_BEAR</lineTag>
+<lineText>Welcome [name]. I not only sell mighty Bears, I have food for them too.\n\nThese amazing animals will aid you in your quest to become the greatest Fisherman in the land.\n\nSo what interests you today?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy a Bear.</choiceText>
+<choiceAction>TOKENVENDOR 92</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Upgrade your Bear.</choiceText>
+<choiceAction>TOKENVENDOR 93</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Bear Food.</choiceText>
+<choiceAction>SHOP 15048</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PET_BEAR_TAMING</lineTag>
+<lineText>If you are wanting to raise your Bear as you train your Fishing I recommend that you learn the Bear Taming Ability. \n\nBear Taming will let your Bear's skill do more damage as you increase in level. \n\nMake sure to speak with [00CC00]Druid Robena[-] in Farcrag Castle who will teach you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will, thank you!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Thank you for trading with me.\n\nBe carefull with that Bear and make sure you feed him regularly.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Keep trading?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

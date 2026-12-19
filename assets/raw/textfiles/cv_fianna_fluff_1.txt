@@ -1,0 +1,60 @@
+<xml>
+
+<start>
+<startCondition>QUEST_CURRENT 1625</startCondition>
+<startGoto>FALL2014_QUEST</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ah, I've known a few [race]s like you in my time. Good fighters, all of them, but a little thick in the head! Oh, don't look at me like that, [class], it's just a little rough talk to pass the time. In truth, anyone who braves Carrowmore Tunnels has my respect. Can I help you, or are you just passing through?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Fianna</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Just passing through.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Originally, the Fianna were men and women without land or clan, but we've changed over time. The first part still holds true - we're wanderers, nomads - our home is wherever we're needed, and for as long as we're welcome. As for the clan... I was born into the Fianna, as was my father. I'd say that we're as much a clan as the MacLirs, MacCroins, or any other that calls Dal Riata their home.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FALL2014_QUEST</lineTag>
+<lineText>Ooh... that was very strange. I remember being bitten by a spider, then everything is a blur.\n\nAll I can recall after that is a swimming sensation in my head, and the sound of hundreds of tiny legs all scuttling together... then suddenly, you're standing in front of me with some sort of talisman.\n\nI don't know what you did, but I'm certainly feeling better.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm glad you're better.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,655 @@
+<xml>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome [name]. I sell a range of items for heroic Bounty Hunters who have proven themselves in battle. Earn [FFFF33]Hunters Favours, Boons or Prizes[-] to get one step closer to a rare piece of fashion or valuable elixir.</lineText>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Fashion.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Supply Shop.</choiceText>
+<choiceAction>TOKENVENDOR 16</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MOUNT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Trade your Tokens!</choiceText>
+<choiceAction>TOKENVENDOR 21</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Welcome [name]. I sell a range of items for heroic Bounty Hunters who have proven themselves in battle. Earn [FFFF33]Hunters Favours, Boons or Prizes[-] to get one step closer to a rare piece of fashion or valuable elixir.</lineText>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Maddox Stormbringer Fashion.</choiceText>
+<choiceAction>TOKENVENDOR 13</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Dessa Krom Fashion.</choiceText>
+<choiceAction>TOKENVENDOR 14</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Tarn Blacksun Fashion.</choiceText>
+<choiceAction>TOKENVENDOR 15</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Keep Trading</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Bounty Pets -->
+
+<line>
+<lineTag>OPEN_PET</lineTag>
+<lineText>Heroes who carry out bounty missions can buy pets from me in exchange for [FFFF33]Hunters Prize[-] tokens.\n\nSo which pets interest you today?</lineText>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Hares.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RABBIT</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Dogs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DOG</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Wolves.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Spiders.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIDER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Boars.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOAR</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Chickens.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHICKEN</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More Pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PET_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do pets work?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing, thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PET_2</lineTag>
+<lineText>Heroes who carry out bounty missions can buy pets from me in exchange for [FFFF33]Hunters Prize[-] tokens.\n\nSo which pets interest you today?</lineText>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Eagles.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_EAGLE</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Pigs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PIG</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PET</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing, thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_RABBIT</lineTag>
+<lineText>Welcome [name]. I also sell hares for [FFFF33]Hunters Prize[-] tokens.\n\nSo what interests you today?</lineText>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Buy a Hare.</choiceText>
+<choiceAction>TOKENVENDOR 38</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the Store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DOG</lineTag>
+<lineText>Welcome [name]. I also sell dogs for [FFFF33]Hunters Prize[-] tokens.\n\nSo what interests you today?</lineText>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Buy a Dog.</choiceText>
+<choiceAction>TOKENVENDOR 39</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the Store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WOLF</lineTag>
+<lineText>Welcome [name]. I also sell fearsome wolves for [FFFF33]Hunters Prize[-] tokens.\n\nSo what interests you today?</lineText>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Buy a Wolf.</choiceText>
+<choiceAction>TOKENVENDOR 90</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the Store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SPIDER</lineTag>
+<lineText>Welcome [name]. I also sell fearsome spiders for [FFFF33]Hunters Prize[-] tokens.\n\nSo what interests you today?</lineText>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Buy a Spider.</choiceText>
+<choiceAction>TOKENVENDOR 168</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the Store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BOAR</lineTag>
+<lineText>Welcome [name]. I also sell boars for [FFFF33]Hunters Prize[-] tokens.\n\nSo what interests you today?</lineText>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Buy a Boar.</choiceText>
+<choiceAction>TOKENVENDOR 169</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the Store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CHICKEN</lineTag>
+<lineText>Welcome [name]. I also sell chickens for [FFFF33]Hunters Prize[-] tokens.\n\nSo what interests you today?</lineText>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Buy a Chicken.</choiceText>
+<choiceAction>TOKENVENDOR 287</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the Store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_EAGLE</lineTag>
+<lineText>Welcome [name]. I also sell Eagles for [FFFF33]Hunters Prize[-] tokens.\n\nSo what interests you today?</lineText>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Buy an Eagle.</choiceText>
+<choiceAction>TOKENVENDOR 333</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the Store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+
+</line>
+
+<line>
+<lineTag>OPEN_PIG</lineTag>
+<lineText>Welcome [name]. I also sell Pigs for [FFFF33]Hunters Prize[-] tokens.\n\nSo what interests you today?</lineText>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Buy a Pig.</choiceText>
+<choiceAction>TOKENVENDOR 390</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the Store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+
+</line>
+
+<!-- Bounty Mounty -->
+
+<line>
+<lineTag>OPEN_MOUNT</lineTag>
+<lineText>Heroes who carry out bounty missions can buy mounts from me in exchange for [FFFF33]Hunters Prize[-] tokens.\n\nSo which Battle Mount interest you today?</lineText>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>War Wolf.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MOUNT_WOLF</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>War Bear.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MOUNT_BEAR</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>War Horse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MOUNT_HORSE</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>War Elk.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MOUNT_ELK</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>War Tiger.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MOUNT_TIGER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do mounts work?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MOUNT_INFO</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing, thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MOUNT_WOLF</lineTag>
+<lineText>Welcome [name]. I also sell war wolves for [FFFF33]Hunters Prize[-] tokens.\n\nSo what interests you today?</lineText>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Buy a Wolf.</choiceText>
+<choiceAction>TOKENVENDOR 209</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the Store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+
+</line>
+
+<line>
+<lineTag>OPEN_MOUNT_BEAR</lineTag>
+<lineText>Welcome [name]. I also sell war bears for [FFFF33]Hunters Prize[-] tokens.\n\nSo what interests you today?</lineText>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Buy a Bear.</choiceText>
+<choiceAction>TOKENVENDOR 210</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the Store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+
+</line>
+
+<line>
+<lineTag>OPEN_MOUNT_HORSE</lineTag>
+<lineText>Welcome [name]. I also sell war horses for [FFFF33]Hunters Prize[-] tokens.\n\nSo what interests you today?</lineText>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Buy a War Horse.</choiceText>
+<choiceAction>TOKENVENDOR 288</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the Store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+
+</line>
+
+<line>
+<lineTag>OPEN_MOUNT_ELK</lineTag>
+<lineText>Welcome [name]. I also sell war Elk for [FFFF33]Hunters Prize[-] tokens.\n\nSo what interests you today?</lineText>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Buy a War Elk.</choiceText>
+<choiceAction>TOKENVENDOR 323</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the Store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MOUNT_TIGER</lineTag>
+<lineText>Welcome [name]. I also sell War Tigers for [FFFF33]Hunters Prize[-] tokens.\n\nSo what interests you today?</lineText>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Buy a War Tiger.</choiceText>
+<choiceAction>TOKENVENDOR 373</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the Store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- INFO -->
+
+<line>
+<lineTag>PET_INFO</lineTag>
+<lineText>Pets are new, permanent additions to Celtic Heroes.\n\nWhat do you want to know?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Getting Pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GET_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Pet Abilities.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ABILITY_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Upgrading Pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BREED_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About Pet Food.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FOOD_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GET_PET</lineTag>
+<lineText>You can buy pets with [FFFF33]Pet Tokens[-] from [00CC00]Sedric the Pet Vendor[-], or with [FFFF33]Bounty Tokens[-] from me.\n\nSedric is located east of the Great Fountain, on the upper level of the courtyard.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ABILITY_PET</lineTag>
+<lineText>To get the most out of your pet you need to learn how to handle it!\n\nEach pet animal has it's own pet taming [00CCFF]ability[-] which you can learn from [00CC00]Druid Robina[-] standing next to me.\n\nThe higher your pet taming ability, the more powerful your pet's skill becomes!\n\n[FFFF33]Remember: The more you use your [FF9900]pet's skill[-], the better your taming ability will become.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BREED_PET</lineTag>
+<lineText>You can [FFFF33]upgrade[-] your pets by giving [00CC00]Elva the Pet Breeder[-] [FFFF33]two pets of the same colour and level[-], and in return she will give you a higher level pet of the same colour.\n\nSo, for example, if you give her [FFFF33]two Tiny Brown Hares[-], she will upgrade them and give you a [FFFF33]Small Brown Hare[-] in return.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FOOD_PET</lineTag>
+<lineText>Your pet will stay by your side as long as it has pet food available. You can buy pet food from [00CC00]Sedric the Pet Vendor[-].\n\nEach pet type has it's [FFFF33]own type of food[-], and [FFFF33]higher level pets require better food[-], so make sure your pet food is the same or higher than the level of your pet.\n\n[FFFF33]While you are logged out your pets do not eat pet food, so your pet food is only used up when you are logged into the game.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My pet disappeared!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INVISIBLE_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INVISIBLE_PET</lineTag>
+<lineText>Your pet will only stay by your side while you have the [FFFF33]correct pet food active[-].\n\nIf your pet is not fed it will wander off in search of food.\n\nIf you don't see your pet you will need to use the correct food for your type and level. [FFFF33]As soon as your food is active your pet will return by your side.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Appropriate Food?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FOOD_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MOUNT_INFO</lineTag>
+<lineText>Nobody knows.</lineText>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Keep trading?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Thanks again for helping clear up the lands of Dal Riata by doing those bounties, [name].\n\nI hope to see you again soon.</lineText>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Keep trading?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

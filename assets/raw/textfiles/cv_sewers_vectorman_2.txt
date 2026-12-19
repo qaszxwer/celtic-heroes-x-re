@@ -1,0 +1,113 @@
+<xml>
+
+<!-- Sewers Tour Quest Adventurer -->
+
+<start>
+<startCondition>QUEST_COMPLETE 451</startCondition>
+<startGoto>POSTCOMP_TOUR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 451 0</startCondition>
+<startGoto>OPEN_TOUR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 451</startCondition>
+<startGoto>CURRENT_TOUR</startGoto>
+</start>
+
+<!--
+<stringSub originalString="">
+<stringSubLine replacementString=""/>
+</stringSub>
+
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<!--<lineText>I'm down here exploring and looking for ancient treasure.</lineText>-->
+<lineText>Tread carefully, [class], as these catacombs are filled with many dangers for even the most wary adventurer.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TOUR</lineTag>
+<!--<lineText>I'm down here exploring and looking for ancient treasure. What do you want?</lineText>-->
+<lineText>Tread carefully, [class], as these catacombs are filled with many dangers for even the most wary adventurer.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What's going on here?</choiceText>
+<choiceAction>STAGE_COMPLETE 451 0</choiceAction>
+<choiceGoto>OPEN_TOUR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TOUR_2</lineTag>
+<lineText>Oh, I thought you were another explorer, like me.\n\nI heard Aldwin was looking for some information about these catacombs but now, in my hope to gain the experience, I find myself trapped and waiting for a chance to creep back past those skeletons.\n\nHowever you can tell Aldwin about the dangers here whilst I plan my escape!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About the Catacombs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_TOUR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_TOUR</lineTag>
+<lineText pageNext="[I]Why?">The catacombs and graveyard above were the place where our brave heroes were laid to rest after a great battle that drove the forces of evil scurrying away, thousands of years ago.\n\nA place which fell into neglect as the families of those who died moved on to other lands or simply passed on into legend.\n\nHowever things changed and a darkness raised about this place which is thick and grimy, like clammy hands touching your skin.</lineText>
+<lineText>The forces of Donn seem to have taken hold here. He is the evil lord of the undead and tries to drag the souls of the corrupt into his dark kingdom of Yoch_Darach, a great festering lake of death and decay.\n\nThings have changed upon this land and evil seems to once again be on the rise, [name].\n\nBest you tell Aldwin of the curse which has befallen this place, so he will make our Lord MacLir aware!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TOUR</lineTag>
+<lineText>The men in black are within this place too but they are not as great as the danger Donn's forces may muster.\n\nBut, you've seen as much of these catacombs as I have, [class].\n\nYou should probably head back to Steward Aldwin now and tell him what you've found down here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_TOUR</lineTag>
+<lineText>Greetings, [class]. I still haven't found my way past those skeletons... but I'm quite enjoying the chat down here anyway.\n\nBe careful if you're spending much time down here, won't you?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

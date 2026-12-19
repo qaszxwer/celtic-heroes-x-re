@@ -1,0 +1,167 @@
+<!-- Chase MacLir -->
+
+<xml>
+
+<!--
+<start>
+<startCondition>QUEST_COMPLETE 21</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+-->
+
+<!-- 'Shalemont' is current quest and is at correct stage -->
+
+<start>
+<startCondition>STAGE_AVAILABLE 206 3</startCondition>
+<startGoto>COMPLETE_LR</startGoto>
+</start>
+
+<!-- 'Invasion!' is available -->
+<start>
+<startCondition>QUEST_AVAILABLE 61</startCondition>
+<startGoto>GOT_CHICKEN</startGoto>
+</start>
+
+<!-- 'Invasion!' is current quest -->
+<start>
+<startCondition>QUEST_CURRENT 61</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!-- 'Invasion!' is has been completed -->
+<start>
+<startCondition>QUEST_COMPLETE 62</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings, [class]. My name's Commander Chase, of Clan MacLir. I'm in change of the Clan MacLir forces here in Shalemont Ravine.\n\nWhen you're ready, I'm sure you could help out here, but from the look of you I think you need to gain a little more experience before I'd be happy sending you up against the Connacht.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Until we get other orders from Lord MacLir, we're just here to ensure that these invaders don't get through the pass into Lir's Reach. We'll protect this encampment as well, of course... but I wish we could do more.\n\nIt's up to you, [name] to help what's left of the MacCroin forces to repel the invaders.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>You need to go and talk to Isla MacCroin - she's the acting leader of the MacCroins right now.\n\nYou can find her near the fire in the middle of this encampment.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN</lineTag>
+<lineText>Greetings, [race]. We've heard that you would be coming this way - news of your good deeds in Lir's Reach has spread! Word has it that you're a [class] who has a true head for battle.\n\nWell, you'll need it here, for Shalemont Ravine has been invaded by the merciless army of Connacht, under the command of Queen Medb's feared leader Lord MacRoth!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Invasion!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_CHICKEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_LR</lineTag>
+<lineText>Greetings, [race]. We've heard that you would be coming this way - news of your good deeds in Lir's Reach has spread!\n\nWord has it that you're a [class] who has a true head for battle.</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 61</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 61</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>That's right</choiceText>
+<choiceAction>STAGE_COMPLETE 206 3</choiceAction>
+<choiceGoto>COMPLETE_LR_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 61</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>That's right</choiceText>
+<choiceAction>STAGE_COMPLETE 206 3</choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 61</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>That's right</choiceText>
+<choiceAction>STAGE_COMPLETE 206 3</choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_LR_2</lineTag>
+<lineText>Well, you'll need it here, [name], for Shalemont Ravine has been invaded by the merciless army of Connacht, under the command of the feared Lord MacRoth!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Invasion!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_CHICKEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN_2</lineTag>
+<lineText>Here's what we know so far. Shalemont Ravine is the land of our friends and allies, Clan MacCroin - we MacLirs are only here to assist them. Connacht is a kingdom over the sea, and it seems that their desire for conquest has finally reached our shores.\n\nWhat I need you to do is go and speak to Isla MacCroin - the MacCroins need your help more than us MacLirs right now.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll speak to Isla.</choiceText>
+<choiceAction>QUEST_ADD 61</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,66 @@
+<!-- Carbry the Prisoner -->
+
+<xml>
+
+ <stringSub originalString="class_thanks">
+        <stringSubLine className="WARRIOR"  replacementString="My father was a Warrior too. You can always depend on one so sturdy and strong."/>
+        <stringSubLine className="RANGER" replacementString="My sister is also a Ranger. She has your keen eye and steady hand."/>
+        <stringSubLine className="DRUID" replacementString="My uncle was a Druid. Using the powerful forces of nature and healing those who needed help."/>
+        <stringSubLine className="MAGE" replacementString="My mother was a Mage. She would protect our forces with her mighty spells of destruction."/>
+        <stringSubLine className="ROGUE" replacementString="My brother was a Rogue. But we don't talk about him too much as he's a bit too sneaky."/>
+    </stringSub>
+
+
+<!-- After freeing Teague -->
+<start>
+<startCondition>QUEST_COMPLETE 71</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 71 4</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>I'm exhausted! My hands are cut to ribbons working this stone and they never let us rest.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>[class_thanks]\n\nThank you for rescuing me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

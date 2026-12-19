@@ -1,0 +1,147 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 463</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 463 1</startCondition>
+<startGoto>GOT_CRYSTALS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 463</startCondition>
+<startGoto>OPEN_QUEST_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 463</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition> </startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<!--<lineText>Hail [race]! Cloud Spirits have come to Lir's Reach this Yuletide, and only I, Skorvan Skycaller, have the skill to bind these creatures so that adventurers like you can ride them through the skies. Before I sell one to you, I need your help to capture some new Cloud Spirits. Alas, I cannot send you on such a perilous task until you are more experienced. Come back to me when you reach level 20 and I will have some work for you.</lineText>-->
+<lineText>Hail [race]! Cloud Spirits have come to Lir's Reach this Yuletide, and only I, Skorvan Skycaller, have the skill to bind these creatures so that adventurers like you can ride them through the skies. Alas, some of my Cloud Spirits have escaped and I will need your help to recapture some of them. Unfortunately, you are still too inexperienced for such a task. Come back to me when you are level 15 and you may be able to help.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<!--<lineText>Hail [race]! Cloud Spirits have come to Lir's Reach this Yuletide, and only I, Skorvan Skycaller, have the skill to bind these creatures so that adventurers like you can ride them through the skies. Bound Cloud Spirits are rare though, so I need your help in capturing new Cloud Spirits before I will sell one to you.</lineText>-->
+<lineText>Hail [race]! Cloud Spirits have come to Lir's Reach this Yuletide, and only I, Skorvan Skycaller, have the skill to bind these creatures so that adventurers like you can ride them through the skies. Alas, some of my Cloud Spirits have escaped, and I do not have enough left to sell to you! If you wish to buy a Cloud Spirit, you must first help me to recapture those that have escaped.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Cloud Spirits</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<!--<lineText>When a Cloud Spirit is defeated in combat, it retreats into its crystal form. If you wish me to sell you a bound Cloud Spirit, you must loot three Cloud Crystals from the Cloud Spirits and bring them back to me. You can find the Cloud Spirits all over Lir's Reach. Will you get the Cloud Crystals for me?</lineText>-->
+<lineText>The escaped Cloud Spirits should be somewhere northwest of here. The only way to capture a Cloud Spirit is to defeat it in combat and make it retreat into its crystal forms - called a Cloud Crystal. If you wish to buy a bound Cloud Spirit from me, you must defeat three Cloud Spirits and bring me three of these Cloud Crystals.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 463</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the crystals.</choiceText>
+<choiceAction>QUEST_ADD 463</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 463</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the crystals.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 463</choiceCondition>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CRYSTALS</lineTag>
+<lineText>You've returned, [name]. Do you have the Cloud Crystals I asked for?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I do.</choiceText>
+<choiceAction>STAGE_COMPLETE 463 1</choiceAction>
+<choiceGoto>GOT_CRYSTALS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CRYSTALS_2</lineTag>
+<lineText>Excellent. The Cloud Spirits contained within these crystals are some of the best I have. You've done well, friend, and I'll be happy to sell a bound Cloud Spirit to you. Would you like to see what I have to offer now?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 11004</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>Hail [race]! I am Skorvan Skycaller, legendary tamer of Cloud Spirits. I can sell you a bound Cloud Spirit that can carry you through the skies. Would you like to see what I have to offer?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 11004</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,59 @@
+<xml>
+
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>*Oink*</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3190 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Tell me more about Pigs.</choiceText>
+<choiceGoto>CURRENT_3190</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Move along.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_3190</lineTag>
+<lineText>*Oink* *Oink*</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I see.</choiceText>
+<choiceGoto>CURRENT_3190_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_3190_2</lineTag>
+<lineText>*Oink* *Oink* *Oink*</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Fascinating.</choiceText>
+<choiceGoto>CURRENT_3190_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_3190_3</lineTag>
+<lineText>*Oink*</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I must tell Robena.</choiceText>
+<choiceAction>STAGE_COMPLETE 3190 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

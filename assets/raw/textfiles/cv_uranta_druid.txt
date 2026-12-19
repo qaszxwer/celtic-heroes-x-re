@@ -1,0 +1,278 @@
+<xml>
+
+<!--
+<start>
+<startCondition>STAGE_AVAILABLE 1501 2</startCondition>
+<startGoto>GOT_ITEMS_RRR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1501</startCondition>
+<startGoto>CURRENT_RRR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1501</startCondition>
+<startGoto>OPEN_QUEST_RRR</startGoto>
+</start>
+-->
+
+<start>
+<startCondition>STAGE_AVAILABLE 1495 2</startCondition>
+<startGoto>GOT_ITEMS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1495</startCondition>
+<startGoto>CURRENT_RIVER_RATS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1495</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome to the MacLir mine in Fingal's Cave [race], you seem a very capable hero but I'm not sure you're powerful enough to help me yet.\n\nCome back when you are level 35 and I'm sure you'll be able to help us out.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Well [class], we're having a serious problem with our supply line from the Tavern.\n\nWe need a brave hero to slay some River Rats and retrieve some supplies.\n\nI expect you can help?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>River Rats</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Fingal's Cave?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FINGALS_CAVE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>MacLir Mine?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MACLIR_MINE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>I need you to vanquish ten River Rats who have been attacking the miners supply lines and bring back five remaining Miners Supplies\n\nThen we might have a clue why they're attacking.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help you out.</choiceText>
+<choiceAction>QUEST_ADD 1495</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RIVER_RATS</lineTag>
+<lineText>The River Rats and Miners Supplies can both be found to the South of the river in this main cave.\n\nWharf and Cavern Rats drive the River Rats away so you'll need to slay them to make the River Rats appear from their lairs.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS</lineTag>
+<lineText>Have you completed the tasks yet [name]?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1495 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here are the Miners Supplies!</choiceText>
+<choiceAction>STAGE_COMPLETE 1495 2</choiceAction>
+<choiceGoto>COMPLETE_RIVER_RATS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_RIVER_RATS</lineTag>
+<lineText>Thanks [class]. You've done Clan MacLir another great service and I shall make sure our Lord hears of this.\n\nNow I need to analyse which supplies have gone missing and then I'm sure there will be more adventures to be had.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Repeatable River Rats -->
+
+<!--
+<line>
+<lineTag>OPEN_QUEST_RRR</lineTag>
+<lineText>Well [class], we're having a serious problem with our supply line from the Tavern.\n\nWe need a brave hero to kill some River Rats and retrieve some supplies.\n\nI expect you can help?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: River Rats</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_RRR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Fingal's Cave?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FINGALS_CAVE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>MacLir Mine?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MACLIR_MINE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_RRR</lineTag>
+<lineText>There are still many River Rats swarming across the Southern side of the river!\n\nThey're still attacking our supply caravans so if you can slay ten more River Rats and retrieve more Miners Supplies it would be very helpful.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help out.</choiceText>
+<choiceAction>QUEST_ADD 1501</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RRR</lineTag>
+<lineText>The River Rats and Miners Supplies can both be found to the South of the river in this main cave.\n\nWharf and Cavern Rats drive the River Rats away so you'll need to slay them to make the River Rats appear from their lairs.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_RRR</lineTag>
+<lineText>Have you completed the tasks yet [name]?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1495 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here are the Miners Supplies!</choiceText>
+<choiceAction>STAGE_COMPLETE 1495 2</choiceAction>
+<choiceGoto>COMPLETE_RRR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_RRR</lineTag>
+<lineText>You've done us a great service and these remaining supplies will be very useful, [name].\n\nWe're so grateful for your assistance and hope that you'll return to help us with our rat problems again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<!-- Quest and Story Info -->
+
+<line>
+<lineTag>QUEST_INFO</lineTag>
+<lineText>The supply line runs along the South shore of the river running through this cast cavern. You should be able to find the River Rats and the Mining Supplies there.\n\nYou need to drive away the Wharf Rats and Cavern Rats for the River Rats to come out of their lairs.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>FINGALS_CAVE</lineTag>
+<lineText>After the earthquakes a fissure opened into this vast cave. I was one of the first prospectors to enter and I immediately recognised it from the legends.\n\nThat chasm to the West is where Fingal's hammer struck the ground to seal the great dragon Mordris beneath the earth and drive back The Morrigan's forces of evil.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MACLIR_MINE</lineTag>
+<lineText>When the ground trembled and revealed this new cavern we came to explore and prospect the cave.\n\nGems and ore adorn the walls and floor the likes of which I have never seen. Indeed our mages and druids say that ancient magics are locked within the very stone and even though this cave contains many dangers the profits must be worth it?\n\nMustn't they?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

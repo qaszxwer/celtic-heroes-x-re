@@ -1,0 +1,322 @@
+<!-- Broon the Confused
+Occupation: Mage, Skill Book Merchant
+Location: Farcrag Castle
+Associated Quests: None
+-->
+
+<xml>
+
+<!-- On 'Enchanted', has both Falling Stars and Focus of Enchantment -->
+<start>
+<startCondition>STAGE_AVAILABLE 106 6</startCondition>
+<startCondition>HAVE_ITEM 17575 1</startCondition>
+<startCondition>HAVE_ITEM 17574 1</startCondition>
+<startCondition>HAVE_ITEM 17586 1</startCondition>
+<startGoto>GOT_ITEMS</startGoto>
+</start>
+
+<!-- On 'Enchanted', interrupted on hand in (1) -->
+<start>
+<startCondition>STAGE_COMPLETE 106 6</startCondition>
+<startCondition>STAGE_AVAILABLE 106 7</startCondition>
+<startCondition>HAVE_ITEM 17575 1</startCondition>
+<startCondition>HAVE_ITEM 17574 1</startCondition>
+<startCondition>HAVE_ITEM 17586 1</startCondition>
+<startGoto>GOT_ITEMS</startGoto>
+</start>
+
+<!-- On 'Enchanted', interrupted on hand in (2) -->
+<start>
+<startCondition>STAGE_COMPLETE 106 7</startCondition>
+<startCondition>STAGE_AVAILABLE 106 8</startCondition>
+<startCondition>HAVE_ITEM 17574 1</startCondition>
+<startCondition>HAVE_ITEM 17586 1</startCondition>
+<startGoto>GOT_ITEMS</startGoto>
+</start>
+
+<!-- On 'Enchanted', interrupted on hand in (3) -->
+<start>
+<startCondition>STAGE_COMPLETE 106 8</startCondition>
+<startCondition>STAGE_AVAILABLE 106 9</startCondition>
+<startCondition>HAVE_ITEM 17586 1</startCondition>
+<startGoto>GOT_ITEMS</startGoto>
+</start>
+
+<!-- A Warrior, on 'Meteoric Might', who has the Enchanted Sky Iron -->
+<start>
+<startCondition>CLASS WARRIOR</startCondition>
+<startCondition>STAGE_AVAILABLE 101 1</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GO_TO_ROARKE</startGoto>
+</start>
+
+<!-- A Druid, on 'Meteoric Might', who has the Enchanted Sky Iron -->
+<start>
+<startCondition>CLASS DRUID</startCondition>
+<startCondition>STAGE_AVAILABLE 102 1</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GO_TO_ROARKE</startGoto>
+</start>
+
+<!-- A Ranger, on 'Meteoric Might', who has the Enchanted Sky Iron -->
+<start>
+<startCondition>CLASS RANGER</startCondition>
+<startCondition>STAGE_AVAILABLE 103 1</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GO_TO_ROARKE</startGoto>
+</start>
+
+<!-- A Mage, on 'Meteoric Might', who has the Enchanted Sky Iron -->
+<start>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>STAGE_AVAILABLE 104 1</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GO_TO_ROARKE</startGoto>
+</start>
+
+<!-- A Rogue, on 'Meteoric Might', who has the Enchanted Sky Iron -->
+<start>
+<startCondition>CLASS ROGUE</startCondition>
+<startCondition>STAGE_AVAILABLE 105 1</startCondition>
+<startCondition>HAVE_ITEM 17573 1</startCondition>
+<startGoto>GO_TO_ROARKE</startGoto>
+</start>
+
+<!-- A Warrior, on the first stage of 'Meteoric Might' -->
+<start>
+<startCondition>CLASS WARRIOR</startCondition>
+<startCondition>STAGE_AVAILABLE 101 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-- A Druid, on the first stage of 'Meteoric Might' -->
+<start>
+<startCondition>CLASS DRUID</startCondition>
+<startCondition>STAGE_AVAILABLE 102 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-- A Ranger, on the first stage of 'Meteoric Might' -->
+<start>
+<startCondition>CLASS RANGER</startCondition>
+<startCondition>STAGE_AVAILABLE 103 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-- A Mage, on the first stage of 'Meteoric Might' -->
+<start>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>STAGE_AVAILABLE 104 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-- A Rogue, on the first stage of 'Meteoric Might' -->
+<start>
+<startCondition>CLASS ROGUE</startCondition>
+<startCondition>STAGE_AVAILABLE 105 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-- On 'Enchanted', doesn't have required items -->
+<start>
+<startCondition>QUEST_CURRENT 106</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!-- A Warrior, on the second stage of 'Meteoric Might', not on 'Enchanted' -->
+<start>
+<startCondition>CLASS WARRIOR</startCondition>
+<startCondition>STAGE_AVAILABLE 101 1</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-- A Druid, on the second stage of 'Meteoric Might', not on 'Enchanted' -->
+<start>
+<startCondition>CLASS DRUID</startCondition>
+<startCondition>STAGE_AVAILABLE 102 1</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-- A Ranger, on the second stage of 'Meteoric Might', not on 'Enchanted' -->
+<start>
+<startCondition>CLASS RANGER</startCondition>
+<startCondition>STAGE_AVAILABLE 103 1</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-- A Mage, on the second stage of 'Meteoric Might', not on 'Enchanted' -->
+<start>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>STAGE_AVAILABLE 104 1</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-- A Rogue, on the second stage of 'Meteoric Might', not on 'Enchanted' -->
+<start>
+<startCondition>CLASS ROGUE</startCondition>
+<startCondition>STAGE_AVAILABLE 105 1</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-- A Mage, who can enter the shop -->
+<start>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition> </startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_ALT</lineTag>
+<lineText className="WARRIOR">What a fine, strapping young [class] you are. I knew a [class] once. He could take a punch on the chin from an ogre, but couldn't memorise a spell to save his life. If you're seeking knowledge, why don't you visit Glamora the Warrior in Farcrag Castle?</lineText>
+
+<lineText className="DRUID">What a fine, strapping young [class] you are. I knew a [class] once. He could take a punch on the chin from an ogre, but couldn't memorise a spell to save his life. If you're seeking knowledge, why don't you visit Aspen the Druid in Farcrag Castle?</lineText>
+
+<lineText className="RANGER">What a fine, strapping young [class] you are. I knew a [class] once. He could take a punch on the chin from an ogre, but couldn't memorise a spell to save his life. If you're seeking knowledge, why don't you visit Cathal the Ranger in Farcrag Castle?</lineText>
+
+<lineText className="ROGUE">What a fine, strapping young [class] you are. I knew a [class] once. He could take a punch on the chin from an ogre, but couldn't memorise a spell to save his life. If you're seeking knowledge, why don't you visit Knavelaw the Rogue in Farcrag Castle?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Salutations young... uh... well, whatever you are. Come you seeking knowledge? I am Broon the Confused, keeper of the keys of consciousness! Alas, I once misplaced the keys of consciousness down the back of the throne of regret. Terribly embarassing, as I'm sure you can imagine. Seek out Evonne the Mage in Farcrag Castle. She can help you more than I.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hello, [name]. What brings you to see me today?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Roarke sent me.</choiceText>
+<choiceAction>STAGE_COMPLETE 101 0</choiceAction>
+<choiceAction>STAGE_COMPLETE 102 0</choiceAction>
+<choiceAction>STAGE_COMPLETE 103 0</choiceAction>
+<choiceAction>STAGE_COMPLETE 104 0</choiceAction>
+<choiceAction>STAGE_COMPLETE 105 0</choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>Ah, I thought that Falling Star might have attracted his attention. It was Taliesin who found it, by the edge of the sea. Tradition tells us that sometimes the gods cast down a star as a gift to the greatest heroes. If you bring it to me, I'll be happy to enchant it, though I'll need a Focus of Enchantment to do so.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Enchanted</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2</lineTag>
+<lineText>You can talk to Severina the Alchemist about getting a Focus of Enchantment, and to Taliesin the Bard about getting the Falling Star. If you can bring these items to me, then I'll happily make the Enchanted Sky Iron that you'll need for Roarke to reforge your weapon. Can you get those items for me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get them.</choiceText>
+<choiceAction>QUEST_ADD 106</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't do this right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS</lineTag>
+<lineText>Do you have the Falling Star and the Focus of Enchantment? Should I proceed with making the Enchanted Sky Iron?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, go ahead.</choiceText>
+<choiceAction>STAGE_COMPLETE 106 6</choiceAction>
+<choiceAction>STAGE_COMPLETE 106 7</choiceAction>
+<choiceAction>STAGE_COMPLETE 106 8</choiceAction>
+<choiceAction>STAGE_COMPLETE 106 9</choiceAction>
+<choiceAction>STAGE_COMPLETE 101 1</choiceAction>
+<choiceAction>STAGE_COMPLETE 102 1</choiceAction>
+<choiceAction>STAGE_COMPLETE 103 1</choiceAction>
+<choiceAction>STAGE_COMPLETE 104 1</choiceAction>
+<choiceAction>STAGE_COMPLETE 105 1</choiceAction>
+<choiceGoto>GOT_ITEMS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2</lineTag>
+<lineText>Very well, let me get to work... there you go, one piece of Enchanted Sky Iron! Be careful with it, [name], this is powerful stuff - I'd take it to Roarke right away, and make sure you don't drop it!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line> 
+<lineTag>CURRENT</lineTag>
+<lineText>I need you to bring me the Falling Star, as well as a Focus of Enchantment. I'll then be able to enchant it and produce Enchanted Sky Iron. You'll want to go and speak to Taliesin about the Falling Star, since it was he that discovered it. You can find him on the Western Road, next to Farcrag Castle. Severina the Alchemist is in Dustwither Catacombs and can help you with the Focus of Enchantment.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GO_TO_ROARKE</lineTag>
+<lineText>You should take that Enchanted Sky Iron over to Roarke the Blacksmith right away.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

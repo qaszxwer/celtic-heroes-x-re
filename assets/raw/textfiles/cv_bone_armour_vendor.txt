@@ -1,0 +1,196 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 503</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 503 1</startCondition>
+<startGoto>TARGET_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 503</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 503</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I have led many raids against the foul Boggan, and though some of my kinsmen have fallen to the blades of these beasts, we have gained many spoils - weapons and armour carved from the bones of great beasts and etched with runes of enchantment. Such treasures are only for those who have aided me and my raiders, however. Return here when you reach level 160, and we will talk further.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<!--<lineText>Hello, [class]. I'm [MY_NAME]. I'm a friend of the Fianna. I have some items to sell that I've picked up on my adventures that you might be interested in, but before I sell them to you, I need you to prove your worth.</lineText>-->
+<lineText>I have led many raids against the foul Boggan, and though some of my kinsmen have fallen to the blades of these beasts, we have gained many spoils - weapons and armour carved from the bones of great beasts and etched with runes of enchantment. I have a few of these items for sale, but I will only sell them to one who has first aided me and my raiders.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Arald the Raider</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>The watchful Razorfang guards patrol the deepest reaches of the Boggan tunnels, and have often alerted their fellows to our raids. When we are rid of them, I am sure we will be able to secure yet more bone armour. If you defeat three Boggan Razorfangs, I will be happy to trade with you. Will you choose to aid us now?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat them.</choiceText>
+<choiceAction>QUEST_ADD 503</choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I need you to defeat three Boggan Razorfangs, so that we can launch further raids into the Boggan tunnels. You can find the Razorfangs in the deepest part of the Boggan tunnels, west of here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TARGET_DEAD</lineTag>
+<lineText>Hello again, [name]. I trust that we no longer have to worry about the Boggan Razorfangs?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated them.</choiceText>
+<choiceAction>STAGE_COMPLETE 503 1</choiceAction>
+<choiceGoto>TARGET_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TARGET_DEAD_2</lineTag>
+<lineText>Good work, [name] - it seems your reputation as a skilled [class] is justified! With the Razorfangs gone, I can plan further raids so that we can secure more bone armour and weapons. Would you like to see what I have to sell now?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 10006</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 10009</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 10008</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 10010</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 10007</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No, thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>I have led many raids against the foul Boggan, and though some of my kinsmen have fallen to the blades of these beasts, we have gained many spoils - weapons and armour carved from the bones of great beasts and etched with runes of enchantment - items fitting for only the mightiest adventurers. So, [class], would you like to see what I have to offer?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 10006</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 10009</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 10008</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 10010</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 10007</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No, thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

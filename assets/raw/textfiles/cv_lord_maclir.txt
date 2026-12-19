@@ -1,0 +1,450 @@
+<!-- Lord MacLir -->
+
+<xml>
+
+<stringSub originalString="class_hands">
+<stringSubLine className="WARRIOR"  replacementString="Dauntless Gauntlets"/>
+<stringSubLine className="DRUID" replacementString="Meadowsun Gloves"/>
+<stringSubLine className="RANGER" replacementString="Crestseeker Gauntlets"/>
+<stringSubLine className="MAGE" replacementString="Spellbound Gloves"/>
+<stringSubLine className="ROGUE" replacementString="Dusklight Gloves"/>
+</stringSub>
+
+<stringSub originalString="class_skill_quest">
+<stringSubLine className="WARRIOR"  replacementString="Protective Stance"/>
+<stringSubLine className="DRUID" replacementString="Nature's Touch"/>
+<stringSubLine className="RANGER" replacementString="Rapid Shot"/>
+<stringSubLine className="MAGE" replacementString="Ice Shards"/>
+<stringSubLine className="ROGUE" replacementString="Hide and Sneaky Attack"/>
+</stringSub>
+
+<!-- You're the hero -->
+
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3283</startCondition>
+		<startGoto>EX5_Q10_POST</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3283 1</startCondition>
+		<startGoto>EX5_Q10</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 74</startCondition>
+		<startCondition>QUEST_COMPLETE 206</startCondition>
+		<startGoto>HERO</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 206</startCondition>
+		<startGoto>POSTCOMP_AFTER</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 206 0</startCondition>
+		<startGoto>POSTCOMP_AFTER</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 206 0</startCondition>
+		<startGoto>CURRENT_SHALEMONT</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_AVAILABLE 206</startCondition>
+		<startGoto>OPEN_VICTORY_6</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 205 0</startCondition>
+		<startGoto>OPEN_VICTORY_3</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 205 0</startCondition>
+		<startGoto>OPEN_VICTORY</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 170</startCondition>
+		<startGoto>POSTCOMP_BEFORE</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 170 0</startCondition>
+		<startGoto>POSTCOMP_BEFORE</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 170 0</startCondition>
+		<startGoto>CURRENT_SCOUT</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 164</startCondition>
+		<startGoto>OPEN_QUEST_2</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 164 0</startCondition>
+		<startGoto>OPEN_QUEST</startGoto>
+	</start>
+
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[FF33CC]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<!--Previous Quests-->
+
+	<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Ah, you're a [race]. Your kind make fine [class]s.\n\nYou are welcome here in Farcrag Castle, friend.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Goodbye.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+	<lineTag>OPEN_QUEST</lineTag>
+	<lineText>Hail! Your name is [name], is it not?\n\nMy messengers have already informed me about your heroic endevours against the Draken invaders and in return for your aid I grant you these [FFFF33][class_hands][-], normally reserved for the elite [class]s of Clan MacLir.\n\nThe Draken invasion is in tatters thanks to you, but there are still other, more sinister threats to be dealt with.</lineText>
+	<choice>
+		<choiceOptions>[C]</choiceOptions>
+		<choiceText>What Other Threats?</choiceText>
+		<choiceAction>STAGE_COMPLETE 164 0</choiceAction>
+		<choiceGoto>OPEN_QUEST_2</choiceGoto>
+	</choice>
+	</line>
+
+
+	<line>
+	<lineTag>OPEN_QUEST_2</lineTag>
+	<lineText>Evil is on the rise and I now hear worrying rumours about the goblins who infest Crookback Hollow to the south east of this castle when you leave by the rear exit behind me.\n\nI know it is much to ask but would you go and find out what is happening, to place my mind at rest.</lineText>
+	<choice>
+		<choiceOptions>[I]</choiceOptions>
+		<choiceText>Evil is on the rise?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>CURSE_INFO</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I can certainly help!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>DONE_SKILL_3</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+	<lineTag>DONE_SKILL_3</lineTag>
+	<lineText>Ranger McKay, is one of my lone wolves, specially trained in infiltration, she has been watching the entrance to Crookback Hollow and reporting her findings back.\n\nShe talks of a black-robed man entering that place and I believe that finding him will answer some of our questions.\n\nI need you to work with Ranger McKay to track down this man and find out his intentions.</lineText>
+	<choice>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Crookback Crisis.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>DONE_SKILL_4</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+	<lineTag>DONE_SKILL_4</lineTag>
+	<lineText>I have asked [00CC00]Eustace the Scout[-] to show you the way to Crookback Hollow - he's well versed in travelling through the wilderness, and can give you advice on finding your way around the land.\n\n[FFFF33]He can be found at the end of the path leading from the Postern Gate exit behind me.[-]\n\nAre you ready, [name]?</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I'm ready.</choiceText>
+		<choiceAction>QUEST_ADD 170</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+
+	<line>
+	<lineTag>CURRENT_SCOUT</lineTag>
+	<lineText>I have asked [00CC00]Eustace the Scout[-] to show you the way to Crookback Hollow - he's well versed in travelling through the wilderness, and can give you advice on finding your way around the land.\n\n[FFFF33]He can be found at the end of the path leading from the Postern Gate exit behind me..[-]</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>I'll talk to Eustace.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+	<lineTag>POSTCOMP_BEFORE</lineTag>
+	<lineText>Greetings once again, [name]. Take time to prepare yourself here before venturing beyond the gates of this castle.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Goodbye.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+	<lineTag>OPEN_VICTORY</lineTag>
+	<lineText>Welcome, conquering hero! I have much to thank you for, do I not?\n\nAlready my bards are composing sonnets in your name, to sing of your victories and aid to Clan MacLir and all the people of Lir's Reach.</lineText>
+	<choice>
+		<choiceOptions>[C]</choiceOptions>
+		<choiceText>Thank you my Lord.</choiceText>
+		<choiceAction>STAGE_COMPLETE 205 0</choiceAction>
+		<choiceGoto>OPEN_VICTORY_2</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+	<lineTag>OPEN_VICTORY_2</lineTag>
+	<lineText>As well as gold I wish to give you this ring.\n\nThe Signet of Lir has been in my clan for generations and is imbued with strange powers which empower its wearer! Please, take it, with the gratitude of my clan.\n\nWith Manus Blackstone defeated the strange affliction also seems to have passed and the people have a new hero to look up to.</lineText>
+	<choice>
+		<choiceOptions>[I]</choiceOptions>
+		<choiceText>I am glad to set an example.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN_VICTORY_3</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+	<lineTag>OPEN_VICTORY_3</lineTag>
+	<lineText>But on to more pressing matters, [name]. Whilst you were gone I received worrying news from [FF33CC]Clan MacCroin[-] in [FF33CC]Shalemont Ravine[-].\n\nThey are our closest allies and our Clans have a shared lineage that goes back many generations, to the great hero, [FF33CC]Brom MacLir[-].\n\nTheir fortress of [FF33CC]Bromhold Keep[-] is built into the mountains that encircle the ravine and their leader Hamish and his wife Isla are dear friends of mine.</lineText>
+	<choice>
+		<choiceOptions>[I]</choiceOptions>
+		<choiceText>Worrying news?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN_VICTORY_4</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+	<lineTag>OPEN_VICTORY_4</lineTag>
+	<lineText>Aye, it seems that the [FF33CC]Connacht[-] have invaded their lands and seized Bromhold Keep. The gods can only know how they did this but I suspect some form of treachery or even worse.\n\nIt seems all too convenient that this attack occurred at the same time as the Blackstone Cabal started spreading their affliction across my own lands and given your success here I was hoping I could ask for your aid again? To help Clan MacCroin.</lineText>
+	<choice>
+		<choiceOptions>[I]</choiceOptions>
+		<choiceText>Connacht?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN_VICTORY_6</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+	<lineTag>OPEN_VICTORY_6</lineTag>
+	<lineText>The Connacht come from across the sea to the west of Dal Riata.\n\nOf late, [FF33CC]Queen Medb[-] has been content with subjugating her immediate neighbours, but now something has drawn her and her armies to invade and not only does this need to be stopped, as Shalemont provides us with valuable pine wood and ores, but also we need to uncover how Bromhold Keep fell so easily.\n\nMore worryingly is the fact that the troops I dispatched to aid them have not sent any word.</lineText>
+	<choice>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Shalemont Ravine</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN_VICTORY_8</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+	<lineTag>OPEN_VICTORY_8</lineTag>
+	<lineText>I need you to leave Lir's Reach and head south, towards Shalemont Ravine. [FFFF33]Your first step should be to talk to [00CC00]Corporal Gudgeon[-], who guards the Southern Pass.[-] He'll give you directions from there.\n\nThe presence of a [class] like you would be an inspiration to the troops, MacLir and MacCroin alike.\n\n[FF9900]Remember that there are still many people who need help in Lir's Reach. If you visit some of the places you have already been some new opportunities may have arisen.[-]</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I'll be off.</choiceText>
+		<choiceAction>QUEST_ADD 206</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+	<lineTag>CURRENT_SHALEMONT</lineTag>
+	<lineText>I need you to leave Lir's Reach and head south, towards Shalemont Ravine. [FFFF33]Your first step should be to talk to [00CC00]Corporal Gudgeon[-], who guards the Southern Pass.[-] He'll give you directions from there.\n\nThe presence of a [class] like you would be an inspiration to the troops, MacLir and MacCroin alike.\n\nWill you help us?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>I will indeed.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+	<lineTag>POSTCOMP_AFTER</lineTag>
+	<lineText>You have the gratitude of Clan MacLir, my friend. Wherever your adventures take you, you will always be welcome in Lir's Reach.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Farewell.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+	<lineTag>HERO</lineTag>
+	<lineText>I hear of your good deeds in Shalemont, [name]. This pleases me.\n\nClan MacCroin have always been good friends and trading partners with Clan MacLir and by helping them against the Connacht you have helped us as well.\n\nI will be keeping an eye on your exploits.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Thank you my Lord.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	</line>
+
+	<!-- Affliction of Lir's Reach -->
+
+	<line>
+	<lineTag>CURSE_INFO</lineTag>
+	<lineText>In the last few months our troops and all able men and women in the reserves began to weaken, not a malady or sickness our doctors could heal but something different, more ancient and evil.\n\nThen the Draken invaded, stretching our limited forces further, attempting to seize the lighthouse.\n\nNow even worse enemies plot against us, as if this is part of some greater malevolent plan.</lineText>
+	<choice>
+		<choiceOptions>[I]</choiceOptions>
+		<choiceText>Affliction?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>CURSE_INFO_2</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Return.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN_QUEST_2</choiceGoto>
+	</choice>
+	</line>
+
+	<line>
+	<lineTag>CURSE_INFO_2</lineTag>
+	<lineText>Those who have been afflicted have been having terrifying dreams. Dreams of horrific monsters and a fortress being destroyed. A vast citadel, its walls blackened with the blood of its victims: The sense of a great ancient evil and the rattling of chains.\n\nThe Druids seem to have abandoned us; seeking solace in their number, refusing to explain their findings and insisting that they have more pressing matters to attend to whilst my people whisper in hushed tones about black-robed men.</lineText>
+	<choice>
+		<choiceOptions>[I]</choiceOptions>
+		<choiceText>Black Robed Men?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>CURSE_INFO_3</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Return.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN_QUEST_2</choiceGoto>
+		</choice>
+	</line>
+
+
+	<line>
+		<lineTag>CURSE_INFO_3</lineTag>
+		<lineText>They claim to be soothsayers, predicting their vision of the future and claiming that a curse has fallen on [FF33CC]Clan MacLir[-]. I suspect they are tied deeply into the root of the affliction and all that is happening.\n\nThis is why we need your help, [name]. You have not been affected by such hearsay and are a hero of the highest order. One who can quest across these lands to find what has happened and defeat the evil that lies at the root of this terrible attack.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Return.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>OPEN_QUEST_2</choiceGoto>
+		</choice>
+	</line>
+
+<!--5.0 Quest-->
+
+	<line>
+		<lineTag>EX5_Q10</lineTag>
+		<lineText>My, my, it has been [i]quite[/i] a while since we last spoke, [name]. My subjects and my people have spoken much of you, news of your recent exploits always make their ways to me. I'd not have recognised you for whom you were when we first met otherwise.\n\nStep up and come closer, [class]. What draws you away from your adventures for this visit?\n\n[i]You can see in his face and expression, lordly and restrained as it is, he's anxious. He already knows it's bad news.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>A letter for you, my lord.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q10_1_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q10_1_1</lineTag>
+		<lineText>[i]Lord MacLir receives and reads the letter in silence, turned away from you. Even then, you can see the reactions in his motions: wonder, dread, fear, and resolute readiness.[/i]\n\nPray, thank the Seer Mirain for the accounts. And thank you both for doing what you've done and what you can. I will see to it that the capable of Clan MacLir are prepared for the worst and the best. Clan MacCroin will be appraised of the situation.\n\nOnce the missives have had time to spread, all hands in the...[i]mortal realm[/i] will be made ready to aid you.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Thank you, lord</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q10_1_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q10_1_2</lineTag>
+		<lineText>Thank me not. We've honours both to our names, and much you have done for us.\n\n[i]Lord MacLir folds away the letter[/i]. For now, for the moment, I will settle for hearing from you personally on the matter of this [i]Divine Valley[/i].\n\nWhat was it like, really? How did a walk in such divine promenade feel?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Speak of its poor condition.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q10_1_3a</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Speak of how it once was.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q10_1_3b</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Speak of what it could be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q10_1_3c</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q10_1_3a</lineTag>
+		<lineText>[i]His face darkens, his jaw sets. A contemplative glint comes to his eyes.[/i]\n\nWhat ill times. What dark times this is. I have confidence that our subjects would be fit to defend the realm, but I pray whatever remedy the Seer Mirain has in plan, she delivers it swiftly.\n\nYou may be dismissed, [name]. I must think now, and I must write to all involved personally.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Bow and take your leave.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3283 1</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q10_1_3b</lineTag>
+		<lineText>[i]A wistful expression peeks through his stony countenance as he laments, and a tinge of hope gleams in his eyes.[/i]\n\nHow the divine can change. How they can fall. What good can the strength of our arms and our wits be against the Morrigan? Still. We've made it thus far. May your plans continue in your favour.\n\nYou may be dismissed, [name]. I must think now, and I must write to all involved personally.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Bow and take your leave.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3283 1</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q10_1_3c</lineTag>
+		<lineText>[i]The more you speak, the more light comes through the wrinkled lines of his face.[/i]\n\nMagnificent. Very well, then. If nought else, this shall be an inspiration for all in need to struggle through this crisis together. But to reclaim such a sight, I suppose we've both much work to do.\n\nYou may be dismissed, [name]. I must think now, and I must write to all involved personally.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Bow and take your leave.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3283 1</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q10_POST</lineTag>
+		<lineText>Our salvation returns for a visit. I hope you are well, [name], though I can spare no time to converse. I've much to ponder and much work to do in preparation of what is to come..</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Bow and take your leave.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

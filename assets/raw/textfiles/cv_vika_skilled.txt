@@ -1,0 +1,407 @@
+<!-- Vika the Skilled -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2651</startCondition>
+<startGoto>POSTCOMP_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2650</startCondition>
+<startGoto>POSTCOMP_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2649</startCondition>
+<startGoto>POSTCOMP_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2648</startCondition>
+<startGoto>POSTCOMP_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2647</startCondition>
+<startGoto>POSTCOMP_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2651 3</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2650 3</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2649 3</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2648 3</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2647 3</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2651</startCondition>
+<startGoto>CURRENT_SKILL_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2650</startCondition>
+<startGoto>CURRENT_SKILL_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2649</startCondition>
+<startGoto>CURRENT_SKILL_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2648</startCondition>
+<startGoto>CURRENT_SKILL_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2647</startCondition>
+<startGoto>CURRENT_SKILL_WARRIOR</startGoto>
+</start>
+
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>My name is Vika, [class],\n\nI'd like to tell you about increasing your [00CCFF]Skills[-] or do you want to learn the [FFFF33]Critical Skills[-] ability?</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 6</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Critical Skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ABILITIES_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 5</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Critical Skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SKILL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Upgrading skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILLS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ABILITIES_NOT</lineTag>
+<lineText>Although I train heroes in the [FFFF33]Critical Skills[-] ability, which I learned in a battle with the Skullcrusher forces when I battled them two seasons ago, [FFFF33]you don't appear to be ready for my training.\n\nSo please return to me when you are [00CCFF]Level 6[-].[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Strike it Lucky Critical Strike Ability Quest -->
+
+<line>
+<lineTag>OPEN_SKILL</lineTag>
+<lineText>In the past, in the deep of midwinter, we were attacked by great monoliths, sent by the evil god Taranis to create eternal winter.\n\nYet heroes such as yourself beat them back and from the remains I have created shards, like the one next to me, to train your skills upon.\n\nIf you practice your skills on these shards I shall grant you the [FFFF33]Critical Skill[-] ability.\n\nAre you interested, [class]?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Super Skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SKILL_2_WARRIOR</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Super Skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SKILL_2_DRUID</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Super Skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SKILL_2_MAGE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Super Skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SKILL_2_RANGER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Super Skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SKILL_2_ROGUE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be going.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SKILL_2_WARRIOR</lineTag>
+<lineText>Well then, [name], you need to use your [FFFF33]Pummel[-] skill against the [FFFF33]Skill Shards in Farcrag Castle, Crookback Hollow and on the path to the South of the Dustwither Graveyard in Lir's Reach[-].\n\nOnce you have used your skill on all these three shards, return to me and I'll teach you the [FFFF33]Critical Skill[-] ability.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I think I can do that.</choiceText>
+<choiceAction>QUEST_ADD 2647</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SKILL_2_DRUID</lineTag>
+<lineText>You need to use your [FFFF33]Lightning Strike[-] skill against the [FFFF33]Skill Shards in Farcrag Castle, Crookback Hollow and on the path to the South of the Dustwither Graveyard in Lir's Reach[-].\n\nOnce you have used your skill on all these three shards, return to me and I'll teach you the [FFFF33]Critical Skill[-] ability.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I think I can do that.</choiceText>
+<choiceAction>QUEST_ADD 2648</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SKILL_2_MAGE</lineTag>
+<lineText>You need to use your [FFFF33]Fire Bolt[-] skill against the [FFFF33]Skill Shards in Farcrag Castle, Crookback Hollow and on the path to the South of the Dustwither Graveyard in Lir's Reach[-].\n\nOnce you have used your skill on all these three shards, return to me and I'll teach you the [FFFF33]Critical Skill[-] ability.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I think I can do that.</choiceText>
+<choiceAction>QUEST_ADD 2649</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SKILL_2_RANGER</lineTag>
+<lineText>You need to use your [FFFF33]Sharp Shot[-] skill against the [FFFF33]Skill Shards in Farcrag Castle, Crookback Hollow and on the path to the South of the Dustwither Graveyard in Lir's Reach[-].\n\nOnce you have used your skill on all these three shards, return to me and I'll teach you the [FFFF33]Critical Skill[-] ability.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I think I can do that.</choiceText>
+<choiceAction>QUEST_ADD 2650</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SKILL_2_ROGUE</lineTag>
+<lineText>You need to use your [FFFF33]Quick Strike[-] skill against the [FFFF33]Skill Shards in Farcrag Castle, Crookback Hollow and on the path to the South of the Dustwither Graveyard in Lir's Reach[-].\n\nOnce you have used your skill on all these three shards, return to me and I'll teach you the [FFFF33]Critical Skill[-] ability.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I think I can do that.</choiceText>
+<choiceAction>QUEST_ADD 2651</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>DONE_SKILL</lineTag>
+<lineText>So have the Skill Shards been destroyed with your amazing skills, eh [class]?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They have, Vika.</choiceText>
+<choiceAction>STAGE_COMPLETE 2647 3</choiceAction>
+<choiceAction>LEARN_ABILITY 30 0</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They have, Vika.</choiceText>
+<choiceAction>STAGE_COMPLETE 2648 3</choiceAction>
+<choiceAction>LEARN_ABILITY 30 0</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They have, Vika.</choiceText>
+<choiceAction>STAGE_COMPLETE 2649 3</choiceAction>
+<choiceAction>LEARN_ABILITY 30 0</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They have, Vika.</choiceText>
+<choiceAction>STAGE_COMPLETE 2650 3</choiceAction>
+<choiceAction>LEARN_ABILITY 30 0</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They have, Vika.</choiceText>
+<choiceAction>STAGE_COMPLETE 2651 3</choiceAction>
+<choiceAction>LEARN_ABILITY 30 0</choiceAction>
+<choiceGoto>DONE_SKILL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_2</lineTag>
+<lineText>Then I shall teach you the [FFFF33]Critical Skills[-] ability and wish you well.\n\nEach time you use a skill there's a small chance you'll do critical damage or healing and when that happens your Critical Skill will slowly increase. How's that then?\n\nCan I help you with anything else?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Skills?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILLS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll leave now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Postcomp all -->
+
+<line>
+<lineTag>POSTCOMP_QUEST</lineTag>
+<lineText>Well, [name], I've trained you in all I know but there are others in the castle who can train you in other special abilities and, to let you into a secret, there are new abilities that are taught by the gods.\n\nSo any time you see a statue to a god you should find out how to make an offering, learning an ability once those offerings have been made.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Upgrade my Skills?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILLS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>My thanks, Vika.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_SKILL_WARRIOR</lineTag>
+<lineText>You need to use your [FFFF33]Pummel[-] skill against the [FFFF33]Skill Shards in Farcrag Castle, Crookback Hollow and on the path to the South of the Dustwither Graveyard in Lir's Reach[-].\n\nOnce you have used your skill on all these three shards, return to me and I'll teach you the [FFFF33]Critical Skill[-] ability.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I think I can do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_DRUID</lineTag>
+<lineText>You need to use your [FFFF33]Lightning Strike[-] skill against the [FFFF33]Skill Shards in Farcrag Castle, Crookback Hollow and on the path to the South of the Dustwither Graveyard in Lir's Reach[-].\n\nOnce you have used your skill on all these three shards, return to me and I'll teach you the [FFFF33]Critical Skill[-] ability.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I think I can do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_MAGE</lineTag>
+<lineText>You need to use your [FFFF33]Fire Bolt[-] skill against the [FFFF33]Skill Shards in Farcrag Castle, Crookback Hollow and on the path to the South of the Dustwither Graveyard in Lir's Reach[-].\n\nOnce you have used your skill on all these three shards, return to me and I'll teach you the [FFFF33]Critical Skill[-] ability.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I think I can do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_RANGER</lineTag>
+<lineText>You need to use your [FFFF33]Sharp Shot[-] skill against the [FFFF33]Skill Shards in Farcrag Castle, Crookback Hollow and on the path to the South of the Dustwither Graveyard in Lir's Reach[-].\n\nOnce you have used your skill on all these three shards, return to me and I'll teach you the [FFFF33]Critical Skill[-] ability.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I think I can do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKILL_ROGUE</lineTag>
+<lineText>You need to use your [FFFF33]Quick Strike[-] skill against the [FFFF33]Skill Shards in Farcrag Castle, Crookback Hollow and on the path to the South of the Dustwither Graveyard in Lir's Reach[-].\n\nOnce you have used your skill on all these three shards, return to me and I'll teach you the [FFFF33]Critical Skill[-] ability.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I think I can do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Information -->
+
+<line>
+<lineTag>SKILLS</lineTag>
+<lineText>Each time you level up you gain [00CCFF]One Point[-] to [FFFF33]increase your [00CCFF]Skills[-][-] and upgrading skills makes them [FFFF33]more powerful[-].\n\nSimply [00CCFF]Tap[-] the [00CCFF]Menu Button[-], in the upper-left corner, select the [00CCFF]Skills[-] page and then [00CCFF]Tap[-] on the skill you want to upgrade.\n\n[FFFF33]A quick word of warning![-]: Upgrading your skills also makes them cost more [00CCFF]Focus[-] so you should make sure that you have enough total [00CCFF]Focus[-] to use a skill before upgrading them.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

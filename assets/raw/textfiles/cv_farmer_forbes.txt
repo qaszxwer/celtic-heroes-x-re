@@ -1,0 +1,98 @@
+<!-- Farmer Forbes -->
+
+<xml>
+
+<!--
+<start>
+<startCondition>QUEST_COMPLETE 21</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+-->
+
+<!-- 'The Man in the Stream' is available -->
+<start>
+<startCondition>QUEST_AVAILABLE 81</startCondition>
+<startGoto>GOT_CHICKEN</startGoto>
+</start>
+
+<!-- 'The Man in the Stream' is current quest -->
+<start>
+<startCondition>QUEST_CURRENT 81</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!-- 'The Man in the Stram' is has been completed -->
+<start>
+<startCondition>QUEST_COMPLETE 81</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hello there, [class]. We could certainly use your help when you're more experienced as the whole of Stonevale is in uproar.\n\nEvil imps have flooded the area and I'll be bound that their appearance is why the peaceful animals are now attacking.\n\nPerhaps you could come back when you've reached level 50 and help?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>You should go and talk to [00CC00]Janet Kelso[-].\n\nShe's just down the road and she'll know more about this [00CC00]Tam Lin[-] character than anyone.\n\nAfter all, by all accounts it was her that found the fellow floating face down in the stream in the first place.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN</lineTag>
+<lineText>Good day there [class], you seem to have travelled widely by the look of you.\n\nI'm surprised you made it here. We've been beset by all kinds of creatures both magical and otherwise these last few days. Ever since that stranger showed up here, in fact.\n\nNow, we keep to ourselves in Stonevale, and there's some of my neighbours who'd stick a pitchfork in him soon as look at him, but I'm a bit more forward-thinking than that.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Man in the Stream</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_CHICKEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I have to go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN_2</lineTag>
+<lineText>There's a man standing staring at the lake who goes by the name of 'Tam Lin'.\n\n[00CC00]Janet Kelso[-] found him lying face down in the river not two days ago and she's been tending to him ever since.\n\nNow I think I can trust you, but normally we're wary of strangers in these parts. Janet's a smart girl - could you go and see what she thinks of this fellow?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction>QUEST_ADD 81</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>If Janet thinks [00CC00]Tam Lin's[-] alright, it's good enough for me.\n\nI'm still worried about all these creatures that are causing us trouble though.\n\nThe whole harvest will be ruined if we don't manage to sort it out soon.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

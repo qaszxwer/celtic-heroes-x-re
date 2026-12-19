@@ -1,0 +1,328 @@
+<!-- Mara the Hunter -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 162</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 162</startCondition>
+<startGoto>QUEST_CURRENT_FARCRAG</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2432</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2432 1</startCondition>
+<startGoto>QUEST_CURRENT_FARCRAG</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2432</startCondition>
+<startGoto>QUEST_CURRENT_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2432</startCondition>
+<startGoto>OPEN_QUEST_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1306 1</startCondition>
+<startGoto>TURN_IN_PREVIOUS</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[FF33CC]PURPLE[-]
+[FF9900]ORANGE[-]
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings, [class].\n\nYou look like you have unfinished business behind you. [FFFF33]You should retrace your steps and talk to [00CC00]Sergeant Arnhuin[-] at the Causeway Steps Leystone.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Sergeant Arnhuin.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_PREVIOUS</lineTag>
+<lineText>Ah, [class], I'm lucky you happened by.\n\nDid Sergeant Arnhuin send you to find me?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>He was concerned about you.</choiceText>
+<choiceAction>STAGE_COMPLETE 1306 1</choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FIRST</lineTag>
+<lineText>He's such a thoughtful fellow. I'm so glad you're here as whilst I was hunting for tonight's feast, my horse caught its hoof in a rabbit hole and I was injured as I fell.\n\nWould you be a dear and [FFFF33]hunt two Royal Stags[-] for their [FFFF33]Royal Venison?[-] Then please take it straight to Gate Captain Grun in Farcrag Castle and he'll arrange for it to be prepared.\n\nYou can find the Royal Stags amongst the trees in a glade to the West of here.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Clan MacLir.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll hunt the Royal Stags.</choiceText>
+<choiceAction>QUEST_ADD 2432</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_CURRENT_FIRST</lineTag>
+<lineText>I need you to [FFFF33]defeat two Royal Stags[-] and [FFFF33]take the Royal Venison[-] you receive to [00CC00]Gate Captain Grun[-].\n\nYou can find the Royal Stags nearby, amongst the trees in a Glade to the West and [FFFF33][00CC00]Gate Captain Grun[-] is straight through Farcrag Castle's main gate, straight along the road behind me.[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Clan MacLir.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll hunt the Royal Stags.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_CURRENT_FARCRAG</lineTag>
+<lineText>Now you have defeated the Royal Stags, [FFFF33]take the Royal Venison[-] to [00CC00]Gate Captain Grun[-] in Farcrag Castle.\n\n[FFFF33][00CC00]Gate Captain Grun[-] is straight through Farcrag Castle's main gate, straight along the road behind me.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Clan MacLir.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to Gate Captain Grun.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+
+<line>
+<lineTag>QUEST_CURRENT_SECOND</lineTag>
+<lineText>Now quickly take the Royal Venison to [FFFF33][00CC00]Gate Captain Grun[-], who is straight through Farcrag Castle's main gate, straight along the road behind me.[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Clan MacLir.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go to Farcrag Castle.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thank you for helping me hunt those stags, [name].\n\nI'll make sure I let them know you were instrumental in bringing the venison for tonights feast and I'm sure they will raise a glass in your honour.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Clan MacLir.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_1</lineTag>
+<lineText>[FF33CC]Clan MacLir[-] formed towards the end of [FF33CC]The Age of Heroes[-], the great hero [FF33CC]Scathach[-] calling on one of her brave lieutenants, [FF33CC]Brom MacLir[-], to form a haven where [FF33CC]The Wardens[-] could train before being sent to [FF33CC]The Otherworld[-] to guard [FF33CC]Crom's[-] prison.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tell me more.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2432</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2432 0</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CURRENT_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 2432 0</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CURRENT_FARCRAG</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2432</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>So Brom gathered his forces, building a fort and training camp upon the craggy outcropping you see before you, protecting the lands that surrounded it from the spawn of evil and invaders from afar.\n\nAs more heard of this safe haven the people gathered, finding security in its shelter, and, over the decades, the fort became the mighty Farcrag Castle; ruled by Brom's family, Clan MacLir, the protectors of Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>And now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2432</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2432 0</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CURRENT_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 2432 0</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CURRENT_FARCRAG</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2432</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_3</lineTag>
+<lineText>As the clan grew their name became renown with poise and grace, defenders of the faith and advocates of heroes of all kinds.\n\nA beacon against the remaining darkness which encroached on the very edges of society, the mighty MacLir forces aiding lands from afar.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Anything else?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_13</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2432</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2432 0</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CURRENT_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 2432 0</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CURRENT_FARCRAG</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2432</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>INFO_13</lineTag>
+<lineText>Yet now evil seems to have cast its shadow across the land once again, its fingers dabbling with the souls of the people and raising fears.\n\n'Tis good that heroes like yourself have arrived to aid us for, though Clan MacLir stands resolute against the darkness, without your aid it may engulf us all.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2432</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2432 0</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CURRENT_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 2432 0</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CURRENT_FARCRAG</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2432</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

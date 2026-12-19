@@ -1,0 +1,1999 @@
+<xml>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome, [name]. I'm Eva the Pet Breeder, and I can upgrade your pets for you.\n\nWhich pets would you like to upgrade?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Rabbits.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RABBIT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Dogs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DOG</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Wolves.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Spiders.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIDER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Boars.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOAR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Chickens.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHICKEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[P]</choiceOptions>
+<choiceText>Upgrade Spirit Pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SPIRIT_UPGRADE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do pets work?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing, thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Welcome, [name]. I'm Eva the Pet Breeder, and I can upgrade your pets for you.\n\nWhich pets would you like to upgrade?</lineText>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Dragons.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DRAGON</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Eagles.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_EAGLE</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Phoenixes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PHOENIX</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Pigs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PIG</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Seedlings.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEDLING</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Festive Reindeers.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_REINDEER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Imps.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_IMP</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing, thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+	<line>
+		<lineTag>SPIRIT_UPGRADE</lineTag>
+		<lineText>If you've already gotten yourself a Spirit-level pet, why not try empowering them further? I can be of help, as usual!</lineText>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Mastiff Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 612</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Hare Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 613</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Wolf Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 614</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Spider Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 615</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Boar Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 616</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Chicken Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 617</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Eagle Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 618</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Pig Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 619</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>More.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SPIRIT_UPGRADE_2</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Back.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>OPEN</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>SPIRIT_UPGRADE_2</lineTag>
+		<lineText>If you've already gotten yourself a Spirit-level pet, why not try empowering them further? I can be of help, as usual!</lineText>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Seedlings Upgrade.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SPIRIT_SEEDLINGS</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Phoenixes Upgrade.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SPIRIT_PHOENIXES</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Imps Upgrade.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SPIRIT_IMPS</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Hatchlings Upgrade.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SPIRIT_HATCHLINGS</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Previous Options.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SPIRIT_UPGRADE</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Back.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>OPEN</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>SPIRIT_SEEDLINGS</lineTag>
+		<lineText>If you've already gotten yourself a Spirit-level pet, why not try empowering them further? I can be of help, as usual!</lineText>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Blazeroot Seedling Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 620</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Frostroot Seedling Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 621</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Voltroot Seedling Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 622</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Causticroot Seedling Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 623</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Salveroot Seedling Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 624</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Other Pets.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SPIRIT_UPGRADE_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>SPIRIT_PHOENIXES</lineTag>
+		<lineText>If you've already gotten yourself a Spirit-level pet, why not try empowering them further? I can be of help, as usual!</lineText>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Orange Phoenix Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 625</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Red Phoenix Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 626</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Blue Phoenix Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 627</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Purple Phoenix Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 628</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Other Pets.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SPIRIT_UPGRADE_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>SPIRIT_IMPS</lineTag>
+		<lineText>If you've already gotten yourself a Spirit-level pet, why not try empowering them further? I can be of help, as usual!</lineText>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Bloodbound Imp Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 629</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Hexbound Imp Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 630</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Blightbound Imp Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 631</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Soulbound Imp Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 632</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Other Pets.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SPIRIT_UPGRADE_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>SPIRIT_HATCHLINGS</lineTag>
+		<lineText>If you've already gotten yourself a Spirit-level pet, why not try empowering them further? I can be of help, as usual!</lineText>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Green Hatchlings Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 633</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Red Hatchlings Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 634</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Blue Hatchlings Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 635</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVP]</choiceOptions>
+			<choiceText>Spirit Black Hatchlings Upgrade.</choiceText>
+			<choiceAction>TOKENVENDOR 636</choiceAction>
+			<choiceGoto>AFTER</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Other Pets.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SPIRIT_UPGRADE_2</choiceGoto>
+		</choice>
+	</line>
+
+<line>
+<lineTag>OPEN_RABBIT</lineTag>
+<lineText>New pets start at [00CCFF]Level 1[-], but you can upgrade them all the way to [00CCFF]Level 6[-] to make them more powerful! Bring me [FFFF33]two rabbits of the same colour and level[-], and [FFFF33]I will give you a higher level rabbit in return[-]. [FFFF33]As the [00CCFF]level[-] of your pet goes up so does the [00CCFF]level requirement[-] to handle it, so make sure you are high enough level before you upgrade![-]</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Brown Hares.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HARE_BROWN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>White Hares.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HARE_WHITE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Hares.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HARE_BLACK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Golden Hares.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HARE_GOLDEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Tier Upgrade.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HARE_TIER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Pet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_DOG</lineTag>
+<lineText>New pets start at [00CCFF]Level 1[-], but you can upgrade them all the way to [00CCFF]Level 6[-] to make them more powerful! Bring me [FFFF33]two dogs of the same colour and level[-], and [FFFF33]I will give you a higher level dog in return[-]. [FFFF33]As the [00CCFF]level[-] of your pet goes up so does the [00CCFF]level requirement[-] to handle it, so make sure you are high enough level before you upgrade![-]</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Brown Mastiffs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HOUND_BROWN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Tan Mastiffs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HOUND_GOLDEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Mastiffs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HOUND_BLACK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Silver Mastiffs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HOUND_WHITE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Tier Upgrade.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MASTIFF_TIER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Pet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WOLF</lineTag>
+<lineText>New pets start at [00CCFF]Level 1[-], but you can upgrade them all the way to [00CCFF]Level 6[-] to make them more powerful! Bring me [FFFF33]two Wolves of the same colour and level[-], and [FFFF33]I will give you a higher level Wolf in return[-]. [FFFF33]As the [00CCFF]level[-] of your pet goes up so does the [00CCFF]level requirement[-] to handle it, so make sure you are high enough level before you upgrade![-]</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Brown Wolves.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF_BROWN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Grey Wolves.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF_GREY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Wolves.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF_BLACK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Red Wolves.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF_RED</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Tier Upgrade.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF_TIER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Pet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SPIDER</lineTag>
+<lineText>New pets start at [00CCFF]Level 1[-], but you can upgrade them all the way to [00CCFF]Level 6[-] to make them more powerful! Bring me [FFFF33]two Spiders of the same colour and level[-], and [FFFF33]I will give you a higher level Spider in return[-]. [FFFF33]As the [00CCFF]level[-] of your pet goes up so does the [00CCFF]level requirement[-] to handle it, so make sure you are high enough level before you upgrade![-]</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Brown Spiders.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIDER_BROWN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Spiders.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIDER_BLACK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Red Spiders.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIDER_RED</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Yellow Spiders.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIDER_YELLOW</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Tier Upgrade.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIDER_TIER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Pet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BOAR</lineTag>
+<lineText>New pets start at [00CCFF]Level 1[-], but you can upgrade them all the way to [00CCFF]Level 6[-] to make them more powerful! Bring me [FFFF33]two Boars of the same colour and level[-], and [FFFF33]I will give you a higher level Boar in return[-]. [FFFF33]As the [00CCFF]level[-] of your pet goes up so does the [00CCFF]level requirement[-] to handle it, so make sure you are high enough level before you upgrade![-]</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Brown Boars.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOAR_BROWN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Boars.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOAR_BLACK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Grey Boars.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOAR_GREY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Tan Boars.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOAR_TAN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Tier Upgrade.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOAR_TIER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Pet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CHICKEN</lineTag>
+<lineText>New pets start at [00CCFF]Level 1[-], but you can upgrade them all the way to [00CCFF]Level 6[-] to make them more powerful! Bring me [FFFF33]two chickens of the same colour and level[-], and [FFFF33]I will give you a higher level chicken in return[-]. [FFFF33]As the [00CCFF]level[-] of your pet goes up so does the [00CCFF]level requirement[-] to handle it, so make sure you are high enough level before you upgrade![-]</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Brown Chickens.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHICKEN_BROWN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Red Chickens.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHICKEN_RED</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Chickens.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHICKEN_BLACK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Silver Chickens.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHICKEN_SILVER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Tier Upgrade.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHICKEN_TIER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Pet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DRAGON</lineTag>
+<lineText>Dragon Hatchlings are rare and powerful pets that come in a number of varieties, some stronger than others!\n\nIf you bring me your [FFFF33]Dragon Hatchling[-] as well as a [FFFF33]Dragon Hatchling Egg[-] found within [FFFF33]Seasonal Mystery Chests[-], I will be able to meld both creatures spirits together, empowering your companion even more!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Empower your Green Hatchling.</choiceText>
+<choiceAction>TOKENVENDOR 290</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Empower your Red Hatchling.</choiceText>
+<choiceAction>TOKENVENDOR 291</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Empower your Blue Hatchling.</choiceText>
+<choiceAction>TOKENVENDOR 292</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Empower your Black Hatchling.</choiceText>
+<choiceAction>TOKENVENDOR 293</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Pet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_EAGLE</lineTag>
+<lineText>New pets start at [00CCFF]Level 1[-], but you can upgrade them all the way to [00CCFF]Level 6[-] to make them more powerful! Bring me [FFFF33]two Eagles of the same colour and level[-], and [FFFF33]I will give you a higher level Eagle in return[-]. [FFFF33]As the [00CCFF]level[-] of your pet goes up so does the [00CCFF]level requirement[-] to handle it, so make sure you are high enough level before you upgrade![-]</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Brown Eagles.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_EAGLE_BROWN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Red Eagle.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_EAGLE_RED</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Eagle.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_EAGLE_BLACK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Silver Eagle.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_EAGLE_SILVER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Tier Upgrade.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_EAGLE_TIER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Pet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_PHOENIX</lineTag>
+<lineText>Phoenixes are powerful beasts that shine brightly in different forms, strong in their own way!\n\nIf you bring me your [FFFF33]Phoenix[-] as well as a [FFFF33]Phoenix Egg[-] found within [FFFF33]Seasonal Mystery Chests[-], I will be able to meld both creatures spirits together, empowering your companion even more!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Red Phoenixes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PHOENIX_RED</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Orange Phoenixes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PHOENIX_ORANGE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Blue Phoenixes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PHOENIX_BLUE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Purple Phoenixes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PHOENIX_PURPLE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Pet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PIG</lineTag>
+<lineText>New pets start at [00CCFF]Level 1[-], but you can upgrade them all the way to [00CCFF]Level 6[-] to make them more powerful! Bring me [FFFF33]two Pigs of the same colour and level[-], and [FFFF33]I will give you a higher level Pig in return[-]. [FFFF33]As the [00CCFF]level[-] of your pet goes up so does the [00CCFF]level requirement[-] to handle it, so make sure you are high enough level before you upgrade![-]</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Pink Pigs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PIG_PINK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Pigs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PIG_BLACK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>White Pigs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PIG_WHITE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Gold Pigs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PIG_GOLD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Tier Upgrade.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PIG_TIER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Pet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SEEDLING</lineTag>
+<lineText>Seedlings are powerful creatures, cleansed of Crom's corruption, each imbued with a unique magical aura.\n\nIf you bring me your [FFFF33]Seedling[-] as well as a [FFFF33]Corrupted Seed[-] found within [FFFF33]Seasonal Mystery Chests[-], I will be able to meld both creatures spirits together, empowering your companion even more!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Blazeroot Seedlings.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEDLING_BLAZE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Frostroot Seedlings.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEDLING_FROST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Voltroot Seedlings.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEDLING_VOLT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Causticroot Seedlings.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEDLING_CAUSTIC</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Salveroot Seedlings.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEDLING_SALVE</choiceGoto>
+</choice>
+<!--
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Chaosroot Seedlings.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEDLING_CHAOS</choiceGoto>
+</choice>
+-->
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Pet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_REINDEER</lineTag>
+<lineText>Festive Reindeers are rare and magical pets. They protect those they love and bring joy to all around them!\n\nIf you bring me your [FFFF33]Festive Reindeer[-] as well as a [FFFF33]Magical Bell[-] found within [FFFF33]Seasonal Mystery Chests[-], I will be able to enhance your Festive Reindeer's magical powers!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Empower your Festive Reindeer.</choiceText>
+<choiceAction>TOKENVENDOR 442</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Pet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_IMP</lineTag>
+<lineText>Imps are mischievous creatures, each gifted with different powers stemming from the curse that binds them to their owner.\n\nIf you bring me your [FFFF33]Imp[-] as well as a [FFFF33]Cursed Coin[-] found within [FFFF33]Seasonal Mystery Chests[-], I will be able to meld both creatures spirits together, empowering your companion even more!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Bloodbound Imp.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_IMP_RED</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Hexbound Imp.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_IMP_BLUE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Blightbound Imp.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_IMP_GREEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Soulbound Imp.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_IMP_GREY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Pet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- OPEN STATEMENTS -->
+
+<!-- Phoenix -->
+
+<line>
+<lineTag>OPEN_PHOENIX_RED</lineTag>
+<lineText>So you want to upgrade your Red Phoenix today, [name]!\n\nAnything to keep your Phoenix's talons sharp, and its flame burning bright!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Empower your Red Phoenix.</choiceText>
+<choiceAction>TOKENVENDOR 360</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Phoenix.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PHOENIX</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PHOENIX_ORANGE</lineTag>
+<lineText>So you want to upgrade your Orange Phoenix today, [name]!\n\nAnything to keep your Phoenix's talons sharp, and its flame burning bright!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Empower your Orange Phoenix.</choiceText>
+<choiceAction>TOKENVENDOR 361</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Phoenix.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PHOENIX</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PHOENIX_BLUE</lineTag>
+<lineText>So you want to upgrade your Blue Phoenix today, [name]!\n\nAnything to keep your Phoenix's talons sharp, and its flame burning bright!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Empower your Blue Phoenix.</choiceText>
+<choiceAction>TOKENVENDOR 362</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Phoenix.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PHOENIX</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PHOENIX_PURPLE</lineTag>
+<lineText>So you want to upgrade your Purple Phoenix today, [name]!\n\nAnything to keep your Phoenix's talons sharp, and its flame burning bright!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Empower your Purple Phoenix.</choiceText>
+<choiceAction>TOKENVENDOR 363</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Phoenix.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PHOENIX</choiceGoto>
+</choice>
+</line>
+
+<!-- EAGLES -->
+
+<line>
+<lineTag>OPEN_EAGLE_BROWN</lineTag>
+<lineText>So you want to upgrade your Brown Eagle today, [name]!\n\nAnything to keep your Eagle's talons sharp, and it's vision keen.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Brown Eagle.</choiceText>
+<choiceAction>TOKENVENDOR 329</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Eagle.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_EAGLE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_EAGLE_RED</lineTag>
+<lineText>So you want to upgrade your Red Eagle today, [name]!\n\nAnything to keep your Eagle's talons sharp, and it's vision keen.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Red Eagle.</choiceText>
+<choiceAction>TOKENVENDOR 330</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Eagle.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_EAGLE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_EAGLE_BLACK</lineTag>
+<lineText>So you want to upgrade your Black Eagle today, [name]!\n\nAnything to keep your Eagle's talons sharp, and it's vision keen.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Black Eagle.</choiceText>
+<choiceAction>TOKENVENDOR 331</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Eagle.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_EAGLE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_EAGLE_SILVER</lineTag>
+<lineText>So you want to upgrade your Silver Eagle today, [name]!\n\nAnything to keep your Eagle's talons sharp, and it's vision keen.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Silver Eagle.</choiceText>
+<choiceAction>TOKENVENDOR 332</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Eagle.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_EAGLE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_EAGLE_TIER</lineTag>
+<lineText>So you want a higher tier Eagle, [name]!\n\nYour pet can never be too powerful.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Get a higher tier Eagle.</choiceText>
+<choiceAction>TOKENVENDOR 482</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I changed my mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_EAGLE</choiceGoto>
+</choice>
+</line>
+
+
+<!-- CHICKENS -->
+
+<line>
+<lineTag>OPEN_CHICKEN_BROWN</lineTag>
+<lineText>So you want to upgrade your Brown Chicken today, [name]!\n\nAnything to keep your Chicken happy, healthy, bright-eyed and wagging those tail feathers happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Brown Chickens.</choiceText>
+<choiceAction>TOKENVENDOR 283</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of chicken.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHICKEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CHICKEN_RED</lineTag>
+<lineText>So you want to upgrade your Red Chicken today, [name]!\n\nAnything to keep your Chicken happy, healthy, bright-eyed and wagging those tail feathers happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Red Chickens.</choiceText>
+<choiceAction>TOKENVENDOR 284</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of chicken.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHICKEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CHICKEN_BLACK</lineTag>
+<lineText>So you want to upgrade your Black Chicken today, [name]!\n\nAnything to keep your Chicken happy, healthy, bright-eyed and wagging those tail feathers happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Black Chickens.</choiceText>
+<choiceAction>TOKENVENDOR 285</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of chicken.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHICKEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CHICKEN_SILVER</lineTag>
+<lineText>So you want to upgrade your Silver Chicken today, [name]!\n\nAnything to keep your Chicken happy, healthy, bright-eyed and wagging those tail feathers happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Silver Chickens.</choiceText>
+<choiceAction>TOKENVENDOR 286</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of chicken.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHICKEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CHICKEN_TIER</lineTag>
+<lineText>So you want a higher tier Chicken, [name]!\n\nYour pet can never be too powerful.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Get a higher tier Chicken.</choiceText>
+<choiceAction>TOKENVENDOR 481</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I changed my mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHICKEN</choiceGoto>
+</choice>
+</line>
+
+
+<!-- BOARS -->
+<line>
+<lineTag>OPEN_BOAR_BROWN</lineTag>
+<lineText>So you want to upgrade your Brown Boars today, [name]!\n\nAnything to keep your Boar happy, healthy, bright-eyed and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Brown Boars.</choiceText>
+<choiceAction>TOKENVENDOR 164</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Boar.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOAR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BOAR_BLACK</lineTag>
+<lineText>So you want to upgrade your Black Boars today, [name]!\n\nAnything to keep your Boar happy, healthy, bright-eyed and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Black Boars.</choiceText>
+<choiceAction>TOKENVENDOR 165</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Boar.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOAR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BOAR_GREY</lineTag>
+<lineText>So you want to upgrade your Grey Boars today, [name]!\n\nAnything to keep your Boar happy, healthy, bright-eyed and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Grey Boars.</choiceText>
+<choiceAction>TOKENVENDOR 166</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Boar.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOAR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BOAR_TAN</lineTag>
+<lineText>So you want to upgrade your Tan Boars today, [name]!\n\nAnything to keep your Boar happy, healthy, bright-eyed and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Tan Boars.</choiceText>
+<choiceAction>TOKENVENDOR 167</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Boar.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOAR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BOAR_TIER</lineTag>
+<lineText>So you want a higher tier Boar, [name]!\n\nYour pet can never be too powerful.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Get a higher tier Boar.</choiceText>
+<choiceAction>TOKENVENDOR 480</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I changed my mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOAR</choiceGoto>
+</choice>
+</line>
+
+<!-- SPIDERS -->
+<line>
+<lineTag>OPEN_SPIDER_BROWN</lineTag>
+<lineText>So you want to upgrade your Brown Spiders today, [name]!\n\nAnything to keep your Spider happy, healthy, bright-eyed and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Brown Spiders.</choiceText>
+<choiceAction>TOKENVENDOR 160</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Spider.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIDER</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SPIDER_BLACK</lineTag>
+<lineText>So you want to upgrade your Black Spiders today, [name]!\n\nAnything to keep your Spider happy, healthy, bright-eyed and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Black Spiders.</choiceText>
+<choiceAction>TOKENVENDOR 161</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Spider.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIDER</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SPIDER_RED</lineTag>
+<lineText>So you want to upgrade your Red Spiders today, [name]!\n\nAnything to keep your Spider happy, healthy, bright-eyed and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Red Spiders.</choiceText>
+<choiceAction>TOKENVENDOR 162</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Spider.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIDER</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SPIDER_YELLOW</lineTag>
+<lineText>So you want to upgrade your Yellow Spiders today, [name]!\n\nAnything to keep your Spider happy, healthy, bright-eyed and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Yellow Spiders.</choiceText>
+<choiceAction>TOKENVENDOR 163</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Spider.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIDER</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SPIDER_TIER</lineTag>
+<lineText>So you want a higher tier Spider, [name]!\n\nYour pet can never be too powerful.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Get a higher tier Spider.</choiceText>
+<choiceAction>TOKENVENDOR 479</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I changed my mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIDER</choiceGoto>
+</choice>
+</line>
+
+<!-- WOLVES -->
+<line>
+<lineTag>OPEN_WOLF_BROWN</lineTag>
+<lineText>So you want to upgrade your Brown Wolves today, [name]!\n\nAnything to keep your Wolf happy, healthy, bright-eyed and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Brown Wolves.</choiceText>
+<choiceAction>TOKENVENDOR 74</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Wolf.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WOLF_GREY</lineTag>
+<lineText>So you want to upgrade your Grey Wolves today, [name]!\n\nAnything to keep your Wolf happy, healthy, bright-eyed and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Grey Wolves.</choiceText>
+<choiceAction>TOKENVENDOR 75</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Wolf.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WOLF_BLACK</lineTag>
+<lineText>So you want to upgrade your Black Wolves today, [name]!\n\nAnything to keep your Wolf happy, healthy, bright-eyed and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Black Wolves.</choiceText>
+<choiceAction>TOKENVENDOR 76</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Wolf.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WOLF_RED</lineTag>
+<lineText>So you want to upgrade your Red Wolves today, [name]!\n\nAnything to keep your Wolf happy, healthy, bright-eyed and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Red Wolves.</choiceText>
+<choiceAction>TOKENVENDOR 77</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Wolf.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WOLF_TIER</lineTag>
+<lineText>So you want a higher tier Wolf, [name]!\n\nYour pet can never be too powerful.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Get a higher tier Wolf.</choiceText>
+<choiceAction>TOKENVENDOR 478</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I changed my mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF</choiceGoto>
+</choice>
+</line>
+
+<!-- MASTIFFS -->
+<line>
+<lineTag>OPEN_HOUND_BROWN</lineTag>
+<lineText>So you want to upgrade your Brown Mastiffs today, [name]!\n\nAnything to keep your hound happy, healthy, bright-eyed and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Brown Mastiffs.</choiceText>
+<choiceAction>TOKENVENDOR 27</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of dog.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DOG</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HOUND_WHITE</lineTag>
+<lineText>So you want to upgrade your Silver Mastiffs today, [name]!\n\nAnything to keep your hound happy, healthy, bright-eyed and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Silver Mastiffs.</choiceText>
+<choiceAction>TOKENVENDOR 33</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of dog.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DOG</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HOUND_BLACK</lineTag>
+<lineText>So you want to upgrade your Black Mastiffs today, [name]!\n\nAnything to keep your hound happy, healthy, bright-eyed and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Black Mastiffs.</choiceText>
+<choiceAction>TOKENVENDOR 34</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of dog.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DOG</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HOUND_GOLDEN</lineTag>
+<lineText>So you want to upgrade your Tan Mastiffs today, [name]!\n\nAnything to keep your hound happy, healthy, bright-eyed and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Tan Mastiffs.</choiceText>
+<choiceAction>TOKENVENDOR 35</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of dog.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DOG</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MASTIFF_TIER</lineTag>
+<lineText>So you want a higher tier Mastiff, [name]!\n\nYour pet can never be too powerful.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Get a higher tier Mastiff.</choiceText>
+<choiceAction>TOKENVENDOR 477</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I changed my mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MASTIFF</choiceGoto>
+</choice>
+</line>
+
+<!-- HARES -->
+<line>
+<lineTag>OPEN_HARE_BROWN</lineTag>
+<lineText>So you want to upgrade your Brown Hares today, [name]!\n\nAnything to keep your hare happy, floppy-eared, bright-eyed and fluffy tailed.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Brown Hares.</choiceText>
+<choiceAction>TOKENVENDOR 23</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of rabbit.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RABBIT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HARE_WHITE</lineTag>
+<lineText>So you want to upgrade your White Hares today, [name]!\n\nAnything to keep your hare happy, floppy-eared, bright-eyed and fluffy tailed.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your White Hares.</choiceText>
+<choiceAction>TOKENVENDOR 30</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of rabbit.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RABBIT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HARE_BLACK</lineTag>
+<lineText>So you want to upgrade your Black Hares today, [name]!\n\nAnything to keep your hare happy, floppy-eared, bright-eyed and fluffy tailed.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Black Hares.</choiceText>
+<choiceAction>TOKENVENDOR 31</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of rabbit.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RABBIT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HARE_GOLDEN</lineTag>
+<lineText>So you want to upgrade your Golden Hares today, [name]!\n\nAnything to keep your hare happy, floppy-eared, bright-eyed and fluffy tailed.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Golden Hares.</choiceText>
+<choiceAction>TOKENVENDOR 32</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of rabbit.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RABBIT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HARE_TIER</lineTag>
+<lineText>So you want a higher tier Hare, [name]!\n\nYour pet can never be too powerful.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Get a higher tier Hare.</choiceText>
+<choiceAction>TOKENVENDOR 476</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I changed my mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HARE</choiceGoto>
+</choice>
+</line>
+
+<!-- PIGS -->
+<line>
+<lineTag>OPEN_PIG_PINK</lineTag>
+<lineText>So you want to upgrade your Pink Pigs today, [name]!\n\nAnything to keep your pig happy, healthy, plump, and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Pink Pigs.</choiceText>
+<choiceAction>TOKENVENDOR 382</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Pig.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PIG</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PIG_BLACK</lineTag>
+<lineText>So you want to upgrade your Black Pigs today, [name]!\n\nAnything to keep your pig happy, healthy, plump, and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Black Pigs.</choiceText>
+<choiceAction>TOKENVENDOR 383</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Pig.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PIG</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PIG_WHITE</lineTag>
+<lineText>So you want to upgrade your White Pigs today, [name]!\n\nAnything to keep your pig happy, healthy, plump, and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your White Pigs.</choiceText>
+<choiceAction>TOKENVENDOR 384</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Pig.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_Pig</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PIG_GOLD</lineTag>
+<lineText>So you want to upgrade your Gold Pigs today, [name]!\n\nAnything to keep your pig happy, healthy, plump, and wagging that tail happily.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Gold Pigs.</choiceText>
+<choiceAction>TOKENVENDOR 385</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Pig.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PIG</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PIG_TIER</lineTag>
+<lineText>So you want a higher tier Pig, [name]!\n\nYour pet can never be too powerful.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Get a higher tier Pig.</choiceText>
+<choiceAction>TOKENVENDOR 483</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I changed my mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PIG</choiceGoto>
+</choice>
+</line>
+
+
+<!-- SEEDLINGS -->
+<line>
+<lineTag>OPEN_SEEDLING_BLAZE</lineTag>
+<lineText>So you want to upgrade your Blazeroot Seedling today, [name]!\n\nAnything to keep your Seedling healthy, and its teeth razor sharp!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Empower your Blazeroot Seedling.</choiceText>
+<choiceAction>TOKENVENDOR 392</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Seedling.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEDLING</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SEEDLING_FROST</lineTag>
+<lineText>So you want to upgrade your Frostroot Seedling today, [name]!\n\nAnything to keep your Seedling healthy, and its teeth razor sharp!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Empower your Frostroot Seedling.</choiceText>
+<choiceAction>TOKENVENDOR 393</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Seedling.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEDLING</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SEEDLING_VOLT</lineTag>
+<lineText>So you want to upgrade your Voltroot Seedling today, [name]!\n\nAnything to keep your Seedling healthy, and its teeth razor sharp!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Empower your Voltroot Seedling.</choiceText>
+<choiceAction>TOKENVENDOR 394</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Seedling.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEDLING</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SEEDLING_CAUSTIC</lineTag>
+<lineText>So you want to upgrade your Causticroot Seedling today, [name]!\n\nAnything to keep your Seedling healthy, and its teeth razor sharp!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Empower your Causticroot Seedling.</choiceText>
+<choiceAction>TOKENVENDOR 395</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Seedling.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEDLING</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SEEDLING_SALVE</lineTag>
+<lineText>So you want to upgrade your Salveroot Seedling today, [name]!\n\nAnything to keep your Seedling healthy, and its teeth razor sharp!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Empower your Salveroot Seedling.</choiceText>
+<choiceAction>TOKENVENDOR 396</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Seedling.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEDLING</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_IMP_RED</lineTag>
+<lineText>So you want to upgrade your Bloodbound Imp today, [name]!\n\nAnything to keep your Imp healthy, and its blade razor sharp!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Empower your Bloodbound Imp.</choiceText>
+<choiceAction>TOKENVENDOR 460</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Imp.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_IMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_IMP_BLUE</lineTag>
+<lineText>So you want to upgrade your Hexbound Imp today, [name]!\n\nAnything to keep your Imp healthy, and its blade razor sharp!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Empower your Hexbound Imp.</choiceText>
+<choiceAction>TOKENVENDOR 461</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Imp.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_IMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_IMP_GREEN</lineTag>
+<lineText>So you want to upgrade your Blightbound Imp today, [name]!\n\nAnything to keep your Imp healthy, and its blade razor sharp!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Empower your Blightbound Imp.</choiceText>
+<choiceAction>TOKENVENDOR 462</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Imp.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_IMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_IMP_GREY</lineTag>
+<lineText>So you want to upgrade your Soulbound Imp today, [name]!\n\nAnything to keep your Imp healthy, and its blade razor sharp!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Empower your Soulbound Imp.</choiceText>
+<choiceAction>TOKENVENDOR 463</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Imp.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_IMP</choiceGoto>
+</choice>
+</line>
+
+
+<!-- INFO -->
+
+<line>
+<lineTag>PET_INFO</lineTag>
+<lineText>Pets are new, permanent additions to Celtic Heroes.\n\nWhat do you want to know?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Getting Pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GET_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Pet Abilities.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ABILITY_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Upgrading Pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BREED_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About Pet Food.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FOOD_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About Tier Upgrades.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TIER_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GET_PET</lineTag>
+<lineText>You can buy pets with [FFFF33]Pet Tokens[-] from [00CC00]Sedric the Pet Vendor[-], or with [FFFF33]Bounty Tokens[-] from [00CC00]Leigh the Sturdy[-].\n\nYou can find Sedric just next to me, and Leigh the Sturdy is in the lower courtyard.[-]\n\n[FFFF33]Pet Tokens[-] can be found in [FFFF33]Seasonal Mystery Chests[-] which you can buy from the [00CCFF]Item Shop[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ABILITY_PET</lineTag>
+<lineText>To get the most out of your pet you need to learn how to handle it!\n\nEach pet animal has it's own pet taming [00CCFF]ability[-] which you can learn from [00CC00]Druid Robina[-] standing across from me.\n\nThe higher your pet taming ability, the more powerful your pet's skill becomes!\n\n[FFFF33]Remember: The more you use your [FF9900]pet's skill[-], the better your taming ability will become.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BREED_PET</lineTag>
+<lineText>You can [FFFF33]upgrade[-] your pets by giving me [FFFF33]two pets of the same colour and level[-], and in return I will give you a higher level pet of the same colour.\n\nSo, for example, if you give me [FFFF33]two Tiny Brown Hares[-], I will upgrade them and give you a [FFFF33]Small Brown Hare[-] in return.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TIER_PET</lineTag>
+<lineText>I can [FFFF33]tier upgrade[-] your pets if you bring me [FFFF33]two giant pets of the same colour[-]. In return I will give you a higher tier giant pet.\n\nSo, for example, if you give me [FFFF33]two Giant Pink Pigs[-], I will tier upgrade them and give you a [FFFF33]Giant Black Pig[-] in return.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about Pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FOOD_PET</lineTag>
+<lineText>Your pet will stay by your side as long as it has pet food available. You can buy pet food from [00CC00]Sedric the Pet Vendor[-].\n\nEach pet type has it's [FFFF33]own type of food[-], and [FFFF33]higher level pets require better food[-], so make sure your pet food is the same or higher than the level of your pet.\n\n[FFFF33]While you are logged out your pets do not eat pet food, so your pet food is only used up when you are logged into the game.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My pet disappeared!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INVISIBLE_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INVISIBLE_PET</lineTag>
+<lineText>Your pet will only stay by your side while you have the [FFFF33]correct pet food active[-].\n\nIf your pet is not fed it will wander off in search of food.\n\nIf you don't see your pet you will need to use the correct food for your type and level. [FFFF33]As soon as your food is active your pet will return by your side.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Appropriate Food?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FOOD_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Thanks for trading with me.\n\nI'll do anything I can for those cute critters.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Keep trading?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

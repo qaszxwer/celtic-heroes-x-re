@@ -1,0 +1,168 @@
+<!-- Brothag the Druid -->
+
+<xml>
+
+<!-- Meeting of the Minds -->
+
+<start>
+<startCondition>STAGE_AVAILABLE 2318 2</startCondition>
+<startGoto>CURRENT_MEETING</startGoto>
+</start>
+
+<!-- Completed 'Pork Chop', but not completed 'Tam Lin's Memories' stage from Brothag -->
+<start>
+<startCondition>QUEST_COMPLETE 83</startCondition>
+<startCondition>STAGE_AVAILABLE 82 1</startCondition>
+<startGoto>GOT_TUSKS_2</startGoto>
+</start>
+
+<!-- 'Pork Chop' is has been completed -->
+<start>
+<startCondition>QUEST_COMPLETE 83</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<!-- On 'Pork Chop', returning with Tails -->
+<start>
+<startCondition>STAGE_AVAILABLE 83 1</startCondition>
+<startCondition>HAVE_ITEM 17399 4</startCondition>
+<startGoto>GOT_TUSKS</startGoto>
+</start>
+
+<!-- 'Pork Chop' is current quest -->
+<start>
+<startCondition>QUEST_CURRENT 83</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!-- 'Tam Lin's Memories', talking to Brothag -->
+<start>
+<startCondition>STAGE_AVAILABLE 82 0</startCondition>
+<startGoto>GOT_CHICKEN</startGoto>
+</start>
+
+<!-- Not on Pork Chop, but has talked to Brothag -->
+<start>
+<startCondition>STAGE_COMPLETE 82 0</startCondition>
+<startGoto>GOT_CHICKEN_2</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>As a druid I respect all life... the plants and the animals you see around you are all my friends. Except, of course, for these blasted boars who have taken over the sacred grove I'm exploring!\n\nI tell you, [class], the only way I'd 'respect' one of those boars now is by putting an apple in its mouth and cooking it on a spit!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I need you to bring me four [FFFF33]Wildsnout Tails[-].\n\nThere's almost always a [FF3300]Wildsnout[-] in the grove down the dirt path in front of me. It seems like whenever one is killed, another one comes along to takes its place.\n\nThey're fearsome beasts too, so be careful!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MEETING</lineTag>
+<lineText>A note, let me see, [class].\n\nThis is totally unacceptable. I can't even imagine...\n\nYou want a response, I can see it in your eyes. Take this then.\n\n"When the fall comes", you hear me, "When the fall comes!"</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I hear you.</choiceText>
+<choiceAction>STAGE_COMPLETE 2318 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN</lineTag>
+<lineText>Hello, young [class]. What brings you to see me today?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Tam Lin and Janet.</choiceText>
+<choiceAction>STAGE_COMPLETE 82 0</choiceAction>
+<choiceGoto>GOT_CHICKEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN_2</lineTag>
+<lineText>So, she needs a way to recover his memories. Hmm... well, I do know of a way.\n\nI would ask you to do something for me first though, before I divulge any of my Druidic knowledge. Down that dirt path is a sacred grove I am exploring - Druids have apparently practiced the ancient rites there for years.\n\nNow, a load of feral boars have come along and I can't explore any further - well it's time for them to be driven out!</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 54</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Pork Chop</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 55</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LOW_LEVEL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LOW_LEVEL</lineTag>
+<lineText>Those boars are fearsome creatures though, and without more experience you may end up gored and trampled as soon as you set foot in that grove.\n\nReturn to me when you are level 55 and we shall talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>I need a strong [class] like you to go and sort those boars out so I can go back to explore the sacred grove.\n\nI want you to bring me four [FFFF33]Wildsnout Tails[-]. There's almost always a [FF3300]Wildsnout[-] in the grove down the dirt path in front of me. I'm going to use the tails for a spell to drive the boars away.\n\nIf you do this, I'll tell you how to get [00CC00]Tam Lin's[-] memories back. Can you help me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the boar tails.</choiceText>
+<choiceAction>QUEST_ADD 83</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thank you for helping me out with these boars, [name].\n\nI hope what I told you about [00CC00]Tam Lin's[-] memories proves useful.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_TUSKS</lineTag>
+<lineText>Have you got those four [FFFF33]Wildsnout Tails[-] for me yet, [class]?\n\nCan I finally drive these cursed hogs out of the sacred grove I wish to explore?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got the tails.</choiceText>
+<choiceAction>STAGE_COMPLETE 83 1</choiceAction>
+<choiceGoto>GOT_TUSKS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_TUSKS_2</lineTag>
+<lineText>You've done a good job then - those boars can be tougher than they look!\n\nNow, you'll want to know how to help [00CC00]Tam Lin[-]. Well, it sounds to me as if he's had his memories blocked by magic - however, you can help him to remember.\n\nSee if you can find an item of great personal importance to [00CC00]Tam Lin[-], and show it to him. I think that will help bring his memories back. Good luck.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction>STAGE_COMPLETE 82 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

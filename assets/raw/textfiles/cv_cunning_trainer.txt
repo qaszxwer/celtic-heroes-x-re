@@ -1,0 +1,356 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 169</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>OPEN_ROGUE_2</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>OPEN_ROGUE_1</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText className="WARRIOR">Hello, [name]. My name is Spymaster Knavelaw, and I am the eyes and ears of Clan MacLir.\n\nMy agents have been following you and although you show great promise as a [class], the Training Manuals I sell are all for rogues, so I don't think you'd have much use for them. Why don't you take a trip to [00CC00]Glamora the Warrior[-] instead?</lineText>
+
+<lineText className="DRUID">Hello, [name]. My name is Spymaster Knavelaw, and I am the eyes and ears of Clan MacLir.\n\nMy agents have been following you and although you show great promise as a [class], the Training Manuals I sell are all for rogues, so I don't think you'd have much use for them. Why don't you take a trip to [00CC00]Aspen the Druid[-] instead?</lineText>
+
+<lineText className="RANGER">Hello, [name]. My name is Spymaster Knavelaw, and I am the eyes and ears of Clan MacLir.\n\nMy agents have been following you and although you show great promise as a [class], the Training Manuals I sell are all for rogues, so I don't think you'd have much use for them. Why don't you take a trip to [00CC00]Cathal the Ranger[-] instead?</lineText>
+
+<lineText className="MAGE">Hello, [name]. My name is Spymaster Knavelaw, and I am the eyes and ears of Clan MacLir.\n\nMy agents have been following you and although you show great promise as a [class], the Training Manuals I sell are all for rogues, so I don't think you'd have much use for them. Why don't you take a trip to [00CC00]Evonne the Mage[-] instead?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ROGUE_1</lineTag>
+<lineText>I am Spymaster Knavelaw. As the eyes and ears of Rogue society, misdirection and subterfuge are my constant companions, often overthrowing empires with my cunning.\n\nI have trained many Rogues to be effective agents and have many Manuals that teach you skills to use your abilities\n\nNow, [name], as soon as you have spoken to Lord MacLir about the problems in Crookback Hollow you can return to me to learn my skills by reading my Training Manuals.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ROGUE_2</lineTag>
+<lineText>I am Spymaster Knavelaw. As the eyes and ears of Rogue society, misdirection and subterfuge are my constant companions, often overthrowing empires with my cunning.\n\nI have trained many Rogues to be effective agents and have many Manuals that teach you skills to use your abilities\n\nIf you have the gold you can learn from my Training Manuals.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Training Manuals.</choiceText>
+<choiceAction>SHOP 1060</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do I use Manuals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>Training Manuals can be read to acquire new skills. You can find Training Manuals in your Inventory, and can read them by tapping on the book icon and then tapping 'use'.\n\nIf you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Hotbar will equip it for use.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WARRIOR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Farewell, [race].\n\nMay a keen eye guide your arrows straight to the heart of your enemies.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>OPEN_ROGUE_1</lineTag>
+<lineText>I am Spymaster Knavelaw. As the eyes and ears of Clan MacLir, misdirection and subterfuge are my constant companions. I have trained many Rogues to be effective agents, and for a price, I can teach you some of my skills.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Training Manuals.</choiceText>
+<choiceAction>SHOP 7</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I use Manuals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ROGUE_2</lineTag>
+<lineText>I am Spymaster Knavelaw. As the eyes and ears of Clan MacLir, misdirection and subterfuge are my constant companions. I have trained many Rogues to be effective agents, and for a price, I can teach you some of my skills.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Training Manuals.</choiceText>
+<choiceAction>SHOP 1035</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I use Manuals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ROGUE_3</lineTag>
+<lineText>I am Spymaster Knavelaw. As the eyes and ears of Clan MacLir, misdirection and subterfuge are my constant companions. I have trained many Rogues to be effective agents, and for a price, I can teach you some of my skills.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Training Manuals.</choiceText>
+<choiceAction>SHOP 1040</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I use Manuals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ROGUE_4</lineTag>
+<lineText>I am Spymaster Knavelaw. As the eyes and ears of Clan MacLir, misdirection and subterfuge are my constant companions. I have trained many Rogues to be effective agents, and for a price, I can teach you some of my skills.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Training Manuals.</choiceText>
+<choiceAction>SHOP 1045</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I use Manuals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ROGUE_5</lineTag>
+<lineText>I am Spymaster Knavelaw. As the eyes and ears of Clan MacLir, misdirection and subterfuge are my constant companions. I have trained many Rogues to be effective agents, and for a price, I can teach you some of my skills.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Training Manuals.</choiceText>
+<choiceAction>SHOP 1050</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I use Manuals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_5</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ROGUE_6</lineTag>
+<lineText>I am Spymaster Knavelaw. As the eyes and ears of Clan MacLir, misdirection and subterfuge are my constant companions. I have trained many Rogues to be effective agents, and for a price, I can teach you some of my skills.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Training Manuals.</choiceText>
+<choiceAction>SHOP 1055</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I use Manuals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_6</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ROGUE_7</lineTag>
+<lineText>I am Spymaster Knavelaw. As the eyes and ears of Clan MacLir, misdirection and subterfuge are my constant companions. I have trained many Rogues to be effective agents, and for a price, I can teach you some of my skills.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Training Manuals.</choiceText>
+<choiceAction>SHOP 1060</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I use Manuals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_7</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_1</lineTag>
+<lineText>Training Manuals can be read to acquire new skills. You can find Training Manuals in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>Training Manuals can be read to acquire new skills. You can find Training Manuals in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_3</lineTag>
+<lineText>Training Manuals can be read to acquire new skills. You can find Training Manuals in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_4</lineTag>
+<lineText>Training Manuals can be read to acquire new skills. You can find Training Manuals in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_5</lineTag>
+<lineText>Training Manuals can be read to acquire new skills. You can find Training Manuals in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_6</lineTag>
+<lineText>Training Manuals can be read to acquire new skills. You can find Training Manuals in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_7</lineTag>
+<lineText>Training Manuals can be read to acquire new skills. You can find Training Manuals in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Maybe you've already met some of my agents here in Lir's Reach? If not, the two Rogues Molly and Cori are well worth a visit, if you can find them.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

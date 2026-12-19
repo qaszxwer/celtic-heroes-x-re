@@ -1,0 +1,277 @@
+<!-- Nairn the Guard -->
+
+<xml>
+
+	<stringSub originalString="CLASS_TEACHER">
+        <stringSubLine className="WARRIOR"  replacementString="[00CC00]Broc Steelblade[-]"/>
+        <stringSubLine className="RANGER" replacementString="[00CC00]Griss Eaglesight[-]"/>
+        <stringSubLine className="DRUID" replacementString="[00CC00]Eavan Wildgale[-]"/>
+        <stringSubLine className="MAGE" replacementString="[00CC00]Adyna Firestorm[-]"/>
+        <stringSubLine className="ROGUE" replacementString="[00CC00]Frang Duskstrike[-]"/>
+    </stringSub>
+	
+	<stringSub originalString="CLASS_SKILL">
+        <stringSubLine className="WARRIOR"  replacementString="[FF9900]Protective Stance[-]"/>
+        <stringSubLine className="RANGER" replacementString="[FF9900]Light Heal[-]"/>
+        <stringSubLine className="DRUID" replacementString="[FF9900]Natures Touch[-]"/>
+        <stringSubLine className="MAGE" replacementString="[FF9900]Cloak of Fire[-]"/>
+        <stringSubLine className="ROGUE" replacementString="[FF9900]Hide and Sneaky Attack[-]"/>
+    </stringSub>
+
+	
+<start>
+<startCondition>STAGE_AVAILABLE 163 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+	
+<start>
+<startCondition>QUEST_AVAILABLE 165</startCondition>
+<startGoto>OPEN_QUEST_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 166</startCondition>
+<startGoto>OPEN_QUEST_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 167</startCondition>
+<startGoto>OPEN_QUEST_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 168</startCondition>
+<startGoto>OPEN_QUEST_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 169</startCondition>
+<startGoto>OPEN_QUEST_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 163</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<!--
+ <start>
+ <startCondition></startCondition>
+ <startGoto></startGoto>
+ </start>
+ 
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+ -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail, [class], I saw you enter the castle.\n\nI think you need to speak to [00CC00]Gate Captain Grun[-] before you go any further.\n\n[FFFF33]He's right near where you entered.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks. Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hail, [class], I saw you enter the castle.\n\nThis castle is a bustling hub of activity with many things to do, but you may want to go straight to [CLASS_TEACHER] and continue your adventures.\n\nOr feel free to ask me some questions?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>PvP combat?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ARENA</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Courtyard?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_COURTYARD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Leystones?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_LEYSTONE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[CLASS_TEACHER]?</choiceText>
+<choiceAction>STAGE_COMPLETE 163 0</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Before speaking to Lord MacLir it is important to speak to [CLASS_TEACHER], of Lord MacLir's High Council.\n\nThey will do the final preparations you need to meet Lord MacLir and teach you [CLASS_SKILL], to honour you for all the help you have given us.\n\n[FFFF33]You can find [CLASS_TEACHER] in the Guild Alley just beyond here.[-]</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to [CLASS_TEACHER].</choiceText>
+<choiceAction>QUEST_ADD 165</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to [CLASS_TEACHER].</choiceText>
+<choiceAction>QUEST_ADD 166</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to [CLASS_TEACHER].</choiceText>
+<choiceAction>QUEST_ADD 167</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to [CLASS_TEACHER].</choiceText>
+<choiceAction>QUEST_ADD 168</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to [CLASS_TEACHER].</choiceText>
+<choiceAction>QUEST_ADD 169</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>[00CC00]Lord MacLir[-] is ready for you now.\n\n[FFFF33]He's outside the keep, just south of the fountain in the middle of this courtyard.[-]\n\nI've marked his position with a [FFFF33]'?'[-].</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to him.</choiceText>
+<choiceAction>QUEST_ADD 164</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Ah, [name], welcome back.\n\nWhat would you like to know about?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>PvP combat.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ARENA</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Courtyard.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_COURTYARD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Leystones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_LEYSTONE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ARENA</lineTag>
+<lineText>The [FFFF33]Arena Entrance[-] is located to the west of the Great Courtyard, on it's upper level, and is best suited to group combat.\n\nIf you fight in [FFFF33]The Arena[-], you'll be fighting other players. This is called [00CCFF]'Player-vs-Player combat'[-], or [00CCFF]'PvP'[-] and unlike the duels that take place in the Courtyard, [FFFF33]The Arena[-] is a free-for-all. Once you set foot on the sand that covers [FFFF33]The Arena's[-] floor, you can fight any player who is not in your group.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 163 0</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 163</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_COURTYARD</lineTag>
+<lineText>The Courtyard sits at the heart of the castle and is filled with Merchants, Bankers and Quest Givers - like the Bounty Board and [00CC00]Robert the Bruised[-].\n\nYou can also duel other players in there if you choose to accept the challenges, but you can simply ignore them if you want.\n\n[00CC00]Blaze the Duellist[-] can explain more about this and [00CC00]Baldwin the Banker[-] has a place to store items so you can use the Leystones more effectively.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 163 0</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 163</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_LEYSTONE</lineTag>
+<lineText>[00CC00]Segna the Scholar[-] can explain more about the [FFFF33]Leystones[-].\n\nHowever, the ones in [FFFF33]Farcrag Castle[-] are special and wherever you are in the worlds and realms you can travel back to them for free, with no penalty for all the loot you have gained through your adventures.\n\nThe traders are always looking for new items and anything more valuable you can store in the bank.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 163 0</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 163</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+
+
+<!--
+<line>
+<lineTag>CURRENT_VIKA</lineTag>
+<lineText>You should probably head on to Vika the Skilled now - she'll teach you all about upgrading your skills.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Vika.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+ <line>
+ <lineTag></lineTag>
+ <lineText></lineText>
+ <choice>
+<choiceOptions></choiceOptions>
+ <choiceText></choiceText>
+ <choiceAction> </choiceAction>
+ <choiceGoto></choiceGoto>
+ </choice>
+ </line>
+ -->
+
+</xml>

@@ -1,0 +1,159 @@
+<!-- Aislin the Trader -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2156</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+	
+<start>
+<startCondition>STAGE_AVAILABLE 2156 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Only true heroes can use my shop.\n\nI don't think you have proven your worth yet.\n\nCome back to me once you have successfully helped drive back the Darkfell invaders.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Ah [class]. I saw you battling your way up the coast and your armour is looking a little worn.\n\nWould you like to cast your eye over my wares and buy yourself some better armour?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes, indeed.</choiceText>
+<choiceAction>STAGE_COMPLETE 2156 0</choiceAction>
+<choiceGoto>CURRENT_AISLIN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_AISLIN</lineTag>
+<lineText>I've got items for every Class available.\n\nWould you like to see my wares [class]?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Warrior's Armour.</choiceText>
+<choiceAction>SHOP 15018</choiceAction>
+<choiceGoto>AFTER_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Druids Armour.</choiceText>
+<choiceAction>SHOP 15019</choiceAction>
+<choiceGoto>AFTER_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Mages Armour.</choiceText>
+<choiceAction>SHOP 15020</choiceAction>
+<choiceGoto>AFTER_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Rangers Armour.</choiceText>
+<choiceAction>SHOP 15021</choiceAction>
+<choiceGoto>AFTER_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Rogues Armour.</choiceText>
+<choiceAction>SHOP 15022</choiceAction>
+<choiceGoto>AFTER_FIRST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>Ah [name]. It's a delight to see you again.\n\nAre you here to buy more fine armour?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Warrior's Armour.</choiceText>
+<choiceAction>SHOP 15018</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Druids Armour.</choiceText>
+<choiceAction>SHOP 15019</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Mages Armour.</choiceText>
+<choiceAction>SHOP 15020</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Rangers Armour.</choiceText>
+<choiceAction>SHOP 15021</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Rogues Armour.</choiceText>
+<choiceAction>SHOP 15022</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not Right Now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_FIRST</lineTag>
+<lineText>Please come again and the best of luck with your next adventure.\n\nNow I know that Sergeant Arnhuin, at the end of this bridge, has a particular problem with some flying reptiles.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go and help him.</choiceText>
+<choiceAction>QUEST_ADD 1813</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Please come again and the best of luck with your next adventure.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

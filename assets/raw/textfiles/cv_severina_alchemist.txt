@@ -1,0 +1,468 @@
+<!-- Severina the Alchemist
+Quest 37 -->
+
+<xml>
+
+<stringSub originalString="PAGES_NAME">
+<stringSubLine className = "WARRIOR" replacementString="Benedictions of Morrigan"/>
+<stringSubLine className = "DRUID" replacementString="Litanies of Morrigan"/>
+<stringSubLine className = "RANGER" replacementString="Invocations of Morrigan"/>
+<stringSubLine className = "MAGE" replacementString="Rites of Morrigan"/>
+<stringSubLine className = "ROGUE" replacementString="Echoes of Morrigan"/>
+</stringSub>
+
+<!-- Warrior, on 'Power Play', has three Benedictions of Morrigan -->
+<start>
+<startCondition>STAGE_AVAILABLE 109 1</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>GOT_BOOST_ITEMS</startGoto>
+</start>
+
+<!-- Druid, on 'Power Play', has three Litanies of Morrigan -->
+<start>
+<startCondition>STAGE_AVAILABLE 110 1</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>GOT_BOOST_ITEMS</startGoto>
+</start>
+
+<!-- Ranger, on 'Power Play', has three Invocations of Morrigan -->
+<start>
+<startCondition>STAGE_AVAILABLE 111 1</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>GOT_BOOST_ITEMS</startGoto>
+</start>
+
+<!-- Mage, on 'Power Play', has three Rites of Morrigan -->
+<start>
+<startCondition>STAGE_AVAILABLE 112 1</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>GOT_BOOST_ITEMS</startGoto>
+</start>
+
+<!-- Rogue, on 'Power Play', has three Echoes of Morrigan -->
+<start>
+<startCondition>STAGE_AVAILABLE 113 1</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>GOT_BOOST_ITEMS</startGoto>
+</start>
+
+<!-- Warrior, on 'Power Play', doesn't have required items -->
+<start>
+<startCondition>QUEST_CURRENT 109</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>CURRENT_BOOST</startGoto>
+</start>
+
+<!-- Druid, on 'Power Play', doesn't have required items -->
+<start>
+<startCondition>QUEST_CURRENT 110</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>CURRENT_BOOST</startGoto>
+</start>
+
+<!-- Ranger, on 'Power Play', doesn't have required items -->
+<start>
+<startCondition>QUEST_CURRENT 111</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>CURRENT_BOOST</startGoto>
+</start>
+
+<!-- Mage, on 'Power Play', doesn't have required items -->
+<start>
+<startCondition>QUEST_CURRENT 112</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>CURRENT_BOOST</startGoto>
+</start>
+
+<!-- Rogue, on 'Power Play', doesn't have required items -->
+<start>
+<startCondition>QUEST_CURRENT 113</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>CURRENT_BOOST</startGoto>
+</start>
+
+<!-- Warrior, on 'Enchanted', doesn't have Focus of Enchantment -->
+<start>
+<startCondition>STAGE_AVAILABLE 101 1</startCondition>
+<startCondition>STAGE_AVAILABLE 106 5</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>OPEN_BOOST</startGoto>
+</start>
+
+<!-- Druid, on 'Enchanted', doesn't have Focus of Enchantment -->
+<start>
+<startCondition>STAGE_AVAILABLE 102 1</startCondition>
+<startCondition>STAGE_AVAILABLE 106 5</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>OPEN_BOOST</startGoto>
+</start>
+
+<!-- Ranger, on 'Enchanted', doesn't have Focus of Enchantment -->
+<start>
+<startCondition>STAGE_AVAILABLE 103 1</startCondition>
+<startCondition>STAGE_AVAILABLE 106 5</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>OPEN_BOOST</startGoto>
+</start>
+
+<!-- Mage, on 'Enchanted', doesn't have Focus of Enchantment -->
+<start>
+<startCondition>STAGE_AVAILABLE 104 1</startCondition>
+<startCondition>STAGE_AVAILABLE 106 5</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>OPEN_BOOST</startGoto>
+</start>
+
+<!-- Rogue, on 'Enchanted', doesn't have Focus of Enchantment -->
+<start>
+<startCondition>STAGE_AVAILABLE 105 1</startCondition>
+<startCondition>STAGE_AVAILABLE 106 5</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>OPEN_BOOST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 39 1</startCondition>
+<startCondition>HAVE_ITEM 15112 1</startCondition>
+<startGoto>GOT_BONE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 39</startCondition>
+<startGoto>OPEN_QUEST_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 39</startCondition>
+<startGoto>CURRENT_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 37</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 37 1</startCondition>
+<startCondition>HAVE_ITEM 15109 4</startCondition>
+<startGoto>GOT_FLESH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 37</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>While you look like a brave [class], I believe you may lack the experience to truly appreciate the significance of my work. Return to me when you're level 17, and we'll talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>There are many who ascribe to the belief that aging is inevitable, a part of the so-called cycle of life. I call them fools! Fools, to weaken and die as their gods grow fat from their worship. Now we can break the cycle. Through my work I will prolong our lives, until we challenge the gods themselves!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Deadly Research</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>The Rotting Acolytes in these catacombs have lived beyond their allotted span, but at a price none of us wish to pay. However, I require four samples of their Rotting Flesh for my next round of experiments, to determine the cause of their unnatural longevity. Perhaps you could help me in my goal, [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes, I'll help.</choiceText>
+<choiceAction>QUEST_ADD 37</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>No, that's disgusting.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_FLESH</lineTag>
+<lineText>Have you returned with the samples I require?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 37 1</choiceAction>
+<choiceGoto>GOT_FLESH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_FLESH_2</lineTag>
+<lineText>Excellent, excellent! Ah, it's nice and gooey as well... that'll make the rendering and distilling much easier. Take this, [name]. It's one of my recent creations - an amulet that boosts the wearer's health. Sadly, it also saps their spirit at the same time. Perfection, it seems, still eludes me.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SECOND</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SECOND</lineTag>
+<lineText>I have another task for you in these catacombs, [name], if you are interested.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Them Bones</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SECOND</lineTag>
+<lineText>Wandering these catacombs is a particularly ancient type of skeletal undead being known as a 'Dry Bones', who has existed even before the Cult of Donn took up residence here. I want you to recover some part of this Dry Bones, and bring it back to me. A sample from such an ancient being would certainly aid me in my work.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 39</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_BONE</lineTag>
+<lineText>I see you have returned to me, [name]. I trust you are not empty-handed?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got some bones.</choiceText>
+<choiceAction>STAGE_COMPLETE 39 1</choiceAction>
+<choiceGoto>GOT_BONE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_BONE_2</lineTag>
+<lineText>Well done, my brave assistant. I'm sure it was a difficult task, but I do not intend to let you go away unrewarded. I have here some samples of an alchemical compound I made - it heals wounds and energises the frame with a most profound stimulation. Make sure you use it sparingly, and return to me should you require more for your... adventures.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>Do you have the four samples of Rotten Flesh I asked for? I know it smells, but... just close your eyes and think of roses and honeysuckle, alright?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll try.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SECOND</lineTag>
+<lineText>Find and destroy the creature known as Dry Bones, and bring me back some part of the monster's bones, so that I may study them. I've heard talk of a large room with long steps on either side, where raised skeletons hold a sombre vigil. Perhaps you should try looking there?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll have look.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BOOST</lineTag>
+<lineText>Ah, [name]. I'm so glad to see you safe and well. And look at you! So full of life and zest... a most interesting specimen. Now, don't just stand there darling, what can I do for you?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Focus of Enchantment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOOST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BOOST_2</lineTag>
+<lineText>I see. Well, Broon was right. I can make a Focus of Enchantment. I can make anything, given a strong stomach and flexible ethics. It's a simple enough task, but I will, of course, expect something in return.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[PAGES_NAME]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOOST_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BOOST_3</lineTag>
+<lineText>It is said that below Lir's Reach lies an ancient shrine dedicated to the Morrigan, goddess of chaos, where powerful priestesses guard the secrets of the goddess' power on parchment known as the [PAGES_NAME]. I would have these words of power for myself. Bring me three [PAGES_NAME] and the Focus of Enchantment will be yours.</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 109</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 110</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 111</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 112</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 113</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_BOOST_ITEMS</lineTag>
+<lineText>Have you returned with the items I requested, [name]?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have. Here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 109 1</choiceAction>
+<choiceAction>STAGE_COMPLETE 106 5</choiceAction>
+<choiceGoto>GOT_BOOST_ITEMS_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have. Here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 110 1</choiceAction>
+<choiceAction>STAGE_COMPLETE 106 5</choiceAction>
+<choiceGoto>GOT_BOOST_ITEMS_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have. Here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 111 1</choiceAction>
+<choiceAction>STAGE_COMPLETE 106 5</choiceAction>
+<choiceGoto>GOT_BOOST_ITEMS_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have. Here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 112 1</choiceAction>
+<choiceAction>STAGE_COMPLETE 106 5</choiceAction>
+<choiceGoto>GOT_BOOST_ITEMS_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have. Here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 113 1</choiceAction>
+<choiceAction>STAGE_COMPLETE 106 5</choiceAction>
+<choiceGoto>GOT_BOOST_ITEMS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_BOOST_ITEMS_2</lineTag>
+<lineText>Ah, finally a hero who has brought me something truly worthwhile. The bloody words of an ancient goddess... perhaps with study I will find Morrigan's power in these words, and will walk the land like a goddess myself. You, [name], will be my champion, my seneschal, my... no, perhaps such talk is best left for another time. Here is the Focus of Enchantment. Now go, and leave me to my prize.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BOOST</lineTag>
+<lineText>It is said that below Lir's Reach lies an ancient shrine dedicated to the Morrigan, goddess of chaos, where powerful priestesses guard the secrets of the goddess' power on parchment known as the [PAGES_NAME]. I would have these words of power for myself. Bring me three [PAGES_NAME] and the Focus of Enchantment will be yours.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

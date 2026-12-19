@@ -1,0 +1,97 @@
+<!-- Segonax the Gladiator -->
+
+<xml>
+
+<start>
+<startCondition>LEVEL_LESS_THAN 30</startCondition>
+<startGoto>OPEN_LOW</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 29</startCondition>
+<startCondition>LEVEL_LESS_THAN 80</startCondition>
+<startGoto>OPEN_MED</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 79</startCondition>
+<startCondition>LEVEL_LESS_THAN 120</startCondition>
+<startGoto>OPEN_HIGH</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 119</startCondition>
+<startGoto>OPEN_V_HIGH</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_LOW</lineTag>
+<lineText>You wish to do battle in the arena do you? Ha! I've seen new blood like you ground up and spat out before the sun reaches its peak.\n\nHeed my words if you wish to enter, [class], for this ancient arena is the domain of [FF33CC]Teutates[-], god of combat.\n\nIf you enter, then the heroes who do battle there will not stop until their blades are sheathed in your flesh!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MED</lineTag>
+<lineText>I see many battles in your eyes, but still your skin lacks the scars of the veteran.\n\nThis arena is the domain of [FF33CC]Teutates[-], god of combat. Inside, hero fights hero in an ancient test of might.\n\nMany [class]s believe they have what it takes to succeed, and many have been proved wrong, the blades that pierce their body a testament to their failure.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HIGH</lineTag>
+<lineText>You bear the marks of a thousand battles, but still the arena may prove to be your end.\n\nThis is the domain of [FF33CC]Teutates[-], god of combat, where Celtic Heroes fight one another in an age-old test of might.\n\nBeware of pride, [class], lest the applause you seek comes only from the mocking calls of crows as they feast on your fallen body.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_V_HIGH</lineTag>
+<lineText>You are the famous [name], are you not? It is an honour to welcome you to this arena, domain of [FF33CC]Teutates[-], god of combat.\n\nInside, Celtic Heroes battle one another in an ancient test of might.\n\nThere is little more to say, save that the eyes of us all will be upon you when you fight, great [class].\n\nLeave some fodder alive for the rest of us.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

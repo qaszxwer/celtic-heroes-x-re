@@ -1,0 +1,131 @@
+<!-- Snowdrop the Fairy -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 118</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 118 2</startCondition>
+<startGoto>GOT_STUFF</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 118</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 118</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition> </startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>My name is Snowdrop, of the Yuletide Faeries, and I can take the cruelty of Queen Midwinter no longer! Every year the Midwinter Faeries travel to Lir's Reach, where they capture people and take them back to their own land! We Yuletide Faeries think that Yule is a time for enjoyment and festivity, so we do our best to stop them. Perhaps you could help?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Bleak Midwinter</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>With a powerful [class] to help us, we'll have those nasty Midwinter Faeries on the run in no time! There are at least five Midwinter Faeries out there, as well as Queen Midwinter herself. If you're able to defeat all of them, I'll give you one of these special Yuletide hats that we Yuletide Faeries make. Will you help us?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help you.</choiceText>
+<choiceAction>QUEST_ADD 118</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_STUFF</lineTag>
+<lineText>You're back, [name]. I'm glad you're safe. Have you defeated Queen Midwinter and the Midwinter Faeries?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 118 2</choiceAction>
+<choiceAction>STAGE_COMPLETE 118 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 118 4</choiceAction>
+<choiceGoto>GOT_STUFF_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_STUFF_2</lineTag>
+<lineText>That's wonderful, [name]. Finally we've put an end to Queen Midwinter and her evil plans, all thanks to you. Here's the hat that I promised you. You'll really look the part for the Yuletide celebrations - Merry Yuletide!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Merry Yuletide!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>There are at least five Midwinter Faeries out there as well as Queen Midwinter herself. I need you to defeat them so we can stop their evil plans to capture people from Lir's Reach once and for all! Queen Midwinter commands the Midwinter Faeries from the top of the cliff near the entrance to Farcrag Castle, while the Faeires themselves can be found all over Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thank you for helping me defeat Queen Midwinter, [name]. I couldn't have done it without you. Merry Yuletide!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

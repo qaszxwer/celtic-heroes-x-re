@@ -1,0 +1,80 @@
+<!-- Sergeant Angus -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 57 2</startCondition>
+<startGoto>SUPPLIES</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Stop! Come no closer, [class]... be you friend of foe?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I am a friend.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SUPPLIES</lineTag>
+<lineText>Stop! Come no closer, [class]... be you friend of foe?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>A friend, with supplies.</choiceText>
+<choiceAction>STAGE_COMPLETE 57 2</choiceAction>
+<choiceGoto>SUPPLIES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SUPPLIES_2</lineTag>
+<lineText>A friend... I am glad to hear it. I have seen too many enemies of late, and too many friends have fallen beside me. Your supplies are most welcome - here at the forward base, we will bear the brunt of the Connacht assault, and will no doubt have need of these supplies. Thank you again friend, and good luck on your return journey.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>A friend... I am glad to hear it. I have seen too many enemies of late, and too many friends have fallen beside me. You are risking your life out here, [class], but I can see you are already on a path that only the bravest and most daring may tread. Good luck, friend, and don't hesitate to draw your blade - you will find that friends are scarce in Shalemont. Farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,233 @@
+<!-- The Yulefather -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 460 1</startCondition>
+<startGoto>GOT_PRESENTS_GREEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 460</startCondition>
+<startGoto>CURRENT_GREEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 460 0</startCondition>
+<startGoto>OPEN_QUEST_GREEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 459 1</startCondition>
+<startGoto>GOT_PRESENTS_RED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 459</startCondition>
+<startGoto>CURRENT_RED</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition> </startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_QUEST_RED</lineTag>
+<lineText>Merry Yuletide, friend! Yule is the celebration of Winter - a time to embrace the cold, to spend time with our family and friends, to feast and make merry around a roaring fire. Of course, Yule is also a time for giving gifts to all the good boys and girls. However, that's where I have a slight problem.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Yulefather</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_RED</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_RED</lineTag>
+<lineText>I was travelling over Lir's Reach on my magic sled, pulled by the flying boars you see before you, when all of a sudden I was blown off course by a strong wind that spilled all of my presents over the land below! If you help by bringing me five Red Yuletude Presents from around Farcrag Castle, then I'll give you a Yuletide Hat as a reward!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the presents.</choiceText>
+<choiceAction>QUEST_ADD 459</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_RED</lineTag>
+<lineText>Have you managed to find five Red Yuletide Presents, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here they are.</choiceText>
+<choiceAction>STAGE_COMPLETE 459 1</choiceAction>
+<choiceGoto>GOT_PRESENTS_RED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_RED_2</lineTag>
+<lineText>Good work, [name]! Here's a nice Yuletide Hat for your troubles. Thanks for finding my Red Yuletide Presents, but my Green Yuletide Presents are still missing. Perhaps you'd like to help me again?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Present Hunt</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_GREEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_GREEN</lineTag>
+<lineText>My Green Yuletide Presents were scattered all over Lir's Reach when my sled got blown off course! There are a lot of missing presents out there, [name], and I have special Yuletide Helper's Hats for anyone who helps me find them. Perhaps you'd like to help me?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Present Hunt</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_GREEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_GREEN_2</lineTag>
+<lineText>Bring me ten Green Yuletide Presents and I'll give you a coloured Yuletide Helper's Hat as a reward. I'll have a rummage in my bag and pull out the first hat I find, so I can't say which colour you'll get - some are rarer than others! Will you get those presents for me?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Yuletide Helper's Hats.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the presents.</choiceText>
+<choiceAction>QUEST_ADD 460</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAT_INFO</lineTag>
+<lineText>The green Yuletide Helper's Hat is the most common hat I have. The red and orange hats are both quite common, and the yellow hat is the next most common after that. The pink hat is rare, the turquoise hat even more so. The blue hat is the third rarest hat I have, and the purple hat is the second rarest. The black hat is the rarest I have - if you get one of those, you'll be very lucky!</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 460</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_GREEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 460</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_GREEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_GREEN</lineTag>
+<lineText>Have you managed to find ten Green Yuletide Presents, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here they are.</choiceText>
+<choiceAction>STAGE_COMPLETE 460 1</choiceAction>
+<choiceGoto>GOT_PRESENTS_GREEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRESENTS_GREEN_2</lineTag>
+<lineText>Good work, [name]! Here's a nice Yuletide Helper's Hat for your troubles. There are still a lot of Green Yuletide Presents out there though. Perhaps you'd like to help me again?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Present Hunt</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_GREEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RED</lineTag>
+<lineText>I was travelling over Lir's Reach on my magic sled, pulled by the flying boars you see before you, when all of a sudden I was blown off course by a strong wind that spilled all of my presents over the land below! If you help by bringing me five Red Yuletude Presents from around Farcrag Castle, then I'll give you a Yuletide Hat as a reward!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the presents.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GREEN</lineTag>
+<lineText>Have you found many Green Yuletide Presents yet, [name]? I dropped them all over Lir's Reach when I was blown off course! If you bring me ten Green Yuletide Presents, I'll give you a random Yuletide Helper's Hat as a reward.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Yuletide Helper's Hats.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the presents.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

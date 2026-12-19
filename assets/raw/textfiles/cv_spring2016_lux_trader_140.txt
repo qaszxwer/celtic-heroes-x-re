@@ -1,0 +1,100 @@
+<xml>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>I am [00CC00]Aislin the Hunter[-], [name]. I sell luxury wares for those who are adventuring in The Otherworld and have not yet entered Gelebron's Tower.\n\nI have mid level luxurious treasures to aid fine adventurers as they explore the more dangerous places of our world.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 139</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Can I see your Jewelry.</choiceText>
+<choiceAction>SHOP 1097</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 140</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Can't I see them?</choiceText>
+<choiceGoto>TOO_LOW</choiceGoto>
+</choice>
+
+
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 189</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where's the  High Lux Trader?</choiceText>
+<choiceGoto>TO_HIGH_VENDOR</choiceGoto>
+</choice>
+
+
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+<line>
+<lineTag>TOO_LOW</lineTag>
+<lineText>Return to me when you have gained more experience.\n\nWhen you are level 140, you will be ready to wear my items.\n\n[00CC00]Niall the Hunter[-] at the entry to The Otherworld may have items that better suit your needs.</lineText>
+
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 89</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where's the Low Lux Trader.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TO_LOW_VENDOR</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>TO_HIGH_VENDOR</lineTag>
+<lineText>For those who have entered Gelebron's Tower itself the wares of [00CC00]Caitlin the Hunter[-] should suit you better.\n\n She stands on the Bridge of Despair, in sight of Gelebron's Tower and is open for business for the whole of the Ostara season.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank You.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+</line>
+
+
+
+<line>
+<lineTag>TO_LOW_VENDOR</lineTag>
+<lineText>[00CC00]Niall the Hunter[-] stands at the Wardens Crossing; the very entrance to the Otherworld and awaits your custom.\n\nHe has items that suit the more inexperienced adventurer and help them in their quests.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank You.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+</line>
+
+</xml>
+

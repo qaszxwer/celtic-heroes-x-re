@@ -1,0 +1,474 @@
+<!-- Jaryn the Smuggler -->
+
+<xml>
+
+<!-- If the player has completed 'Isle of Booty', revert to 'normal' dialogue -->
+<start>
+<startCondition>QUEST_COMPLETE 108</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 478</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<!-- If the player has completed either of Jaryn's quests, send them to Torbin -->
+<start>
+<startCondition>QUEST_COMPLETE 107</startCondition>
+<startGoto>TALK_TO_TORBIN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 479</startCondition>
+<startGoto>TALK_TO_TORBIN</startGoto>
+</start>
+
+<!-- On 'The Fugitive Menagerie', has killed all monsters -->
+<start>
+<startCondition>STAGE_AVAILABLE 107 5</startCondition>
+<startGoto>GOT_ITEMS_OLD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 479 3</startCondition>
+<startGoto>GOT_ITEMS_NEW</startGoto>
+</start>
+
+<!-- Turn in of 'The Fugitive Menagerie' is interrupted -->
+<start>
+<startCondition>STAGE_COMPLETE 107 5</startCondition>
+<startCondition>STAGE_AVAILABLE 106 4</startCondition>
+<startGoto>GOT_ITEMS_OLD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 479 3</startCondition>
+<startCondition>STAGE_AVAILABLE 106 4</startCondition>
+<startGoto>GOT_ITEMS_NEW</startGoto>
+</start>
+
+<!-- On 'The Fugitive Menagerie', monsters still remaining -->
+<start>
+<startCondition>QUEST_CURRENT 107</startCondition>
+<startGoto>CURRENT_OLD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 479</startCondition>
+<startGoto>CURRENT_NEW</startGoto>
+</start>
+
+<!-- On 'Enchanted', hasn't yet taken 'The Fugitive Menagerie' -->
+<start>
+<startCondition>STAGE_AVAILABLE 106 2</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-- On 'Enchanted', has talked to Taliesin -->
+<start>
+<startCondition>STAGE_AVAILABLE 106 1</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 12</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 9</startCondition>
+<startGoto>OPEN_LOW_LEVEL_3</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 3</startCondition>
+<startGoto>OPEN_LOW_LEVEL_2</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN_LOW_LEVEL_1</lineTag>
+<lineText>Ah, [race]. Seems to me that you've stumbled upon Jaryn a little too early.\n\nIt's true, I have some fine weapons and armour as would befit a [class] like you, but Aislin the Trader on the bridge in Lir's Reach may offer items a little more to the liking of your coinpurse?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9000</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9001</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9002</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9003</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9004</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me everything.</choiceText>
+<choiceAction>SHOP 11012</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Aislin.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_LOW_LEVEL_2</lineTag>
+<lineText>Ah, [race]. Seems to me that you've stumbled upon Jaryn a little too early.\n\nIt's true, I have some fine weapons and armour as would befit a [class] like you, but Fergus the Blacksmith in Farcrag Castle may offer wares a little more to the liking of your coinpurse.</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9000</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9001</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9002</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9003</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9004</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me everything.</choiceText>
+<choiceAction>SHOP 11012</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Fergus.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_LOW_LEVEL_3</lineTag>
+<lineText>Ah, [race]. Seems to me that you've stumbled upon Jaryn a little too early.\n\nIt's true, I have some fine weapons and armour as would befit a [class] like you, but Roarke the Blacksmith may offer wares a little more to the liking of your coinpurse. Roarke makes his home in Highshore Village - why not seek him out?</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9000</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9001</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9002</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9003</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9004</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me everything.</choiceText>
+<choiceAction>SHOP 11012</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Roarke.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Psst! Hey... hey [class]. I've got some great gear here for you.\n\nIt may cost a pretty penny, but you won't find this stuff anywhere else.\n\nHow did I get my hands on it? You don't need to know that. Let's just say I've got friends in all the right places.</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9000</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9001</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9002</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9003</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 9004</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me everything.</choiceText>
+<choiceAction>SHOP 11012</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hello, [class]. What can I do for you?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Your Falling Star.</choiceText>
+<choiceAction>STAGE_COMPLETE 106 1</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Ah, you've come from Taliesin I expect. Aye, he's got a squeaky-clean image, that one, but when he sees a game of Knucklebones going on, he's drawn like a moth to a flame. Shame he's so useless at playing, really. He bets his new sky-rock and, of course, he loses.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>So you have it?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>Not exactly. Torbin the Sailor lent me some money, so we decided to split the thing. I've never seen anything like it before, but I've got a lot of connections and I know I can sell my half of this sky-rock for a pretty penny. I suppose I could bring myself to part with it, but only in return for a favour.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 479</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Back from the Dead</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2_NEW</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2_NEW</lineTag>
+<lineText>Not long ago, I had to make some of my rivals... how should I put it... disappear. Now I hear some fell magic has made them rise from the dead! I was supposed to dispose of them, so if the wrong people see them walking around - dead or not - then I'll be in a lot of trouble. If you go to the Murky Vaults and defeat my former rivals, then my half of the Falling Star will be yours.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat them.</choiceText>
+<choiceAction>QUEST_ADD 479</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_NEW</lineTag>
+<lineText>You're back, [class]. Have you defeated Aidan, Elva and Caeran?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, they are defeated.</choiceText>
+<choiceAction>STAGE_COMPLETE 479 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 106 2</choiceAction>
+<choiceGoto>GOT_ITEMS_2_NEW</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2_NEW</lineTag>
+<lineText>Good, now let's hope they stay dead this time! Here's my half of the Falling Star as I promised, and let's just keep this little job you did between us, alright? Farewell now.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_NEW</lineTag>
+<lineText>I need you to travel to the Murky Vaults and defeat Aidan Shadowfist, Elva Duskwatch and Caeran Nightscar - former rivals of mine who have returned from the swift and gruesome death I granted them. I hid their bodies in the northeast of Dunskeig Sewers, so you'll find them there. Hopefully, you'll do a better job of disposing of them than I did. If you are successful in this, I'll give you my half of the Falling Star.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+
+<!--
+<line>
+<lineTag>QUEST_2_OLD</lineTag>
+<lineText>A collector of rare creatures has paid me quite a sum to add some wisps to his collection. Well, I had them there on the dock ready to go, but I must have left a cage unlocked because the next thing I knew, they had all vanished! I need you to destroy these wisps before they fall into anyone else's hands! If you do this, you can have my Falling Star.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 107</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I don't think so.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>GOT_ITEMS_OLD</lineTag>
+<lineText>Have you defeated all the escaped wisps I told you about?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 107 5</choiceAction>
+<choiceAction>STAGE_COMPLETE 106 2</choiceAction>
+<choiceGoto>GOT_ITEMS_2_OLD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2_OLD</lineTag>
+<lineText>I am relieved to hear you say that, [class]. If those wisps had fallen into a rival collector's hands, my client would have been furious! Here's my Falling Star, as I promised. I hope you find it useful.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will. Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_OLD</lineTag>
+<lineText>I need you to defeat the escaped wisps Fireflight, Frostharrow, Skydancer, Vedranox and Voidreaper. I don't know where they are exactly, but I've heard that there are a lot of wisps in Stonevale. Perhaps you could try looking for them there?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TALK_TO_TORBIN</lineTag>
+<lineText>Why not go and talk to Torbin? I'm sure he'd be willing to part with his Falling Star now that you have mine.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

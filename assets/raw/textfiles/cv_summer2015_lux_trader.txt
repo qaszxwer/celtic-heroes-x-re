@@ -1,0 +1,58 @@
+<!-- Summer2015 Luxury Trader -->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 50000</startCondition>
+<startGoto>OPEN_ENOUGH</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>My name is Caradoc, a sage of the Ancient Order of Brath.\n\nI have spent much of my time researching the ways to bind our Order's magic with ancient items, yet you do not seem to have enough to afford my wares - return to me when you have at least 50,000 gold, and I will gladly show what I have to offer.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ENOUGH</lineTag>
+<lineText>My name is Caradoc, a sage of the Ancient Order of Brath.\n\nI have spent much of my time researching the ways to bind our Order's magic with ancient items.\n\nYou have enough to afford my skilled work, so please take time to look over the luxury jewellery which has been interlocked with the magic of my Order.\n\nWould you care to purchase something?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Please show me.</choiceText>
+<choiceAction>SHOP 1083</choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

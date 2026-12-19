@@ -1,0 +1,111 @@
+<!-- Spymaster Knavelaw.
+Occupation: Ice Mage / Ice Magic Trainer
+Location: Lir's Reach
+Associated Quests: None
+-->
+
+<xml>
+
+<start>
+<startCondition>HAS_ABILITY 11</startCondition>
+<startGoto>ALREADY_HAS</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS ROGUE</startCondition>
+<startCondition>HAS_COINS 10</startCondition>
+<startGoto>CAN_TRAIN</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>NO_MONEY</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hi, I'm Cori. You look like you'd make a good Rogue if you weren't wearing all that clumsy [class] gear. I teach Cunning to rogues, but I'm afraid it wouldn't really be much use to you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ALREADY_HAS</lineTag>
+<lineText>Were you creeping up on me [name]? You seem to have got even sneakier. Tread carefully now!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CAN_TRAIN</lineTag>
+<lineText>Hi, fellow [class]. I'm Cori. You show me a shadow, I can hide in it. There's none save Medb herself who can hide in less, and she's the patron goddess of us Rogues! Cunning, sneakiness, I've got it all. Want to know how I do it?</lineText>
+<choice>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Train in Cunning (10 Gold)</choiceText>
+<choiceAction>LEARN_ABILITY 11 10</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What is Cunning?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I don't want to train.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>Cunning is the ability on which all of your stealth skills are based. It increases the likelihood of your stealth skills being successful when you use them. In addition, each time you use a stealth skill, your Cunning ability has a chance of improving, making your skills even more likely to be successful in the future.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NO_MONEY</lineTag>
+<lineText>I train people in cunning and subterfuge. If you wish to be trained, you have to pay. The price is ten gold.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't afford that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,106 @@
+<xml>
+
+<!-- Apprentice Rhun -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+
+
+<start>
+<startCondition>QUEST_COMPLETE 2592</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 2592 0</startCondition>
+<startCondition>QUEST_CURRENT 2592</startCondition>
+<startGoto>CURRENT_WISP_ARIA</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2592 0</startCondition>
+<startGoto>CURRENT_WISP</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Oh! Hello [class]. I'm just practicing some magic while waiting for a friend to arrive.\n\nDon't stand too close, or you might get singed!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Whoops!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Wisp Taming -->
+
+<line>
+<lineTag>CURRENT_WISP</lineTag>
+<lineText>Oh I knew this would happen! She'll probably do something reckless now...\n\n[class]! Sorry, I didn't see you there. I don't suppose you could help me with this mess?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's the problem?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_WISP_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WISP_2</lineTag>
+<lineText>A fellow student, Aria and I, we were supposed to cast a spell here to summon a spirit for research.\n\nUnfortunately I may have ruined our first attempt, and she left in a rage, to "do it herself".\n\nShe's certainly more talented than I, but I fear she won't be able to calm the spirit like I could!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What should I do?</choiceText>
+<choiceGoto>CURRENT_WISP_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WISP_3</lineTag>
+<lineText>I'd like you to find Aria and make sure she doesn't do anything rash.\n\n[FFFF33]She said something about going to a spot between the Temple of Belenus and Dustwither Graveyard, where the leylines are strongest.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>On my way!</choiceText>
+<choiceAction>STAGE_COMPLETE 2592 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Aria's been in touch since the incident [name], thanks for your help with everything!\n\nI hope she doesn't try magic that complex by herself again...</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>You and me both...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_WISP_ARIA</lineTag>
+<lineText>Oh gosh, I hope this doesn't spiral wildly out of control...\n\n[FFFF33]Aria should be between the Temple of Belenus and the Dustwither Graveyard![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm trying!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+
+</xml>

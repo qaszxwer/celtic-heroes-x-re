@@ -1,0 +1,58 @@
+<!-- Fall2014 Luxury Merchant -->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 10000</startCondition>
+<startGoto>OPEN_ENOUGH</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>My name is Cornel of the Karpati, an ancient tribe from the mountainous lands to the East, across treacherous seas.\n\nI have brought mystical nightflyers to sell to your people but it seems you lack the riches to purchase one. Return when you have more than 10,000 gold and you can see what I have to offer.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ENOUGH</lineTag>
+<lineText>My name is Cornel of the Karpati, an ancient tribe from the mountainous lands to the East, across treacherous seas.\n\nYou seem rich in life and with gold so I am delighted to show you the rare nightflyers, powered by the mystical energies of my people.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me.</choiceText>
+<choiceAction>SHOP 12004</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Please visit me again [class], as our time here is limited and we must set sail ere the winter encroaches on these lands.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+</xml>

@@ -1,0 +1,468 @@
+<xml>
+
+<start>
+<startCondition>LEVEL_LESS_THAN 99</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2435 2</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2435</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2435</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2434 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2434</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2434</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2436 1</startCondition>
+<startGoto>GOT_ITEMS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2436</startCondition>
+<startGoto>CURRENT_LOOK_FUTURE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2436</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 2434</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2435</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+
+
+<!-- Look to the Future Quest! -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ah [race], you have reached the Otherworld, a land thrown into chaos by the evil that poisons the earth.\n\nYou need to be more powerful to help me though, [class].\n\nCome back when you are [00CCFF]Level 99[-] and I'm sure we can come to an arrangement.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Greetings [class]. My name is Azhar, a fugitive from Gelebron's tower of Gallan Marrak.\n\nI seek a hero who can drive back Gelebron's hounds and huntsmen and if you do as I ask [FFFF33]I can reward you with parts of a contraption, which you can exchange with [00CC00]Holtz the Peddler[-] for a powerful bracelet[-].\n\nThis bracelet can be enhanced as you collect more shards and I will pay you for each task you complete. Interested?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Look to the Future.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>The Hounds of Ruin are loosed upon the Otherworld, their enhanced senses seeking out an item called the Occulus.\n\nThis item is of such great power that it must never fall into Gelebron's hands and [FFFF33]by defeating four [FF3300]Hounds of Ruin[-], who roam the Otherworld[-], you will halt their progress.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Occulus?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OCCULUS_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My Reward?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REWARD_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll hunt the hounds!</choiceText>
+<choiceAction>QUEST_ADD 2436</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LOOK_FUTURE</lineTag>
+<lineText>The [FF3300]Hounds of Ruin[-] are [FFFF33]loosed across the area of the Otherworld which is directly east of here[-].\n\nI need you to [FFFF33]defeat four [FF3300]Hounds of Ruin[-][-] to slow their progress in the search for the Occulus.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS</lineTag>
+<lineText>Have you defeated the Hounds of Ruin, [name]?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2436 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have indeed!</choiceText>
+<choiceAction>STAGE_COMPLETE 2436 1</choiceAction>
+<choiceGoto>COMPLETE_LOOK_FUTURE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_LOOK_FUTURE</lineTag>
+<lineText>Good. You do the worlds a great service by aiding me, ensuring that an ancient item of considerable power does not fall into the wrong hands.\n\nI have a Contraption Piece for you which [00CC00]Holtz the Peddler[-] will find of value.\n\nYou may repeat this task now or I have a tougher challenge available, if you are willing?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Daily: Look to the Future.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_LTTF</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Weekly: Occulus Rift.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_OR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Repeatable Look to the Future and Occulus Rift -->
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>Have you returned to aid me against Gelebron's forces, [name]?\n\nWhat are you here to discuss?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Occulus?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OCCULUS_INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My Reward?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REWARD_INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2434</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Daily: Look to the Future.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_LTTF</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2434</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2434 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Look to the Future.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_LTTF</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2434 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've defeated the hounds!</choiceText>
+<choiceAction>STAGE_COMPLETE 2434 1</choiceAction>
+<choiceGoto>COMPLETE_LTTF</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2435</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Weekly: Occulus Rift</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_OR</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2435</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2435 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Occulus Rift</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_OR</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2435 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated the hunting party!</choiceText>
+<choiceAction>STAGE_COMPLETE 2435 2</choiceAction>
+<choiceGoto>COMPLETE_OR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_LTTF</lineTag>
+<lineText>It is good to see you again, [class].\n\nThe Hounds of Ruin are loosed upon the Otherworld, their enhanced senses seeking out an item called the Occulus.\n\nThis item is of such great power that it must never fall into Gelebron's hands and [FFFF33]by defeating four Hounds of Ruin, who roam the Otherworld[-], you will halt their progress.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll hunt the hounds!</choiceText>
+<choiceAction>QUEST_ADD 2434</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LTTF</lineTag>
+<lineText>The [FF3300]Hounds of Ruin[-] are [FFFF33]loosed across the area of the Otherworld which is directly east of here[-].\n\nI need you to [FFFF33]defeat four [FF3300]Hounds of Ruin[-][-] to slow their progress in the search for the Occulus.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_LTTF</lineTag>
+<lineText>Excellent. The more you defeat the harder you make Gelebron's forces task to complete. Here is the [FFFF33]Contraption Piece[-] I promised you.\n\nI hope it is enough to enhance the bracelet you already carry or buy a new one from [00CC00]Holtz the Peddler[-], but you may return to me daily to undertake this quest!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_OR</lineTag>
+<lineText>When the hounds sense the Occulus an Elite Huntsman and his Elite Blight Hounds are sent to the area to investigate further. A fierce hunting party to defeat!\n\nI have heard one has arrived now and [FFFF33]I need you to  defeat an [FF3300]Elite Huntsman[-] and two [FF3300]Elite Blight Hounds[-][-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is the hunting party?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO_HUNTING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll slay the hunting party.</choiceText>
+<choiceAction>QUEST_ADD 2435</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_OR</lineTag>
+<lineText>The Elite Huntsman and his Elite Blight Hounds can be found to the east of this location and North of the path that leads through the wraiths to the south.\n\n[FFFF33]I need you to  defeat an [FF3300]Elite Huntsman[-] and two [FF3300]Elite Blight Hounds[-][-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_OR</lineTag>
+<lineText>Back so soon! Good! Here's the [FFFF33]Contraption Core[-] I promised, one that will help you gain the better bracelets that [00CC00]Holtz the Vendor[-] has to offer.\n\nYou should come back daily to help drive back those hounds.\n\n[FFFF33]I reckon another hunting party will be ready to tackle in a week.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have done all my quests for today, [name].\n\n[FFFF33]If you return to me tomorrow I will have other tasks that you can do.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+<line>
+<lineTag>QUEST_INFO</lineTag>
+<lineText>The [FF3300]Hounds of Ruin[-] are [FFFF33]loosed across the area of the Otherworld which is directly east of here[-].\n\nI need you to [FFFF33]defeat four [FF3300]Hounds of Ruin[-][-] to slow their progress in the search for the Occulus.</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 2434</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll hunt those hounds!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2434</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_LTTF</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2436</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll hunt those hounds!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2436</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OCCULUS_INFO</lineTag>
+<lineText>The Occulus is a luminous stone, inundated with ancient energy, allowing those who can control its power to commune with the living and the dead.\n\nYet tales say that a wizard of Gelebron's might may even be able to use it to foresee the future, allowing him to change his plans and triumph over all.\n\nNo-one should have this power, [name], as it will unbalance the natural order of the world.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OCCULUS_INFO_2</lineTag>
+<lineText>The Occulus is a luminous stone, inundated with ancient energy, allowing those who can control its power to commune with the living and the dead.\n\nYet tales say that a wizard of Gelebron's might may even be able to use it to foresee the future, allowing him to change his plans and triumph over all.\n\nNo-one should have this power, [name], as it will unbalance the natural order of the world.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REWARD_INFO</lineTag>
+<lineText>Each time you complete a quest for me, hunting down one of Gelebron's hounds or huntsmen, I will reward you with a [FFFF33]Contraption Piece[-] for [FFFF33]completing the [FF9900]Look to the Future[-] Quest[-] and a [FFFF33]Contraption Core[-] for [FFFF33]completing the [FF9900]Occulus Rift[-] Quest[-].\n\nYou can exchange them with my colleague, Holtz the Peddler, for a powerful bracelet which can boost your [FFFF33]Strength[-], [FFFF33]Dexterity[-], [FFFF33]Focus[-] or [FFFF33]Vitality[-].\n\nIf you collect more shards you can enhance your bracelet up to nine times and each quest you complete for me rewards a Piece or Core to be exchanged.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>REWARD_INFO_2</lineTag>
+<lineText>Each time you complete a quest for me, hunting down one of Gelebron's hounds or huntsmen, I will reward you with a [FFFF33]Contraption Piece[-] for [FFFF33]completing the [FF9900]Look to the Future[-] Quest[-] and a [FFFF33]Contraption Core[-] for [FFFF33]completing the [FF9900]Occulus Rift[-] Quest[-].\n\nYou can exchange them with my colleague, Holtz the Peddler, for a powerful bracelet which can boost your [FFFF33]Strength[-], [FFFF33]Dexterity[-], [FFFF33]Focus[-] or [FFFF33]Vitality[-].\n\nIf you collect more shards you can enhance your bracelet up to nine times and each quest you complete for me rewards a Piece or Core to be exchanged.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO_HUNTING</lineTag>
+<lineText>The Elite Huntsman and his Elite Blight Hounds can be found to the east of this location and North of the path that leads through the wraiths.</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 2435</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_OR</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2435</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_OR</choiceGoto>
+</choice>
+</line>
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

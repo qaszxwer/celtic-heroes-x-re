@@ -1,0 +1,620 @@
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2441 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2441</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2441</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2440 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2440</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2440</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 2439 0</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2439</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2439</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2438 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2438</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2438</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2437 1</startCondition>
+<startGoto>DONE_ROAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2437</startCondition>
+<startGoto>CURRENT_ROAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2437</startCondition>
+<startGoto>QUEST_ROAD</startGoto>
+</start>
+
+
+<start>
+<startCondition>QUEST_NOT_AVAILABLE 2438</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2440</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<!-- Journals of Magic -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>You're not ready to help me at this time, [class].\n\nI'm worried that a Skullcrusher warlord, [FF3300]Hagvar the Hairy[-], is still at large, so I'll speak to you once he is defeated.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ROAD</lineTag>
+<lineText>Greetings, [class]! I am Elder Morven, of the Order of Lasair, an ancient order who spend our days studying the history of magic.\n\nRecently the Flintblades attacked a caravan of military supplies but those ruffians also stole a number of [FFFF33]Journals of Magic[-] which were valuable to our order and I really hope you can help us retrieve them before they are damaged by those idiots or, worse still, they fall into more nefarious hands.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Journals of Magic.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ROAD_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Order of Lasair.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ORDER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ROAD_2</lineTag>
+<lineText>The Flintblade Archers were behind the attacks on the caravan and their leaders, [FF3300]Flintblade Sharpshots[-], will have taken the journals to sell in some grubby criminal market where they will be lost for good.\n\nI would like you to [FFFF33]retrieve three Journals of Magic[-] from them as soon as possible, so the historical writings within remain unharmed. In return I will give you a [FFFF33]Lesser Balm[-] which aids your health and energy regeneration.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Sharpshots?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ROAD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Journals.</choiceText>
+<choiceAction>QUEST_ADD 2437</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_ROAD</lineTag>
+<lineText>You need to [FFFF33]collect three Journals of Magic from the[-] [FF3300]Flintblade Sharpshots[-], [name].\n\n[FFFF33]They can be found in the bandit camp directly south of this location and, if you can't see any, you can draw them out by defeating other Flintblade archers in the area.[-]\n\nPlease return to me once you have retrieved them all.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ROAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_ROAD</lineTag>
+<lineText>I can almost smell the dusty aroma of our journals about your person, [name].\n\nI guess you were successful in your mission?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here are the Journals!</choiceText>
+<choiceAction>STAGE_COMPLETE 2437 1</choiceAction>
+<choiceGoto>POSTCOMP_ROAD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_ROAD</lineTag>
+<lineText>Thank you, [name]. My order will be happy to receive these valuable repositories of knowledge back.\n\nThey may appear like stuffy old books but they contain information about the history of magic and are valuable resources for our research.\n\nIf you want to hunt for more of them please come back to me anytime.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Repeatable Quests -->
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>Ah, [name], I'm delighted you have decided to help me further. Learning from our history is a valuable resource for my Order and so your continued aid is fantastic.\n\n[FF9900]If you can't see any quests available then you should [FFFF33]come back tomorrow[-], to help me further.[-]\n\nOtherwise, what do you want to help with?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2438</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>More History to Obtain.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ROAD_REP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2438</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2438 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Journals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_ROAD</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2438 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Journals!</choiceText>
+<choiceAction>STAGE_COMPLETE 2438 1</choiceAction>
+<choiceGoto>DONE_ROAD_REP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2439</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Magical Curios.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_RELIC</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2439</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2439 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Remnants?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_RELIC</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2439 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here are the Remnants!</choiceText>
+<choiceAction>STAGE_COMPLETE 2439 1</choiceAction>
+<choiceGoto>DONE_RELIC</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2440</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Remnants of the Ancients.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_RELIC_REP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2440</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2440 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Remnants?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_RELIC</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2440 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Remnants!</choiceText>
+<choiceAction>STAGE_COMPLETE 2440 1</choiceAction>
+<choiceGoto>DONE_RELIC_REP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2441</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The End of Harry Flint.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_HARRY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2441</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2441 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Harry Flint?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_HARRY</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2441 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've defeated Harry Flint!</choiceText>
+<choiceAction>STAGE_COMPLETE 2441 1</choiceAction>
+<choiceGoto>DONE_HARRY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Order of Lasair.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ORDER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- More History to Obtain -->
+
+
+<line>
+<lineTag>QUEST_ROAD_REP</lineTag>
+<lineText>I'm glad you have returned to combat these Flintblade ruffians. I'm also glad to meet someone who understands the value of books, or perhaps it is the reward I'm going to give you on completion, eh, [name]. Whichever way, your help is gratefully received and I would be happy if you retrieved more of those Journals of Magic for me!\n\nNow please bring me three more and I will reward you with a [FFFF33]Lesser Balm[-] which aids your health and energy regeneration.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Sharpshots?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ROAD_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the Journals of Magic.</choiceText>
+<choiceAction>QUEST_ADD 2438</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_ROAD_2</lineTag>
+<lineText>You need to [FFFF33]collect three Journals of Magic from the[-] [FF3300]Flintblade Sharpshots[-], [name].\n\n[FFFF33]You can seek them in the bandit camp directly south of this location and, if they are not to be found, you can draw them out by defeating other Flintblade archers in the area.[-]\n\nPlease return to me once you have retrieved them all.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ROAD_REP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_ROAD_REP</lineTag>
+<lineText>It brings a smile to my face on seeing your return, [name].\n\nVery soon we will have our full library back together!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>You certainly will!</choiceText>
+<choiceAction>STAGE_COMPLETE 2438 1</choiceAction>
+<choiceGoto>POSTCOMP_ROAD_REP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_ROAD_REP</lineTag>
+<lineText>Thank you again, [name]. My order will be delighted to get more of these valuable journals back.\n\nIt is hoped that we can make great leaps in our understanding of magic by painstakingly researching every detail, so to lose them would have been a disaster.\n\nIf you want to hunt for more of them please come back to me tomorrow, however I may have something else for you to do if you are experienced enough.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Something else?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Magical Curios -->
+
+
+<line>
+<lineTag>QUEST_RELIC</lineTag>
+<lineText>You have done a marvellous job, retrieving those Journals of Magic, but the Flintblades also stole a number of ancient magical relics when they raided the caravan. These Ancient Remnants may seem to simply be magical curios to most but for our Order they aid us in our research.\n\n[FFFF33]If you can retrieve three Ancient Remnants for me[-], [name], I'd be delighted and will reward you with a [FFFF33]Medium Balm[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Who has them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_RELIC</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the Ancient Remnants.</choiceText>
+<choiceAction>QUEST_ADD 2439</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_RELIC</lineTag>
+<lineText>[FFFF33]You can find the Ancient Remnants are in the hands of the[-] [FF3300]Flintblade Cutthroats[-], [name].\n\n[FFFF33]If you defeat three of them they are sure to have an Ancient Remnant each[-] and once you have all three you should return to me as quickly as you can.\n\n[FFFF33]The [FF3300]Flintblade Cutthroats[-] can be found in the bandit camp directly south of this location[-] and, if they are not to be found, you can draw them out by defeating other Flintblades in the area.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_RELIC</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_RELIC</lineTag>
+<lineText>You bested the Flintblade Cutthroats, [name].\n\nI see you have three of the Ancient Remnants for me.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I do, Elder Morven!</choiceText>
+<choiceAction>STAGE_COMPLETE 2439 1</choiceAction>
+<choiceGoto>POSTCOMP_ROAD_REP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_RELIC</lineTag>
+<lineText>That's excellent news, [name].\n\nThese Ancient Remnants are of significant value to our Order, they show the path of magical research throughout history and let us ensure that the mistakes of the past are not created again in the future.\n\nIf you want to help me further then I'd be more than happy with the assistance.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Ancient Remnants - Repeatable -->
+
+
+<line>
+<lineTag>QUEST_RELIC_REP</lineTag>
+<lineText>Back for more of that [FFFF33]Medium Balm[-], [class]. I can understand why.\n\nMuch as the balm is valuable to you these Ancient Remnants help my Order explore the mysteries of the past, so helping get them back is wonderful.\n\nIf you can retrieve three Ancient Remnants for me, [name], I'll reward you with another of those lovely [FFFF33]Medium Balm's[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Who has them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_RELIC_REP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the Ancient Remnants.</choiceText>
+<choiceAction>QUEST_ADD 2440</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_RELIC_REP</lineTag>
+<lineText>[FFFF33]You can find the Ancient Remnants are in the hands of the[-] [FF3300]Flintblade Cutthroats[-], [name].\n\n[FFFF33]If you defeat three of them they are sure to have an Ancient Remnant each[-] and once you have all three you should return to me as quickly as you can.\n\n[FFFF33]The [FF3300]Flintblade Cutthroats[-] can be found in the bandit camp directly south of this location[-] and, if they are not to be found, you can draw them out by defeating other Flintblades in the area.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ROAD_REP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_RELIC_REP</lineTag>
+<lineText>So you have bested the Flintblade Cutthroats, [name] and bring three of the Ancient Remnants for me!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I do indeed!</choiceText>
+<choiceAction>STAGE_COMPLETE 2440 1</choiceAction>
+<choiceGoto>POSTCOMP_ROAD_REP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_RELIC_REP</lineTag>
+<lineText>That's excellent news, [name].\n\nThese Ancient Remnants are of significant value to our Order, they show the path of magical research throughout history and let us ensure that the mistakes of the past are not created again in the future.\n\nIf you want to help me further then I'd be more than happy with the assistance.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Harry Flint -->
+
+<line>
+<lineTag>QUEST_HARRY</lineTag>
+<lineText>Yet again you return and yet again I have a new task for you, [name].\n\nThis one is not for the Order though, this is for all the people of Lir's Reach.\n\n[FFFF33]I want you to defeat [FF3300]Harry Flint[-], either on your own or with other heroes[-], meaning his bandits will hopefully be routed and won't bother anyone again.\n\nAre you up to the task to defeat Harry Flint? There's the most powerful [FFFF33]Strong Balm[-] available but you can receive it only once.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat Harry Flint.</choiceText>
+<choiceAction>QUEST_ADD 2441</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_HARRY</lineTag>
+<lineText>Do you return with good news, [name].\n\nIs Harry Flint finally defeated.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>He has been!</choiceText>
+<choiceAction>STAGE_COMPLETE 2441 1</choiceAction>
+<choiceGoto>POSTCOMP_ROAD_REP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_HARRY</lineTag>
+<lineText>You have done all of Lir's Reach a favour.\n\nRemoving him from this area means his forces will begin to fall apart and all travellers and traders across the land will rejoice at the news.\n\nIf you haven't helped me collect a selection of Ancient Remnants today you could aid me now, otherwise I hope to see you soon.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help search for remnants.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current Quests -->
+
+<line>
+<lineTag>CURRENT_ROAD</lineTag>
+<lineText>You need to [FFFF33]collect three Journals of Magic from the[-] [FF3300]Flintblade Sharpshots[-], [name].\n\n[FFFF33]You can seek them in the bandit camp directly south of this location[-] and, if they are not to be found, you can draw them out by defeating other Flintblade archers in the area.\n\nPlease return to me once you have retrieved them all.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RELIC</lineTag>
+<lineText>[FFFF33]You can find the Ancient Remnants are in the hands of the[-] [FF3300]Flintblade Cutthroats[-], [name].\n\n[FFFF33]If you defeat three of them they are sure to have an Ancient Remnant each[-] and once you have all three you should return to me as quickly as you can.\n\n[FFFF33]The [FF3300]Flintblade Cutthroats[-] can be found in the bandit camp directly south of this location[-] and, if they are not to be found, you can draw them out by defeating other Flintblades in the area.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HARRY</lineTag>
+<lineText>You need to defeat the leader of the Flintblades.\n\n[FFFF33][FF3300]Harry Flint[-] can be found in the bandit camp directly south of this location[-] but I warn you to take care, [name], and think carefully about how to tackle him, as he is a dangerous man.\n\n[FF9900]Perhaps grouping together with some friends will help you defeat him![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Information -->
+
+<line>
+<lineTag>INFO_ORDER</lineTag>
+<lineText>The Order of Lasair is a circle of mages, druids, soothsayers, seers and other learned folk who have gathered together to research the history of magic.\n\nIt is our hope and aim that our research will lead to the safer uses of all types of magic by researching ancient books and notes, examining the remains of failed experiments and trying to gather what happened so that future spellcasters do not make the same mistakes and whilst some may find this work dull we find it fascinating and, as well as protecting us all we can also discern the best uses of our arts.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2437</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Interesting.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ROAD</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2437</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Interesting.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have done all my quests for today, [name].\n\n[FFFF33]If you return to me tomorrow I will have other tasks that you can do.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

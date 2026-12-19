@@ -1,0 +1,224 @@
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1416 1</startCondition>
+<startGoto>GOT_ITEMS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1416</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1416</startCondition>
+<startGoto>OPEN_QUEST_REPEATABLE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1415 1</startCondition>
+<startGoto>GOT_ITEMS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1415</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1415</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I am Ardal, of Clan Mathanach. I have followed Dervla down here to exact vengeance against our hated foes, the Crookbacks, but we alone cannot do much. I would ask for your help, but I feel I would merely be sending you to your peril. Return to me when you are level 10 and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>I am Ardal, of Clan Mathanach. I have followed Dervla down here to exact vengeance against the Crookbacks who slew our kinsmen and stole their Clan Torcs.\n\nWe have come for vengeance, and to recover what is rightfully ours, but we cannot do much alone. We need your help, [class]!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Why do you want revenge?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Clan Torcs</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_REPEATABLE</lineTag>
+<lineText>I'm glad to see you, [class], for many Clan Torcs are still missing and our vengeance against the Crookbacks is not yet at an end!\n\nI would have your assistance once again, [name]. What say you?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Why do you want revenge?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: The Clan Torcs</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<!--<lineText>I need you to slay Crookbacks and get ten CROOKBACK LOOT ITEMS as proof of the deed. All the Crookbacks in the tunnel that leads up to the throne room, west of here, have a chance of dropping one of these items. Will you help us, [race]?</lineText>-->
+<!--<lineText>I need you to do battle with the Crookbacks and loot ten Crookback Talismans, then bring them back to me as proof of the deed.\n\nAll the Crookbacks in the tunnel that leads up to the throne room, west of here, have a chance of dropping a Talisman. Will you help me, [race]?</lineText>-->
+<lineText>I need you to loot six Clan Mathanach Torcs from the Crookbacks who stole them, then bring them back to me.\n\nAll the Crookbacks in the tunnel that leads up to the throne room, west of here, have a chance of dropping a Torc. Will you help me, [race]?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1415</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Torcs.</choiceText>
+<choiceAction>QUEST_ADD 1415</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1416</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Torcs.</choiceText>
+<choiceAction>QUEST_ADD 1416</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS</lineTag>
+<lineText>How fared you against the Crookbacks, [race]? Do you have the Clan Torcs I seek?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1415 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here they are.</choiceText>
+<choiceAction>STAGE_COMPLETE 1415 1</choiceAction>
+<choiceGoto>GOT_ITEMS_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1416 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here they are.</choiceText>
+<choiceAction>STAGE_COMPLETE 1416 1</choiceAction>
+<choiceGoto>GOT_ITEMS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2</lineTag>
+<lineText>I am in your debt, [class]. When it is time to leave this place I will take these to my home - we will drink to the fallen warriors of my clan and the old grudges will at last be laid to rest.\n\nOf course, there are still many Torcs unaccounted for. Come and speak to me again when you are ready, [race] - I am sure I will have need of your assistance again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I need you to loot six Clan Mathanach Torcs from the Crookbacks who stole them, then bring them back to me.\n\nAll the Crookbacks in the tunnel that leads up to the throne room, west of here, have a chance of dropping a Torc.\n\nMay fortune guide you, [class].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Why do you want revenge?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText pageNext="Next.">Years ago, the Crookbacks slew many of my kinsmen in a surprise attack. Our chief, Maelcum, was leading a number of clansmen on a trade mission to a neighbouring clan.\n\nThe Crookbacks were raiding far outside their territory then, and they set upon our party, slaughtering them a man and taking the Clan Torcs that were their most prized possessions.</lineText>
+
+<lineText pageNext="Next.">Our clan has been weakened ever since, and though we desired revenge, the clan ring voted not to send our few warriors to Lir's Reach and risk leaving our homesteads defenceless.\n\nI understood their decision, but Dervla did not. She is the daughter of Maelcum and a great warrior, but she is ever hotheaded, and when she saw that she could not sway the decision of the ring she vowed to exact vengeance herself.</lineText>
+
+<lineText pageNext="Next.">Only three of us defied the ring and followed Dervla. Cassidy was killed by bandits before we reached these caverns, and poor Bretta was dragged away during our first encounter with the Crookbacks.\n\nOnly I remain, but I would follow Dervla to the ends of the earth, I think.</lineText>
+
+<!--<lineText>Now, as before, the great King Grotspew Crookback rules over his tribe. It was he who personally cut Maelcum down all those years ago, but seeing him dead is Dervla's desire more than mine.\n\nInstead, I seek vengeance against all the Crookbacks for my friends among the common men and women of Clan Mathanach - the forgotten dead whose names mean nothing to anyone save me.</lineText>-->
+<lineText>Now, as before, the terrible King Grotspew Crookback rules over his tribe. It was he who personally cut Maelcum down all those years ago, but seeing him dead is Dervla's desire more than mine.\n\nInstead, I seek vengeance for the forgotten dead of my clan whose names mean nothing to anyone save me. I feel that if I can recover their Clan Torcs, I can in some way recover their honour too.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1415</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1416</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_REPEATABLE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1415</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1416</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

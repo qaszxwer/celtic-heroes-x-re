@@ -1,0 +1,62 @@
+<!-- Artisan Miner -->
+
+<xml>
+
+ <stringSub originalString="class_moan">
+        <stringSubLine className="WARRIOR"  replacementString="Warriors are far too dull to appreciate fine sculpture"/>
+        <stringSubLine className="RANGER" replacementString="Rangers are only good for hunting rabbits"/>
+        <stringSubLine className="DRUID" replacementString="Druids simply wiggle their hands and plant bushes"/>
+        <stringSubLine className="MAGE" replacementString="Mages know nothing of creation its just destroy, destroy, destroy"/>
+        <stringSubLine className="ROGUE" replacementString="Rogues don't like statues because they can't steal them"/>
+    </stringSub>
+
+
+<!-- After freeing Teague -->
+<start>
+<startCondition>QUEST_COMPLETE 74</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>I always wanted to be a sculptor, [race]. They said I had no talent but I am proving them wrong using my heavy mining hammer, see.\n\nDon't judge me!\n\n[class_moan]...\n\nAnyway, it isn't done yet.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Are you the hero, [name]? The one who defeated Luther? Just stand still for a moment while I sketch your likeness.\n\nI will change my sculpture to reflect your heroic countenance.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Erm... Alright.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

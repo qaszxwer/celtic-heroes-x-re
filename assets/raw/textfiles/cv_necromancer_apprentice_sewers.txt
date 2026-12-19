@@ -1,0 +1,113 @@
+<xml>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Be wary if you venture further this way, [class], for this is the sanctum of Efnisien the Necromancer! The corpses of foolish adventurers now fill the ranks of my master's army, and if you have not the power and the will to slay Efnisien, you will soon join them.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>You want me to slay him?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Efnisien</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Oh no, I'm completely loyal to my master, and I fully expect that I shall be rewarded for luring such a fine specimen as yourself into an encounter that you cannot possibly win, only to be resurrected as a minion of Efnisien once life flees your body. Of course if you did defeat the master... well, that would create something of an opportunity for an ambitious acolyte, wouldn't it? After all, someone has to be master around here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_3</lineTag>
+<lineText>Efnisien the Necromancer was once a prince of Gwent, a kingdom where existed a magic cauldron that could bring the dead back to life. The master knew his gifts even then, and tried to alter the cauldron so the dead placed in it would serve him alone. By himself he is mighty indeed, but with his cauldron, Efnisien will be able to raise such an army that the very ground of Dal Riata will shake to the march of the dead.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Long have I waited here, [class], and now my faith is being rewarded. My master, Efnisien the Necromaner, is returning at last! He has traveled to Annwyn, the land of the dead, but now 'tis Samhain and his return to the mortal plane is at hand. Soon, our undead forces will pour forth across Dal Riata, granting the gift of undeath to any who stand before us.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Efnisien.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<!--
+<lineText>Efnisien the Necromancer is my lord and master, and it is thanks to him that I have been allowed to train in the magic of death. It is said that long ago he was part of a royal line, brother to Bran, king of Gwent. As king, Bran was in possession of a magical cauldron that had been in his family for generations - a cauldron that could bring the dead back to life, in full health and without a scratch on them. Efnisien coveted the cauldron and the power that Bran held through its use, so one day when Bran was out hunting, and knowing a little bit of magic, he tried to twist the cauldron so that the returning dead would be under his command. His spell failed, but not completely. He had inadvertantly created a link between himself and the cauldron, and had gained a portion of its power. While the cauldron existed he would not die through illness or old age. Also, he had gained powers of necromancy. The cauldron, though, was not as powerful as it once was - now anyone who was brought back by it would merely be a walking corpse. Their injuries would not be healed, but they would be reanimated by the cauldron's power. Bran banished Efnisien from their home after this, and for centuries Efnisien wandered the land. Though he grew more powerful and skilled as a Necromancer, there was still something missing - the ultimate power that could be gained form full control of the cauldron. Now the cauldron, by this time, had passed into the hands of the Blackstone Cabal for their own use. Efnisien was in the land of the dead when he heard of this. He had gone there to try to learn more about the spirit - how he could draw the spirits that inhabited Annwyn back to the mortal plane. However, Arawn, lord of the dead, reacted angrily to his incursion and sent the Huntsmen of Annwyn after him. Now Efnisien learned of the Blackstone Cabal and made a deal with them. If the Blackstone Cabal surrendered the cauldron to Efnisien, he - with the assistance of his followers - would raise an army of undead that he would use to capture Dal Riata and place in under the control of the cabal, thus ensuring their control over the Otherworld portal and preventing people from trying to prevent them freeing Crom.</lineText>-->
+
+<!-- Previous conversation
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The master tasked me with guarding his creation - the ressurected troll king, Hrungnir. Alas, the troll grew too powerful, broke free of his magical bonds and escaped to the cistern room in the northwest of these sewers. There is little point in you tracking him down, [class], for I scarcely credit you with the brains to find Hrungnir, let alone tackle such a powerful enemy.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Tell me more.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>I'm amazed that you would seek further insults from me, but so be it. I have sent my apprentice Olrom to recapture Hrungnir, and it is only a matter of the time until the beast is once again under our control. When the master returns he will no doubt reward me for my vigilance and will scour Dunskeig Sewers of filthy [race]s like you! Now begone, before I decide to use you as a target for my most unwholesome spells.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

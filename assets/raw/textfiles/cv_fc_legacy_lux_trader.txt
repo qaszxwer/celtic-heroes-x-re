@@ -1,0 +1,285 @@
+<xml>
+
+<!-- Vaultkeeper Renauld -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 2658</startCondition>
+<startGoto>OPEN_MEMBER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2658 2</startCondition>
+<startGoto>QUEST_SHADY_COMPLETE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2658</startCondition>
+<startGoto>CURRENT_SHADY</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_LESS_THAN 90</startCondition>
+<startGoto>OPEN_LOWLEVEL</startGoto>
+</start>
+
+<start>
+<startCondition>HAS_COINS 400000</startCondition>
+<startGoto>OPEN_NONMEMBER</startGoto>
+</start>
+
+<!-- OPENING SECTION -->
+
+<line>
+<lineTag>OPEN_LOWGOLD</lineTag>
+<lineText>Ah, beg pardon [class], but I'm afraid my wares are available to members of our highly exclusive organisation.\n\n[FFFF33]Perhaps if you pay me a visit when you have amassed a significant amount of gold, we could talk about your membership to this exclusive club...[-]\n\nUntil a time such as that, we really would have no use for you.</lineText>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Exclusive Organisation?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_PRYING</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_LOWLEVEL</lineTag>
+<lineText>Ah, beg pardon [class], but I'm afraid my wares are available to members of our highly exclusive organisation.\n\n[FFFF33]Perhaps if you pay me a visit when you reach [00CCFF]Level 90,[-] we can discuss potential terms of membership...[-]\n\nUntil a time such as that, we really would have no use for you.</lineText>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Exclusive Organisation?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_PRYING</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_NONMEMBER</lineTag>
+<lineText>Begging your pardon, [class], but you don't exactly look like a mundane denizen of these realms, and you're certainly capable if you've managed to reach us down here.\n\nI daresay you seem like the type of person who would find [FFFF33]ancient, unobtainable artifacts from years gone by...[-]intriguing?</lineText>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'm listening...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SHADY_ADD_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Seems a bit shady...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MEMBER</lineTag>
+<lineText>Very pleased to see you again, [name]. As always, the Aldington Company holds its esteemed patrons in the highest regard.\n\nWhat relics can I help you acquire today?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me your wares.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>SHOP_LIST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tell me about your stock.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_STOCK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do you source your items?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_TRADER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_SHOP</lineTag>
+<lineText>Always an absolute pleasure doing business with you [name].\n\nIs there anything else I can do for you, or does this conclude our transaction?</lineText>
+
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me your wares.</choiceText>
+<choiceAction>SHOP 15053</choiceAction>
+<choiceGoto>AFTER_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>That's all, thanks!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- QUEST SECTION -->
+
+<line>
+<lineTag>QUEST_SHADY_ADD_1</lineTag>
+<lineText>I work for some fine individuals who would like to extend a personal invitation to you, [name].\n\nOh don't look so surprised, your name is hardly a secret in Farcrag these days, and news travels quickly.\n\nBy fulfilling a small task for our esteemed organisation, I can offer you a lifetime membership to my ever changing trove of time-lost luxury goods.</lineText>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>And the small task?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SHADY_ADD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SHADY_ADD_2</lineTag>
+<lineText>I'll need you to bring me five [FFFF33]Cargo Caches[-], found scattered throughout the sewers, and a [FFFF33]Signed Writ of Funding[-] purchased from my colleague [00CC00]Boone the Smuggler[-] who should be nearby.\n\nBring these items to me, and I'll be happy to consider you a valued patron and allow you access to our exclusive club.</lineText>
+
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction>QUEST_ADD 2658</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll pass...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SHADY_COMPLETE</lineTag>
+<lineText>Ah, wonderful to see you back, [name]. I take it acquiring the items was of no inconvenience to your good self?\n\nLet me take those items off your hands.</lineText>
+
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>None whatsoever.</choiceText>
+<choiceAction>STAGE_COMPLETE 2658 2</choiceAction>
+<choiceGoto>QUEST_SHADY_COMPLETE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SHADY_COMPLETE_2</lineTag>
+<lineText>Well [name], everything here appears to be in order. It is my great pleasure to welcome you into the fold, and provide access to my wares whenever you wish.\n\nHere's to a great working relationship in future!</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>To the future!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- CURRENT SECTION -->
+
+<line>
+<lineTag>CURRENT_SHADY</lineTag>
+<lineText>My apologies, perhaps I was not clear enough.\n\nBring me five [FFFF33]Cargo Caches[-], found scattered throughout the sewers, and a [FFFF33]Signed Writ of Funding[-] purchased from my colleague [00CC00]Boone the Smuggler[-] who should be nearby.\n\nOnce you do that, then we can discuss benefits.</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Will do.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- INFO SECTION -->
+
+<line>
+<lineTag>INFO_PRYING</lineTag>
+<lineText>Oh yes. In particular, an organisation that doesn't take kindly to those who ask too many questions about their business.\n\n[FFFF33]Renauld affixes you with a piercing glare, his intentions perfectly clear.[-]\n\nGoodbye, [class].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_STOCK</lineTag>
+<lineText>I have the wonderful privilege of sourcing and selling leftover [FFFF33]luxury items[-] from seasons past.\n\nThese items have been available in the past throughout Dal Riata, but we have the good fortune to have a reliable source who provides them to our organisation.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I see.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MEMBER</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_TRADER</lineTag>
+<lineText>Angling for a slice of our endeavours here, [name]?\n\nWhile my contract prohibits me from sharing where the Aldington Company procure these fine relics from, rest assured they are the genuine article. A little dusty perhaps, but certainly the real deal.\n\n[FFFF33]I have hundreds of different luxuries to sell, but am only permitted to restock my wares when an existing item has been sold.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I see.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MEMBER</choiceGoto>
+</choice>
+</line>
+
+
+<!-- SHOP SECTION -->
+<line>
+<lineTag>SHOP_LIST</lineTag>
+<lineText>Certainly.\n\nHowever, I am of course contractually obligated to inform you that [00CCFF]the support team are unable to offer any refunds for items purchased from my stock. All sales are final.[-]\n\nNow then, what takes your fancy today?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Necklaces.</choiceText>
+<choiceAction>SHOP 15057</choiceAction>
+<choiceGoto>SHOP_LIST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Rings.</choiceText>
+<choiceAction>SHOP 15055</choiceAction>
+<choiceGoto>SHOP_LIST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Bracelets and Misc.</choiceText>
+<choiceAction>SHOP 15056</choiceAction>
+<choiceGoto>SHOP_LIST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MEMBER</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

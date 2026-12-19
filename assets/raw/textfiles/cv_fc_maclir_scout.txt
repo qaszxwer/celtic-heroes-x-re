@@ -1,0 +1,67 @@
+<!-- MacLir Scout -->
+ 
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2453</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2453 1</startCondition>
+<startGoto>INFO_SHARD</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>There are deep rend marks in this fallen man's back that appear to have been made by sharp claws or talons.\n\nIt looks like he was trying to escape from some monstrous horror when he fell.\n\nHe seems to have been a scholar of some kind, though one skilled with a blade.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>A tragic death.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_SHARD</lineTag>
+<lineText>Loremaster Owain lies lifeless on the cave floor. He seems to have been viciously attacked by the Hypogean Wyverns gliding around the wyvern nest nearby.\n\nI should inform Calder of Owain's fate. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>His death must be avenged!</choiceText>
+<choiceAction>STAGE_COMPLETE 2453 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Perhaps Owain can rest peacefully, safe in the knowledge that you have avenged his death by defeating the Connacht that were indirectly responsible for it.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>A tragic death.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

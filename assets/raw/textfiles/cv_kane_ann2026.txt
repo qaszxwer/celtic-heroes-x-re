@@ -1,0 +1,395 @@
+<xml>
+
+<start>
+		<startCondition>QUEST_COMPLETE 3481</startCondition>
+		<startCondition>QUEST_COMPLETE 3482</startCondition>
+		<startCondition>QUEST_COMPLETE 3483</startCondition>
+		<startCondition>QUEST_COMPLETE 3484</startCondition>
+		<startGoto>ALL_DONE</startGoto>
+</start>
+
+<start>
+		<startCondition>QUEST_CURRENT 3484</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+		<startCondition>QUEST_AVAILABLE 3484</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+</start>
+
+
+<start>
+		<startCondition>QUEST_CURRENT 3483</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+		<startCondition>QUEST_AVAILABLE 3483</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+</start>
+
+
+<start>
+		<startCondition>QUEST_CURRENT 3482</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+		<startCondition>QUEST_AVAILABLE 3482</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+		<startCondition>QUEST_CURRENT 3481</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+		<startCondition>QUEST_AVAILABLE 3481</startCondition>
+		<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+		<startCondition>STAGE_AVAILABLE 3486 1</startCondition>
+		<startCondition>QUEST_CURRENT 3486</startCondition>
+		<startGoto>COLD_BEER_HAND_IN</startGoto>
+</start>
+
+
+<start>
+		<startCondition>STAGE_NOT_AVAILABLE 3486 1</startCondition>
+		<startCondition>QUEST_CURRENT 3486</startCondition>
+		<startGoto>COLD_BEER_IN_PROGRESS</startGoto>
+</start>
+
+<start>
+		<startCondition>QUEST_AVAILABLE 3486</startCondition>
+		<startGoto>COLD_BEER</startGoto>
+</start>
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>...You smell of weak. Get back when you are above level 70!</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>COLD_BEER</lineTag>
+	<lineText>...</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Hey... you look like you've seen a lot of battles. Who are you?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>COLD_BEER_2</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>COLD_BEER_2</lineTag>
+	<lineText>Ugh...you too, looking at your face. Name's Kane. I'm a blade-for-hire... though these days, I hunt something far worse than bandits.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Like what?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>COLD_BEER_3</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>COLD_BEER_3</lineTag>
+	<lineText>Things roaming lands that seem lacking something to drink! Go get me an Ale, extra cold. And maybe we can talk more then.</lineText>
+	<choice>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>What we all need!</choiceText>
+		<choiceAction>QUEST_ADD 3486</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>You...</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>COLD_BEER_IN_PROGRESS</lineTag>
+	<lineText>Ale?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Still searching!</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<line>
+	<lineTag>COLD_BEER_HAND_IN</lineTag>
+	<lineText>Ahh you found one. Here is a key as a reward. You gonna need it a later. So where were we, ah yes. Legacy monsters. Creatures older than kingdoms, older than memory itself. They don't just kill.. they consume souls.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Souls? You mean... literally?</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>COLD_BEER_HAND_IN_1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>COLD_BEER_HAND_IN_1</lineTag>
+	<lineText>Aye. Every victim they devour gets trapped inside them. You can hear it sometimes, whispers when the wind dies down. That's why I hunt them.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>And you do this alone?</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>COLD_BEER_HAND_IN_2</choiceGoto>
+	</choice>
+</line>
+
+
+<line>
+	<lineTag>COLD_BEER_HAND_IN_2</lineTag>
+	<lineText>Not quite. I work with a mage, Varyn. Strange one. Always buried in dusty tomes, muttering about 'soul resonance' and 'arcane containment.' But he's the reason this works at all. I do the dirty work, he handles the rest.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Looking for help?</choiceText>
+		<choiceAction>STAGE_COMPLETE 3486 1</choiceAction>
+		<choiceGoto>COLD_BEER_HAND_IN_3</choiceGoto>
+	</choice>
+</line>
+
+
+<line>
+	<lineTag>COLD_BEER_HAND_IN_3</lineTag>
+	<lineText>Now you're catching on. Fight with me, and we'll cut them down-one by one.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>What's in it for me?</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>QUEST_HUB</choiceGoto>
+	</choice>
+
+</line>
+
+
+<line>
+	<lineTag>QUEST_HUB</lineTag>
+	<lineText>Back in the days warriors risked their lives for fun, now all of them want something. I will speak with the wand wielder... he will grant you something better than little gold and some keys. </lineText>
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3481</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Phase I: Buried Hunger</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>PHASE_1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3481</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Phase I: Buried Hunger</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>PHASE_1_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3482</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Phase II: Buried Hunger</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>PHASE_2</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3482</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Phase II: Buried Hunger</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>PHASE_2_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3483</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Phase III: Buried Hunger</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>PHASE_3</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3483</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Phase III: Buried Hunger</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>PHASE_3_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3484</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Phase IV: Buried Hunger</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>PHASE_4</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3484</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Phase IV: Buried Hunger</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>PHASE_4_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave.</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+</line>
+
+
+<line>
+	<lineTag>PHASE_1</lineTag>
+	<lineText>Help me out by killing some Ostara Legacy Bosses. They will be marked on your map once they have spawned. Be careful some of them can be hard to deal with.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Okay</choiceText>
+		<choiceAction>QUEST_ADD 3481</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave.</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>QUEST_HUB</choiceGoto>
+	</choice>
+
+</line>
+
+<line>
+	<lineTag>PHASE_1_IN_PROGRESS</lineTag>
+	<lineText>Still fighting? Seems you are not so strong as...</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Don't speak a word!</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+</line>
+
+<line>
+	<lineTag>PHASE_2</lineTag>
+	<lineText>Help me out by killing some Beltane Legacy Bosses. They will be marked on your map once they have spawned. Be careful some of them can be hard to deal with.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Okay</choiceText>
+		<choiceAction>QUEST_ADD 3482</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave.</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>QUEST_HUB</choiceGoto>
+	</choice>
+
+</line>
+
+<line>
+	<lineTag>PHASE_2_IN_PROGRESS</lineTag>
+	<lineText>Keep waiting and searching. They are good at hiding.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+</line>
+
+
+<line>
+	<lineTag>PHASE_3</lineTag>
+	<lineText>Help me out by killing some Samhain Legacy Bosses. They will be marked on your map once they have spawned. Be careful some of them can be hard to deal with.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Okay</choiceText>
+		<choiceAction>QUEST_ADD 3483</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave.</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>QUEST_HUB</choiceGoto>
+	</choice>
+
+</line>
+
+<line>
+	<lineTag>PHASE_3_IN_PROGRESS</lineTag>
+	<lineText>The problem is in them - not in you.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+</line>
+
+
+<line>
+	<lineTag>PHASE_4</lineTag>
+	<lineText>Help me out by killing some Yule Legacy Bosses. They will be marked on your map once they have spawned. Be careful some of them can be hard to deal with.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Okay</choiceText>
+		<choiceAction>QUEST_ADD 3484</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave.</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>QUEST_HUB</choiceGoto>
+	</choice>
+
+</line>
+
+<line>
+	<lineTag>PHASE_4_IN_PROGRESS</lineTag>
+	<lineText>You need my help?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Nope, all good!</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+</line>
+
+
+<line>
+	<lineTag>ALL_DONE</lineTag>
+	<lineText>Take all the Keys you have collected and your way is towards the castle. Varyn should be there speaking magic with the other magicians. Come again soon! We will need as much as help as possible!</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Okay</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+</xml>

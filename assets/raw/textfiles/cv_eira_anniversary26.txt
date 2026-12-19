@@ -1,0 +1,901 @@
+<xml>
+
+
+    <start>
+	<startCondition>QUEST_COMPLETE 3473</startCondition>
+	<startCondition>QUEST_COMPLETE 3474</startCondition>
+	<startCondition>QUEST_COMPLETE 3477</startCondition>
+	<startCondition>QUEST_COMPLETE 3478</startCondition>
+    <startCondition>QUEST_COMPLETE 3480</startCondition>
+	<startGoto>ALL_DONE</startGoto>
+    </start>
+
+<!-- 3478 -->
+
+<start>
+    <startCondition>QUEST_AVAILABLE 3480</startCondition>
+    <startGoto>REPEATABLE_HUB</startGoto>
+</start>
+<start>
+    <startCondition>QUEST_CURRENT 3480</startCondition>
+    <startGoto>REPEATABLE_HUB</startGoto>
+</start>
+
+
+<!-- 3478 -->
+
+<start>
+    <startCondition>QUEST_AVAILABLE 3478</startCondition>
+    <startGoto>REPEATABLE_HUB</startGoto>
+</start>
+<start>
+    <startCondition>QUEST_CURRENT 3478</startCondition>
+    <startGoto>REPEATABLE_HUB</startGoto>
+</start>
+
+<!-- 3477 -->
+<start>
+    <startCondition>QUEST_AVAILABLE 3477</startCondition>
+    <startGoto>REPEATABLE_HUB</startGoto>
+</start>
+<start>
+    <startCondition>QUEST_CURRENT 3477</startCondition>
+    <startGoto>REPEATABLE_HUB</startGoto>
+</start>
+
+<!-- 3474 -->
+<start>
+    <startCondition>QUEST_AVAILABLE 3474</startCondition>
+    <startGoto>REPEATABLE_HUB</startGoto>
+</start>
+<start>
+    <startCondition>QUEST_CURRENT 3474</startCondition>
+    <startGoto>REPEATABLE_HUB</startGoto>
+</start>    
+
+ <!-- 3473 -->
+<start>
+    <startCondition>QUEST_AVAILABLE 3473</startCondition>
+    <startGoto>REPEATABLE_HUB</startGoto>
+</start>
+<start>
+    <startCondition>QUEST_CURRENT 3473</startCondition>
+    <startGoto>REPEATABLE_HUB</startGoto>
+</start>
+<!-- ========================================================= -->
+<!-- REPEATABLE HUB (ONLY AFTER STORY IS DONE) -->
+<!-- ========================================================= -->   
+<start>
+	<startCondition>QUEST_CURRENT 3479</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3479</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+<!-- 3476 -->
+<start>
+	<startCondition>QUEST_CURRENT 3476</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+<start>
+	<startCondition>QUEST_AVAILABLE 3476</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+<!-- 3475 -->
+<start>
+	<startCondition>QUEST_CURRENT 3475</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+<start>
+	<startCondition>QUEST_AVAILABLE 3475</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+<!-- 3472 -->
+<start>
+	<startCondition>QUEST_CURRENT 3472</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+<start>
+	<startCondition>QUEST_AVAILABLE 3472</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+<!-- 3471 -->
+<start>
+	<startCondition>QUEST_CURRENT 3471</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+<start>
+	<startCondition>QUEST_AVAILABLE 3471</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<!-- ========================================================= -->
+<!-- If player is below level 60 -->
+<!-- ========================================================= -->
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>The garden does not call to the unready. Grow, child, strengthen your roots and rise toward the light. When you have reached the 60th mark, return to me.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+<!-- ========================================================= -->
+<!-- QUEST CHECK CONDITIONS -->
+<!-- ========================================================= -->
+<line>
+	<lineTag>QUEST_HUB</lineTag>
+	<lineText>As the sun reaches its highest point over Dal Riata, the sacred fires of Litha are lit to celebrate life, renewal, and the cleansing power of light.But this year, the light reveals something deeply wrong.The Dream Flowers born from the Morrígan?s fractured visions have not faded. I need your help to destroy them!</lineText>
+    
+    <!-- ========== QUEST 1 ========================== -->
+
+    <choice>
+		<choiceCondition>QUEST_AVAILABLE 3471</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>The First Bloom</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q1_STAGE_1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>STAGE_AVAILABLE 3471 2</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>The First Bloom</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q1_STAGE_2</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3471</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3471 2</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>The First Bloom</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q1_IN_PROGRESS</choiceGoto>
+	</choice>
+
+    <!-- ========== QUEST 2 ========================== -->
+
+     <choice>
+		<choiceCondition>QUEST_AVAILABLE 3472</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Roots of Corruption</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q2_STAGE_1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>STAGE_AVAILABLE 3472 2</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Roots of Corruption</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q2_STAGE_2</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3472</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3472 2</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Roots of Corruption</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q2_IN_PROGRESS</choiceGoto>
+	</choice>
+
+  <!-- ========== QUEST 5 ========================== -->
+
+     <choice>
+		<choiceCondition>QUEST_AVAILABLE 3475</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Shadows That Endure</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q5_STAGE_1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>STAGE_AVAILABLE 3475 2</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Shadows That Endure</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q5_STAGE_2</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3475</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3475 2</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText> Shadows That Endure</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q5_IN_PROGRESS</choiceGoto>
+	</choice>
+
+     <!-- ========== QUEST 6 ========================== -->
+
+     <choice>
+		<choiceCondition>QUEST_AVAILABLE 3476</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>The Unruly Herd</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q6_STAGE_1</choiceGoto>
+	</choice>
+	
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3476</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3476 2</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>The Unruly Herd</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q6_IN_PROGRESS</choiceGoto>
+	</choice>
+
+
+    <!-- ========== QUEST 9 ========================== -->
+
+     <choice>
+		<choiceCondition>QUEST_AVAILABLE 3479</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>The Trial of Fate</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q9_STAGE_1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>STAGE_AVAILABLE 3479 1</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>The Trial of Fate</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q9_STAGE_2</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3479</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3479 1</choiceCondition>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>The Trial of Fate</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>Q9_IN_PROGRESS</choiceGoto>
+	</choice>
+
+    <choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave her.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+<!-- ========================================================= -->
+<!-- QUEST START HERE -->
+<!-- ========================================================= -->
+    
+
+    <!-- ========================================================= -->
+    <!-- 3471 - ROOTS OF CORRUPTION -->
+    <!-- ========================================================= -->
+
+</line>
+
+    <line>
+        <lineTag>Q1_STAGE_1</lineTag>
+        <lineText>These strange Dream Flowers bloom overnight.Gather them and bring them to me. </lineText>
+        <choice>
+            <choiceOptions>[Y]</choiceOptions>
+            <choiceText>I'll gather them and bring them!</choiceText>
+            <choiceAction>QUEST_ADD 3471</choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Not now.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>Q1_IN_PROGRESS</lineTag>
+        <lineText>The first bloom still waits for your hand. Return when the task is done.</lineText>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>I am still working on it.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>Q1_STAGE_2</lineTag>
+        <lineText>Yes... I can feel it, but removing them alone is never enough. Corruption follows close behind.</lineText>
+        <choice>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>I have done as you asked.</choiceText>
+            <choiceAction>STAGE_COMPLETE 3471 2</choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <!-- ========================================================= -->
+    <!-- 3472 - ROOTS OF CORRUPTION -->
+    <!-- ========================================================= -->
+
+    <line>
+        <lineTag>Q2_STAGE_1</lineTag>
+        <lineText>Beneath the blooming flowers, corrupted roots spread rapidly. These living briars feed on something deeper than soil, something tied to fate itself..</lineText>
+        <choice>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>Tell me what must be done.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>QUEST_3472_OFFER_2</choiceGoto>
+        </choice>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Leave.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>QUEST_3472_OFFER_2</lineTag>
+        <lineText>Seek out the Yellow and Red Sunbound Crystals and cut them away before they bury themselves too deeply. Only then can the land breathe again.</lineText>
+        <choice>
+            <choiceOptions>[Y]</choiceOptions>
+            <choiceText>I will tear out the corruption.</choiceText>
+            <choiceAction>QUEST_ADD 3472</choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Not now.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>Q2_IN_PROGRESS</lineTag>
+        <lineText>The roots of corruption still remain. Return once you have dealt with them.</lineText>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>I am still searching.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>Q2_STAGE_2</lineTag>
+        <lineText>The rot has been cut back... for now. Yet not all darkness leaves so easily. Some shadows choose to endure.</lineText>
+        <choice>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>The corruption is dealt with.</choiceText>
+            <choiceAction>STAGE_COMPLETE 3472 2</choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <!-- ========================================================= -->
+    <!-- 3475 - SHADOWS THAT ENDURE -->
+    <!-- ========================================================= -->
+
+    <line>
+        <lineTag>Q5_STAGE_1</lineTag>
+        <lineText>The land has twisted what once stood in balance. Fatebound Thornlings and Judgeborn Sidhes now walk as its corrupted will.</lineText>
+        <choice>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>How do I drive them back?</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>QUEST_3475_OFFER_2</choiceGoto>
+        </choice>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Leave.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>QUEST_3475_OFFER_2</lineTag>
+        <lineText>Slay them, child, and tear their hold from this land.</lineText>
+        <choice>
+            <choiceOptions>[Y]</choiceOptions>
+            <choiceText>Rest assured, I will slay them!.</choiceText>
+            <choiceAction>QUEST_ADD 3475</choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Not now.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>Q5_IN_PROGRESS</lineTag>
+        <lineText>The thorns have not yet been cut. Return when what endures has finally been challenged.</lineText>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>I am still working on it.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <!-- ========================================================= -->
+    <!-- 3476 - THE UNRULY HERD -->
+    <!-- ========================================================= -->
+
+    <line>
+        <lineTag>Q6_STAGE_1</lineTag>
+        <lineText>The balance breaks again. The night feeds them. Nightsap Shades drink deep of the land?s life, and Thistlehorn Kelpies tear through what still clings to growth.</lineText>
+        <choice>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>What would you have me do?</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>QUEST_3476_OFFER_2</choiceGoto>
+        </choice>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Leave.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>QUEST_3476_OFFER_2</lineTag>
+        <lineText>End them, child, before nothing remains. Whether by force, courage, or patience, the herd must no longer endanger the land.</lineText>
+        <choice>
+            <choiceOptions>[Y]</choiceOptions>
+            <choiceText>I will restore order.</choiceText>
+            <choiceAction>QUEST_ADD 3476</choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Not now.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>Q6_IN_PROGRESS</lineTag>
+        <lineText>The herd remains unruly. Return only when calm has been restored.</lineText>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>I am still handling it.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+
+    <!-- ========================================================= -->
+    <!-- 3479 - THE TRIAL OF FATE -->
+    <!-- ========================================================= -->
+
+    <line>
+        <lineTag>Q9_STAGE_1</lineTag>
+        <lineText>You have cut through root and shadow alike, but the source still stands. Thorn, the General - the hand that guides the corruption, the will that refuses to yield.</lineText>
+        <choice>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>How can I help the land?.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>QUEST_3479_OFFER_2</choiceGoto>
+        </choice>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Leave.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>QUEST_3479_OFFER_2</lineTag>
+        <lineText>Slay him, and the land may yet breathe again. If you endure, the land will reveal deeper paths to you, again and again.</lineText>
+        <choice>
+            <choiceOptions>[Y]</choiceOptions>
+            <choiceText>I will face what awaits.</choiceText>
+            <choiceAction>QUEST_ADD 3479</choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Not now.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>Q9_IN_PROGRESS</lineTag>
+        <lineText>The last thorn of corruption is not yet removed. Return only when that happens.</lineText>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>I am still trying.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>Q9_STAGE_2</lineTag>
+        <lineText>It is done. He is gone for good. Fate has marked you, and the land no longer speaks to you as a stranger. Daily paths and greater weekly burdens now stand open.</lineText>
+        <choice>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>I won the battle.</choiceText>
+            <choiceAction>STAGE_COMPLETE 3479 1</choiceAction>
+            <choiceGoto>REPEATABLES_UNLOCKED</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>REPEATABLES_UNLOCKED</lineTag>
+        <lineText>Return with each passing day, and with each turning week. The land has more to ask of those who survive its first truths.</lineText>
+        <choice>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>I understand.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>REPEATABLE_HUB</choiceGoto>
+        </choice>
+    </line>
+
+    <!-- ========================================================= -->
+    <!-- REPEATABLE HUB -->
+    <!-- ========================================================= -->
+
+    <line>
+        <lineTag>REPEATABLE_HUB</lineTag>
+        <lineText>The land never truly rests. Each day it whispers new needs, and each week it gathers its strength for greater trials.</lineText>
+
+        <!-- 3473 -->
+        <choice>
+            <choiceCondition>QUEST_AVAILABLE 3473</choiceCondition>
+            <choiceOptions>[Q]</choiceOptions>
+            <choiceText>Daily: Guardians of the Bloom</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>QUEST_3473_OFFER</choiceGoto>
+        </choice>
+        <choice>
+            <choiceCondition>QUEST_CURRENT 3473</choiceCondition>
+            <choiceCondition>STAGE_NOT_AVAILABLE 3473 2</choiceCondition>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>Daily: Guardians of the Bloom</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>QUEST_3473_PROGRESS</choiceGoto>
+        </choice>
+        <choice>
+            <choiceCondition>QUEST_CURRENT 3473</choiceCondition>
+            <choiceCondition>STAGE_AVAILABLE 3473 2</choiceCondition>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>Daily: Guardians of the Bloom</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>QUEST_3473_HANDIN</choiceGoto>
+        </choice>
+
+        <!-- 3474 -->
+        <choice>
+            <choiceCondition>QUEST_AVAILABLE 3474</choiceCondition>
+            <choiceOptions>[Q]</choiceOptions>
+            <choiceText>Daily: The Silent Watchers</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>QUEST_3474_OFFER</choiceGoto>
+        </choice>
+        <choice>
+            <choiceCondition>QUEST_CURRENT 3474</choiceCondition>
+            <choiceCondition>STAGE_NOT_AVAILABLE 3474 2</choiceCondition>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>Daily: The Silent Watchers</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>QUEST_3474_PROGRESS</choiceGoto>
+        </choice>
+        <choice>
+            <choiceCondition>QUEST_CURRENT 3474</choiceCondition>
+            <choiceCondition>STAGE_AVAILABLE 3474 2</choiceCondition>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>Daily: The Silent Watchers</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>QUEST_3474_HANDIN</choiceGoto>
+        </choice>
+
+        <!-- 3477 -->
+        <choice>
+            <choiceCondition>QUEST_AVAILABLE 3477</choiceCondition>
+            <choiceOptions>[Q]</choiceOptions>
+            <choiceText>Daily: The Garden Revealed</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>QUEST_3477_OFFER</choiceGoto>
+        </choice>
+        <choice>
+            <choiceCondition>QUEST_CURRENT 3477</choiceCondition>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>Daily: The Garden Revealed</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>QUEST_3477_PROGRESS</choiceGoto>
+        </choice>
+
+        <!-- 3478 -->
+        <choice>
+            <choiceCondition>QUEST_AVAILABLE 3478</choiceCondition>
+            <choiceOptions>[Q]</choiceOptions>
+            <choiceText>Daily: The Garden Between Futures</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>QUEST_3478_OFFER</choiceGoto>
+        </choice>
+        <choice>
+            <choiceCondition>QUEST_CURRENT 3478</choiceCondition>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>Daily: The Garden Between Futures</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>QUEST_3478_PROGRESS</choiceGoto>
+        </choice>
+       
+
+        <!-- 3480 -->
+
+        <choice>
+            <choiceCondition>QUEST_COMPLETE 3479</choiceCondition>
+            <choiceCondition>QUEST_NOT_AVAILABLE 3480</choiceCondition>
+            <choiceCondition>QUEST_NOT_CURRENT 3480</choiceCondition>
+            <choiceCondition>QUEST_NOT_COMPLETE 3480</choiceCondition>
+            <choiceOptions>[Q]</choiceOptions>
+            <choiceText>Weekly: The Sunbound Bloom</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>NEED_LEVEL_70</choiceGoto>
+        </choice>
+        <choice>
+            <choiceCondition>QUEST_AVAILABLE 3480</choiceCondition>
+            <choiceOptions>[Q]</choiceOptions>
+            <choiceText>Weekly: The Sunbound Bloom</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>QUEST_3480_OFFER</choiceGoto>
+        </choice>
+        <choice>
+            <choiceCondition>QUEST_CURRENT 3480</choiceCondition>
+            <choiceCondition>STAGE_NOT_AVAILABLE 3480 1</choiceCondition>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>Weekly: The Sunbound Bloom</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>QUEST_3480_PROGRESS</choiceGoto>
+        </choice>
+        <choice>
+            <choiceCondition>QUEST_CURRENT 3480</choiceCondition>
+            <choiceCondition>STAGE_AVAILABLE 3480 1</choiceCondition>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>Weekly: The Sunbound Bloom</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>QUEST_3480_HANDIN</choiceGoto>
+        </choice>
+
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Leave.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <!-- ========================================================= -->
+    <!-- 3473 - DAILY: GUARDIANS OF THE BLOOM -->
+    <!-- ========================================================= -->
+
+    <line>
+        <lineTag>QUEST_3473_OFFER</lineTag>
+        <lineText>With each passing dawn, the land stirs in unfamiliar ways. Strange Yellow and Red Dream Flowers take root where none stood before. Gather them, and bring them to me.</lineText>
+        <choice>
+            <choiceOptions>[Y]</choiceOptions>
+            <choiceText>I will defend the land and gather them.</choiceText>
+            <choiceAction>QUEST_ADD 3473</choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Not now.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>QUEST_3473_PROGRESS</lineTag>
+        <lineText>The flowers are not yet removed. Return when your task is complete.</lineText>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>I am still searching for them.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>QUEST_3473_HANDIN</lineTag>
+        <lineText>Well done. You've uprooted the corruption hidden in the bloom.</lineText>
+        <choice>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>It is done.</choiceText>
+            <choiceAction>STAGE_COMPLETE 3473 2</choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <!-- ========================================================= -->
+    <!-- 3474 - DAILY: THE SILENT WATCHERS -->
+    <!-- ========================================================= -->
+
+    <line>
+        <lineTag>QUEST_3474_OFFER</lineTag>
+        <lineText>Find the Sunbound Crystals, yellow and red alike, and tear them free before they take hold. Only then can the land breathe again.</lineText>
+        <choice>
+            <choiceOptions>[Y]</choiceOptions>
+            <choiceText>I will find them.</choiceText>
+            <choiceAction>QUEST_ADD 3474</choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Not now.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>QUEST_3474_PROGRESS</lineTag>
+        <lineText>The Crystals are still rotted in the land. Return when you have done what is needed.</lineText>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>I am still on the task.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>QUEST_3474_HANDIN</lineTag>
+        <lineText>You have answered the prayers of the land well. We endure another day.</lineText>
+        <choice>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>It is done.</choiceText>
+            <choiceAction>STAGE_COMPLETE 3474 2</choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <!-- ========================================================= -->
+    <!-- 3477 - DAILY: THE GARDEN REVEALED -->
+    <!-- ========================================================= -->
+
+    <line>
+        <lineTag>QUEST_3477_OFFER</lineTag>
+        <lineText>The balance has been broken, it's not over yet. Fatebound Thornlings and Judgeborn Sidhes still act as the land?s dark intent. Find them and slay them</lineText>
+        <choice>
+            <choiceOptions>[Y]</choiceOptions>
+            <choiceText>I will!</choiceText>
+            <choiceAction>QUEST_ADD 3477</choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Not now.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>QUEST_3477_PROGRESS</lineTag>
+        <lineText>I can sense that they are still roaming the land. The thorns are not removed yet. Come back when the land is cleared of them.</lineText>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>I am still on the task.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+
+    <!-- ========================================================= -->
+    <!-- 3478 - DAILY: THE GARDEN BETWEEN FUTURES -->
+    <!-- ========================================================= -->
+
+    <line>
+        <lineTag>QUEST_3478_OFFER</lineTag>
+        <lineText>The night strengthens them. Nightsap Shades draw deeply from the land?s life, while Thistlehorn Kelpies tear through what still struggles to grow. You know what to do, you've already done it before.</lineText>
+        <choice>
+            <choiceOptions>[Y]</choiceOptions>
+            <choiceText>I know what to do.</choiceText>
+            <choiceAction>QUEST_ADD 3478</choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Not now.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>QUEST_3478_PROGRESS</lineTag>
+        <lineText>They are still hiding in the shadows, you're job is not yet doen. Return when you finish them.</lineText>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Iwill.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <!-- ========================================================= -->
+    <!-- 3480 - WEEKLY: THE SUNBOUND BLOOM -->
+    <!-- ========================================================= -->
+
+    <line>
+        <lineTag>QUEST_3480_OFFER</lineTag>
+        <lineText>You have cut through root and shadow alike, and even struck down the source - yet it rises again. Thorn, the General still endures? the will that refuses to yield.</lineText>
+        <choice>
+            <choiceOptions>[Y]</choiceOptions>
+            <choiceText>I will take on this weekly task.</choiceText>
+            <choiceAction>QUEST_ADD 3480</choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Not now.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>QUEST_3480_PROGRESS</lineTag>
+        <lineText>I can sense he is not dead yet. Return when the week?s mission is over.</lineText>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>I am still working on it.</choiceText>
+            <choiceAction> </choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+    <line>
+        <lineTag>QUEST_3480_HANDIN</lineTag>
+        <lineText>You have done well. The General is finally gone and the land will remember your effort this week.</lineText>
+        <choice>
+            <choiceOptions>[P]</choiceOptions>
+            <choiceText>It is done.</choiceText>
+            <choiceAction>STAGE_COMPLETE 3480 1</choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+
+
+
+    <line>
+        <lineTag>NEED_LEVEL_70</lineTag>
+        <lineText>Ugh you need to be level greater than 70 to continue!</lineText>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Leave her.</choiceText>
+            <choiceAction></choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+     <line>
+        <lineTag>ALL_DONE</lineTag>
+        <lineText>Great work! Come back tomorrow for more!</lineText>
+        <choice>
+            <choiceOptions>[X]</choiceOptions>
+            <choiceText>Leave her.</choiceText>
+            <choiceAction></choiceAction>
+            <choiceGoto>-1</choiceGoto>
+        </choice>
+    </line>
+
+
+
+</xml>

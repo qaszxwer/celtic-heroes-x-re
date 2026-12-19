@@ -1,0 +1,131 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1304</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1304</startCondition>
+<startGoto>QUEST_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1304</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 776 1</startCondition>
+<startGoto>TURN_IN_PREVIOUS</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The Draken Invaders have landed on our shores and we're holding the line here, but something tells me that you have unfinished business back at the Lighthouse.\n\n[FFFF33]You should go back to the Lighthouse and talk to [-][00CC00]Eryn the Lighthouse Keeper[-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Eryn.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_PREVIOUS</lineTag>
+<lineText>Hail, [race]. Truly, our call for aid must have been answered by the gods themselves if the likes of you have appeared on our shores.\n\nThese accursed Draken have been trying to burn down our lighthouse to prevent [class]s like you coming to our aid.\n\nI see the lighthouse still stands though, is this your handiwork?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>It is.</choiceText>
+<choiceAction>STAGE_COMPLETE 776 1</choiceAction>
+<choiceAction>LEARN_ABILITY 14 0</choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Then I thank you, [class], though I see you've earned a few scars from your battles. I'll teach you the [FF9900]Bandage Wounds[-] skill. [FFFF33]You can use it to heal yourself when you get injured.[-]\n\nYou'd best find [00CC00]Sergeant Arnhuin[-] by travelling south, down to the beach, and making your way across the causeway to Lir's Reach.[-]\n\nYou have [00CCFF]Skill Points[-] to spend too, why not assign them now!</lineText>
+<!--
+<choice>
+<choiceCondition>SERVER_LEVEL_LESS_THAN 15</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Skills.</choiceText>
+<choiceAction>UI_TUTORIAL SKILLS</choiceAction>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_REMINDER</choiceGoto>
+</choice>
+-->
+<choice>
+<!--
+<choiceCondition>SERVER_LEVEL_GREATER_THAN 14</choiceCondition>
+-->
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to Arnhuin.</choiceText>
+<choiceAction>QUEST_ADD 1304</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_REMINDER</lineTag>
+<lineText>Now hurry, [name], Sergeant Arnhuin needs your help!\n\nYou'll find [00CC00]Sergeant Arnhuin[-] by travelling south, down to the beach, and making your way across the causeway to Lir's Reach.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to Arnhuin.</choiceText>
+<choiceAction>QUEST_ADD 1304</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_CURRENT</lineTag>
+<lineText>You should go and talk to [00CC00]Sergeant Arnhuin[-] in Lir's Reach.\n\n[FFFF33]You can find [00CC00]Sergeant Arnhuin[-] by travelling down the steps to the south of here and making your way across the causeway to Lir's Reach.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Arnhuin.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>We'll take care of the Draken now, [name]. Thank you for all your help.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

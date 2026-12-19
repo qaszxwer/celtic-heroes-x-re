@@ -1,0 +1,214 @@
+<!-- Private Dougal
+Occupation: New Player Greeter
+Location: Lir's Reach, Beach
+Associated Quests: Starting Out (1)
+-->
+
+<xml>
+
+<start>
+<startCondition>QUEST_CURRENT 1</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 4 </startCondition>
+<startGoto>POSTCOMP_4</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 3 </startCondition>
+<startGoto>POSTCOMP_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2 </startCondition>
+<startGoto>POSTCOMP_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1 </startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<!-- CHRISTMAS PATCH STUFF
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail friend, and welcome to Yuletide in Lir's Reach! It's turned cold and frosty here, as you can see. It must be nice to have finished your [class] training, but now you're going to have to put it to use!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Starting Out.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What's going on here?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail friend, and welcome to Lir's Reach! It must be nice to have finished your [class] training, but now you're going to have to put it to use!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Starting Out.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What's going on here?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>Savage Direhounds have been attacking travellers all along this road. We've driven them back to the headland, but there are too many for us to contain! If you can help, go and speak to Private Duncan - he's over by the tower north of here.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on my way.</choiceText>
+<choiceAction>QUEST_ADD 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>This area is called Lir's Reach. It's normally pretty peaceful here, so Private Duncan and I weren't expecting it when we came under attack from a horde of vicious Direhounds! What fell magic brought them here I don't know, but we've got to stop them while we still can, and we'd sure appreciate the help of a [class] like yourself.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>This area is called Lir's Reach. It's normally pretty peaceful here, so Private Duncan and I weren't expecting it when we came under attack from a horde of vicious Direhounds! What fell magic brought them here I don't know, but we've got to stop them while we still can, and we'd sure appreciate the help of a [class] like yourself.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>Go and speak to Private Duncan. You'll find him standing in front of our guard tower, just north of here.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What's going on here?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_4</lineTag>
+<lineText>I'm staying here to greet anyone else who lands on this beach. We need all the help we can get at the moment, it seems.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You should talk to Private Duncan up at the tower if you want to know what you should be doing. I think he wanted you to help us kill some of those Direhounds that have been attacking newcomers to the area.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_2</lineTag>
+<lineText>Good work on getting rid of those Direhounds. I think Private Duncan could use your help again, if you have the time.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_3</lineTag>
+<lineText>Thank you for helping us [name], you've made the area a lot safer. Did you know it's Yuletide in Lir's Reach right now? There are plenty of new things to see and do, especially for a [class] like yourself. I even saw a man selling Sleds in Farcrag Castle!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>POSTCOMP_3</lineTag>
+<lineText>Thank you for helping us [name], you've made the area a lot safer. You should probably head south towards Farcrag Castle now. There's plenty still to do for a [class] like yourself.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

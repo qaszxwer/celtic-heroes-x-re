@@ -1,0 +1,498 @@
+<!-- Torbin the Sailor -->
+
+<xml>
+
+<!--
+
+<start>
+<startCondition>QUEST_COMPLETE 1886</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1887</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+
+<start>
+<startCondition>STAGE_AVAILABLE 1886 7</startCondition>
+<startGoto>GOT_ITEMS_OLD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1886 7</startCondition>
+<startCondition>STAGE_AVAILABLE 1884 4</startCondition>
+<startGoto>GOT_ITEMS_OLD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1887 1</startCondition>
+<startGoto>GOT_ITEMS_NEW</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1887 1</startCondition>
+<startCondition>STAGE_AVAILABLE 1884 4</startCondition>
+<startGoto>GOT_ITEMS_NEW</startGoto>
+</start>
+
+
+<start>
+<startCondition>QUEST_CURRENT 1886</startCondition>
+<startGoto>CURRENT_OLD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1887</startCondition>
+<startGoto>CURRENT_NEW</startGoto>
+</start>
+
+
+<start>
+<startCondition>QUEST_AVAILABLE 1886</startCondition>
+<startCondition>STAGE_COMPLETE 1884 2</startCondition>
+<startCondition>HAVE_ITEM 17574 1</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1887</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+
+<start>
+<startCondition>QUEST_CURRENT 105</startCondition>
+<startCondition>QUEST_COMPLETE 479</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 1887</startCondition>
+<startGoto>COME_BACK_FIX</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 105</startCondition>
+<startCondition>QUEST_COMPLETE 107</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 1886</startCondition>
+<startGoto>COME_BACK_FIX</startGoto>
+</start>
+
+
+<start>
+<startCondition>STAGE_COMPLETE 1884 3</startCondition>
+<startGoto>QUEST</startGoto>
+</start>
+
+
+<start>
+<startCondition>STAGE_AVAILABLE 1884 2</startCondition>
+<startGoto>OPEN_NONO</startGoto>
+</start>
+
+
+<start>
+<startCondition>STAGE_AVAILABLE 1884 1</startCondition>
+<startGoto>OPEN_NONO</startGoto>
+</start>
+-->
+
+<!--Old Quest Complete-->
+<start>
+<startCondition>QUEST_COMPLETE 1886</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<!--Old Quest Turn In-->
+<start>
+<startCondition>STAGE_AVAILABLE 1886 7</startCondition>
+<startGoto>GOT_ITEMS_OLD</startGoto>
+</start>
+
+<!--OLD Quest Turn In (Error In Completing 'Enchanted' Quest Stage)-->
+<start>
+<startCondition>STAGE_COMPLETE 1886 7</startCondition>
+<startCondition>STAGE_AVAILABLE 1884 4</startCondition>
+<startGoto>GOT_ITEMS_OLD</startGoto>
+</start>
+
+<!--Old Quest Current-->
+<start>
+<startCondition>QUEST_CURRENT 1886</startCondition>
+<startGoto>CURRENT_OLD</startGoto>
+</start>
+
+<!--Old Quest Available-->
+<start>
+<startCondition>QUEST_AVAILABLE 1886</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--New Quest Complete-->
+<start>
+<startCondition>QUEST_COMPLETE 1887</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<!--New Quest Turn In-->
+<start>
+<startCondition>STAGE_AVAILABLE 1887 1</startCondition>
+<startGoto>GOT_ITEMS_NEW</startGoto>
+</start>
+
+<!--New Quest Turn In (Error In Completing 'Enchanted' Quest Stage)-->
+<start>
+<startCondition>STAGE_COMPLETE 1887 1</startCondition>
+<startCondition>STAGE_AVAILABLE 1884 4</startCondition>
+<startGoto>GOT_ITEMS_NEW</startGoto>
+</start>
+
+<!--New Quest Current-->
+<start>
+<startCondition>QUEST_CURRENT 1887</startCondition>
+<startGoto>CURRENT_NEW</startGoto>
+</start>
+
+<!--New Quest Available-->
+<start>
+<startCondition>QUEST_AVAILABLE 1887</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--Enchanted Current-->
+<start>
+<startCondition>QUEST_CURRENT 1884</startCondition>
+<startGoto>OPEN_NONO</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Are you waiting for a boat to come in, [class]? It's been a while since I was on deck, but I know a lot about ships and the sea. Anything I can help you with?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Where can I go by boat?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WHERE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Where's your ship?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SHIP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WHERE</lineTag>
+<lineText>No boats have come to Lir's Reach ever since the curse that hands over this land took root. We sailors are a superstitious lot, so I can't blame the captains for staying away. If the curse were to be lifted, somehow, I'm sure boats would eventually put ashore here once again.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Where's your ship?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SHIP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SHIP</lineTag>
+<lineText>Ach, I'm a sailor at heart my young friend, but no longer by profession. It's been many moons since I traveled the waves, but in my day I went on many a great voyage. Across the sea to Eire, north to the islands, and even south to Dumnonia. Once I even looked out over the Endless Ocean. Maybe one day I'll take to the sea again, eh?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Endless Ocean?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OCEAN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Where can I go by boat?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WHERE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OCEAN</lineTag>
+<lineText>To the west there's a sea whose vastness is known to no-one, save maybe the gods. I heard the Norse have tried to sail across it, trying to chase the sun. No, you're better staying in our own lands [class], and on our own seas. Sailing the Endless Ocean is nothing but a voyage to your own death.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Where can I go by boat?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WHERE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_NONO</lineTag>
+<lineText>Greetings, [class]. What brings you to my patch of Lir's Reach?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Falling Star.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_NONO_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_NONO_2</lineTag>
+<lineText>Well I have half of the Falling Star, [class], and I'll wager even half is worth a fair bit. Jaryn and I split the thing between us. I'm afraid I haven't even thought of how much to ask for it yet. Tell you what, if you can get Jaryn's half first, then I'll part with mine. You can find Jaryn in the Tavern just west of here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hello there, [name]. Come for my Falling Star have you?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>That's right.</choiceText>
+<choiceAction>STAGE_COMPLETE 1884 3</choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>Good, good. I see you've managed to make Jaryn part company with his own Falling Star. As for me, I've made my mind up about the asking price. I'm not going to ask you for gold though, rather I'll ask you to help me fulfill an old ambition. Do you want to hear me out?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1886</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2_OLD</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1887</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2_NEW</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2_NEW</lineTag>
+<!--<lineText>There's a mysterious island that I want to get to, and I need a Sea Chart to get there.</lineText>-->
+<lineText>All my life I've heard stories of the island of Hybrasil. Old sailors' tales, mostly, but they caught my ear all the same. It's said that Hybrasil is the domain of 'Sea Kings', who will share their fabulous wealth with any who have the skill to find their kingdom. I want to go on one last voyage - to Hybrasil - but the only way to find it is with a sea chart.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Sea Chart</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_3_NEW</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_3_NEW</lineTag>
+<!--<lineText>I need you to get me a Sea Chart from the Pirate Captain. If you do I'll give you my half of the falling star. Will you do it?</lineText>-->
+<lineText>I've heard tell of a pirate by the name of Blackstorm who long ago came across a chart showing the way to Hybrasil. He found favour with the Sea Kings, and gained a new ship and crew. Rumour has it that these pirates hide out deep beneath Lir's Reach. If you can defeat Captain Blackstorm and bring me the Sea Chart, my Falling Star piece will be yours.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Sea Chart.</choiceText>
+<choiceAction>QUEST_ADD 1887</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_NEW</lineTag>
+<lineText>Have you got the Sea Chart, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 1887 1</choiceAction>
+<choiceAction>STAGE_COMPLETE 1884 4</choiceAction>
+<choiceGoto>GOT_ITEMS_2_NEW</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2_NEW</lineTag>
+<lineText>Well I never! It's the Sea Chart - look, Hybrasil is shown right there, clear as you like. I'll have to prepare for my voyage straight away. Here's my piece of the Falling Star, [name]. I hope it brings you good fortune, and who knows? I may see you in Hybrasil one day. Farewell until then, [class].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_NEW</lineTag>
+<lineText>I've heard tell of a pirate by the name of Blackstorm who long ago came across a chart showing the way to Hybrasil. He found favour with the Sea Kings, and gained a new ship and crew. Rumour has it that these pirates hide out deep beneath Lir's Reach. If you can defeat Captain Blackstorm and bring me the Sea Chart, my Falling Star piece will be yours.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Sea Chart.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+
+
+
+<line>
+<lineTag>QUEST_2_OLD</lineTag>
+<lineText>I'm an old man [name], but I long to go on one last adventure. To feel the wind through my hair, and the sea spray on my face. I've heard of a legendary pirate island, the 'Isle of Booty', that can only be reached by a special magic compass - a fitting jaunt for this old sea-dog. I'll give you my Falling Star in exchange for your help preparing for my voyage.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Isle of Booty</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_3_OLD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_3_OLD</lineTag>
+<lineText>The legend states that to make the magic compass, you need six unique Diamonds - and not just any diamonds, but ones only found on certain rare beasts. In addition, the casing of the compass must be made from a solid gold ingot. If you bring me one of each type of diamond, and the ingot, I can make the compass, and then I'll part with my Falling Star. Will you help me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 1886</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_OLD</lineTag>
+<lineText>Have you found the items I need to make the magic compass, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 1886 7</choiceAction>
+<choiceAction>STAGE_COMPLETE 1886 8</choiceAction>
+<choiceAction>STAGE_COMPLETE 1886 9</choiceAction>
+<choiceAction>STAGE_COMPLETE 1886 10</choiceAction>
+<choiceAction>STAGE_COMPLETE 1886 11</choiceAction>
+<choiceAction>STAGE_COMPLETE 1886 12</choiceAction>
+<choiceAction>STAGE_COMPLETE 1886 13</choiceAction>
+<choiceAction>STAGE_COMPLETE 1886 14</choiceAction>
+<choiceAction>STAGE_COMPLETE 1884 4</choiceAction>
+<choiceGoto>GOT_ITEMS_2_OLD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2_OLD</lineTag>
+<lineText>I hardly believed these existed, [name], but if anyone could find them, I knew you could. The legend says that the compass points to an island full of beautiful girls and treasure chests full of bounty... or was it treasure, and beautiful girls with bountiful chests? Well, I'm happy either way. Here's my Falling Star. Take it, with my thanks.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_OLD</lineTag>
+<lineText>I need you to fetch all the parts of the magic compass: A Northstar Diamond, a Southstar Diamond, an Eaststar Diamond and a Weststar Diamond. Then you need to get the Nothern Lodestone and the Southern Lodestone, and finally the Gold Compass Case. If you bring me all those things I'll be able to make the magic compass that'll point to the Isle of Booty. Then I'll give you my Falling Star.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thank you for helping me, [name]. This voyage is going to be one for the bards to sing about long after I'm gone!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- This line should be used if the level requirement for the quest is reinstated
+<line>
+<lineTag>COME_BACK_FIX</lineTag>
+<lineText>Ah, [class]. I see you have Jaryn's half of the falling star. I am willing to give you my half of the falling star too, in return for your help with an important task. Alas, this quest will be too dangerous for you just at the moment. Return when you reach level 80 and perhaps we will be able to help one another.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,179 @@
+<!-- Starting Area Druid -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1810</startCondition>
+<startGoto>HERB_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1810 2</startCondition>
+<startGoto>HERB_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1810 2</startCondition>
+<startGoto>HERB_COMPLETE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1810 1</startCondition>
+<startGoto>HERB_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1810 0</startCondition>
+<startGoto>HERB_OPEN</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[FF33CC]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings, [FF9900][Race][-]. I don't mean to be rude but I'm very busy tending to the [FF33CC]Clan MacLir[-] soldiers who have been injured fighting the Darkfell invaders.\n\nI need to treat their wounds properly before infection sets in but it looks like you need to speak to my leader, [00CC00]Captain Ross[-], to work out what you should be doing.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>[I'll talk to Captain Ross</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HERB_OPEN</lineTag>
+<lineText>Greetings, [FF9900][Race][-]. I'm busy tending to the [FF33CC]Clan MacLir[-] soldiers who have been injured fighting the Darkfell invaders, but I need to treat their wounds properly before infection sets in.\n\nThere are some herbs growing nearby that I could use, but, much as I would be happy to venture forth and use my powers against the Darkfell scum, I can't risk leaving the injured unattended.\n\nMaybe a [FF9900][Class][-] like you could help?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I'll help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HERB_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HERB_QUEST</lineTag>
+<lineText>I need you to gather three [FFFF33]Yarrow[-] plants and bring them back to me.\n\nYou can find the [FFFF33]Yarrow[-] just outside the barricades to this camp. I can't gather them myself as I have to care for the injured.\n\nWill you gather these herbs for me, [class]?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gathering Items</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Yarrow!</choiceText>
+<choiceAction>STAGE_COMPLETE 1810 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HERB_CURRENT</lineTag>
+<lineText>I need you to gather three bunches of [FFFF33]Yarrow[-] for me, [FF9900][Class][-].\n\nYou can find [FFFF33]Yarrow[-] growing just outside the camp barricades but some of the troops are so ill I cannot afford the time to venture forth and gather them.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gathering Items</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Yarrow!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HERB_COMPLETE</lineTag>
+<lineText>Thank you for gathering the [FFFF33]Yarrow[-], [FF9900][Race][-].\n\nYou have a noble heart and whilst I have no coin with which to pay you, I'm sure [00CC00]Captain Ross[-] will provide you with a healing potion and some gold for your trouble.\n\nFarewell, [FF9900][Name][-], and may the gods guide you on your journey.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gathering Items</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'll return to [00CC00]Captain Ross[-]!</choiceText>
+<choiceAction>STAGE_COMPLETE 1810 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HERB_AFTER</lineTag>
+<lineText>Farewell, [FF9900][Name][-], and may the gods guide you on your journey.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gathering Items</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>You can gather objects in the same way you attack your enemies.\n\nSelect the object on the ground by [00CCFF]Tapping[-] on it, then [00CCFF]Tap[-] the [00CCFF]Action Button[-] in the lower-right corner of the screen.\n\nYou can tell when you have selected an object that you can gather because a [00CCFF]Hand Icon[-] will appear on the [00CCFF]Action Button[-].</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1810 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HERB_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1810 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HERB_CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1810 2</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HERB_COMPLETE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 1810 2</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HERB_COMPLETE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1810</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HERB_AFTER</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

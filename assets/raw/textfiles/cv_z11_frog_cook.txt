@@ -1,0 +1,188 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 467</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 467 3</startCondition>
+<startGoto>DONE_TASK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 467</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 467</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!--
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>You can't do my quest yet. Come back when you're level [LEVEL].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<!--<lineText>We've been promised supplies from Farcrag Castle, but our clansmen must be struggling to get to use through Shalemont Ravine now it is in the hands of the Connacht. Our soldiers and miners are growing hungry though, and it falls to me to provide for them. I can make a tasty Cave Stew from what can be found in this cavern, but I cannot do it alone.</lineText>-->
+<!--<lineText>We've been waiting for supplies to get here from Farcrag Castle, but our clansmen are struggling to get past the Connacht in Shalemont Ravine. The miners and guards who live and work here must eat though, and it's up to me to make some food for them. I've know what I'm going to cook, but I need some help to get the ingredients.</lineText>
+<lineText>Are you the courier from Farcrag Castle? No? Curses! We've been waiting for supplies from Farcrag for too long, but getting past the Connacht in Shalemont Ravine is just too difficult for our clansmen. Still, I'm the cook on this mining expedition, and it falls on me to feed the miners and guards who live here, whether we have supplies or not.</lineText>-->
+<lineText>Someone else come to complain about my cooking, eh? Wait... you're not from down here, are you [race]? Well, my name's Leina, and I've ended up cooking for this ungrateful lot. Now you're here, maybe you could help me - Lir knows I need it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Complaints about the food?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>COMPLAINTS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 467</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Cavern Stew</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLAINTS</lineTag>
+<lineText>We haven't got any proper food from Farcrag Castle since the Connacht came to Shalemont Ravine - it's difficult for our clansmen to get supplies past their troops, you know. All I've got to cook with now is what I can find down here in Fingal's Cave. People don't like it, sure, but it's better than going hungry!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<!--<lineText>You wish to help me? Thank you, [race], I could surely use the assistance of a brave [class]. For the stew, I need five Cave Mushrooms, three sets of Frog's Legs, and four Deep Herbs. If you bring those to me, I'll cook the stew, and I'll give you a bowl of stew for yourself, as well as some gold. Will you get the ingredients now?</lineText>-->
+<lineText>I'm going to cook a stew using some local ingredients, but I need help gathering them. I want Cave Mushrooms and Frog Legs to make the stew, and some Chasm Grass for a little fibre. If you collect these ingredients for me, I'll give you a portion of the stew. Would you like to help?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INGREDIENTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the ingredients.</choiceText>
+<choiceAction>QUEST_ADD 467</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INGREDIENTS</lineTag>
+<lineText>There are three types of ingredient that I need for the Cavern Stew. I need four Cave Mushrooms - you can find them growing all over this cavern. Next I need three Frog Legs - you can get these from the Cave Frogs that live by the river across the cavern to the south. They're a little slimy, so make sure you get a good grip on them! Finally, I need two clumps of Chasm Grass - a dark-stemmed reed that grows near the edge of the great rift to the west.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 467</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 467</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TASK</lineTag>
+<lineText>Have you got the ingredients I asked for, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 467 3</choiceAction>
+<choiceGoto>DONE_TASK_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TASK_2</lineTag>
+<!--<lineText>Well done, friend. Here is a portion of Cave Stew, and some gold for your trouble. This stew won't last long - I'm always having to make more! When you're ready, come back to me and I'll have some more work for you.</lineText>-->
+<lineText>Ah, just what I needed, [class], and fresh as you like! I'm going to cook all this and serve it up for the miners and guards. Here's a bowl of stew for you, too - if you find the frog legs a bit chewy, just close your eyes and imagine it's chicken. There are always more mouths to feed, so if you want to help me again and get another bowl, come back and talk to me tomorrow. Until then, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I'm going to make a stew using some local ingredients. I need some Cave Mushrooms and some Frog Legs to make the stew, then I'm going to add some Chasm Grass for a little fibre. Collect these ingredients and bring them back to me, and I'll give you a portion of the stew.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INGREDIENTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the ingredients.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>There are always more mouths to feed, so if you want to help me again and get another bowl, come back and talk to me tomorrow. Until then, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

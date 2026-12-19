@@ -1,0 +1,360 @@
+<!-- Nemain -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 22 1</startCondition>
+<startCondition>HAVE_ITEM 15065 1</startCondition>
+<startGoto>QUEST_1BA</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 22</startCondition>
+<startGoto>CURRENT_22</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 23 1</startCondition>
+<startGoto>QUEST_2BA</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 23</startCondition>
+<startGoto>CURRENT_23</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 24 1</startCondition>
+<startCondition>HAVE_ITEM 15066 1</startCondition>
+<startGoto>QUEST_C2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 24</startCondition>
+<startGoto>CURRENT_24</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 24</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 23</startCondition>
+<startCondition>QUEST_AVAILABLE 24</startCondition>
+<startGoto>QUEST_C</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 23</startCondition>
+<startGoto>UNAV</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 22</startCondition>
+<startCondition>QUEST_AVAILABLE 23</startCondition>
+<startGoto>QUEST_2A</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 22</startCondition>
+<startGoto>UNAV</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 22</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-->
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Three but one were there: a wife, a crone and a maiden fair. Travelled from lands beyond the sea, but landed here, these sisters three...</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>This one is Nemain, I am her too. Battle-crow girl of the gallows. Questions in mind, whether one would assist us or resist us, yet [name] looks like one who would pick the jewels from the eyes of the dead. Is that not so?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Magpie</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_1A</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>That is not so.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_1A</lineTag>
+<lineText>There was a man, a hoarder, a magpie who liked beautiful trinkets. He saw something of ours, gleaming, and sought to take it but placed his hand in the fire. Now is he all ashes. He lived here, and our item is here, in the castle. A barb, an arrowhead of silver. Reclaim it for us, and we will talk again.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the arrowhead.</choiceText>
+<choiceAction>QUEST_ADD 22</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_1BA</lineTag>
+<lineText>You have returned with our arrowhead, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes. Here you go.</choiceText>
+<choiceAction>TAKE_ITEM 15065 1</choiceAction>
+<choiceAction>STAGE_COMPLETE 22 1</choiceAction>
+<choiceGoto>QUEST_1B</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_1B</lineTag>
+<lineText>Ah, yes... sharp enough to cut tears, to cut history and regrets. Mind your fingers [name], or you may be caught on my barbs like a salmon on the line. No, but you return for other reasons. Here, we talk of tears: take this, a small bendiction for your troubles - may it soothe your woes.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_1C</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_1C</lineTag>
+<lineText>It is of little consequence, aid now or later. But maybe the way has been paved for you to assist this one again before we go. Many duties there are to perform, and time is ever difficult to master. Not now, but return soon, and we may have tasks anew.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2A</lineTag>
+<lineText>The flock comes in to roost, but still the hawk circles overhead. You wish to commit yourself again to us, do you not?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Sloan the Killer</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2B</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I do not.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2B</lineTag>
+<lineText>There was a man named Sloan. A killer who sold stolen wares to the Smugglers. He took the life from an innocent, yet she cursed him in our names. So came we across this land, to fulfill the compact and bring vengeance upon him. Now you, keen for reward, may play our part in this game, if you wish.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll take him out.</choiceText>
+<choiceAction>QUEST_ADD 23</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I don't want to kill him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2BA</lineTag>
+<lineText>The winds brough us tidings of your return, [name]. You have taught Sloan the error of his ways, yes?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 23 1</choiceAction>
+<choiceGoto>QUEST_2C</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2C</lineTag>
+<lineText>We sensed his death. It made our skins sing, teeth rattle in loose skulls. Our gratitude, your reward. Though these gloves will defend 'gainst any mace or blade, beware the arrows, for those they cannot evade.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2D</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2D</lineTag>
+<lineText>Other climes call us, from far away where you cannot follow. Soon we will take wing, but we will speak once more ere we depart tomorrow.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_22</lineTag>
+<lineText>A chest lies against a wall, hidden, forgotten but not by us. To Farcrag Castle you must go, reclaim, and return to us once more.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_23</lineTag>
+<lineText>Sloan is out there. We sense him, we smell him. Near the bandit camp he lies in hiding, perhaps sensing we are near. Dispatching some of his fellows will make him break cover.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_24</lineTag>
+<lineText>The Skull of Mirrian lies in the clutches of Disciple Ducarius. He lurks within Dustwither Catacombs under the graveyard, though the enchantments there dull my senses. You will have to explore the Catacombs yourself to find him.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>UNAV</lineTag>
+<lineText>Let us gather our thoughts, [name], for they unravel like stray threads. Attend to your training, and return when you have become more... powerful. Perhaps then we may talk once more.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_C</lineTag>
+<lineText>There was once a starling who sought to fly with the crows. We indulged her, let her fly for a while. That one, named Mirrian, wished to prove herself in a place of darkness. She fell and was lost. Now we desire something of hers, a keepsake to admire on our mantlepiece.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Starling</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_C1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_C1</lineTag>
+<lineText>Mirrian's bones lie in Dustwither Catacombs, dry and brittle with the passing of time. Her skull holds great enchantments, yet a monster called Ducarius holds it in his keeping. Reclaim the skull and we will exchange it for our final boon.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 24</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_C2</lineTag>
+<lineText>The skull is safely in your possession?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes. Here, take it.</choiceText>
+<choiceAction>STAGE_COMPLETE 24 1</choiceAction>
+<choiceAction>TAKE_ITEM 15066 1</choiceAction>
+<choiceGoto>QUEST_C3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_C3</lineTag>
+<lineText>Mirrian, who flew too high, too soon, and now we'll let your body lie. Your skull we'll keep in our possession though, a charm perhaps, a memento. In exchange for your aid, a blessing. This ring is a smybol of your bond with us. When our storm falls on the land, those who wear it may escape the wrath.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_C4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_C4</lineTag>
+<lineText>You have served Nemain and her sisters well [name]. Though your loyalty cannot yet match Dolan's, perhaps one day you may take his place by my side. But it is not for you to know what the future will bring.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>A crow looks over the field, when the battle is done. I fly to your shoulder, pick your bones clean in the setting sun. Soon we leave, but grieve not for us, for you, for we... are only beginning.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>
+
+

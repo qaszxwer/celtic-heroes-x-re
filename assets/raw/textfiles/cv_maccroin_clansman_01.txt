@@ -1,0 +1,47 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1421</startCondition>
+<startCondition>QUEST_COMPLETE 1422</startCondition>
+<startCondition>QUEST_COMPLETE 1423</startCondition>
+<startCondition>QUEST_COMPLETE 1424</startCondition>
+<startCondition>QUEST_COMPLETE 1425</startCondition>
+<startGoto>DONE_QUESTS</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The Connacht soldiers have taken everything, [class]. Our lands, our belongings... they have left us with the clothes on our backs and given the choice they would take that too.\n\nI've heard heroes are possessed of noble hearts, so please, prove what I say true and help us.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do what I can.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_QUESTS</lineTag>
+<lineText>Thank you for returning our belongings, [name]. Though our lands are still in the Connachts' grip, I feel that a change may be in the air soon enough.\n\nI will speak your name to any who will listen and will tell of your bravery. May the gods watch over you on your travels.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

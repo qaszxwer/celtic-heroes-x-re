@@ -1,0 +1,468 @@
+<xml>
+
+<start>
+	<startCondition>QUEST_COMPLETE 3454</startCondition>
+	<startCondition>QUEST_COMPLETE 3453</startCondition>
+	<startCondition>QUEST_COMPLETE 3452</startCondition>
+	<startCondition>QUEST_COMPLETE 3451</startCondition>
+	<startGoto>COME_BACK_NEXT_DAY</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3454</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3454</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3453</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3453</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3452</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3452</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3451</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3451</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3450</startCondition>
+	<startGoto>STILL_BAD_IMPS_IN_PROGRESS</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3450</startCondition>
+	<startGoto>QUEST_BAD_IMPS</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_CURRENT 3449</startCondition>
+	<startGoto>STILL_SNOWMEN_IN_PROGRESS</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3449</startCondition>
+	<startGoto>QUEST_SNOWMEN</startGoto>
+</start>
+
+
+
+
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Ho ho? your spirit shines bright, but your strength is not yet ready for what lies ahead. You must reach level 65 or lend a hand to my loyal helper Pip first. Help him restore what?s been lost, and together, we?ll see Yule shine once more.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_SNOWMEN</lineTag>
+	<lineText>You?ve done well, my friend. But the frost grows darker? and it?s time you knew the truth.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>What is it?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_SNOWMEN_2</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_SNOWMEN_2</lineTag>
+	<lineText>A dark spirit has returned to the world... Krampus.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Krampus? I've heard the name whispered in old tales, but I thought he was just a myth.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_SNOWMEN_3</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_SNOWMEN_3</lineTag>
+	<lineText>He despises joy and giving, and his purpose is cruel - to stop the gifts from ever reaching the children. If a child who has been good all year wakes to find no gift, their faith begins to waver. When belief fades, goodness falters.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>And when that happens?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_SNOWMEN_4</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_SNOWMEN_4</lineTag>
+	<lineText>Krampus waits for those moments - for the hearts that turn from light. Mischievous, forgotten, faithless children become his prey... dragged into his great sack and taken to a place where even my light cannot reach.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Then we can't let him succeed.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_SNOWMEN_5</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_SNOWMEN_5</lineTag>
+	<lineText>For if he does, Yule itself will wither. You?ve shown courage already - now I ask you to stand against the darkness.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>I will!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_SNOWMEN_6</choiceGoto>
+	</choice>
+</line>
+
+
+<!-- QUEST SNOWMEN -->
+
+
+<line>
+	<lineTag>QUEST_SNOWMEN_6</lineTag>
+	<lineText>In the chaos, even my own work has fallen behind. The reindeer, they?ve not been fed. Without them, the sleigh cannot fly. Those cursed snowmen carry what we need - their noses! Carrots, firm, perfect to feed the reindeer. Slay the snowmen and bring me their noses, so my loyal beasts may regain their strength for the great flight.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will come back with the carrots you need!</choiceText>
+		<choiceAction>QUEST_ADD 3449</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+</line>
+
+<!-- QUEST SNOWMEN IN PROGRESS -->
+
+<line>
+	<lineTag>STILL_SNOWMEN_IN_PROGRESS</lineTag>
+	<lineText>Did you manage to slay the Snowmen and gather their carrots?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3449 1</choiceCondition>
+		<choiceText>Not yet, working on it!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceCondition>STAGE_AVAILABLE 3449 1</choiceCondition>
+		<choiceText>Yes, I did. Here they are.</choiceText>
+		<choiceAction>STAGE_COMPLETE 3449 1 </choiceAction>
+		<choiceGoto>QUEST_BAD_IMPS</choiceGoto>
+	</choice>
+</line>
+
+
+<!-- QUEST BAD IMPS -->
+
+
+<line>
+	<lineTag>QUEST_BAD_IMPS</lineTag>
+	<lineText>Good work! But there is more to be done. Krampus has unleashed his Mischievous Tinselrots across the lands. Hunt them down before their greed and chaos snuff out the spirit of Yule!</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will!</choiceText>
+		<choiceAction>QUEST_ADD 3450 </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- QUEST BAD IMPS IN PROGRESS -->
+
+<line>
+	<lineTag>STILL_BAD_IMPS_IN_PROGRESS</lineTag>
+	<lineText>Did you manage to slay the Mischievous Tinselrots?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Not yet, working on it!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+<!-- QUEST HUB -->
+
+<line>
+	<lineTag>QUEST_HUB</lineTag>
+	<lineText>You?ve done well, my friend, but the work is far from over - more carrots to gather, more minions to slay, more to be done before Yule is saved!</lineText>
+	
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3451</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: Carrots for the Flight</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_DAILY_CARROTS</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3451</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3451 1</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: Carrots for the Flight</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STILL_CARROTS_IN_PROGRESS</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3451</choiceCondition>
+		<choiceCondition>STAGE_AVAILABLE 3451 1</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: Carrots for the Flight</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>CARROTS_DONE</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3452</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: The Greedy Ones Fall</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>QUEST_DAILY_BAD_IMPS</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3452</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3452 1</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: The Greedy Ones Fall</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STILL_BAD_IMPS_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3453</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Weekly: Breaking the Master?s Hold</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>GENERAL_IMP_QUEST</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3453</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3453 1</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Weekly: The Fire Ends Here</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STILL_GENERAL_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3454</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Weekly: The Great Frost Hunt</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>BOSSES_QUEST</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3454</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3454 1</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Weekly: The Great Frost Hunt</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>STILL_BOSSES_IN_PROGRESS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+
+</line>
+
+
+<!-- QUEST DAILY CARROTS -->
+
+<line>
+	<lineTag>QUEST_DAILY_CARROTS</lineTag>
+	<lineText>The Snowmen roam in Lir's Reach, Stonevale and Otherworld. Bring me their carrots, those still intact. The reindeers are hungry. In return you will get our most priced possessions Golden Jolly Jingle Tokens.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I?ll take their carrots and return with every one I can get.</choiceText>
+		<choiceAction>QUEST_ADD 3451</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<!-- QUEST DAILY CARROTS HAND IN NOT-->
+
+
+<line>
+	<lineTag>STILL_CARROTS_IN_PROGRESS</lineTag>
+	<lineText>Did you manage to gather the carrots?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Not yet, working on it!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- QUEST DAILY CARROTS HAND IN-->
+
+
+<line>
+	<lineTag>CARROTS_DONE</lineTag>
+	<lineText>Did you manage to gather the carrots?</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Yes here they are!</choiceText>
+		<choiceAction>STAGE_COMPLETE 3451 1 </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<!-- QUEST DAILY IMPS -->
+
+<line>
+	<lineTag>QUEST_DAILY_BAD_IMPS</lineTag>
+	<lineText>The Mischievous Tinselrot roam in Shalemont Ravine, Stonevale and Otherworld. Slay as many as you can! In return you will get our most priced possessions Golden Jolly Jingle Tokens. </lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>I will!</choiceText>
+		<choiceAction>QUEST_ADD 3452</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+
+<!-- QUEST WEEKLY GENERAL IMP -->
+
+
+<line>
+	<lineTag>GENERAL_IMP_QUEST</lineTag>
+	<lineText>Krampus has unleashed his general, Zarvok the Giftbreaker - a cruel commander who now leads the Mischievous Tinselrots and spreads ruin while his master weaves darker deeds afar!\n\nHe can clone himself across the lands, and you must slay him and every clone you can find!\n\nIn return you will get our most priced possessions Golden Jolly Jingle Tokens.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>I will!.</choiceText>
+		<choiceAction>QUEST_ADD 3453</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- QUEST WEEKLY GENERAL IMP STILL IN PROGRESS -->
+
+
+<line>
+	<lineTag>STILL_GENERAL_IN_PROGRESS</lineTag>
+	<lineText>Were you able to slay all clones?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Not yet, working on it!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<!-- QUEST WEEKLY BOSSES -->
+
+
+
+<line>
+	<lineTag>BOSSES_QUEST</lineTag>
+	<lineText>Dark Legacy Forces have arisen to aid Krampus?s minions, you must strike them down wherever they appear, for their power only grows if left unchecked!\n\nIn return you will get our most priced possessions Golden Jolly Jingle Tokens.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>I will!.</choiceText>
+		<choiceAction>QUEST_ADD 3454</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>STILL_BOSSES_IN_PROGRESS</lineTag>
+	<lineText>Tell me, have you struck down the Legacy Forces yet, or do their shadows still linger?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Not yet. Working on it!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+
+<!-- QUESTS ARE DONE -->
+
+<line>
+	<lineTag>COME_BACK_NEXT_DAY</lineTag>
+	<lineText>I will await your helping hand ones more tomorrow!</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+
+
+</xml>

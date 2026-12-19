@@ -1,0 +1,59 @@
+<!-- Rowan of Ardmair Luxury -->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 500000</startCondition>
+<startGoto>OPEN_ENOUGH</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I am Rowan of the clan Ardmair, [class]! Our craftsmen have fashioned some very powerful new items to celebrate the festival of Beltane; but my journey to Lir's Reach has been long and difficult so I'm only going to show them to people who have enough gold to purchase them.\n\nWhen you have at least 500,000 gold then I'll be glad to do business.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_ENOUGH</lineTag>
+<lineText>Beltane's blessings, [name]. Clearly you have reaped much gold from your adventures and the craftsmen of Ardmair have fashioned a number of powerful and exclusive new items that would be perfect for a [class] such as yourself.\n\nTell me, would a mighty hero like you be interested in these fine wares?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 12002</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>It has been delightful doing business with you, [name]. If you like what you've bought then you should return and get another item.\n\nI'll only be here during the Beltane event.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

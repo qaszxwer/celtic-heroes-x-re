@@ -1,0 +1,166 @@
+<!-- Segna the Scholar -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1891 4</startCondition>
+<startGoto>CURRENT_BLAZE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1891 3</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I've been studying the Leystones for a little while. They are all over the Celtic lands, you know. Many say they were put here by Ogma, the god of magic, back in the days of our ancestors. Did Ogma make the Ley Lines too, I wonder, or do the stones simply allow us to tap into a much older source of power? Would you like me to tell you a little about travelling with Leystones?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Leystone travel.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Leystones are ancient stones that mark key positions on the Ley Lines - powerful channels of magic that run underneath the land.\n\nHeroes like yourself can use these Ley Lines to instantaneously travel to any Leystone you've discovered. This kind of travelling is known as 'Fast-travel'.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_3</lineTag>
+<lineText>To fast-travel to another Leystone, first tap the menu button in the upper-left corner of the screen, then go to the Maps Page. You'll see a map of the area that you're currently in.\n\nThe round pins on the map represent Leystones that you have discovered, while the rectangular tabs represent links to different zones. To fast travel to a Leystone, just tap on one of the Leystone pins on the map.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_4</lineTag>
+<lineText>Leystones have to be discovered before you can fast-travel to them.\n\nYou can discover a Leystone by just getting close to it, so keep an eye out for them on your travels.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_5</lineTag>
+<lineText>Ley Lines are powerful, but as capricious as the wind. If you are weighed down with too many items, you will destabilise the Ley Lines and will be unable to travel.\n\nYou can carry ten items on you and still be able to fast-travel, but to carry any more, you'll need either a Leystone Fragment or a larger backpack.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_6</lineTag>
+<lineText>A Leystone Fragment is a single-use item that allows you to make one fast-travel regardless of the amount of items you are carrying.\n\nA backpack expansion permanently adds five slots to your backpack, so you can fast-travel with more items. You can get both Leystone Fragments and Backpack Expansions from the Item Shop.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1891 3</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_7_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 1891 3</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_7</lineTag>
+<lineText>This Leystone, in Farcrag Castle, is the exception to this rule. It is the most ancient in all Dal Riata, and lies at a confluence of the Ley Lines where the Ley energy is particularly stable.\n\nYou can fast-travel to the castle Leystone for free, no matter how many items you are carrying. Now, please excuse me - I must attend to my studies.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_7_QUEST</lineTag>
+<lineText>This Leystone, in Farcrag Castle, is the exception to this rule. This Leystone is the most ancient in all Dal Riata, and lies at a confluence of the Ley Lines where the Ley energy is particularly stable.\n\nYou can fast-travel to the castle Leystone for free, no matter how many items you are carrying. Now, please excuse me - I must attend to my studies.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<!--<lineText>Leystones are ancient stones that mark key positions on the Ley Lines. Heroes like you can use these Ley Lines to travel from one Leystone to another instantaneously. You should go and talk to Blaze the Duellist now. He knows all about duelling with other players, which may be of interest to a [class] like you. You can find him on the other side of the courtyard.</lineText>-->
+<lineText>Ancient Leystones like this one can be used to instantly travel around Dal Riata.\n\nWhen you're ready, go and talk to Blaze the Duellist. He knows all about duelling with other players, which may be of interest to a [class] like you. You can find him on the other side of the courtyard.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Leystone travel.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to Blaze.</choiceText>
+<choiceAction>STAGE_COMPLETE 1891 3</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BLAZE</lineTag>
+<lineText>You should probably go on to the final step of your tour of the Castle now. Blaze the Duellist knows all about duelling with other players, not that a noble [class] would wish to cause harm to another just for fame and glory.\n\nWhat he has to say may still be of interest to you, if only from a scholarly perspective. You can find him on the other side of the courtyard.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Blaze.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

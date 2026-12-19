@@ -1,0 +1,362 @@
+<!-- Commander Cullen
+
+Starts: 67,68,69
+Completes: 66,67,68
+ -->
+ 
+<xml>
+
+<!-- Truth will Out -->
+
+<start>
+<startCondition>STAGE_AVAILABLE 2322 6</startCondition>
+<startGoto>NEXT_TRUTH</startGoto>
+</start>
+
+<!-- Returning with Darrion's Letter -->
+<start>
+<startCondition>STAGE_AVAILABLE 66 0</startCondition>
+<startGoto>OPEN_SIMON</startGoto>
+</start>
+
+<!-- Returning with Ternstones -->
+<start>
+<startCondition>STAGE_AVAILABLE 68 1</startCondition>
+<startCondition>HAVE_ITEM 17003 6</startCondition>
+<startGoto>HAGVAR_DEAD</startGoto>
+</start>
+
+<!-- Return after killing Sneakers -->
+<start>
+<startCondition>STAGE_AVAILABLE 67 1</startCondition>
+<startGoto>RETURNED</startGoto>
+</start>
+
+<!-- Currently Killing Sneakers -->
+<start>
+<startCondition>QUEST_CURRENT 67</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!-- Currently Getting Ternstones -->
+<start>
+<startCondition>QUEST_CURRENT 68</startCondition>
+<startGoto>CURRENT_2</startGoto>
+</start>
+
+<!-- Currently going to Grey Gorge -->
+<start>
+<startCondition>QUEST_CURRENT 69</startCondition>
+<startGoto>CURRENT_3</startGoto>
+</start>
+
+<!-- On 'Luther's Judgement', after killing Luther -->
+<start>
+<startCondition>STAGE_AVAILABLE 74 3</startCondition>
+<startGoto>LUTHER_DEAD</startGoto>
+</start>
+
+<!-- On 'Luther's Judgement', going to kill Luther -->
+<start>
+<startCondition>QUEST_CURRENT 74</startCondition>
+<startGoto>LUTHER_TAUNT</startGoto>
+</start>
+
+<!-- After finishing 'Luther's Judgement' -->
+<start>
+<startCondition>QUEST_COMPLETE 74</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'To Greygorge' -->
+<start>
+<startCondition>QUEST_COMPLETE 69</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'Storming the Tower' -->
+<start>
+<startCondition>QUEST_COMPLETE 68</startCondition>
+<startGoto>HAGVAR_DEAD_2</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'Sneakers' -->
+<start>
+<startCondition>QUEST_COMPLETE 67</startCondition>
+<startGoto>RETURNED_2</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'Commander Cullen' -->
+<start>
+<startCondition>QUEST_COMPLETE 66</startCondition>
+<startGoto>OPEN_BRUCE_2</startGoto>
+</start>
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Yes, [class]? What can I do for you?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SIMON</lineTag>
+<lineText>You've found Ranger Camryn, have you [class]? Well done, I had feared his whole unit to be lost.\n\nWait, what's that you have there?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>A letter.</choiceText>
+<choiceAction>STAGE_COMPLETE 66 0</choiceAction>
+<choiceGoto>OPEN_BRUCE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BRUCE_2</lineTag>
+<lineText>A letter, you say, [name]? Taken from the body of Ranger Darrion? But Darrion was always such a loyal member of our Clan...\n\nThe letter says: "Darrion. Lead the scouts to their death, then return to me for your orders. C." Who could C. be? Is it a rank, I wonder? Or a name? I will investigate this matter further. For now, I have need of your abilities.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Pitfighters</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BRUCE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BRUCE_3</lineTag>
+<lineText>To the West, this camp is only accessible by a single bridge. A bridge which we have defended well.\n\nI have reason to believe that a number of Pitfighters - survivors of the Connacht Army's havoc pits - are going to try to breach our defences and infiltrate our camp.\n\nI've seen eight of these Pitfighters on the other side of the river - I need you to kill them, and then report back to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm on my way.</choiceText>
+<choiceAction>QUEST_ADD 67</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HOW_2</lineTag>
+<lineText>Most enemies will only attack you if you get too close to them. By keeping your distance from your foes, you can sneak into areas that are ordinarily difficult to get to.\n\nOf course, you could just hack your way to you goal instead. It's up to you.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNED</lineTag>
+<lineText>You've returned, [name]. Bloody, I see, but far from broken.\n\nTell me, have you defeated the Pitfighters?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 67 1</choiceAction>
+<choiceGoto>RETURNED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNED_2</lineTag>
+<lineText>Good, good. That should keep our enemies on the other side of the river for the time being.\n\nI have disturbing news though. We have seen a number of enemy mages making their way towards the watchtower on top of the cliff to the Southwest of here. I have reason to believe they're preparing a mighty spell - to call down the powers of the heavens upon us!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Storming the Tower</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RETURNED_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNED_3</lineTag>
+<lineText>I've heard that Connacht Stonebearers carry gems called Ternstones which are used to focus elemental spells.\n\nThey are taking them to the Battlemages at the Clifftop Watchtower on the West side of Shalemont Ravine who can use them to summon an arcane lightning storm to strike down our forces and burn our encampments to the ground!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What do you need?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RETURNED_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNED_4</lineTag>
+<lineText>I need you to defeat the Stonebearers and recover enough Ternstones from them to stop the spell - six should be enough.\n\nCan you do it, [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 68</choiceAction>
+<choiceGoto>QUEST_2</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>QUEST_2</lineTag>
+<lineText>Oh, one more thing. I've been thinking who might have written Darrion's letter.\n\nThe mysterious 'C', do you remember? Well, I don't want to point fingers, but I'd keep a close eye on Commander Chase, if I were you. She claims to be from Clan MacLir, but I've never seen her before.\n\nI'm not making any accusations of course... just tread carefully, and watch your back.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD</lineTag>
+<lineText>You're alive, [name]. I didn't... well, praise the Daghda you're still alive! I'm sure it wasn't an easy job though.\n\nTell me, do you have the Ternstones?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I do, here they are.</choiceText>
+<choiceAction>STAGE_COMPLETE 68 1</choiceAction>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_2</lineTag>
+<lineText>Truly, you have the capacity to surprise even an old soldier like myself. The loss of these Ternstones will seriously set back our enemies' plans. It is time to press on into enemy territory now, [name].\n\nCan I count on your for another important mission?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>To Grey Gorge</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_3</lineTag>
+<lineText>A little while ago, I sent a sizeable warband of warriors - along with the last of our clan mages - to retake the bridge south of here, near to a place called Grey Gorge.\n\nThey haven't reported back, so I can only assume that everything has not gone entirely according to plan. I need you to go to Grey Gorge, find the missing warband, and find out what happened.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find them.</choiceText>
+<choiceAction>QUEST_ADD 69</choiceAction>
+<choiceGoto>HAGVAR_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_4</lineTag>
+<lineText>Excellent, I knew I could rely on you. Be careful though, this will take you deep into enemy territory. You can get to Grey Gorge by crossing the bridge to the west, then heading south. I will continue my investigations into the plot against our clan in your absence. Good luck, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I saw the Connacht Pitfighters amongst the Kerns and Bowmen on the far side of the river from here, just across the bridge at the West of our encampment. You might have to kill a few of the Kerns or Bowmen before the Pitfighters reveal themselves!\n\nI saw eight Pitfighters, so I need you to find and kill eight of them, then return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm on it.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2</lineTag>
+<lineText>The Connacht Stonebearers are using a magic gem called a Ternstone to help them power a mighty spell of destruction. You'll find the Stonebearers on the route up to the Clifftop Watchtower, at the West side of the ravine.\n\nRecover six Ternstones, then bring them back to me. You may have to dispose of a few of their comrades before the Stonebearers show themselves.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm on it.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_3</lineTag>
+<lineText>A large war party of our troops has been sent down to retake the southern crossing, but they haven't reported back. I need you to go and find any survivors, and find out what happened.\n\nThey're likely to be somewhere near the Grey Gorge Leystone. You can get there by crossing the bridge just west of us, and heading south.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm on my way.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LUTHER_TAUNT</lineTag>
+<lineText>Curse you, [class]! I knew you were trouble from the first moment I set eyes on you.\n\nWell you might have stopped me, but you'll not defeat Luther. He'll burn you to cinders and run you through with shards of ice, mark my words! The brothers of Mac Roth shall triumph in the end, and Dal Riata shall be ours!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>We'll see.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Quiet, you filthy dog!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>(Say nothing).</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LUTHER_DEAD</lineTag>
+<lineText>You... you killed Luther.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>He wasn't so tough.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I... I don't want to end up with my head on a spike!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Too late, Cullen.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Truth will Out -->
+
+<line>
+<lineTag>NEXT_TRUTH</lineTag>
+<lineText>Back I see, [race] scum. You seem to be troubled.\n\nHave our proud Connacht forces seeded other places, have our spies been feeding our allies with information whilst hiding the truth from your useless forces?\n\nYou think I'll tell you anything, anything, [class], you'd be wrong.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>You've said enough.</choiceText>
+<choiceAction>STAGE_COMPLETE 2322 6</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

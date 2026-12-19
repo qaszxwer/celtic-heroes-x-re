@@ -1,0 +1,148 @@
+<xml>
+
+<!-- Apprentice Aria -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 2592</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 2592 3</startCondition>
+<startGoto>CURRENT_WISP_ROBENA</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2592 3</startCondition>
+<startGoto>DONE_WISP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 2592 1</startCondition>
+<startCondition>STAGE_CURRENT 2592 2</startCondition>
+<startGoto>CURRENT_WISP_CAST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2592 1</startCondition>
+<startGoto>CURRENT_WISP</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hello [class]!\n\nOh this? Don't pay it any heed, I'm just practicing some summoning magics, I'll have it under control soon!\n\n...at least I hope so.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>If you're sure...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Wisp Taming -->
+
+<line>
+<lineTag>CURRENT_WISP</lineTag>
+<lineText>[class], stand back!\n\nI've got this under control, I just need to calm it down...</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Rhun sent me to help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_WISP_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WISP_2</lineTag>
+<lineText>Oh thank goodness, that wool-headed fool actually managed to do something useful for once!\n\nHow exactly do you intend to help me?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Natural Divination.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_WISP_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WISP_3</lineTag>
+<lineText>That's...not actually a terrible idea!\n\nGive it a shot [class], it can't get any worse than this at least!\n\n[FFFF33]Cast Natural Divination on the Soarspark Spirit to try and soothe it.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider it done!</choiceText>
+<choiceAction>STAGE_COMPLETE 2592 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_WISP</lineTag>
+<lineText>The spirit seems to have calmed down!\n\nFantastic work [class], not that you could have done it without me of course...</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Uh-huh...</choiceText>
+<choiceAction>STAGE_COMPLETE 2592 3</choiceAction>
+<choiceGoto>END_WISP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_WISP</lineTag>
+<lineText>Now that the Soarspark has calmed down I should have no trouble reversing the summoning and sending it back.\n\nDid you say Druid Robena had sent you? [FFFF33]You should return to her, to consolidate what you've learnt here today.[-]\n\nNow...how did that unsummoning chant go...</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll leave you to it!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Illia...lycea...incanta...voltaxia...\n\nNo no, that's not it...\n\nMust be...</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_WISP_CAST</lineTag>
+<lineText>Well go on then [class], we don't have much time!\n\n[FFFF33]Cast Natural Divination on the Spirit to see if you can calm it down![-] </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>At once!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WISP_ROBENA</lineTag>
+<lineText>Still here [class]?\n\n[FFFF33]You should return to Druid Robena to consolidate what you've learnt, while it's still fresh in your mind![-]\n\nNow how did that unsummoning chant go...</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>At once!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+
+</xml>

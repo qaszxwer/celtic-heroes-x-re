@@ -1,0 +1,161 @@
+<!-- Branwal the Troubador -->
+
+<xml>
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 2645</startCondition>
+<startGoto>POSTCOMP_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2645 1</startCondition>
+<startGoto>DONE_GOLD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2645</startCondition>
+<startGoto>CURRENT_GOLD</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_LESS_THAN 6</startCondition>
+<startGoto>OPEN_ABILITIES_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2645</startCondition>
+<startGoto>OPEN_GOLD</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I'm Branwal the Bard, [class], and I make my money from playing music and singing fine ballads to the passers by.\n\nYou seem a more heroic type so I'm sure there is something else you would rather be up to.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Play on!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ABILITIES_NOT</lineTag>
+<lineText>I'm Branwal the Bard, [class], and I make my money from playing music and singing fine ballads to the passers by.\n\nYou seem a more heroic type but [FFFF33]you don't appear to be ready for my training. So please return to me when you are [00CCFF]Level 6[-].[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Golden Opportunity Gold Boost Ability Quest -->
+
+<line>
+<lineTag>OPEN_GOLD</lineTag>
+<lineText>I'm Branwal the Bard, [class], and I make my money from playing music and singing fine ballads to the passers by.\n\nOnce another hero like yourself told me a secret to getting more gold and you seem a more heroic type, so I'll bet you want to learn the Treasure Hunter ability, aiding your chances of getting a lucky gold boost in battle.\n\nInterested?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Golden Opportunity.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GOLD_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GOLD_2</lineTag>
+<lineText>There are some special enemies around the world, ones who drop more gold and whose name seems to reflect that fact.\n\nIn every larger group of monsters there is usually one who drops more gold than any of the others.\n\n[FFFF33]Find one of those enemies, defeat them and then return to me. [-] When you do I will teach you the [FFFF33]Treasure Hunter[-] ability.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Sounds easy to do.</choiceText>
+<choiceAction>QUEST_ADD 2645</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GOLD</lineTag>
+<lineText>Have you defeated a golden enemy, [name]?\n\nThe chink of coin in your pocket seems to suggest so.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have indeed.</choiceText>
+<choiceAction>STAGE_COMPLETE 2645 1</choiceAction>
+<choiceAction>LEARN_ABILITY 31 0</choiceAction>
+<choiceGoto>DONE_GOLD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GOLD_2</lineTag>
+<lineText>Then I am delighted to grant you the [FFFF33]Treasure Hunter[-] ability.\n\nThe more you attack enemies the greater the chance the ability will trigger and, if that's the case, it will also slowly improve.\n\nNow, I have paying visitors to play for so you'd better shoot off.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll take my leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Postcomp all -->
+
+<line>
+<lineTag>POSTCOMP_QUEST</lineTag>
+<lineText>Well, [name], I've trained you in all I know but there are others in the castle who can train you in other special abilities and, to let you into a secret, there are new abilities that are taught by the gods.\n\nSo any time you see a statue to a god you should find out how to make an offering, learning an ability once those offerings have been made.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks, Branwal.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_GOLD</lineTag>
+<lineText>In every larger group of monsters and enemies there is usually one who drops more gold than any of the others.\n\nIf you find one of those enemies and defeat them, then return to me, I will teach you the Treasure Hunter ability.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks, Branwal.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,1334 @@
+<!-- Griga the Warden -->
+
+<xml>
+
+<!-- NEW STUFF -->
+
+<stringSub originalString="CLASS_GOD">
+<stringSubLine className = "WARRIOR" replacementString="[CC00FF]Camulus[-]"/>
+<stringSubLine className = "DRUID" replacementString="[CC00FF]Druantia[-]"/>
+<stringSubLine className = "RANGER" replacementString="[CC00FF]Flydais[-]"/>
+<stringSubLine className = "MAGE" replacementString="[CC00FF]Nechtan[-]"/>
+<stringSubLine className = "ROGUE" replacementString="[CC00FF]Lugh[-]"/>
+</stringSub>
+
+    <stringSub originalString="SEWERS_PIECE">
+        <stringSubLine replacementString="Grand Meteoric Crystal"/>
+    </stringSub>
+
+<start>
+<startCondition>CLASS WARRIOR</startCondition>
+<startCondition>QUEST_COMPLETE 121</startCondition>
+<startCondition>QUEST_COMPLETE 126</startCondition>
+<startCondition>QUEST_COMPLETE 131</startCondition>
+<startCondition>QUEST_COMPLETE 136</startCondition>
+<startCondition>QUEST_COMPLETE 141</startCondition>
+<startGoto>POSTCOMP_METEOR_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS DRUID</startCondition>
+<startCondition>QUEST_COMPLETE 122</startCondition>
+<startCondition>QUEST_COMPLETE 127</startCondition>
+<startCondition>QUEST_COMPLETE 132</startCondition>
+<startCondition>QUEST_COMPLETE 137</startCondition>
+<startCondition>QUEST_COMPLETE 142</startCondition>
+<startGoto>POSTCOMP_METEOR_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS RANGER</startCondition>
+<startCondition>QUEST_COMPLETE 123</startCondition>
+<startCondition>QUEST_COMPLETE 128</startCondition>
+<startCondition>QUEST_COMPLETE 133</startCondition>
+<startCondition>QUEST_COMPLETE 138</startCondition>
+<startCondition>QUEST_COMPLETE 143</startCondition>
+<startGoto>POSTCOMP_METEOR_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>QUEST_COMPLETE 124</startCondition>
+<startCondition>QUEST_COMPLETE 129</startCondition>
+<startCondition>QUEST_COMPLETE 134</startCondition>
+<startCondition>QUEST_COMPLETE 139</startCondition>
+<startCondition>QUEST_COMPLETE 144</startCondition>
+<startGoto>POSTCOMP_METEOR_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS ROGUE</startCondition>
+<startCondition>QUEST_COMPLETE 125</startCondition>
+<startCondition>QUEST_COMPLETE 130</startCondition>
+<startCondition>QUEST_COMPLETE 135</startCondition>
+<startCondition>QUEST_COMPLETE 140</startCondition>
+<startCondition>QUEST_COMPLETE 145</startCondition>
+<startGoto>POSTCOMP_METEOR_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 141</startCondition>
+<startGoto>POSTCOMP_METEOR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 142</startCondition>
+<startGoto>POSTCOMP_METEOR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 143</startCondition>
+<startGoto>POSTCOMP_METEOR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 144</startCondition>
+<startGoto>POSTCOMP_METEOR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 145</startCondition>
+<startGoto>POSTCOMP_METEOR</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS WARRIOR</startCondition>
+<startCondition>STAGE_AVAILABLE 141 6</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS WARRIOR</startCondition>
+<startCondition>STAGE_AVAILABLE 141 5</startCondition>
+<startCondition>HAVE_ITEM 17763 3</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS WARRIOR</startCondition>
+<startCondition>STAGE_AVAILABLE 141 4</startCondition>
+<startCondition>HAVE_ITEM 17738 3</startCondition>
+<startCondition>HAVE_ITEM 17763 3</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS WARRIOR</startCondition>
+<startCondition>STAGE_AVAILABLE 141 3</startCondition>
+<startCondition>HAVE_ITEM 17738 3</startCondition>
+<startCondition>HAVE_ITEM 17763 3</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS DRUID</startCondition>
+<startCondition>STAGE_AVAILABLE 142 6</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS DRUID</startCondition>
+<startCondition>STAGE_AVAILABLE 142 5</startCondition>
+<startCondition>HAVE_ITEM 17764 3</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS DRUID</startCondition>
+<startCondition>STAGE_AVAILABLE 142 4</startCondition>
+<startCondition>HAVE_ITEM 17739 3</startCondition>
+<startCondition>HAVE_ITEM 17764 3</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS DRUID</startCondition>
+<startCondition>STAGE_AVAILABLE 142 3</startCondition>
+<startCondition>HAVE_ITEM 17739 3</startCondition>
+<startCondition>HAVE_ITEM 17764 3</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS RANGER</startCondition>
+<startCondition>STAGE_AVAILABLE 143 6</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS RANGER</startCondition>
+<startCondition>STAGE_AVAILABLE 143 5</startCondition>
+<startCondition>HAVE_ITEM 17765 3</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS RANGER</startCondition>
+<startCondition>STAGE_AVAILABLE 143 4</startCondition>
+<startCondition>HAVE_ITEM 17740 3</startCondition>
+<startCondition>HAVE_ITEM 17765 3</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS RANGER</startCondition>
+<startCondition>STAGE_AVAILABLE 143 3</startCondition>
+<startCondition>HAVE_ITEM 17740 3</startCondition>
+<startCondition>HAVE_ITEM 17765 3</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>STAGE_AVAILABLE 144 6</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>STAGE_AVAILABLE 144 5</startCondition>
+<startCondition>HAVE_ITEM 17766 3</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>STAGE_AVAILABLE 144 4</startCondition>
+<startCondition>HAVE_ITEM 17741 3</startCondition>
+<startCondition>HAVE_ITEM 17766 3</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>STAGE_AVAILABLE 144 3</startCondition>
+<startCondition>HAVE_ITEM 17741 3</startCondition>
+<startCondition>HAVE_ITEM 17766 3</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS ROGUE</startCondition>
+<startCondition>STAGE_AVAILABLE 145 6</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS ROGUE</startCondition>
+<startCondition>STAGE_AVAILABLE 145 5</startCondition>
+<startCondition>HAVE_ITEM 17767 3</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS ROGUE</startCondition>
+<startCondition>STAGE_AVAILABLE 145 4</startCondition>
+<startCondition>HAVE_ITEM 17742 3</startCondition>
+<startCondition>HAVE_ITEM 17767 3</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS ROGUE</startCondition>
+<startCondition>STAGE_AVAILABLE 145 3</startCondition>
+<startCondition>HAVE_ITEM 17742 3</startCondition>
+<startCondition>HAVE_ITEM 17767 3</startCondition>
+<startCondition>HAVE_ITEM 34962 1</startCondition>
+<startGoto>GOT_ITEMS_METEOR_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 141</startCondition>
+<startGoto>CURRENT_METEOR_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 142</startCondition>
+<startGoto>CURRENT_METEOR_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 143</startCondition>
+<startGoto>CURRENT_METEOR_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 144</startCondition>
+<startGoto>CURRENT_METEOR_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 145</startCondition>
+<startGoto>CURRENT_METEOR_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 141</startCondition>
+<startGoto>OPEN_QUEST_METEOR_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 142</startCondition>
+<startGoto>OPEN_QUEST_METEOR_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 143</startCondition>
+<startGoto>OPEN_QUEST_METEOR_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 144</startCondition>
+<startGoto>OPEN_QUEST_METEOR_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 145</startCondition>
+<startGoto>OPEN_QUEST_METEOR_ROGUE</startGoto>
+</start>
+
+<!-- OLD STUFF -->
+
+<start>
+<startCondition>QUEST_COMPLETE 93</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 93 3</startCondition>
+<startCondition>STAGE_AVAILABLE 93 4</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startCondition>HAVE_ITEM 17313 2</startCondition>
+<startGoto>GOT_FRAGS_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 93 3</startCondition>
+<startCondition>STAGE_AVAILABLE 93 4</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startCondition>HAVE_ITEM 17313 2</startCondition>
+<startGoto>GOT_FRAGS_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 93 3</startCondition>
+<startCondition>STAGE_AVAILABLE 93 4</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startCondition>HAVE_ITEM 17313 2</startCondition>
+<startGoto>GOT_FRAGS_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 93 3</startCondition>
+<startCondition>STAGE_AVAILABLE 93 4</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>HAVE_ITEM 17313 2</startCondition>
+<startGoto>GOT_FRAGS_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 93 3</startCondition>
+<startCondition>STAGE_AVAILABLE 93 4</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startCondition>HAVE_ITEM 17313 2</startCondition>
+<startGoto>GOT_FRAGS_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 93 2</startCondition>
+<startCondition>STAGE_AVAILABLE 93 3</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startCondition>HAVE_ITEM 17311 2</startCondition>
+<startCondition>HAVE_ITEM 17313 2</startCondition>
+<startGoto>GOT_FRAGS_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 93 2</startCondition>
+<startCondition>STAGE_AVAILABLE 93 3</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startCondition>HAVE_ITEM 17311 2</startCondition>
+<startCondition>HAVE_ITEM 17313 2</startCondition>
+<startGoto>GOT_FRAGS_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 93 2</startCondition>
+<startCondition>STAGE_AVAILABLE 93 3</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startCondition>HAVE_ITEM 17311 2</startCondition>
+<startCondition>HAVE_ITEM 17313 2</startCondition>
+<startGoto>GOT_FRAGS_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 93 2</startCondition>
+<startCondition>STAGE_AVAILABLE 93 3</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>HAVE_ITEM 17311 2</startCondition>
+<startCondition>HAVE_ITEM 17313 2</startCondition>
+<startGoto>GOT_FRAGS_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 93 2</startCondition>
+<startCondition>STAGE_AVAILABLE 93 3</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startCondition>HAVE_ITEM 17311 2</startCondition>
+<startCondition>HAVE_ITEM 17313 2</startCondition>
+<startGoto>GOT_FRAGS_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 93 2</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startCondition>HAVE_ITEM 17311 2</startCondition>
+<startCondition>HAVE_ITEM 17313 2</startCondition>
+<startGoto>GOT_FRAGS_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 93 2</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startCondition>HAVE_ITEM 17311 2</startCondition>
+<startCondition>HAVE_ITEM 17313 2</startCondition>
+<startGoto>GOT_FRAGS_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 93 2</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startCondition>HAVE_ITEM 17311 2</startCondition>
+<startCondition>HAVE_ITEM 17313 2</startCondition>
+<startGoto>GOT_FRAGS_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 93 2</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>HAVE_ITEM 17311 2</startCondition>
+<startCondition>HAVE_ITEM 17313 2</startCondition>
+<startGoto>GOT_FRAGS_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 93 2</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startCondition>HAVE_ITEM 17311 2</startCondition>
+<startCondition>HAVE_ITEM 17313 2</startCondition>
+<startGoto>GOT_FRAGS_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 93</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 93</startCondition>
+<startCondition>CLASS WARRIOR</startCondition>
+<startGoto>OPEN_QUEST_WARRIOR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 93</startCondition>
+<startCondition>CLASS DRUID</startCondition>
+<startGoto>OPEN_QUEST_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 93</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>OPEN_QUEST_RANGER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 93</startCondition>
+<startCondition>CLASS MAGE</startCondition>
+<startGoto>OPEN_QUEST_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 93</startCondition>
+<startCondition>CLASS ROGUE</startCondition>
+<startGoto>OPEN_QUEST_ROGUE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 94 0</startCondition>
+<startGoto>OPEN_TWO</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition> </startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_ONE</lineTag>
+<lineText>I am charged with protecting the mighty breastplates given to us Wardens by the gods. You are a [class] of great promise. If our paths cross again I will share these treasures with you.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Who are you?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WHO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WHO</lineTag>
+<lineText>I am Griga, of the Wardens of Dal Riata. Our order was formed by [FF33CC]Nuada[-], king of the gods, to guard the Otherworld prison of the evil [FF33CC]Crom Cruach[-]. For over a thousand years we maintained our vigil, until... I'm sorry, [class], I cannot bring myself to relive those memories.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TWO</lineTag>
+<lineText>The Wardens have been waiting for you, [name]. Please speak to our leader, [00CC00]Oisin[-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Warrior -->
+
+<line>
+<lineTag>OPEN_QUEST_WARRIOR</lineTag>
+<lineText>Good day, [name]. It is an honour to have you aid us. My name is Warden Griga and I am charged with keeping the Bloodstrike Breastplate, that was once worn by the great Warden, Bloodstrike the Brave. This breastplate has been blessed by the god [CLASS_GOD], and will protect you from the Chaos damage dealt by our most powerful foes.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Warden Griga</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_WARRIOR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_WARRIOR</lineTag>
+<lineText>We must recover the Disc Fragments before the Bloodgrove Druids can gather enough of them to free [FF33CC]Crom Cruach[-]. To show that you have the strength to wear the Bloodstrike Breastplate, I need you to bring me two [FFFF33]Elm Disc Fragments[-] and two [FFFF33]Dragon Disc Fragments[-]. Will you do this?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the fragments.</choiceText>
+<choiceAction>QUEST_ADD 93</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_FRAGS_WARRIOR</lineTag>
+<lineText>Greetings, [name]. I am glad to see you safe and well. Do you have the Disc Fragments?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have them.</choiceText>
+<choiceAction>STAGE_COMPLETE 93 2</choiceAction>
+<choiceAction>STAGE_COMPLETE 93 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 93 4</choiceAction>
+<choiceGoto>GOT_FRAGS_2_WARRIOR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_FRAGS_2_WARRIOR</lineTag>
+<lineText>Then you have done a great service for all of Dal Riata, and I am proud to hand over the Bloodstrike Breastplate to you. This breastplate has been blessed by the god [CLASS_GOD], and will protect you from the Chaos damage dealt by our most powerful foes. Go now, with the blessing of the Wardens.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Druid -->
+
+<line>
+<lineTag>OPEN_QUEST_DRUID</lineTag>
+<lineText>Good day, [name]. It is an honour to have you aid us. My name is Warden Griga and I am charged with keeping the Goldsong Robe, that was once worn by the great Warden, Goldsong the Wise. This robe has been blessed by the god [CLASS_GOD], and will protect you from the Chaos damage dealt by our most powerful foes.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Warden Griga</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_DRUID</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_DRUID</lineTag>
+<lineText>We must recover the Disc Fragments before the Bloodgrove Druids can gather enough of them to free [FF33CC]Crom Cruach[-]. To show that you have the strength to wear the Goldsong Robe, I need you to bring me two [FFFF33]Elm Disc Fragments[-] and two [FFFF33]Dragon Disc Fragments[-]. Will you do this?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the fragments.</choiceText>
+<choiceAction>QUEST_ADD 93</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_FRAGS_DRUID</lineTag>
+<lineText>Greetings, [name]. I am glad to see you safe and well. Do you have the Disc Fragments?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have them.</choiceText>
+<choiceAction>STAGE_COMPLETE 93 2</choiceAction>
+<choiceAction>STAGE_COMPLETE 93 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 93 4</choiceAction>
+<choiceGoto>GOT_FRAGS_2_DRUID</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_FRAGS_2_DRUID</lineTag>
+<lineText>Then you have done a great service for all of Dal Riata, and I am proud to hand over the Goldsong Robe to you. This robe has been blessed by the god [CLASS_GOD], and will protect you from the Chaos damage dealt by our most powerful foes. Go now, with the blessing of the Wardens.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Ranger -->
+
+<line>
+<lineTag>OPEN_QUEST_RANGER</lineTag>
+<lineText>Good day, [name]. It is an honour to have you aid us. My name is Warden Griga and I am charged with keeping the Greythorn Cuirass, that was once worn by the great Warden, Greythorn the Vigilant. This cuirass has been blessed by the god [CLASS_GOD], and will protect you from the Chaos damage dealt by our most powerful foes.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Warden Griga</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_RANGER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_RANGER</lineTag>
+<lineText>We must recover the Disc Fragments before the Bloodgrove Druids can gather enough of them to free [FF33CC]Crom Cruach[-]. To show that you have the strength to wear the Greythorn Cuirass, I need you to bring me two [FFFF33]Elm Disc Fragments[-] and two [FFFF33]Dragon Disc Fragments[-]. Will you do this?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the fragments.</choiceText>
+<choiceAction>QUEST_ADD 93</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_FRAGS_RANGER</lineTag>
+<lineText>Greetings, [name]. I am glad to see you safe and well. Do you have the Disc Fragments?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have them.</choiceText>
+<choiceAction>STAGE_COMPLETE 93 2</choiceAction>
+<choiceAction>STAGE_COMPLETE 93 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 93 4</choiceAction>
+<choiceGoto>GOT_FRAGS_2_RANGER</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_FRAGS_2_RANGER</lineTag>
+<lineText>Then you have done a great service for all of Dal Riata, and I am proud to hand over the Greythorn Cuirass to you. This cuirass has been blessed by the god [CLASS_GOD], and will protect you from the Chaos damage dealt by our most powerful foes. Go now, with the blessing of the Wardens.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Mage -->
+
+<line>
+<lineTag>OPEN_QUEST_MAGE</lineTag>
+<lineText>Good day, [name]. It is an honour to have you aid us. My name is Warden Griga and I am charged with keeping the Loremantle Gown, that was once worn by the great Warden, Loremantle the Learned. This gown has been blessed by the god [CLASS_GOD], and will protect you from the Chaos damage dealt by our most powerful foes.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Warden Griga</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_MAGE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_MAGE</lineTag>
+<lineText>We must recover the Disc Fragments before the Bloodgrove Druids can gather enough of them to free [FF33CC]Crom Cruach[-]. To show that you have the strength to wear the Loremantle Gown, I need you to bring me two [FFFF33]Elm Disc Fragments[-] and two [FFFF33]Dragon Disc Fragments[-]. Will you do this?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the fragments.</choiceText>
+<choiceAction>QUEST_ADD 93</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_FRAGS_MAGE</lineTag>
+<lineText>Greetings, [name]. I am glad to see you safe and well. Do you have the Disc Fragments?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have them.</choiceText>
+<choiceAction>STAGE_COMPLETE 93 2</choiceAction>
+<choiceAction>STAGE_COMPLETE 93 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 93 4</choiceAction>
+<choiceGoto>GOT_FRAGS_2_MAGE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_FRAGS_2_MAGE</lineTag>
+<lineText>Then you have done a great service for all of Dal Riata, and I am proud to hand over the Loremantle Gown to you. This gown has been blessed by the god [CLASS_GOD], and will protect you from the Chaos damage dealt by our most powerful foes. Go now, with the blessing of the Wardens.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Rogue -->
+
+<line>
+<lineTag>OPEN_QUEST_ROGUE</lineTag>
+<lineText>Good day, [name]. It is an honour to have you aid us. My name is Warden Griga and I am charged with keeping the Moonshadow Jerkin, that was once worn by the great Warden, Moonshadow the Swift. This jerkin has been blessed by the god [CLASS_GOD], and will protect you from the Chaos damage dealt by our most powerful foes.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Warden Griga</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ROGUE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ROGUE</lineTag>
+<lineText>We must recover the Disc Fragments before the Bloodgrove Druids can gather enough of them to free [FF33CC]Crom Cruach[-]. To show that you have the strength to wear the Moonshadow Jerkin, I need you to bring me two [FFFF33]Elm Disc Fragments[-] and two [FFFF33]Dragon Disc Fragments[-]. Will you do this?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the fragments.</choiceText>
+<choiceAction>QUEST_ADD 93</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_FRAGS_ROGUE</lineTag>
+<lineText>Greetings, [name]. I am glad to see you safe and well. Do you have the Disc Fragments?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have them.</choiceText>
+<choiceAction>STAGE_COMPLETE 93 2</choiceAction>
+<choiceAction>STAGE_COMPLETE 93 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 93 4</choiceAction>
+<choiceGoto>GOT_FRAGS_2_ROGUE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_FRAGS_2_ROGUE</lineTag>
+<lineText>Then you have done a great service for all of Dal Riata, and I am proud to hand over the Moonshadow Jerkin to you. This jerkin has been blessed by the god [CLASS_GOD], and will protect you from the Chaos damage dealt by our most powerful foes. Go now, with the blessing of the Wardens.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>Bring me two [FFFF33]Elm Disc Fragments[-] and two [FFFF33]Dragon Disc Fragments[-], [name]. I think it likely that you will find them in Stonevale, for that is where the Bloodgrove Druids have made their lair.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have done a great service for all Dal Riata today, [name]. Though many Wardens have made the journey to the Blessed Isles, I know they will be watching you with pride.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- NEW STUFF -->
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_WARRIOR</lineTag>
+<lineText>Greetings once again [class]. [FF33CC]Camulus[-], god of the sky, foretold that you would return to help us! Dal Riata is beset by a new type of foe - creatures imbued with dark powers from beyond our own world!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Astral Breastplate</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_METEOR_WARRIOR_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_WARRIOR_2</lineTag>
+<lineText>We saw a falling star cross the sky a few nights ago. It split into many pieces as it fell, and scattered Lir's Reach with astral rocks and other artifacts from the heavens. Many of these pieces struck creatures as they fell to the earth. These creatures have grown to a vast size, their skin turning red as the unnatural energies of the falling star course through their blood.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_METEOR_WARRIOR_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_WARRIOR_3</lineTag>
+<lineText>Now these creatures are on the rampage! We must slay these powerful foes to restore order to the land. As a reward, if you retrieve the meteoric artifacts embedded in the bodies of these foes, I will use them to forge a powerful breastplate for you, boosted with the might of the heavens!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What artifacts do I need?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_METEOR_WARRIOR_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_WARRIOR_4</lineTag>
+<lineText>To make your new breastplate I need you to retrieve three [FFFF33]Red Remnants of Space[-], for the lining; three [FFFF33]Mind Tablets of Slate[-], for the tough exterior; and a [SEWERS_PIECE] to boost the enchantments. So, can you help me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the artifacts.</choiceText>
+<choiceAction>QUEST_ADD 141</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't do it right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_DRUID</lineTag>
+<lineText>Greetings once again [class]. [FF33CC]Camulus[-], god of the sky, foretold that you would return to help us! Dal Riata is beset by a new type of foe - creatures imbued with dark powers from beyond our own world!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Cosmic Robe</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_METEOR_DRUID_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_DRUID_2</lineTag>
+<lineText>We saw a falling star cross the sky a few nights ago. It split into many pieces as it fell, and scattered Lir's Reach with astral rocks and other artifacts from the heavens. Many of these pieces struck creatures as they fell to the earth. These creatures have grown to a vast size, their skin turning red as the unnatural energies of the falling star course through their blood.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_METEOR_DRUID_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_DRUID_3</lineTag>
+<lineText>Now these creatures are on the rampage! We must slay these powerful foes to restore order to the land. As a reward, if you retrieve the meteoric artifacts embedded in the bodies of these foes, I will use them to weave a powerful robe for you, boosted with the might of the heavens!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What artifacts do I need?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_METEOR_DRUID_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_DRUID_4</lineTag>
+<lineText>To make your new robe I need you to retrieve three [FFFF33]Green Remnants of Space[-], for the lining; three [FFFF33]Mind Tablets of Granite[-], for the tough exterior; and a [SEWERS_PIECE] to boost the enchantments. So, can you help me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the artifacts.</choiceText>
+<choiceAction>QUEST_ADD 142</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't do it right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_RANGER</lineTag>
+<lineText>Greetings once again [class]. [FF33CC]Camulus[-], god of the sky, foretold that you would return to help us! Dal Riata is beset by a new type of foe - creatures imbued with dark powers from beyond our own world!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Lunar Cuirass</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_METEOR_RANGER_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_RANGER_2</lineTag>
+<lineText>We saw a falling star cross the sky a few nights ago. It split into many pieces as it fell, and scattered Lir's Reach with astral rocks and other artifacts from the heavens. Many of these pieces struck creatures as they fell to the earth. These creatures have grown to a vast size, their skin turning red as the unnatural energies of the falling star course through their blood.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_METEOR_RANGER_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_RANGER_3</lineTag>
+<lineText>Now these creatures are on the rampage! We must slay these powerful foes to restore order to the land. As a reward, if you retrieve the meteoric artifacts embedded in the bodies of these foes, I will use them to forge a powerful cuirass for you, boosted with the might of the heavens!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What artifacts do I need?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_METEOR_RANGER_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_RANGER_4</lineTag>
+<lineText>To make your new cuirass I need you to retrieve three [FFFF33]Yellow Remnants of Space[-], for the lining; three [FFFF33]Mind Tablets of Basalt[-], for the tough exterior, and a [SEWERS_PIECE] to boost the enchantments. So, can you help me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the artifacts.</choiceText>
+<choiceAction>QUEST_ADD 143</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't do it right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_MAGE</lineTag>
+<lineText>Greetings once again [class]. [FF33CC]Camulus[-], god of the sky, foretold that you would return to help us! Dal Riata is beset by a new type of foe - creatures imbued with dark powers from beyond our own world!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Celestial Gown</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_METEOR_MAGE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_MAGE_2</lineTag>
+<lineText>We saw a falling star cross the sky a few nights ago. It split into many pieces as it fell, and scattered Lir's Reach with astral rocks and other artifacts from the heavens. Many of these pieces struck creatures as they fell to the earth. These creatures have grown to a vast size, their skin turning red as the unnatural energies of the falling star course through their blood.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_METEOR_MAGE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_MAGE_3</lineTag>
+<lineText>Now these creatures are on the rampage! We must slay these powerful foes to restore order to the land. As a reward, if you retrieve the meteoric artifacts embedded in the bodies of these foes, I will use them to weave a powerful gown for you, boosted with the might of the heavens!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What artifacts do I need?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_METEOR_MAGE_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_MAGE_4</lineTag>
+<lineText>To make your new gown I need you to retrieve three [FFFF33]Blue Remnants of Space[-], for the lining; three [FFFF33]Mind Tablets of Marble[-], for the tough exterior; and a [SEWERS_PIECE] to boost the enchantments. So, can you help me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the artifacts.</choiceText>
+<choiceAction>QUEST_ADD 144</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't do it right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_ROGUE</lineTag>
+<lineText>Greetings once again [class]. [FF33CC]Camulus[-], god of the sky, foretold that you would return to help us! Dal Riata is beset by a new type of foe - creatures imbued with dark powers from beyond our own world!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Zodiac Jerkin</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_METEOR_ROGUE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_ROGUE_2</lineTag>
+<lineText>We saw a falling star cross the sky a few nights ago. It split into many pieces as it fell, and scattered Lir's Reach with astral rocks and other artifacts from the heavens. Many of these pieces struck creatures as they fell to the earth. These creatures have grown to a vast size, their skin turning red as the unnatural energies of the falling star course through their blood.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_METEOR_ROGUE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_ROGUE_3</lineTag>
+<lineText>Now these creatures are on the rampage! We must slay these powerful foes to restore order to the land. As a reward, if you retrieve the meteoric artifacts embedded in the bodies of these foes, I will use them to weave a powerful jerkin for you, boosted with the might of the heavens!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What artifacts do I need?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_METEOR_ROGUE_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_METEOR_ROGUE_4</lineTag>
+<lineText>To make your new jerkin I need you to retrieve three [FFFF33]Black Remnants of Space[-], for the lining; three [FFFF33]Mind Tablets of Obsidian[-], for the tough exterior; and a [SEWERS_PIECE] to boost the enchantments. So, can you help me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the artifacts.</choiceText>
+<choiceAction>QUEST_ADD 145</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't do it right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_METEOR_WARRIOR</lineTag>
+<lineText>Hello, [name]. Do you have the artifacts I need? Are you ready to for me to forge a powerful new breastplate for you, imbued with the might of the heavens?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I am.</choiceText>
+<choiceAction>STAGE_COMPLETE 141 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 141 4</choiceAction>
+<choiceAction>STAGE_COMPLETE 141 5</choiceAction>
+<choiceAction>STAGE_COMPLETE 141 6</choiceAction>
+<choiceGoto>GOT_ITEMS_METEOR_WARRIOR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_METEOR_WARRIOR_2</lineTag>
+<lineText>Good work, [name]. Once again you've saved Lir's Reach, and we Wardens find ourselves in your debt. Please accept this Astral Breastplate - may it help you to continue your fight against evil, and your duty as a [class] to protect the land. Farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_METEOR_DRUID</lineTag>
+<lineText>Hello, [name]. Do you have the artifacts I need? Are you ready to for me to weave a powerful new robe for you, imbued with the might of the heavens?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I am.</choiceText>
+<choiceAction>STAGE_COMPLETE 142 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 142 4</choiceAction>
+<choiceAction>STAGE_COMPLETE 142 5</choiceAction>
+<choiceAction>STAGE_COMPLETE 142 6</choiceAction>
+<choiceGoto>GOT_ITEMS_METEOR_DRUID_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_METEOR_DRUID_2</lineTag>
+<lineText>Good work, [name]. Once again you've saved Lir's Reach, and we Wardens find ourselves in your debt. Please accept this Cosmic Robe - may it help you to continue your fight against evil, and your duty as a [class] to protect the land. Farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_METEOR_RANGER</lineTag>
+<lineText>Hello, [name]. Do you have the artifacts I need? Are you ready to for me to forge a mighty new cuirass for you, imbued with the power of the heavens?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I am.</choiceText>
+<choiceAction>STAGE_COMPLETE 143 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 143 4</choiceAction>
+<choiceAction>STAGE_COMPLETE 143 5</choiceAction>
+<choiceAction>STAGE_COMPLETE 143 6</choiceAction>
+<choiceGoto>GOT_ITEMS_METEOR_RANGER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_METEOR_RANGER_2</lineTag>
+<lineText>Good work, [name]. Once again you've saved Lir's Reach, and we Wardens find ourselves in your debt. Please accept this Lunar Cuirass - may it help you to continue your fight against evil, and your duty as a [class] to protect the land. Farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_METEOR_MAGE</lineTag>
+<lineText>Hello, [name]. Do you have the artifacts I need? Are you ready to for me to weave a powerful new gown for you, imbued with the might of the heavens?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I am.</choiceText>
+<choiceAction>STAGE_COMPLETE 144 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 144 4</choiceAction>
+<choiceAction>STAGE_COMPLETE 144 5</choiceAction>
+<choiceAction>STAGE_COMPLETE 144 6</choiceAction>
+<choiceGoto>GOT_ITEMS_METEOR_MAGE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_METEOR_MAGE_2</lineTag>
+<lineText>Good work, [name]. Once again you've saved Lir's Reach, and we Wardens find ourselves in your debt. Please accept this Celestial Gown - may it help you to continue your fight against evil, and your duty as a [class] to protect the land. Farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_METEOR_ROGUE</lineTag>
+<lineText>Hello, [name]. Do you have the artifacts I need? Are you ready to for me to weave a powerful new jerkin for you, imbued with the might of the heavens?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I am.</choiceText>
+<choiceAction>STAGE_COMPLETE 145 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 145 4</choiceAction>
+<choiceAction>STAGE_COMPLETE 145 5</choiceAction>
+<choiceAction>STAGE_COMPLETE 145 6</choiceAction>
+<choiceGoto>GOT_ITEMS_METEOR_ROGUE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_METEOR_ROGUE_2</lineTag>
+<lineText>Good work, [name]. Once again you've saved Lir's Reach, and we Wardens find ourselves in your debt. Please accept this Zodiac Jerkin - may it help you to continue your fight against evil, and your duty as a [class] to protect the land. Farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_METEOR</lineTag>
+<lineText>We Wardens are indebted to you, [name]. Perhaps one of my fellow Wardens would be able to create another piece of armour for you?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_METEOR_WARRIOR</lineTag>
+<lineText>Hello again, [class]. I need you to bring me three [FFFF33]Red Remnants of Space[-], three [FFFF33]Mind Tablets of Slate[-], and an [FFFF33]Amber Crystal Horn[-] before I can make you a new breastplate imbued with the power of the heavens.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_METEOR_DRUID</lineTag>
+<lineText>Hello again, [class]. I need you to bring me three [FFFF33]Green Remnants of Space[-], three [FFFF33]Mind Tablets of Granite[-], and a [FFFF33]Gold Goblet[-] before I can make you a new robe imbued with the power of the heavens.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_METEOR_RANGER</lineTag>
+<lineText>Hello again, [class]. I need you to bring me three [FFFF33]Yellow Remnants of Space[-], three [FFFF33]Mind Tablets of Basalt[-], and a [FFFF33]Ruby Demon Stone[-] before I can make you a new breastplate imbued with the power of the heavens.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_METEOR_MAGE</lineTag>
+<lineText>Hello again, [class]. I need you to bring me three [FFFF33]Blue Remnants of Space[-], three [FFFF33]Mind Tablets of Marble[-], and an [FFFF33]Amber Spirit Star[-], and a [FFFF33]Meteoric Wand[-] before I can make you a new gown imbued with the power of the heavens.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_METEOR_ROGUE</lineTag>
+<lineText>Hello again, [class]. I need you to bring me three [FFFF33]Black Remnants of Space[-], three [FFFF33]Mind Tablets of Obsidian[-], and a [FFFF33]Ruby Boar Tusk[-] before I can make you a new jerkin imbued with the power of the heavens.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_METEOR_ALL</lineTag>
+<lineText>It seems you have recovered all the artifacts that fell from the heavens, and have restored balance to Lir's Reach once again. May [FF33CC]Camulus[-], god of the sky, speed you on your journey. Farewell, [name], until next we meet.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

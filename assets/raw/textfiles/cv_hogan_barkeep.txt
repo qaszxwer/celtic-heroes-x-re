@@ -1,0 +1,225 @@
+<!-- Hogan the Barkeep
+Quest 34 -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 34</startCondition>
+<startCondition>QUEST_COMPLETE 455</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 455 5</startCondition>
+<startGoto>GOT_KEY</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 34 1</startCondition>
+<startCondition>HAVE_ITEM 15026 4</startCondition>
+<startGoto>GOT_HORNS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 34</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 455</startCondition>
+<startGoto>OPEN_KEYQUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 455</startCondition>
+<startGoto>CURRENT_KEY</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 34</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I was late again for work the other day. Darra the Innkeeper over there owns the Smuggler's Rest Inn, and she said if it happens again I'm going to get the sack!\n\nI'm going to have to come up with something special to get back in her good books... but what?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_KEYQUEST</lineTag>
+<lineText>Why am I always getting into difficult situations, [class]? Darra, the owner of the Smuggler's Rest Inn, has asked me to open up the door to the cellar so she can hire an adventurer to go inside and clear out the rats. We've kept that cellar locked for years, so I had to find the key. Well I found it, but now I've lost it! What am I going to do?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Cellar Key</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KEYQUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_KEYQUEST_2</lineTag>
+<lineText>You'll help? Thank you, [race]! I can't spend time looking for the key when I'm working, but I'll write down all the places I might have dropped it in your quest log. You should start by looking in the logpile by the fire in this room. If you find the key for me, I'll open the cellar door for you so you can get to the tunnels that lie below this tavern. Will you find the key, [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the key.</choiceText>
+<choiceAction>QUEST_ADD 455</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEY</lineTag>
+<lineText>Have you found where the key to the cellar is, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>It's in your pocket.</choiceText>
+<choiceAction>STAGE_COMPLETE 455 5</choiceAction>
+<choiceGoto>GOT_KEY_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_KEY_2</lineTag>
+<lineText>In my...? Oh, why so it is! I hadn't thought of looking there, so certain was I that I had lost it. Well, I'm sorry to have given you the runaround, friend. Here, I'll give you a little gold for your efforts, and I'll open up the cellar door for you now so that you can come and go as you please. Be careful down there though, I've heard there's some big rats down below the ground!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_KEY</lineTag>
+<lineText>Have you found the cellar key yet? I've written down all the places you should look in your quest log.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find the key.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>This could only happen to me, [class]! I was late for work AGAIN!\n\nDarra the Innkeeper owns the Smuggler's Rest Inn, and she said if it happens again I'm going to get the sack!\n\nI've got a great plan to get back into her good books, but I'm going to need your help!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Hogan and the Horns</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>I know some of those fancy Horn Goblets that the Norsemen use would be a great hit with the regulars here at the Smuggler's Rest.\n\nOnly the Skullcrusher Longhorns to the north of here carry them.\n\nIf you could get four of those Horn Goblets for me, I'll give you 30 gold - anything to keep me in a job!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help you.</choiceText>
+<choiceAction>QUEST_ADD 34</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_HORNS</lineTag>
+<lineText>You're back! Have you got those Horn Goblets then, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Of course I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 34 1</choiceAction>
+<choiceGoto>GOT_HORNS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_HORNS_2</lineTag>
+<lineText>Great, I never doubted you'd come through. Here's the gold I promised.\n\nThese Horn Goblets will go down a storm, I just know it!\n\nAll I have to do now is make sure I don't turn up late for work again, but that's the easy part, right?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Good luck, Hogan.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>There are some Skullcrusher Longhorns just north of here.\n\nIf you can get four Horn Goblets off them, I'll polish them up and put them behind the bar.\n\nThere's no way Darra will give me the sack when she sees the regulars happily drinking ale out of our new Horn Goblets!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thanks for getting those Horn Goblets for me [name]. We'll be drinking a toast in your name tonight!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

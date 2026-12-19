@@ -1,0 +1,467 @@
+<xml>
+
+<!-- Boone the Smuggler -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<!-- Logic -->
+
+<start>
+<startCondition>STAGE_AVAILABLE 2660 1</startCondition>
+<startGoto>OPEN_QUESTLINE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2659</startCondition>
+<startGoto>DONE_STIFLED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2659</startCondition>
+<startGoto>OPEN_QUESTLINE</startGoto>
+</start>
+
+<!--
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>So you've found our base, [class]. Well, I don't believe you're a lapdog of the Clan MacLir guards any more than I'm a Norse raider, so you're welcome here. Look around you, we're not smuggling weapons, or books of dark magic. If there truly are dangerous smugglers in these sewers, it's those who serve the Blackstone Cabal.</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 2658</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2658 1</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Renauld sent me.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_WRIT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Other smugglers?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+-->
+
+<line>
+<lineTag>OPEN_QUESTLINE</lineTag>
+<lineText>So you've found our base, [class]. Well, I don't believe you're a lapdog of the Clan MacLir guards any more than I'm a Norse raider, so you're welcome here. Look around you, we're not smuggling weapons, or books of dark magic. If there truly are dangerous smugglers in these sewers, it's those who serve the Blackstone Cabal.</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 2658</choiceCondition>
+<choiceCondition>STAGE_AVAILABLE 2658 1</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Renauld sent me.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_WRIT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2660</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>How can I best help?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RAVINGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2660</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2660 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Desperate Ravings.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_RAVINGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2660 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've spoken with Denwal.</choiceText>
+<choiceAction>STAGE_COMPLETE 2660 1</choiceAction>
+<choiceGoto>DONE_RAVINGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2661</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>How can I best help?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_AIDING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2661</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2661 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Aiding Aldington.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_AIDING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2660 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Aiding Aldington</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_AIDING_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2673 2</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I bring news of Denwal!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DEATHMUTE</choiceGoto>
+</choice>
+
+
+
+<choice>
+<choiceCondition>QUEST_COMPLETE 2673</choiceCondition>
+<choiceCondition>QUEST_NOT_AVAILABLE 2674</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Any news of the journal?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>AFTER_QUESTLINE_ONE</choiceGoto>
+</choice>
+
+
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2674</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Pieces of the Puzzle.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PUZZLE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2674</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2674 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Pieces of the Puzzle.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_PUZZLE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Other smugglers?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Shady Company -->
+
+<line>
+<lineTag>QUEST_WRIT</lineTag>
+<lineText>Oh he did aye?\n\nI'd be more than happy ta provide a Writ of Funding for you, [class], just so long as you provide a sizable donation ta us in return.\n\nThis paper doesn't come cheap, y'know...</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 2658</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>How much?</choiceText>
+<choiceAction>SHOP 15054</choiceAction>
+<choiceGoto>QUEST_WRIT_AFTER</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_WRIT_AFTER</lineTag>
+<lineText>Pleasure doing business with you, [class]. The Aldington Company appreciate your patronage.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Stifled Light -->
+
+<line>
+<lineTag>DONE_STIFLED</lineTag>
+<lineText>And who might you be? You're certainly no agent of the Blackstone, not an obvious one anyway...\n\nIt'd be in your best interests ta start talkin' and give me a good reason not ta have the guards turf you out, [class].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>You know of the Blackstone?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_STIFLED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_STIFLED_2</lineTag>
+<lineText>I'll be the one ta ask questions here, [class], and your knowledge of the Blackstone doesn't exactly ease my concerns.\n\nWhy are you here?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'm here to help.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_STIFLED_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_STIFLED_3</lineTag>
+<lineText>I ain't one for vague answers, but given our situation I don't really have much of a choice right now.\n\nI'm sure there's a few mundane tasks I can give you...just ta see if you're worth the effort!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Fine by me!</choiceText>
+<choiceAction>STAGE_COMPLETE 2659 1</choiceAction>
+<choiceGoto>OPEN_RAVINGS</choiceGoto>
+</choice>
+</line>
+
+<!-- Desperate Ravings -->
+
+<line>
+<lineTag>OPEN_RAVINGS</lineTag>
+<lineText>Alright so, we found a fella deep in the tunnels before all this nonsense with the Blackstone kicked off. He was barely conscious when we got 'im back here, mumbled that his name was Denwal or somethin' to Raahn while she got him sorted.\n\nI think he knows somethin' about what's kicked all this off, but he's gone a bit mad. Poison we reckon...</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Desperate Ravings</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RAVINGS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_RAVINGS_2</lineTag>
+<lineText>Nasty stuff that the Hawkhurst use, probably given to them by their Blackstone masters.\n\nAnywho, I want you ta go have a chat with 'im, see if you can make any sense of what he babbles about, then relay it ta me.\n\nYou look fairly well travelled, after all.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2660</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_RAVINGS</lineTag>
+<lineText>So ye spoke with Denwal?\n\nAnythin' we can use here?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Relay what you've learnt.</choiceText>
+<choiceAction>STAGE_COMPLETE 2660 1</choiceAction>
+<choiceGoto>DONE_RAVINGS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_RAVINGS_2</lineTag>
+<lineText>He mentioned the Blackstone? Well I suppose that makes sense given what's been going on down here.\n\nI get the feelin' if you want anymore answers [class], we'd best get ta some proper work!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Agreed!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_AIDING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Aiding Aldington -->
+
+<line>
+<lineTag>OPEN_AIDING</lineTag>
+<lineText>Alright then [class], I need you ta go clean up the mess that's currently boiling over in the Central Viaduct. The Hawkhurst have decided ta get aggressive and backed by their Blackstone masters, they're fiercesome alright.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Aiding Aldington</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_AIDING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_AIDING_2</lineTag>
+<lineText>[FFFF33]Head out into the Central Viaduct and deal with eight of those [FF3300]Hawkhurst Oathsworn[-] and two of their [FF3300]Blackstone Pactkeeper[-] masters.[-]\n\nIf you manage it, report back ta [00CC00]Finlow[-], he'll have some more tasks for you ta be gettin' on with, alright?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall!</choiceText>
+<choiceAction>QUEST_ADD 2661</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>A little later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Deathmute -->
+
+<line>
+<lineTag>CURRENT_DEATHMUTE</lineTag>
+<lineText>Denwal is cured? Amazing work! [name] was it?\n\nWell has he said anythin' about the situation we're in? I've got a lot of questions to be askin' 'im...</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>He needs his journal.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DEATHMUTE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DEATHMUTE_2</lineTag>
+<lineText>Well he didn't have a journal when I first saw 'im, but I'll have a chat with the lads who brought 'im in and see if they recall seein' anything.\n\nAs for you, [name], you've done us a great service so far. Please accept this coin as a token o' my appreciation ta ya.\n\n[FFFF33]I'll call on ya when I've got word on that journal.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>STAGE_COMPLETE 2673 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Pieces of the Puzzle -->
+
+<line>
+<lineTag>OPEN_PUZZLE</lineTag>
+<lineText>Ah [name], perfect timin', I've got some information for ya about that journal Denwal was goin' on about.\n\nSeems the lads and lassies who brought 'im in remembered somethin' when I asked them about it, might be the lead you're lookin' for!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Pieces of the Puzzle</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PUZZLE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PUZZLE_2</lineTag>
+<lineText>When he was found, Denwal was in a bad state they tell me, worse than when I saw 'im when he got 'ere!\n\nAfter he was patched up a bit, they took 'im from the room they found 'im in, [FFFF33]a chamber all the way through the western tunnels, 'bout as far west as ya could go[-].\n\nAnyway, that's the thing, [FFFF33]one of the lads says he saw 'im reach for a chest as they left,[-] desperation sorta thing, but they left sharpish due ta all the Blackstone in the area!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Curious...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PUZZLE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PUZZLE_3</lineTag>
+<lineText>Aye, that's what I was thinkin'.\n\n[FFFF33]I reckon, if the lad did have a journal, it's in that chamber through the western tunnels.[-]\n\nGo give it a look eh? Hopefully ya can find somethin' that'll help.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>At once!</choiceText>
+<choiceAction>QUEST_ADD 2674</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_RAVINGS</lineTag>
+<lineText>[FFFF33]Go have a chat with Denwal the Mad over by Mender Raahn and try ta get some sense out of 'im, would ya?[-]\n\nReport back to me once you've spoken with him and we'll see what else we can get you doin'.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_AIDING</lineTag>
+<lineText>Remember [name][FFFF33]I need you ta head out into the Central Viaduct and deal with eight of those [FF3300]Hawkhurst Oathsworn[-] and two of their [FF3300]Blackstone Pactkeeper[-] masters.[-]\n\nAssuming you manage it, report back ta [00CC00]Finlow the Smuggler[-], he'll have some more work for ya if you manage ta pull it off!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>At once.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_AIDING_2</lineTag>
+<lineText>Ah, I hear you managed ta deal with those Hawkhurst and Blackstone scum in the viaduct!\n\n[FFFF33]You should report ta [00CC00]Finlow the Smuggler[-] and let him know what you've accomplished!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PUZZLE</lineTag>
+<lineText>What are ya still doin' here [name]?\n\n[FFFF33]Get out ta that chamber in the Western Tunnels, all the way through to the end.[-]. One of the lads said he saw Denwal reach for [FFFF33]a chest of some sort[-]. I bet'cha that's where the journal is!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText pageNext="Next.">Aye, that's right. There have always been some among our number who lack any trace of morality. They took coin from the Blackstone Cabal in exchange for their services, and split from those of us you see here to form the Hawkhurst Gang. Since then they've become ever more twisted and evil. There's only room for one crew of smugglers in these sewers though, and I intend it to be us!</lineText>
+
+<lineText>The Hawkhurst Gang are led by a great brute named Coppinger the Cruel. He's been recruiting more people to his gang, and now the Hawkhursts' forces greatly outnumber our own. The newest recruits are just north of the Central Viaduct, but you'll have to venture north as far as the Lower Cistern to find the more powerful members of the gang. Be careful if you go after them, [race], the Hawkhursts are not foes to be trifled with.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- After -->
+
+<line>
+<lineTag>AFTER_QUESTLINE_ONE</lineTag>
+<lineText>I've not heard anythin' regardin' that journal yet I'm afraid [name].\n\n[FFFF33]When I hear somethin', you'll be tha first ta know, but I can't have you hangin' around here botherin' me with all this chatter![-]\n\nIn tha mean time, hows about you go do a bit of self improvement work! Maybe when you reach [00CCFF]Level 122[-] there'll be somethin' for you to help with!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

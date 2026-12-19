@@ -1,0 +1,240 @@
+<xml>
+
+<!--
+<stringSub originalString "">
+<stringSubLine replacementString ""/>
+</stringSub>
+-->
+
+<stringSub originalString = "TASK_MINE">
+<stringSubLine replacementString = "recover five Thaumaturgic Lenses from the Argent Chests on this floor, then return them to me"/>
+</stringSub>
+
+<stringSub originalString = "TASK_OTHER_A">
+<stringSubLine replacementString = "seek out Sentinel Gamma, who has other challenges for you"/>
+</stringSub>
+
+<stringSub originalString = "TASK_OTHER_B">
+<stringSubLine replacementString = "complete the three challenges set for you by Sentinel Gamma"/>
+</stringSub>
+
+<stringSub originalString = "TURN_IN_TEXT_NPC">
+<stringSubLine replacementString = "Have you got the lenses"/>
+</stringSub>
+
+<stringSub originalString = "TURN_IN_TEXT_PLAYER">
+<stringSubLine replacementString = "I have them"/>
+</stringSub>
+
+<stringSub originalString = "THIS_FLOOR">
+<stringSubLine replacementString = "Alchemical Quarters"/>
+</stringSub>
+
+<stringSub originalString = "NEXT_FLOOR">
+<stringSubLine replacementString = "Summoning Chambers"/>
+</stringSub>
+
+<stringSub originalString = "CHALLENGE_NPC">
+<stringSubLine replacementString = "Sentinel Gamma"/>
+</stringSub>
+
+<stringSub originalString = "LEVEL">
+<stringSubLine replacementString = "190"/>
+</stringSub>
+
+<stringSub originalString = "TOWER_NAME">
+<stringSubLine replacementString = "Tower of Gallan Marrak"/>
+</stringSub>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 1717</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1717 1</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1717</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1717</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ah, hello there, [class]. I'd heard the tower of [TOWER_NAME] was full of valuable magical items, but unfortunately most them seem to be well guarded.\n\nI'd ask for your help, but I don't think you'd be much use - why not return to me when you reach level, [LEVEL], eh?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Ah, hello there, [class]. I'd heard the tower of [TOWER_NAME] was full of valuable magical items, but unfortunately most them seem to be well guarded.\n\nI'll make you a deal - if you help me obtain the items I seek, I will reward you.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Imps</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>IMPS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Thaumaturgic Lenses</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>IMPS</lineTag>
+<lineText>Imps are outlaws and miscreants, banding together to seek out opportunities to plunder.\n\nDrawn to the tower of Gallan Marrak as Gelebron's power increased they snuck in, hoping to steal valuable alchemical components only to be caught by the patrolling guards and enslaved, serving the wizards as their menial drudges and plotting how they might escape.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Tower of Gallan Marrak</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GALLAN_MARRAK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 1717</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1717</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GALLAN_MARRAK</lineTag>
+<lineText>You are within the tower of Gallan Marrak, crafted from enchanted spyrestone and flowing with its power.\n\nIt is said that Gelebron found golems building the foundations and enslaved them to his will, making them build the tower to his own design and naming it Gallan Marrak, each floor telling the tale of his fall to evil.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Imps</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>IMPS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 1717</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1717</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>The [THIS_FLOOR] used to harbour Gelebron's laboratories, each room packed with a variety of useful and valuable devices which have now been dismantled and stolen by the imps that used to serve Gelebron's Alchemists.\n\nI need you to [TASK_MINE].</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the lenses.</choiceText>
+<choiceAction>QUEST_ADD 1717</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help you now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I need you to [TASK_MINE].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN</lineTag>
+<lineText>Hmm... back, are you? I hope you have those lenses!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here they are.</choiceText>
+<choiceAction>STAGE_COMPLETE 1717 1</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_2</lineTag>
+<lineText>Ah, good, good. Of couse, I must examine these to make sure they've not been broken by your clumsy [class]'s hands.\n\nMy thanks for your assistance, [name]. Farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Be off with you, [name], before I change my mind and have you collect something else for me!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Imps</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>IMPS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,195 @@
+<!-- Brennan the Mighty Split Test 1 -->
+
+<xml>
+
+    <stringSub originalString="class_starting_weapon">
+        <stringSubLine className="WARRIOR"  replacementString="sword"/>
+        <stringSubLine className="RANGER" replacementString="bow"/>
+        <stringSubLine className="DRUID" replacementString="staff"/>
+        <stringSubLine className="MAGE" replacementString="wand"/>
+        <stringSubLine className="ROGUE" replacementString="dagger"/>
+    </stringSub>
+
+    <stringSub originalString="class_skill_2">
+        <stringSubLine className="WARRIOR"  replacementString="Giant Swing"/>
+        <stringSubLine className="RANGER" replacementString="Barbed Shot"/>
+        <stringSubLine className="DRUID" replacementString="Strangling Vines"/>
+        <stringSubLine className="MAGE" replacementString="Cloak of Fire"/>
+        <stringSubLine className="ROGUE" replacementString="Rend"/>
+    </stringSub>
+	
+	<stringSub originalString="skill_name">
+        <stringSubLine className="WARRIOR"  replacementString="Pummel"/>
+        <stringSubLine className="RANGER" replacementString="Sharp Shot"/>
+        <stringSubLine className="DRUID" replacementString="Lightning Strike"/>
+        <stringSubLine className="MAGE" replacementString="Fire Bolt"/>
+        <stringSubLine className="ROGUE" replacementString="Quick Strike"/>
+    </stringSub>
+	
+<start>
+<startCondition>STAGE_AVAILABLE 1305 2</startCondition>
+<startGoto>CURRENT_ERYN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1305</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 1305 0</startCondition>
+<startGoto>CURRENT_WOLF</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1305</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 1305 1</startCondition>
+<startGoto>CURRENT_PICT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1305</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail, [race], my name is Brennan the Mighty.\n\nDraken invaders have launched a surprise attack, cutting us off from our forces in Lir's Reach.\n\nMyself and some of Clan MacLir's guards were patrolling this headland when Draken Raiders and Wolfhounds attacked, seperating me from my men.\n\nI am glad that you landed when you did, [class], or all would have been lost.</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1305</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Draken invaders.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>You've arrived as Draken invaders have launched a surprise attack upon our shores, cutting us off from the rest of our forces and now the Wolfhounds and their Draken Raider masters are coming to wipe me out.\n\nI need you to [FFFF33]defeat a Wolfhound[-] first and then [FFFF33]defeat Three Draken Raiders[-] beyond them.\n\nWill you help me?</lineText>
+<choice>
+<choiceOptions>[Q][H]</choiceOptions>
+<choiceText>Defeat the Enemy.</choiceText>
+<choiceAction>QUEST_ADD 1305</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WOLF</lineTag>
+<lineText>You need to [FFFF33]defeat a Wolfhound[-]. This will buy me some time to escape from the enemy and report back.\n\nYou can see the [FFFF33]Wolfhounds[-] behind me - [00CCFF]Tap[-] on one of them to select him, then hit the [00CCFF]Action Button[-] in the bottom right of the screen.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Draken invaders.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X][H]</choiceOptions>
+<choiceText>I'll defeat a Wolfhound.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PICT</lineTag>
+<lineText>You need to [FFFF33]defeat Three Draken Raiders[-] to buy me some time to escape them.\n\nYou can see the Draken behind me - [00CCFF]Tap[-] on one of them to select him, then hit the [00CCFF]Action Button[-] in the bottom right of the screen.\n\nDon't forget to use your [FF9900][skill_name][-] skill!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Darkfell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X][H]</choiceOptions>
+<choiceText>I'll defeat Three Draken Raiders.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ERYN</lineTag>
+<lineText>I see you've defeated a Wolfhound and the Draken Raiders. My thanks, [name]!\n\n[FFFF33]Now go and speak to [00CC00]Eryn the Lighthouse Keeper[-].\n\nYou can find her up the path to the west.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Draken invaders.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y][H]</choiceOptions>
+<choiceText>I'll talk to Eryn.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>The Draken invaders are a tribe of brutal fighters who worship an evil dragon.\n\nAs soon as we spied the wyvern flying over Heroes Landing we came to investigate and, sure enough, we were beset by their invasion force.\n\nYet this time they seem far more fierce than before, as if the evil that has risen across the lands was infusing their very veins.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1305 0</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_WOLF</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1305 1</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_PICT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1305 2</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_ERYN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1305</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

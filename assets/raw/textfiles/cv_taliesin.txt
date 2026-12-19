@@ -1,0 +1,385 @@
+<!-- Taliesin the Bard -->
+
+<xml>
+
+<!-- On 'Enchanted', hasn't yet talked to Taliesin -->
+<start>
+<startCondition>STAGE_AVAILABLE 106 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-- On 'Enchanted', has talked to Taliesin -->
+<start>
+<startCondition>QUEST_CURRENT 106</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[FF33CC]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings, [class].\n\nI'm Taliesin, a wandering bard. I've come to know a great deal about the world from my travels.\n\nCan I help you with anything?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How to play.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLAY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The World.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WORLD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PLAY</lineTag>
+<lineText>What in particular would you like help with, [name]?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Movement.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MOVEMENT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Friends and Enemies.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHARACTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Attacking.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ATTACKING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TALKING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>MOVEMENT</lineTag>
+<lineText>You move around using the virtual joystick in the bottom left corner of the screen.\n\nDragging a finger across the screen moves the camera, changes your point of view and you can pinch and zoom the camera further from your character or all the way in to first person view.\n\nTo configure the controls go to the [00CCFF]Options[-] page by pressing the Celtic symbol at the top left corner of your screen.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Fast Travel.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FASTTRAVEL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLAY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FASTTRAVEL</lineTag>
+<lineText>Travel somewhere quickly by opening up your [00CCFF]Map[-] screen in the [00CCFF]Options[-].\n\nYou can instantly [00CCFF]'Fast Travel'[-] to a Leystone by tapping on the blue symbols on the map.\n\nLeystones are dotted around the world and they can be discovered in almost all the zones, just by moving close to them.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Backpacks and Inventory.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FASTTRAVEL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLAY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FASTTRAVEL_2</lineTag>
+<lineText>If you have too many items in your [00CCFF]Inventory[-] you do not have enough Backpack space to [00CCFF]Fast Travel[-].\n\nHowever, you can buy a [FFFF33]'Backpack Expansion'[-] in the [00CCFF]Item Shop[-] to increase your [00CCFF]Fast Travel[-] limit, or purchase or quest for some [FFFF33]'Leystone Fragments'[-] - which allow one free [00CCFF]Fast Travel[-] regardless of what items you have.\n\nI hear there's a quest in Crookback Hollow where you are rewarded a [FFFF33]Leystone Fragment[-] if you help!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLAY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHARACTER</lineTag>
+<lineText>If a character in the games name is [00CC00]Green[-], they are friendly towards you and sometimes can be talked to.\n\nIf their name is [FFFF33]Yellow[-], they are non-hostile, but will defend themselves if attacked.\n\nIf their name is [FF3300]Red[-], they will attack you on sight, and you will have to defend yourself!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Enemy Power.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHARACTER_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLAY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHARACTER_2</lineTag>
+<lineText>An enemy's [00CCFF]Power Rating[-] is displayed just above their name as one or more stars. The more powerful an enemy, the more stars they will have. Four, five or six star enemies will often require large groups of heroes working together in order to defeat them.\n\nAn enemies level is also displayed in brackets next to it's name. Enemies of a higher level than you will present a serious challenge to you in combat.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLAY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ATTACKING</lineTag>
+<lineText>A person or creature whose name is displayed in [FFFF33]Yellow[-] or [FF3300]Red[-] can be attacked.\n\nFirst, [00CCFF]'tap'[-] on the creature you want to attack so that a circle appears at their feet, then to attack them tap the round sword button in the bottom-right corner of the screen.\n\nYou only have to [00CCFF]tap once[-] to keep attacking automatically, leaving you free to concentrate on other things like using skills and items.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLAY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TALKING</lineTag>
+<lineText>All heroes possess [00CCFF]Skills[-] - special techniques to give you an edge in combat. You probably have one equipped right now, in the [00CCFF]'hotbar'[-] on the right of your screen.\n\nYou can learn new skills by completing [FFFF33]quests[-] or buying [FFFF33]'Skill Books'[-] from characters you meet around the world.\n\nOnce you have a skill book, go into your [00CCFF]Inventory[-], select the skill book, and tap 'use'. You will now learn the skill contained within the book.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Level Up.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUESTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLAY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUESTS</lineTag>
+<lineText>Each time you go up a level, you get a [00CCFF]Skill Point[-]. You can use [00CCFF]Skill Points[-] to upgrade your [00CCFF]Skills[-], making them more powerful.\n\nTo do this, go to the [00CCFF]Skills[-] page, and tap on one of your skills. If you have [00CCFF]Skill Points[-] available, you will see an [00CCFF]'Upgrade'[-] button on it. Tap this, and then you can increase your skill.\n\nSkills require Energy which is linked to your Focus.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Abilities.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUESTS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLAY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUESTS_2</lineTag>
+<lineText>[00CCFF]Abilities[-] provide a bonus to your damage with weapons and skills, and to your chance to hit with weapons and your [00CCFF]Ability[-] increases the more you use the associated weapon or skill.\n\nA different [00CCFF]Ability[-] is required for each type of weapon, and for each type of skill and you can learn an [00CCFF]Ability[-] by completing quests or talking to the appropriate trainer; although most trainers will only train certain classes.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Give me an example.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUESTS_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLAY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUESTS_3</lineTag>
+<lineText>If you have a sword, you should learn the 'Sword' Ability. You'd go and see a Sword Trainer, pay his fees, and receive the training.\n\nYour Sword Ability would now be at 0. To increase it, you would have to fight some enemies using a sword and your Ability will soon increase, and with it would come increased damage and the chance to hit whenever you used a sword.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLAY</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WORLD</lineTag>
+<lineText>I have travelled far and wide in these lands, [name]. I have listened, learned, and told of my travels in story and song. What would you like to know about?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Celtic lands.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LANDS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The gods.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GODS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Enemies and threats.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>THREATS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>You, Taliesin.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TALIESIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LANDS</lineTag>
+<lineText>The lands of the Celts are a patchwork of small realms, clans and factions. Some friends and some mortal enemies, like the [FF33CC]Draken Invaders[-] who you fought on your arrival.\n\nThe world stretches from our lands here in the North as far as Thrace, to the east, and Celtiberia to the south.\n\nThis place is called Lir's Reach, part of [FF33CC]Dal Riata[-]. It's on the coast of one of the northernmost kingdoms, known as [FF33CC]Alba[-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WORLD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GODS</lineTag>
+<lineText>Once there was nothing in the world but a great ocean and then the great melody, [FF33CC]The Oran Mor[-], sounded across the waves and great lands rose.\n\nAs the pure white foam rose against the shores it created [FF33CC]Eiocha[-], her majesty rising onto the land. Yet where the waves crashed upon the rocks [FF33CC]The Morrigan[-] was formed of shadow and destruction.\n\nEach feeding on the fruits of a great tree so they begat children.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tell me more.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MORE_GODS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WORLD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MORE_GODS</lineTag>
+<lineText>From Eiocha were born [FF33CC]Nuada[-], the king of the gods, [FF33CC]Cernunnos[-], [FF33CC]Cerridwen[-] and [FF33CC]Danu[-] and from The Morrigan the most vile and malignant fiends, [FF33CC]Balor[-], [FF33CC]Taranis[-], [FF33CC]Donn[-] and [FF33CC]Crom[-]; each carrying out their mothers bidding and causing harm to the world and its people.\n\nYet there is more to learn as you quest across the lands and so I shall leave you to reveal those tales.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WORLD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>THREATS</lineTag>
+<lineText>It's a dangerous world out there, but of late things have become a lot more dangerous, with bandits and outlaws on the roads.\n\nEven the wolves seem to be more vicious than usual. Still, if you travel south to [FF33CC]Shalemont Ravine[-] or [FF33CC]Stonevale[-], things will be even more perilous.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WORLD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TALIESIN</lineTag>
+<lineText>Me? I've been many different things in my time; a bard, a poet, a chronicler and a traveller\n\nWhen I'm not travelling, I'm usually found at the court of Lord MacLir where I provide entertainment, tales and ballads.\n\nPerhaps our paths may cross again as I compose your adventures into a new song as I look forward to finding the rhyme to your name, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WORLD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Good day, [name]. Surely you're too experienced by now to need my advice, but I'm happy to talk you through some of the basics if that's what you'd like. Or... was there something else?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The Falling Star.</choiceText>
+<choiceAction>STAGE_COMPLETE 106 0</choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>Ah, you know about the Falling Star! I saw it land in the shallows just off the beach, and retrieved it from the water. It was heavy, and still warm to the touch! A most peculiar object, I must say. Alas, I lost it in a game of Knucklebones with Jaryn the Smuggler. If you seek the Falling Star, talk to him. You can find Jaryn at the Smuggler's Rest tavern, in the east of Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I mislaid the Falling Star down by the Eastern Dock. One of the people down there will probably have it. You should ask around down there and see what you can dig up. Good luck in your search!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,63 @@
+<xml>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hmm, just add a pinch of [FFFF33]Holiday Spices[-] to the mix and then-\n\nOh, hello! I was just adding the final touches to my [FFFF33]Yuletide recipes.[-]\n\nSay, you're something of a cook yourself, aren't you? Perhaps you'd be interested in purchasing some of my recipes, such as [FFFF33]Mince Pie or Yule Pudding?[-] Or perhaps you need some special ingredients?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Special Ingredients?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>SPECIAL_INGREDIENTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>What recipes do you sell?</choiceText>
+<choiceAction>SHOP 15063</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>What seasonal recipes do you sell?</choiceText>
+<choiceAction>SHOP 15085</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+</line>
+
+<line>
+<lineTag>SPECIAL_INGREDIENTS</lineTag>
+<lineText>Yes, I've been working on something special.\n\nJust add a pinch of these to your cooking, and you'll make great things!\n\nFood cooked with these ingredients will never burn, and it will double your chance to create an Exquisite meal... or perhaps make something even better!</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>I must have some!</choiceText>
+<choiceAction>SHOP 15073</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

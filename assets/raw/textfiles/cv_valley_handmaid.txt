@@ -1,0 +1,57 @@
+<xml>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3280 0</startCondition>
+		<startGoto>EXPAC_5_QUEST_7_POST</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3280 0</startCondition>
+		<startGoto>EXPAC_5_QUEST_7</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]The handmaid looks up as it to greet you out of habit. She realises you are a stranger and quickly looks away.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave her be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_7</lineTag>
+		<lineText>[i]The handmaid looks up as it to greet you out of habit. She realises you are a stranger and quickly looks away.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I'm looking for your Seer. What should I go?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q7_0_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q7_0_1</lineTag>
+		<lineText>[i]She blinks, suggesting she knows what you're talking about, but won't peep a word.[/i]\n\n[i]She shoots a glance towards an older man - the Chief, maybe - and quickly gets back to her errands.[/i]</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>I'll ask him.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3280 0</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_7_POST</lineTag>
+		<lineText>[i]She shoots a glance towards an older man - the Chief, maybe - and quickly gets back to her errands.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave her be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

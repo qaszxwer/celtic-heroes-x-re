@@ -1,0 +1,447 @@
+<!-- Private Duncan
+Occupation: Soldier
+Location: Lyr's Reach, Tower
+Associated Quests: Mangy Mutts (2), Beastly Behaviour(3), Reporting for Duty(4)
+-->
+
+<xml>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2</startCondition>
+<startGoto>OPEN_DOUGAL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2 1</startCondition>
+<startGoto>DOGS_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 3 1</startCondition>
+<startCondition>HAVE_ITEM 15039 2</startCondition>
+<startGoto>BEASTWALKERS_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 4</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 4</startCondition>
+<startGoto>CURRENT_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 3</startCondition>
+<startGoto>PREQUEST_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3</startCondition>
+<startGoto>CURRENT_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2</startCondition>
+<startGoto>PREQUEST_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1</startCondition>
+<startGoto>OPEN_DOUGAL_ALT</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>My name's Duncan. Private Duncan. I wasn't always a soldier, but I thought I'd join the Clan MacLir Guards to help defend our lands. That's what any loyal clansman would do. I'm still fairly new to all of this, but I'm glad to meet a [class] like you - maybe by watching how you deal with our foes, I'll learn something from you that I can use!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Clan MacLir?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CLAN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CLAN</lineTag>
+<lineText>Clan MacLir are the rulers of this region, and Lord MacLir is head of the Clan. We MacLirs are descended from Lir, the god of the sea. This land is called Lir's Reach, and it's part of the Kingdom of Dal Riata which stretches from land of the Draken in the east to Rheged in the south, and even stretches west over the sea, where the region of West Dal Riata borders the lands of Ulaid and Connacht.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DOUGAL</lineTag>
+<lineText>Hail, [race]! I hear your kind make powerful [class]s. Are you ready to stand alongside Clan MacLir? To help us fight back the evil that encroaches upon our homes with steel and magic?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I stand ready!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PREQUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PREQUEST</lineTag>
+<lineText>Then I hope you're ready for a fight, friend, for these fearsome Direhounds have all but overrun our guard tower here, and we're too outnumbered to fight back!  Maybe with you by our side, we can start to redress the balance.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Mangy Mutts</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What's going on here?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DIRE_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DIRE_INFO</lineTag>
+<lineText>The Draken have invaded our lands, and have brought with them their allies, the Beastwalkers. These dreaded foes come from the dark islands over the sea, and are more animal than man. They have the power to control beasts, fearsome Direhounds that run down any who flee before their onslaught!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DOUGAL_ALT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DOUGAL_ALT</lineTag>
+<lineText>So, are you ready to stand alongside Clan MacLir?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Mangy Mutts</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What's going on here?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DIRE_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>Clan MacLir are the rulers of this region, known as Lir's Reach. They claim Lord MacLir is a direct descendent of the god of the sea himself.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The region.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What to do.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Change the subject.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>South of here is the village of Highshore, and on the cliffs above it, Farcrag Castle, the home of Clan MacLir. Beyond it a pass through the hills takes you to the dangerous region of Shalemont Ravine.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What to do.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_3</lineTag>
+<lineText>Brennan the Mighty, our trusted hero, came down here to fight the Darkfell Draken, but I haven't seen him for a while. Perhaps you should seek him out?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The region.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>These Direhounds are a dangerous breed, descendents of the Hounds of Arawn himself, so they say. We've got the Direhounds contained beyond the tower, but I don't know for how long. If you could kill three Direhounds that might just tip the odds in our favour. Can you help us?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes, I'll help.</choiceText>
+<choiceAction>QUEST_ADD 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not now, sorry.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I attack enemies?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HOW</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HOW</lineTag>
+<lineText>Tap the enemy you want to attack on the screen to select it. If you can attack the enemy, you'll see a picture of a sword in the bottom-right of the screen. Tap it, and you'll charge into battle! The standard attack is an 'auto-attack' - this means that you'll keep on attacking until you or your enemy is dead, or you move away from combat.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DOGS_DEAD</lineTag>
+<lineText>Hello, [name]. Have you killed the Direhounds yet?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 2 1</choiceAction>
+<choiceGoto>DOGS_DEAD_AFTER</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DOGS_DEAD_AFTER</lineTag>
+<lineText>Excellent! With your help, we'll be able to make this area safe for other new arrivals like yourself. Are you able to help us tackle a more challenging threat?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What threat is that?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PREQUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PREQUEST_2</lineTag>
+<lineText>The Direhounds are being controlled by men who call themselves 'Beastwalkers'. Evil beings they are, more animal than human. They hail from the dark isles off the northern coast. I need you to put a stop to their plans, [name], before they summon yet more Direhounds to aid them.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Beastly Behaviour</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEASTWALKERS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I don't think so.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BEASTWALKERS</lineTag>
+<lineText>We need to find out how the Beastwalkers are controlling the Direhounds. It has to be something to do with those animal skull totems they're carrying. I need you to claim two Command Totems from the Beastwalkers and bring them back to me so we can study them.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Totems.</choiceText>
+<choiceAction>QUEST_ADD 3</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HELP_2</lineTag>
+<lineText>When you defeat an enemy in combat, you automatically take whatever items they were carrying. This is called 'looting'. When you kill a Beastwalker, you might loot a Command Totem from him. Check your quest log to see when you have the amount I need.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEASTWALKERS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BEASTWALKERS_DEAD</lineTag>
+<lineText>Have you claimed the Command Totems from the Beastwalkers yet?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here are the Totems.</choiceText>
+<choiceAction>STAGE_COMPLETE 3 1</choiceAction>
+<choiceGoto>PREQUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PREQUEST_3</lineTag>
+<lineText>Good work, [name]. Though the invasion of the Draken continues, your victory over the Beastwalkers has dealt as severe blow to their plans. My duties mean I must stay here and keep watch, but your path leads ever onwards. Farewell, [class].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thanks for helping us out [name]. You have the makings of a great [class] within you.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What's going on here?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I can still see lots of Direhounds running around, [name]. You know, if you forget what you should be doing, you can always find information about any quest you have in your quest log.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Quest Log.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HELP_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2</lineTag>
+<lineText>Have you collected those two command totems yet, [name]? Each time you kill a Beastwalker, they have a chance of dropping a command totem. You know, if you ever forget what you should be doing, you can always find information about any quest you have in your quest log.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Quest Log.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HELP_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_3</lineTag>
+<lineText>Have you talked to Sergeant Ross yet? He's waiting a little way south of here. If you follow the road from this guard tower you should run right into him. You know, if you forget what you should be doing, you can always find information about any quest you have in your quest log.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>The Quest Log.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HELP_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HELP_3</lineTag>
+<lineText>Any information about quests you are currently doing is kept in your quest log. If you ever want to know what to do, this is where to look. You can open your quest log by tapping the menu button and tapping the 'Quests' button.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

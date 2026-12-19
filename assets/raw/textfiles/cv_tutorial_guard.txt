@@ -1,0 +1,183 @@
+<!--Guard Tutorial Conversation-->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE TUTORIAL</startCondition>
+<startGoto>PASS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT TUTORIAL</startCondition>
+<startGoto>TRUST_3</startGoto>
+</start>
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>You cannae pass right now Clansman. We're sealing off the road, order of Lord MacDougall.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Continue.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>We had a wee set-to with a group of Viking raiders and we need to clean up the area. Only people that I trust are coming through.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>It's important that I pass.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TRUST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>TRUST</lineTag>
+<lineText>Is that so? You've a funny look about you stranger, and I don't like it one bit. You want to come past, you'll have to earn my trust.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>And how do I do that?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TRUST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Forget it.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>TRUST_2</lineTag>
+<lineText>My friend Rory McCraig owns this farm. He's had a hell of a time with the wolves in these parts. I don't have the time to help him, but it seems like you do.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Continue.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TRUST_3</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>TRUST_3</lineTag>
+<lineText>Go and talk to McCraig. If you help him out, I'll let you pass.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Who are you, guardsman?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WHO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>PASS</lineTag>
+<lineText>You've a good heart warrior, to help that farmer. Honour, courage, you'll need those where you're going. Take care on the road.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>WHO</lineTag>
+<lineText>Name's Roy MacDougall. I'm a guard from Dunstaffnage Castle, and a proud servant of Lord Ewan MacDougall, King of the Isles.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Lord who?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>EARL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>EARL</lineTag>
+<lineText>Do you know nothing, warrior? Lord MacDougall has been the head of the Clan for nigh on twenty years, and Clan MacDougall have ruled over this part of Scotland for more than a century.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Tell me more about him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>EARL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>EARL_2</lineTag>
+<lineText>My Lord is right wary of those who are after his power. Anyone tries anything funny, and they'll end up in the castle gaol before the day's out.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>He sounds very wise.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WISE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>He's a paranoid old man.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PARANOID</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>WISE</lineTag>
+<lineText>Aye, so he is. I can see you've a smart head on you, lad. You might even make a decent town guard one day, how about that?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>PARANOID</lineTag>
+<lineText>Watch your mouth, cur. If we were back in Dunstaffnage I'd see you in the stocks for that kind of talk.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

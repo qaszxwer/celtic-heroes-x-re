@@ -1,0 +1,29 @@
+<xml>
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Welcome [name]. I sell a range of Boss Cosmetic Weapons for [FFFF33]Minor Voidsworn Weapons[-] and [FFFF33]Weapon Cosmetic Voidsworn Fragments[-]. Collect some [FFFF33]Minor Weapons and Fragments[-] to get one step closer to a rare piece of weapons.</lineText>
+
+    <choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Particle Boss Weapons</choiceText>
+    <choiceAction>TOKENVENDOR 727</choiceAction>
+    <choiceGoto>AFTER</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Samhain Particle Boss Weapons</choiceText>
+    <choiceAction>TOKENVENDOR 759</choiceAction>
+    <choiceGoto>AFTER</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Return.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>-1</choiceGoto>
+    </choice>
+
+    </line>
+</xml>

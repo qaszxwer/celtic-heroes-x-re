@@ -1,0 +1,696 @@
+<!-- Fishing NPC for Fingal's Cave -->
+
+<xml>
+
+<!--===================== DECLARATION SECTION ======================-->
+
+<stringSub originalString="RPT_QUEST_1">
+<stringSubLine replacementString="Using Your Head"/>
+</stringSub>
+
+<stringSub originalString="RPT_QUEST_FISH_1">
+<stringSubLine replacementString="Bullheads"/>
+</stringSub>
+
+<stringSub originalString="RPT_QUEST_2">
+<stringSubLine replacementString="A Stickler for Quality"/>
+</stringSub>
+
+<stringSub originalString="RPT_QUEST_FISH_2">
+<stringSubLine replacementString="Sticklebacks"/>
+</stringSub>
+
+<stringSub originalString="RPT_QUEST_3">
+<stringSubLine replacementString="Rocks in the Loch"/>
+</stringSub>
+
+<stringSub originalString="RPT_QUEST_FISH_3">
+<stringSubLine replacementString="Rockfish"/>
+</stringSub>
+
+<stringSub originalString="RPT_QUEST_4">
+<stringSubLine replacementString="Mulling it Over"/>
+</stringSub>
+
+<stringSub originalString="RPT_QUEST_FISH_4">
+<stringSubLine replacementString="Mullet"/>
+</stringSub>
+
+
+
+<stringSub originalString="ROD_QUEST_1">
+<stringSubLine replacementString="ALBINO CAVE FISH"/>
+</stringSub>
+
+<stringSub originalString="ROD_QUEST_1_FISH">
+<stringSubLine replacementString="Albino Cave Fish"/>
+</stringSub>
+
+<stringSub originalString="ROD_QUEST_2">
+<stringSubLine replacementString="PRIZED HADDOCK"/>
+</stringSub>
+
+<stringSub originalString="ROD_QUEST_2_FISH">
+<stringSubLine replacementString="Prized Haddock"/>
+</stringSub>
+
+
+
+<!--===================== OPENING SECTION ======================-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings [class], and welcome to Lir's Pier!\n\nWe've given the old girl a new lease of life, and now people are flocking from far and wide to dabble in the fine art of fishing. All it takes is a rod and a bit of practice and you'll be on the road to becoming an artisan angler in no time!\n\nAnyway, what can I do for ya?</lineText>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Fishing Quests.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FISHING</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Cooking Fish.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_COOKING</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Fishing Rods.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--===================== REPEATABLE QUEST SECTION ======================-->
+
+<line>
+<lineTag>OPEN_FISHING</lineTag>
+<lineText>I have a few quests here that I think you'd find beneficial on the road to becoming an accomplished angler!\n\nAll of these quests will award you fishing experience, helping you develop your skills even more.\n\nSo, what do you fancy doin' [class]?</lineText>
+
+<!-- Rpt Quest 1 Opts -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2572</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[RPT_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEATABLE_QUEST_ADD_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2572</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2572 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[RPT_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEATABLE_QUEST_CURRENT_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2572 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[RPT_QUEST_1]</choiceText>
+<choiceAction>STAGE_COMPLETE 2572 1</choiceAction>
+<choiceGoto>REPEATABLE_QUEST_COMPLETE_1</choiceGoto>
+</choice>
+
+<!-- Rpt Quest 2 Opts -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2573</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[RPT_QUEST_2]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEATABLE_QUEST_ADD_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2573</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2573 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[RPT_QUEST_2]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEATABLE_QUEST_CURRENT_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2573 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[RPT_QUEST_2]</choiceText>
+<choiceAction>STAGE_COMPLETE 2573 1</choiceAction>
+<choiceGoto>REPEATABLE_QUEST_COMPLETE_2</choiceGoto>
+</choice>
+
+<!-- Rpt Quest 3 Opts -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2574</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[RPT_QUEST_3]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEATABLE_QUEST_ADD_3</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2574</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2574 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[RPT_QUEST_3]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEATABLE_QUEST_CURRENT_3</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2574 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[RPT_QUEST_3]</choiceText>
+<choiceAction>STAGE_COMPLETE 2574 1</choiceAction>
+<choiceGoto>REPEATABLE_QUEST_COMPLETE_3</choiceGoto>
+</choice>
+
+<!-- Rpt Quest 4 Opts -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2575</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[RPT_QUEST_4]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEATABLE_QUEST_ADD_4</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2575</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2575 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[RPT_QUEST_4]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>REPEATABLE_QUEST_CURRENT_4</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2575 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[RPT_QUEST_4]</choiceText>
+<choiceAction>STAGE_COMPLETE 2565 1</choiceAction>
+<choiceGoto>REPEATABLE_QUEST_COMPLETE_4</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Repeatable Quest 1 -->
+
+<line>
+<lineTag>REPEATABLE_QUEST_ADD_1</lineTag>
+<lineText>Since the pier's grand opening the Tavern has seen an upswing in patrons looking to dine and stay.\n\nI'd like you to bring me ten [RPT_QUEST_FISH_1] so that we can satisfy their demands for more fresh fish!</lineText>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2572</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2572</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>REPEATABLE_QUEST_CURRENT_1</lineTag>
+<lineText>Have you found those ten [RPT_QUEST_FISH_1] for me yet [class]? They can be caught at fishing spots around the pier.\n\nThe sooner we get them the better!</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>REPEATABLE_QUEST_COMPLETE_1</lineTag>
+<lineText>Ah, marvelous. I'll get these [RPT_QUEST_FISH_1] crated up and have someone haul them through to the kitchens as soon as possible!\n\nFine work gathering these, [class]. Let me share a few bits of wisdom with you as thanks.</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>You're welcome.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Repeatable Quest 2 -->
+
+<line>
+<lineTag>REPEATABLE_QUEST_ADD_2</lineTag>
+<lineText>We're looking to prepare some meals to be given out freely to the less wealthy citizens of Farcrag Castle.\n\nI'd like you to bring me ten [RPT_QUEST_FISH_2] so we can get this food prepared and sent to the castle as soon as possible.</lineText>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2573</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Ok.</choiceText>
+<choiceAction>QUEST_ADD 2573</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>REPEATABLE_QUEST_CURRENT_2</lineTag>
+<lineText>Have you found those ten [RPT_QUEST_FISH_2] for me yet [class]? They can be caught at fishing spots around the pier.\n\nThe sooner we get them the better!</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>REPEATABLE_QUEST_COMPLETE_2</lineTag>
+<lineText>Fantastic work [class]!\n\nI'll get these [RPT_QUEST_FISH_2] prepared and moved up to the castle as soon as possible, they just need a little seasoning...\n\nLet me give you a bit of fishing wisdom as thanks.</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Repeatable Quest 3 -->
+
+<line>
+<lineTag>REPEATABLE_QUEST_ADD_3</lineTag>
+<lineText>Looking to lend a hand again [class]?\n\nRight now we need ten [RPT_QUEST_FISH_3] so we can build up supplies for any times of hardship or poor weather!\n\nCould you give us a hand?</lineText>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2574</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Of course.</choiceText>
+<choiceAction>QUEST_ADD 2574</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>REPEATABLE_QUEST_CURRENT_3</lineTag>
+<lineText>Have you found those ten [RPT_QUEST_FISH_3] for me yet [class]? They can be caught at fishing spots around the northern peninsula.\n\nThe sooner we get them gathered and prepared for long term storage, the better!</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>REPEATABLE_QUEST_COMPLETE_3</lineTag>
+<lineText>Ah, much appreciated [class]!\n\nI'll get these [RPT_QUEST_FISH_3] prepared and moved into storage as soon as I can.\n\nLet me give you a bit of fishing advice as thanks.</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>You're welcome.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Repeatable Quest 4 -->
+
+<line>
+<lineTag>REPEATABLE_QUEST_ADD_4</lineTag>
+<lineText>Ah [class], great timing. We've got a bit of a problem and need a helping hand.\n\nI need you to bring me ten [RPT_QUEST_FISH_4] so we can prepare supplies for Lord Maclir's forces. We just don't have enough of them coming in!\n\nCould you catch some and bring them here?</lineText>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2575</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2575</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>REPEATABLE_QUEST_CURRENT_4</lineTag>
+<lineText>Have you found those ten [RPT_QUEST_FISH_4] for me yet [class]? They can be caught at the pier near Highshore Village.\n\nThe sooner you bring them here, the sooner I can start preparing them for Lord Maclir's troops!</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>REPEATABLE_QUEST_COMPLETE_4</lineTag>
+<lineText>There we go, that's plenty of [RPT_QUEST_FISH_4]!\n\nWe could always do with more though, so if you ever fancy helping out again just let me know.\n\nI'll give you a bit of sage advice on fishing techniques as thanks.</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>You're welcome.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--===================== COOKING SECTION ======================-->
+
+<line>
+<lineTag>OPEN_COOKING</lineTag>
+<lineText>I'm more than happy to prepare and cook any fish you catch provided you can provide some spices for the recipe.\n\nAll the food I prepare boosts one of your stats and either health or energy regeneration rates for fifteen minutes, making them a fine meal while adventuring.\n\nSo what'll it be?</lineText>
+
+<choice>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>Cooking.</choiceText>
+<choiceAction>TOKENVENDOR 43</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>I need some spices.</choiceText>
+<choiceAction>SHOP 15037</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!--===================== ROD SECTION ======================-->
+
+<line>
+<lineTag>OPEN_RODS</lineTag>
+<lineText>If you're gonna fish, then you'll need a rod. I've always got some available for purchase, and sometimes I even have a few specially made ones that I give out for particularly tough orders.\n\nAnyway, what can I get ya?</lineText>
+
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Rod Shop</choiceText>
+<choiceAction>SHOP 15044</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>When's my next rod quest?</choiceText>
+<choiceCondition>QUEST_NOT_COMPLETE 2587</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2587</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 2588</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2588</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>ROD_QUEST_INFO_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>When's my next rod quest?</choiceText>
+<choiceCondition>QUEST_COMPLETE 2587</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 2588</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2588</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>ROD_QUEST_INFO_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>When's my next rod quest?</choiceText>
+<choiceCondition>QUEST_COMPLETE 2587</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2588</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>ROD_QUEST_INFO_3</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[ROD_QUEST_1]</choiceText>
+<choiceCondition>QUEST_AVAILABLE 2587</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>ROD_QUEST_ADD_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2587</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2587 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[ROD_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ROD_QUEST_CURRENT_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2587 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[ROD_QUEST_1]</choiceText>
+<choiceAction>STAGE_COMPLETE 2587 1</choiceAction>
+<choiceGoto>ROD_QUEST_COMPLETE_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[ROD_QUEST_2]</choiceText>
+<choiceCondition>QUEST_AVAILABLE 2588</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>ROD_QUEST_ADD_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2588</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2588 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[ROD_QUEST_2]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ROD_QUEST_CURRENT_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2588 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[ROD_QUEST_2]</choiceText>
+<choiceAction>STAGE_COMPLETE 2588 1</choiceAction>
+<choiceGoto>ROD_QUEST_COMPLETE_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Rod Quest 1 -->
+
+<line>
+<lineTag>ROD_QUEST_ADD_1</lineTag>
+<lineText>So you fancy a more robust fishing rod eh [class]? Well, let's see if you have the skills to warrant it first.\n\nI want you to catch three [ROD_QUEST_1_FISH] and bring them back here.\n\nAnd yes, they do really exist. You can catch them right around the pier here!</lineText>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2587</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it!</choiceText>
+<choiceAction>QUEST_ADD 2587</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I've heard that one before.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>ROD_QUEST_CURRENT_1</lineTag>
+<lineText>Have you managed to catch any [ROD_QUEST_1_FISH] yet?\n\nRemember, they can only be caught in this area!</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>ROD_QUEST_COMPLETE_1</lineTag>
+<lineText>Aha! You've certainly got a bit of a talent for catching hard to find things [class].\n\nHere you go, this rod should help you catch some bigger fish!\n\nCome back when you've had a bit more practice and I'll see if you're worthy of something even better.</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Rod Quest 2 -->
+
+<line>
+<lineTag>ROD_QUEST_ADD_2</lineTag>
+<lineText>Back again looking for an upgrade eh [class]? Or perhaps I should call you angler now, since you seem to have found your feet.\n\nAnyway! You want a better rod, and I fancy some rare fish.\n\nBring me three [ROD_QUEST_2_FISH] and I'll give you a new rod. They can be found in the waters by the pier near Highshore Village.</lineText>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2588</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider it done!</choiceText>
+<choiceAction>QUEST_ADD 2588</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>ROD_QUEST_CURRENT_2</lineTag>
+<lineText>Have you found the [ROD_QUEST_2_FISH] yet?\n\nThey can only be found in the waters by the pier near Highshore Village, and the sooner you bring me some, the sooner you'll get a new fishing rod!</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not yet.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>ROD_QUEST_COMPLETE_2</lineTag>
+<lineText>There we go, I knew you had the skills to fish them up!\n\nI'll take those [ROD_QUEST_2_FISH] off your hands, and there you go, a nice new rod in return.\n\nDon't say I never take good care of my students eh?</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>You're welcome.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Rod Quest Info -->
+
+<line>
+<lineTag>ROD_QUEST_INFO_1</lineTag>
+<lineText>Looking to hunt some rarer fish and get a nice new rod in return eh [class]?\n\n[FFFF33]When you reach fishing level 110 return to me and I'll have a task for you to complete.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ROD_QUEST_INFO_2</lineTag>
+<lineText>Looking to hunt some rarer fish and get a nice new rod in return eh [class]?\n\n[FFFF33]When you reach fishing level 130 return to me and I'll have a task for you to complete.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ROD_QUEST_INFO_3</lineTag>
+<lineText>Unfortunately [class], I have no more rod quests to offer you.\n\n[FFFF33]OTHERWORLD FISHING NPC in the Otherworld should be able to offer you your next rod quest at fishing level 150.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RODS</choiceGoto>
+</choice>
+</line>
+
+<!--===================== END SECTION ======================-->
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Goodybe.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,171 @@
+<xml>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3274</startCondition>
+		<startCondition>QUEST_CURRENT 3275</startCondition>
+		<startGoto>EXPAC_5_QUEST_1_DONE</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3274</startCondition>
+		<startCondition>QUEST_AVAILABLE 3275</startCondition>
+		<startGoto>EXPAC_5_QUEST_1_NEXT_2</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3274 5</startCondition>
+		<startGoto>EXPAC_5_QUEST_1_NEXT</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_CURRENT 3274</startCondition>
+		<startGoto>EXPAC_5_QUEST_1_WAITING</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_AVAILABLE 3274</startCondition>
+		<startGoto>EXPAC_5_QUEST_1</startGoto>
+	</start>
+
+<!--5.0 quests-->
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>[i]Mirain's projection shimmers at your approach, but she is unresponsive.[/i]\n\n[i]If you have business about the factions of Rath Paras, it's probably best to talk to the other projection at Warden's Encampment.[/i]</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>[i]Leave[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>EXPAC_5_QUEST_1</lineTag>
+	<lineText>[i]Mirain's projection shimmers at your approach, raising her head, then dipping it in familiar greeting.[/i]\n\nWelcome again, [name]. It's nearly time. I've uncovered quite something in the interim. Beyond the Corrupted Gardens is where the gods resided.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Do I need to be presentable before the gods?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>EX5_Q1_2</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[I]</choiceOptions>
+		<choiceText>About the factions of Rath Paras...</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>EX5_Q1_INFO</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>EX5_Q1_INFO</lineTag>
+	<lineText>If you have business regarding the warring gactions, we best discuss this farther away. Find my other projection in the Warden's Encampment.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Understood.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<line>
+	<lineTag>EX5_Q1_2</lineTag>
+	<lineText>Yes, but...not yet. They will not be directly behind the gateway, [name], nor do I think we will be greeted with a godly sanctum when we cross it.</lineText>
+	<choice>
+		<choiceOptions>[I]</choiceOptions>
+		<choiceText>What do you mean 'you think'?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>EX5_Q1_INFO_2</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>How do we open the gate?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>EX5_Q1_3</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>EX5_Q1_INFO_2</lineTag>
+	<lineText>I've never been, [name]. I do not know what 'the other side' would look like. There are tales, there are old accounts, but...We'll have to see for ourselves.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>How do we open the gate?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>EX5_Q1_3</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>EX5_Q1_3</lineTag>
+	<lineText>You might have an inkling at this point. We need essences - or rather, attunements - from certain creatures to match the inhabitants on the otherside. Several things, [name], if you would. I'm afraid this is the surest method.\n\n[i]Mirain pauses, pondering any alternatives, but she dismisses them quickly, judging by the subtle turn of her head.[/i]\n\nA dragon, a fairy, a dryad, then a beast, and a warlock. Good luck, [class]. I await.</lineText>
+	<choice>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Key to the Domain.</choiceText>
+		<choiceAction>QUEST_ADD 3274</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Not ready yet.</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>EXPAC_5_QUEST_1_WAITING</lineTag>
+	<lineText>We need several attunements from several creatures, [name].\n\nA dragon, a fairy, a dryad, a beast, and a warlock. I await your return.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>On my way.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>EXPAC_5_QUEST_1_NEXT</lineTag>
+	<lineText>[i]Once more, she perks up at your approach. The attunements you carry must be rediating some powerful emanations.[/i]\n\nYes, indeed, you have them! I can feel them. Lay them out, [class]. These will do excellently.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>[i]Lay out the ingredients before her.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>EX5_Q1_4</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>EX5_Q1_4</lineTag>
+	<lineText>[i]Mirain falls into a trance. A particularly long and elaborate one, her hands and her head moving to see and manipulate invisible forces. You feel it, too, as if the attunements has been sewn into your skin. At first it is uncomfortable, rebellious, but soon the resistance subsides.[/i]</lineText>
+	<choice>
+		<choiceOptions>[C]</choiceOptions>
+		<choiceText>What did you do?</choiceText>
+		<choiceAction>STAGE_COMPLETE 3274 5</choiceAction>
+		<choiceGoto>EXPAC_5_QUEST_1_NEXT_2</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>EXPAC_5_QUEST_1_NEXT_2</lineTag>
+	<lineText>I gave you a key...and a piece of myself. Such as it is.\n\nI'll be able to join you across as a projection. Without your there to clear the way, I would be lost in the ether.</lineText>
+	<choice>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>The Divine Promenade.</choiceText>
+		<choiceAction>QUEST_ADD 3275</choiceAction>
+		<choiceGoto>EXPAC_5_QUEST_1_DONE</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>EXPAC_5_QUEST_1_DONE</lineTag>
+	<lineText>Our work continues elsewhere, [name]. Find the portal to the gods' domain eastward of here, through a great stone circle.\n\nIf you're wandering, I wish you good fortune for the time being.\n\nBut if you've business still with the factions of Rath Paras, pray find my other projection at the Garden's entrance.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>[i]Head off.[/i]</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+</xml>

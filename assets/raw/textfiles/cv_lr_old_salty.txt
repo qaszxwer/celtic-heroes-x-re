@@ -1,0 +1,110 @@
+<xml>
+
+<!-- Old Salty -->
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ahoy, [name], you're just in time!\n\nIf my brother Ol' Seafarer hasn't already told you, we're in a bit of a predicament.\n\nWith the cold winter of Yule, a new predator has emerged in the waters of Lirs Reach.\n\nAccording to our friends to the North, this eel shaped fish is called a Ling. As excited as I was to see a new catch, I didn't realise the impact it would have on our delicate ecosystem!\n\nWould you be willing to help us out?</lineText>
+
+<choice>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>Of course, just let me know how.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_VENDOR</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tell me more about this Ling?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_LING</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Vendor List -->
+
+<line>
+<lineTag>OPEN_VENDOR</lineTag>
+<lineText>It's quite simple really, [name].\n\nWe need you to catch as many Ling as you can so they stop eating other fish throughout Lir's Reach, they're relentless!\n\nIn exchange I'll hand over my nice collection of Marks I've scrounged up from the sea.\n\nIf that's not enough incentive, I hear ye Old Seafarer plans on making further sport of the situation soon, so keep your eyes peeled and ears open...</lineText>
+
+<choice>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>Hand over Ling.</choiceText>
+<choiceAction>TOKENVENDOR 334</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Let's get to the cul-ling!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- After -->
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>So long, [name], and thanks for all the fish!</lineText>
+
+<choice>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>Keep trading?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Many thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Information -->
+
+<line>
+<lineTag>INFO_LING</lineTag>
+<lineText>From what I've learned, these eel shaped monstrosities are actually a member of the Cod family.\n\nAccording to our guild members in the frozen lands to the North, they're usually native to that region, but with the weather being the way it is they've started to migrate here.\n\nAlready we're seeing some species of fish in Lir's decline, as these ferocious predators are disrupting the natural balance of things.\n\nSo there's only one solution to it, population control!</lineText>
+<choice>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>How can I help?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Many thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+</line>
+
+</xml>

@@ -1,0 +1,338 @@
+<!-- Una the Furrier
+Quest 32 -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 32 1</startCondition>
+<startCondition>HAVE_ITEM 15005 1</startCondition>
+<startGoto>GOT_PELTS_OLD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 32</startCondition>
+<startGoto>CURRENT_OLD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 41 1</startCondition>
+<startCondition>HAVE_ITEM 15007 1</startCondition>
+<startGoto>GOT_PRISTINE_PELT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 40 1</startCondition>
+<startCondition>HAVE_ITEM 15006 1</startCondition>
+<startGoto>GOT_FINE_PELT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 42 1</startCondition>
+<startCondition>HAVE_ITEM 15005 1</startCondition>
+<startGoto>GOT_PELTS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 41</startCondition>
+<startGoto>CURRENT_41</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 40</startCondition>
+<startGoto>CURRENT_40</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 42</startCondition>
+<startGoto>CURRENT_42</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 32</startCondition>
+<startGoto>CURRENT_OLD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 32</startCondition>
+<startGoto>CURRENT_OLD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 40</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+    
+<start>
+<startCondition>QUEST_AVAILABLE 41</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+    
+<start>
+<startCondition>QUEST_AVAILABLE 42</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Even the scrawniest wolf can be dangerous, but I'm sure a [class] like you knows that already - am I right?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>They're no match for me.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Oh, hello there [class]. Nice day, isn't it? You just wait until the weather takes a turn for the worse though! I tell you, it's a good job you ran into me today because I can make you some fine fur clothing that's great in any weather - interested?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Yes, definitely.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FUR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+
+<line>
+<lineTag>GOT_PELTS_OLD</lineTag>
+<lineText>Back so soon, [name]? Do you have the pelt?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 32 1</choiceAction>
+<choiceGoto>GOT_PELTS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PELTS__OLD_2</lineTag>
+<lineText>That's a nice pelt - good work! Here's the pair of boots I promised - try them on, I think they'll be just the right size!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_OLD</lineTag>
+<lineText>Have you found that pelt for me yet [name]?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_41</lineTag>
+<lineText>Have you found those pelts for me yet [name]? You can get Pristine Grey Wolf Pelts from Grey Growlers.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_40</lineTag>
+<lineText>Have you found those pelts for me yet [name]? You can get Fine Grey Wolf Pelts from Grey Wolves and Grey Growlers.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_42</lineTag>
+<lineText>Have you found those pelts for me yet [name]? You can get regular Grey Wolf Pelts from Scrawny Grey Wolves, Grey Wolves and Grey Growlers.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>   
+    
+<line>
+<lineTag>FUR</lineTag>
+<lineText>I thought you might be. Now, I can make you a pair of gloves, a pair of boots, or a lovely warm scarf. All I need is for you to go wolf hunting down in the valley here, and get me some pelts. That way I'll have enough for your item and plenty left over for my other customers. So what'll it be?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Some gloves.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Some boots.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>A scarf.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_THIRD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>To make some fur gloves I need you to bring me four regular Grey Wolf Pelts. You can find them on any of the wolves in the valley in front of us.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the pelts.</choiceText>
+<choiceAction>QUEST_ADD 42</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I've changed my mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PELTS</lineTag>
+<lineText>Back so soon, [name]? Do you have the Grey Wolf pelts?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 42 1</choiceAction>
+<choiceGoto>GOT_PELTS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PELTS_2</lineTag>
+<lineText>Those are nice pelts - good work! Here's the pair of gloves I promised - try them on, I think they'll be just the right size!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SECOND</lineTag>
+<lineText>I'll need four Fine Grey Wolf Pelts to make your boots - no other type will do I'm afraid. I wouldn't bother with the Scrawny Grey Wolves for this - only the Grey Wolves and Grey Growlers will drop the kind of pelt I'm after.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the pelts.</choiceText>
+<choiceAction>QUEST_ADD 40</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I've changed my mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_FINE_PELT</lineTag>
+<lineText>Hello again, [name]. Have you managed to find those Fine Grey Wolf pelts yet?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have. Here you go.</choiceText>
+<choiceAction>STAGE_COMPLETE 40 1</choiceAction>
+<choiceGoto>GOT_FINE_PELT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_FINE_PELT_2</lineTag>
+<lineText>Ah, now those are nice pelts. You can really feel the difference, you know? They're much softer, more comfortable. Anyway, enough chat - you'll be wanting your boots. Here you go - no more cold toes now, I promise!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_THIRD</lineTag>
+<lineText>I can make a fantastic scarf that'll keep out the most biting cold - but for this I'll need four Pristine Grey Wolf Pelts. They're quite rare though. In fact, I think you'll only find them on the Grey Growlers here in Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the pelts.</choiceText>
+<choiceAction>QUEST_ADD 41</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I've changed my mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRISTINE_PELT</lineTag>
+<lineText>Have you been able to get those Pristine Grey Wolf Pelts for me then, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here they are.</choiceText>
+<choiceAction>STAGE_COMPLETE 41 1</choiceAction>
+<choiceGoto>GOT_PRISTINE_PELT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PRISTINE_PELT_2</lineTag>
+<lineText>By Danu, look at these pelts! It's like they're made out of silk! I do declare, [name], with this scarf on you could be in the middle of a snowstorm and your neck'll think you're safely tucked up in bed!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

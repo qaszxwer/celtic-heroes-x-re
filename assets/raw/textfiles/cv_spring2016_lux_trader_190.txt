@@ -1,0 +1,104 @@
+<xml>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>My name is [00CC00]Caitlin the Hunter[-], and I'm the master crafter of the hunters, entwining the very nature of the Great Hunt into my wares.\n\nI sell the highest grade luxurious jewelry to aid the cunning heroes who fight the very monsters that terrorise the weak, sending them back to whence they came.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 189</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me your Jewelry.</choiceText>
+<choiceAction>SHOP 1098</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 190</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Why can't I see them?</choiceText>
+<choiceGoto>TOO_LOW</choiceGoto>
+</choice>
+
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+<line>
+<lineTag>TOO_LOW</lineTag>
+<lineText>Return to me when you have gained more experience.\n\nWhen you are level 190, you will be ready to wear my jewelry and one of my colleagues, either [00CC00]Niall the Hunter[-] at the entry to The Otherworld or [00CC00]Aislin the Hunter[-] outside Gelebron's Tower may have items that better suit your needs.</lineText>
+
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 89</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where's the Low Lux Trader.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TO_LOW_VENDOR</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 149</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where's the Mid Lux Trader.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TO_MID_VENDOR</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>TO_MID_VENDOR</lineTag>
+<lineText>If you have already adventured in The Otherworld then I would expect that you would be more interested in the wares of my fellow tribesman [00CC00]Aislin the Hunter[-]\n\nShe stands next to the entrance to Gelebron's Tower, right at the Leystone which stands at the gates and would be glad of your custom.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+</line>
+
+
+
+<line>
+<lineTag>TO_LOW_VENDOR</lineTag>
+<lineText>[00CC00]Niall the Hunter[-] stands at the Wardens Crossing; the very entrance to the Otherworld and awaits your custom.\n\nHe has items that suit the more inexperienced adventurer and help them in their quests.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+</line>
+
+
+
+
+
+
+</xml>
+

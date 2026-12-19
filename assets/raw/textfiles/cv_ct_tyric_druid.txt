@@ -1,0 +1,171 @@
+<!-- Tyric the Druid -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_COMPLETE 202 0</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 202 0</startCondition>
+<startGoto>CURRENT_CANONACH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 202</startCondition>
+<startGoto>GUARDS_DEAD_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 201 0</startCondition>
+<startCondition>STAGE_COMPLETE 201 1</startCondition>
+<startGoto>GUARDS_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 201</startCondition>
+<startGoto>CURRENT_GUARDS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 201</startCondition>
+<startGoto>OPEN_QUEST_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 199 3</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>You may be a [class], but you should still be careful down here. It's dangerous, you know!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Are you a [class]? I'm glad to see you here. The undead have not ventured into this room yet, though I fear it is only a matter of time.\n\nMay I ask what brings you to this dreaded place?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Manus Blackstone.</choiceText>
+<choiceAction>STAGE_COMPLETE 199 5</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>You seek Manus Blackstone? High Druid Canonach thought as you did, and journeyed into the Catacombs. When he didn't come back, I came here to find him.\n\nIf Manus Blackstone is in here, I imagine he would be far into these tunnels, but the way ahead is already guarded be the fearsome Blackstone Guards.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Blackstone Guards</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>There are two Blackstone Guards that are blocking the passages leading deeper into the catacombs. Even if you were to sneak past them, they would still be able to track you down.\n\nYou need to defeat both Blackstone Guards before you can proceed further.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the guards.</choiceText>
+<choiceAction>QUEST_ADD 201</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GUARDS</lineTag>
+<lineText>There are two Blackstone Guards that are blocking the passages leading deeper into the catacombs. Even if you were to sneak past them, they would still be able to track you down.\n\nYou need to defeat both Blackstone Guards before you can proceed further.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat the guards.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GUARDS_DEAD</lineTag>
+<lineText>Have you defeated both of the Blackstone Guards, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated them.</choiceText>
+<choiceAction>STAGE_COMPLETE 201 2</choiceAction>
+<choiceGoto>GUARDS_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GUARDS_DEAD_2</lineTag>
+<lineText>Then you may be able to find Canonach and defeat Manus Blackstone before it is too late.\n\nI want to give you this Resurrection Idol... If you are defeated in battle, a Resurrection Idol allows you to resurrect on the spot rather than at the nearest Leystone. The Resurrection Idol is consumed upon use, but you can get more from the Item Shop.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GUARDS_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GUARDS_DEAD_3</lineTag>
+<lineText>I dare not travel further into these tunnels, it would be too dangerous for me, but you may have what it takes. I believe Canonach may be at the second Leystone, in the place they call Death's Caress. A morbid name, I know, but then this is a morbid place.\n\nYou should seek out Canonach there, he may be able to help you in your quest to defeat Manus Blackstone.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find Canonach.</choiceText>
+<choiceAction>QUEST_ADD 202</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CANONACH</lineTag>
+<lineText>I dare not travel further into these tunnels, it would be too dangerous for me, but you may have what it takes. I believe Canonach may be at the second Leystone, in the place they call Death's Caress. A morbid name, I know, but then this is a morbid place.\n\nYou should seek out Canonach there, he may be able to help you in your quest to defeat Manus Blackstone.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find Canonach.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Good luck in your quest, [name]. May the light of Belenus shine on you, even in this dark place.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

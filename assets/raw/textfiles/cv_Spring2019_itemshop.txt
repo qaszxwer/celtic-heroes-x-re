@@ -1,0 +1,119 @@
+<xml>
+
+<start>
+<startCondition>LEVEL_LESS_THAN 150</startCondition>
+<startGoto>LOW_LEVEL</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hello, [class]. Is my uptight associate causing any issues for you?. Traveling all the way to the Magical Institute of Transformation would be incredibly mundane. I'd rather you get your transformations done as soon as possible.\n\n[FFFF00]Come to think of it, I may have some spare authorizations right here with me. I'll let you utilize them, for a price.[-] You don't have to travel and I don't have to wait. Sounds like a win-win to me.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Authorizations</choiceText>
+<choiceAction>SHOP 15095</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Who are you?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INTRODUCTION</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's going on?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LORE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing, thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>INTRODUCTION</lineTag>
+<lineText>My name is Geoffrey Beezels, researcher extraordinaire from the Magical Institute of Transformation.\n\nWe're here to investigate the powerful energies emanating from the ruins here. Though progress would be moving a lot faster if we didn't follow every single step of procedure.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back.</choiceText>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LORE</lineTag>
+<lineText>What do you mean? Oh the dragon, um...does it matter? Mighty divine creature, now corrupted by strong evil energies. Now that's a perfect specimen for study. Oh the strides we will make!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I see.</choiceText>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Thank you for doing your part in the pursuit of knowledge!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Buy more.</choiceText>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LOW_LEVEL</lineTag>
+<lineText>Hello, [class].\n\nAh you don't seem all that strong. You probably won't have any use for my services.\n\nBeware of the dragon up ahead. You won't last a second in there.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Who are you?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INTRODUCTION_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INTRODUCTION_LOW</lineTag>
+<lineText>My name is Geoffrey Beezels, researcher extraordinaire from the Magical Institute of Transformation.\n\nWe're here to investigate the powerful energies emanating from the ruins here. Though progress would be moving a lot faster if we didn't follow every single step of procedure.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back.</choiceText>
+<choiceGoto>LOW_LEVEL</choiceGoto>
+</choice>
+</line>
+
+
+
+
+
+</xml>

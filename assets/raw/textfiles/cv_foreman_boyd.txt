@@ -1,0 +1,195 @@
+<!-- Foreman Boyd -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1496</startCondition>
+<startGoto>POSTCOMP_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1496 7</startCondition>
+<startGoto>GOT_JOURNAL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1496</startCondition>
+<startGoto>OPEN_TT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1496</startCondition>
+<startGoto>CURRENT_TT</startGoto>
+</start>
+
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>These are troubling times, [class]. There are swarms of vermin attacking the supply routes for the camps and rumours of unusual humanoids wandering the caverns.\n\nI'm sure you will be able to deal with these things soon but return to me when you have reached Level 38 and have helped out Overseer Greig.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TT</lineTag>
+<lineText>The MacLir Mining Camp is at risk from the continued attacks on the supply caravans, [class].\n\nIt's vital we get to the bottom of things quickly and stop these attacks as others have tried and failed. Indeed, the latest unit of MacLir Guards have not reported back.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Twisted Tunnels.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>MacLir Guards?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MACLIR_GUARDS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What others?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OTHER_WARLOCK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TT_2</lineTag>
+<lineText>I'm glad you can help, [name].\n\nWe need to find out what happened to Captain Arthur and his unit and return to me with any information that you find.\n\nWe must stop this infestation.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the Guards.</choiceText>
+<choiceAction>QUEST_ADD 1496</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where might they be?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_JOURNAL</lineTag>
+<lineText>Have you found out what happened to the guards, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have bad news!</choiceText>
+<choiceAction>STAGE_COMPLETE 1496 7</choiceAction>
+<choiceGoto>GOT_JOURNAL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_JOURNAL_2</lineTag>
+<lineText>That's grim news. [name]. You live up to your status as a hero and you have battled well to bring me news of the MacLir guards demise.\n\nI need to talk to my colleagues about what you discovered in the Twisted Tunnels but rest assured we will be calling for your aid again soon.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TT</lineTag>
+<lineText>Have you found out what happened to the Clan MacLir guards yet, [class].\n\nWe can't continue our investigation until we know what happened. They were working near the Twisted Tunnels Leystone.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find the guards.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_1</lineTag>
+<lineText>Your help has been invaluable, [class]. We now can continue our investigation and try and stop this infestation once and for all\n\nWith your further help I know the problem will be resolved skillfully and quickly.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Quest and Story Info -->
+
+<line>
+<lineTag>QUEST_INFO</lineTag>
+<lineText>Captain Arthur and his unit headed to the Twisted Tunnels.\n\nYou'll need to find the leystone located to the Southeast of this cave and see if you can find any of the guards there.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>MACLIR_GUARDS</lineTag>
+<lineText>A unit of experienced MacLir Guardsmen under the command of Captain Arthur were dispatched to the mines by Lord MacLir himself, so valuable are the resources we are mining.\n\nThey went off to investigate the problems we have been having with the supply caravans yesterday and should be back by now. I feel some darker forces are at work here.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OTHER_WARLOCK</lineTag>
+<lineText>Before the problems got as bad as they are now a warlock named Trakar came to the camp.\n\nHe had a strange northern accent but proved he had the ability to dominate animals, asking for little to aid us. Just some basic magic equipment.\n\nHe must not have been powerful enough to control all the rats and have died in the Twisted Tunnels.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TT</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

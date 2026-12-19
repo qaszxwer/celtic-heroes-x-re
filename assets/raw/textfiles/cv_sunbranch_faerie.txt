@@ -1,0 +1,42 @@
+<!-- Sunbranch the Faerie - ID 205 -->
+
+
+<xml>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText pageNext="Next.">Greetings, [class]. I'm Sunbranch, of the Summerleaf Faeries.\n\nWe're usually quite secretive, but every so often we come to Stonevale to sell our Faerie Charms to passing adventurers.\n\nFaerie Charms are rare and valuable items carved from enchanted amber, they take a whole year for our tribe to make.</lineText>
+<lineText>A Faerie Charm magically alters your appearance so that you look like one of us. Would you like to take a look at what I have?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Male Charms.</choiceText>
+<choiceAction>SHOP 1029</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Female Charms.</choiceText>
+<choiceAction>SHOP 1020</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>What a lovely day it's turning out to be, don't you think, [race]?\n\nCome back whenever you like.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

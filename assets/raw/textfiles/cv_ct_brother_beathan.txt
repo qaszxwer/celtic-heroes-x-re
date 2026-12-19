@@ -1,0 +1,190 @@
+<!-- Beathan the Druid -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_COMPLETE 1823 3</startCondition>
+<startGoto>CURRENT_TYRIC</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1823 2</startCondition>
+<startGoto>RETURNING</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1823 0</startCondition>
+<startGoto>CURRENT_BRONWEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1823 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>My fellow Druids are occupied at this time. I am afraid there is nothing we can do for you, [race].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Good day, [race]. I am Beathan, Druid of Belenus. Even in dark times like this, the great Belenus sees fit to grace us with his warmth and light.\n\nWhat can I help you with, [class]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The Curse</choiceText>
+<choiceAction>STAGE_COMPLETE 1823 0</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>You seek to end the curse that blights Lir's Reach?\n\nThis is a noble quest for a [class] such as yourself to have undertaken. My order has great respect for [race]s, and will help you however we can. Tell me, how do you intend to stop the curse?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Defeat Manus Blackstone.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>So, Manus Blackstone is indeed the power behind this curse... this is very interesting, [name].\n\nManus Blackstone was once a mage, who turned to using dark sorcery to increase his own power.\n\nIn time, he joined his power with that of the Blackstone Cabal and together they sought to open a great portal to the Otherworld, a parallel realm of magic that lies alongside the mortal realm that we inhabit. </lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Portal?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText pageNext="Next.">The portal was to be at the center of the great stone circle here in Lir's Reach, but they were defeated and forced into exile by an alliance between the wardens and the Druids of Belenus.</lineText>
+
+<lineText>The wardens have remained guarding the circle to prevent another portal from opening, and for years we heard nothing of the Cabal, but now it seems that Manus Blackstone and the Cabal have returned to work their dark magic upon this land.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_5</lineTag>
+<lineText>Underneath the tombs to the east lies Dustwither Catacombs - an ancient temple that was once devoted to Donn, the god of death. Our leader, High Druid Canonach, sensed that the dark power of the Blackstone Cabal was in the Catacombs and journeyed there, but has not since returned.\n\nIf you are looking to end the curse this should be your next destination.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_6</lineTag>
+<lineText>Be wary, Dustwither Catacombs is a dangerous place - a haven for undead fiends.\n\nYou should speak to Bronwen, my fellow Druid. She is an expert on the Catacombs, and can tell you what you need to know to survive. In the meantime, I will delve into our books of lore for any further information that may help you survive your encounter with the Manus Blackstone.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll go speak to her.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BRONWEN</lineTag>
+<lineText>You should speak to Bronwen, my fellow Druid. She is an expert on the Catacombs, and can tell you what you need to know to survive.\n\nIn the meantime, I will delve into our books of lore for any further information that may help you survive your encounter with the Manus Blackstone.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go speak to her.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNING</lineTag>
+<lineText>Hello again, [name]. Have you talked to Bronwen?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1823 3</choiceAction>
+<choiceGoto>RETURNING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNING_2</lineTag>
+<lineText>Good. I hope the charm she gave you will help you in the trials that lie ahead of you.\n\nTo enter Dustwither Catacombs, travel to the graveyard east of here, and enter the large crypt at the graveyard's centre. It's difficult to miss, the crypt's exterior is covered in large reliefs depicting the grimacing face of Donn.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Into Dustwither.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RETURNING_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RETURNING_3</lineTag>
+<lineText>Before you confront Manus Blackstone I have one request.\n\nOur leader, High Druid Canonach, has journeyed into Dustwither Catacombs. One of my fellow Druids, named Tyric, has gone to look for him, but I have heard from neither of them. Will you help to look for Canonach and Tyric?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll look for them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TYRIC</lineTag>
+<lineText>Our leader, High Druid Canonach, has journeyed into Dustwither Catacombs. One of my fellow Druids, named Tyric, has gone to look for him, but I have heard from neither of them.\n\nWill you help to look for Canonach and Tyric?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll look for them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Is it true [name], have you broken the curse on our lands? This is good news indeed, friend - may Belenus smile on your for the rest of your days!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

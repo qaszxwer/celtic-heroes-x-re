@@ -1,0 +1,114 @@
+<!-- Bowen the Horsemaster -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_CURRENT 1625</startCondition>
+<startGoto>FALL2014_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1624</startCondition>
+<startGoto>FALL2014_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1623</startCondition>
+<startGoto>FALL2014_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+    
+    
+<!--
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>You'll be here because you want a horse, no doubt, eh youngster? No-one comes to talk to old Bowen any more just because they like his company, oh no, no-one cares about an old man. I'll just stand out here in all weathers then shall I? I'll just catch my death of cold. Oh, no bother...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Quiet you, give me a horse!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HORSE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>That's not true - I care!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TALK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I have to go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+ -->
+
+<line>
+<lineTag>HORSE</lineTag>
+    <lineText>Hello there [class]. My name is Bowen, and I am the horsemaster for Clan MacLir. These horses are for Clan MacLir's use, and have come from many different places across the Celtic lands.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FALL2014_QUEST</lineTag>
+<lineText>Ooh... that was very strange. I remember being bitten by a spider, then everything is a blur.\n\nAll I can recall after that is a swimming sensation in my head, and the sound of hundreds of tiny legs all scuttling together... then suddenly, you're standing in front of me with some sort of talisman.\n\nI don't know what you did, but I'm certainly feeling better.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm glad you're better.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+    
+
+<!--
+<line>
+<lineTag>TALK</lineTag>
+<lineText>Ah, you remind me of when I was a lad. We'd go down to the beach where they've built that horrible watchtower now, and we'd catch sprats for tea. Now in those days, we were too poor to afford proper bait, so we'd tie a rope around the toe of our youngest, Sean, and throw him into the water. Of course, those were the days before...</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Tell me about horses.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HORSE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Actually, I have to go.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+ -->
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

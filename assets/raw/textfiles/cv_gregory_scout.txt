@@ -1,0 +1,74 @@
+<!-- Gregory the Scout -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 57 3</startCondition>
+<startGoto>OPEN_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 57 4</startCondition>
+<startGoto>OPEN_2</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_3</lineTag>
+<lineText>No more words but lots of time. Slick and slimy as a fish on the line, and just as trapped. Yes. No. No more words, or mother and father will come and punish me, naughty little boy gets burned in the fire. Where is Gregory though? Poor little Gregory all alone. Too late for him, I think, but it's our secret now, isn't it [name]? Yes, our secret.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_1</lineTag>
+<lineText>I went to Stonevale, yes. I had a lovely time. There's no problem there at all. I went home to mother and father, and we sat in the grassy field with the dead soldiers. The grass was red, the sky was yellow, my eyes turned blue to gold. Oh, I had such a lovely time.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Stop talking to me, silly silly. I say, my name is [name]. I'm going to run down the valley 'til I get blisters on my feet, and sit in the shade of the trees. Dark roots, slugs and snails, trap you in their grasping hands and take you down into the earth. Make you in twigs and leaves, just like me hee hee!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,47 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1421</startCondition>
+<startCondition>QUEST_COMPLETE 1422</startCondition>
+<startCondition>QUEST_COMPLETE 1423</startCondition>
+<startCondition>QUEST_COMPLETE 1424</startCondition>
+<startCondition>QUEST_COMPLETE 1425</startCondition>
+<startGoto>DONE_QUESTS</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>What the Connachts can't steal, they kill, it seems - and there are too many of my kin who have learned that lesson.\n\nThose of us who survived fled here with only the clothes on our backs, and we have no option but to look to [class]s like you to protect us... I only hope you, too, do not fall to the Connachts' blades.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll help if I can.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_QUESTS</lineTag>
+<lineText>You have returned our stolen possessions to us, and a little of the spirit of Clan MacCroin has returned with them, I think.\n\nWe MacCroins are like the mountains that surround us - we outlast the worst of storms and are still standing strong when fair weather comes. Farewell, [name], and thank you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

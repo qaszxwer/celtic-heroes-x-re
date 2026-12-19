@@ -1,0 +1,51 @@
+<xml>
+
+    <stringSub originalString="class_rumour">
+        <stringSubLine className="WARRIOR"  replacementString="are loud, rude troublemakers who always end up in a brawl"/>
+        <stringSubLine className="RANGER" replacementString="have spent so long living in the wilds that you don't know how to behave among civilised folks"/>
+        <stringSubLine className="DRUID" replacementString="have a distaste for good, honest ale and prefer a flask of spring water"/>
+        <stringSubLine className="MAGE" replacementString="have hair-trigger tempers and are prone to setting people on fire with your spells at the slightest provocation"/>
+        <stringSubLine className="ROGUE" replacementString="are not to be trusted, and would sell your own mothers for a couple of coins"/>
+    </stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 1306</startCondition>
+<startGoto>OPEN</startGoto>
+</start>	
+
+<line>
+<lineTag>OPEN_GO_BACK</lineTag>
+<lineText>Hail, [race]. It is my duty to guard the mighty Farcrag Castle gate to keep out enemies, whilst giving our friends a safe haven in which to rest.\n\nIt looks like you have unfinished business behind you though, [race]. You should go back down the hill and talk to Sergeant Arnhuin.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Arnhuin.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>	
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I hear your kind have come to aid us, [race], but I've also heard that you [class]s [class_rumour].\n\nYou can pass into the castle, but don't make me regret letting you in, or there'll be trouble!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

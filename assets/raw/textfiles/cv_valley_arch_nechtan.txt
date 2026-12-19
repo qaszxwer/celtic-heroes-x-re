@@ -1,0 +1,73 @@
+<xml>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3275</startCondition>
+		<startGoto>EXPAC_5_QUEST_2_COMPLETED</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3275 3</startCondition>
+		<startGoto>EXPAC_5_QUEST_2_COMPLETED</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3275 3</startCondition>
+		<startGoto>EXPAC_5_QUEST_2</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]Great arches of once impeccable craftsmanship stand in pitiable conditions.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave them.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_2</lineTag>
+		<lineText>[i]Likewise, these arches are in pitiable condition.[/i]\n\n[i]The torn and tattered banners signify the remaining members of the pantheon.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Examine and pay what respect is due for each.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q1_2_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q1_2_1</lineTag>
+		<lineText>[i]The god-sorcerer Nechtan, patron of Mages, signified by a wellspring of elemental power.[/i]\n\n[i]A great tree, symbol of Druantia, the goddess of weather and nature, matron of Druids.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Continue.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q1_2_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q1_2_2</lineTag>
+		<lineText>[i]The arrowhead of the hunter-goddess Flidais, matron of the wilds and of Rangers.[/i]\n\n[i]And Lugh, the god-thief, patron of subterfuge and of Rogues with the broken spearhead as his crest.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Pay your respects and move on.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3275 3</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_2_COMPLETED</lineTag>
+		<lineText>[i]Arches of rough stone surround the courtyard, flanked by tattered banners of once-perfect craftsmanship.[/i]\n\n[i]This one's banner is a wellspring of elemental might, dedicated to the god-sorcerer Nechtan.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave it be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

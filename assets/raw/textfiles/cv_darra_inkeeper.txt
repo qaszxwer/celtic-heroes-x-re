@@ -1,0 +1,591 @@
+<!-- Darra the Inkeeper -->
+
+<xml>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail, [class]. Any customer is welcome in the Smuggler's Rest.\n\nWe used to have a busy dock providing supplies but since the increase in Norse attacks along the coast we've had to depend on the help of adventurers.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How can I help?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO</lineTag>
+<lineText>You'd like to help, [name]. That's wonderful.\n\nGaston, our new chef, is always looking for supplies and Baird the Baker needs some help with a rat infestation.\n\nThey are both around the kitchen.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<start>
+<startCondition>QUEST_CURRENT 2</startCondition>
+<startGoto>OPEN_DIREHOUNDS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3</startCondition>
+<startGoto>OPEN_DIREHOUNDS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 6</startCondition>
+<startGoto>OPEN_EMRYS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 7</startCondition>
+<startGoto>OPEN_GOBLINS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 9</startCondition>
+<startGoto>OPEN_WOLVES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 11</startCondition>
+<startGoto>OPEN_TEMPLE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 13</startCondition>
+<startGoto>OPEN_BANDITS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 14</startCondition>
+<startGoto>OPEN_NORSE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 15</startCondition>
+<startGoto>OPEN_NORSE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 17</startCondition>
+<startGoto>OPEN_HAGVAR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 19</startCondition>
+<startGoto>OPEN_GOBLINS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 20</startCondition>
+<startGoto>OPEN_TEMPLE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 21</startCondition>
+<startGoto>OPEN_CHICKEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 22</startCondition>
+<startGoto>OPEN_MAGPIE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 24</startCondition>
+<startGoto>OPEN_STARLING</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 26</startCondition>
+<startGoto>OPEN_CHESS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 27</startCondition>
+<startGoto>OPEN_PUPPY</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN_DIREHOUNDS</lineTag>
+<lineText>Hail, friend. What brings you down the Eastern Dock? When a ship is moored here, you can often buy passage to their next port of call. What with the increase in Norse attacks along the coast lately, I think any ship would be glad to have a [class] like you on board.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any information?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>ON_DIREHOUNDS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_EMRYS</lineTag>
+<lineText>Hail, friend. What brings you down the Eastern Dock? When a ship is moored here, you can often buy passage to their next port of call. What with the increase in Norse attacks along the coast lately, I think any ship would be glad to have a [class] like you on board.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any information?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>ON_EMRYS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GOBLINS</lineTag>
+<lineText>Hail, friend. What brings you down the Eastern Dock? When a ship is moored here, you can often buy passage to their next port of call. What with the increase in Norse attacks along the coast lately, I think any ship would be glad to have a [class] like you on board.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any information?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>ON_GOBLINS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WOLVES</lineTag>
+<lineText>Hail, friend. What brings you down the Eastern Dock? When a ship is moored here, you can often buy passage to their next port of call. What with the increase in Norse attacks along the coast lately, I think any ship would be glad to have a [class] like you on board.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any information?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>ON_WOLVES</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TEMPLE</lineTag>
+<lineText>Hail, friend. What brings you down the Eastern Dock? When a ship is moored here, you can often buy passage to their next port of call. What with the increase in Norse attacks along the coast lately, I think any ship would be glad to have a [class] like you on board.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any information?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>ON_TEMPLE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BANDITS</lineTag>
+<lineText>Hail, friend. What brings you down the Eastern Dock? When a ship is moored here, you can often buy passage to their next port of call. What with the increase in Norse attacks along the coast lately, I think any ship would be glad to have a [class] like you on board.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any information?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>ON_BANDITS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_NORSE</lineTag>
+<lineText>Hail, friend. What brings you down the Eastern Dock? When a ship is moored here, you can often buy passage to their next port of call. What with the increase in Norse attacks along the coast lately, I think any ship would be glad to have a [class] like you on board.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any information?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>ON_NORSE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HAGVAR</lineTag>
+<lineText>Hail, friend. What brings you down the Eastern Dock? When a ship is moored here, you can often buy passage to their next port of call. What with the increase in Norse attacks along the coast lately, I think any ship would be glad to have a [class] like you on board.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any information?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>ON_HAGVAR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MAGPIE</lineTag>
+<lineText>Hail, friend. What brings you down the Eastern Dock? When a ship is moored here, you can often buy passage to their next port of call. What with the increase in Norse attacks along the coast lately, I think any ship would be glad to have a [class] like you on board.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any information?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>ON_MAGPIE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_STARLING</lineTag>
+<lineText>Hail, friend. What brings you down the Eastern Dock? When a ship is moored here, you can often buy passage to their next port of call. What with the increase in Norse attacks along the coast lately, I think any ship would be glad to have a [class] like you on board.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any information?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>ON_STARLING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CHICKEN</lineTag>
+<lineText>Hail, friend. What brings you down the Eastern Dock? When a ship is moored here, you can often buy passage to their next port of call. What with the increase in Norse attacks along the coast lately, I think any ship would be glad to have a [class] like you on board.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any information?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>ON_CHICKEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CHESS</lineTag>
+<lineText>Hail, friend. What brings you down the Eastern Dock? When a ship is moored here, you can often buy passage to their next port of call. What with the increase in Norse attacks along the coast lately, I think any ship would be glad to have a [class] like you on board.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any information?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>ON_CHESS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PUPPY</lineTag>
+<lineText>Hail, friend. What brings you down the Eastern Dock? When a ship is moored here, you can often buy passage to their next port of call. What with the increase in Norse attacks along the coast lately, I think any ship would be glad to have a [class] like you on board.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any information?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>ON_PUPPY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ON_GOBLINS</lineTag>
+<lineText>There was a trader in Highshore Village the other day who said he'd been attacked by Crookbacks. If only they were smart enough to trade with people they'd make a fortune. After all, the caves those hobgoblins live in are rich in Jasper and Agate gemstones.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ON_WOLVES</lineTag>
+<lineText>I often see Redmane wolves when I'm walking through the valley, but this morning I saw a giant wolf running alongside them. It must have been almost twice the size! I heard they have giant wolves in the Norse lands... maybe it was one of those?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ON_BANDITS</lineTag>
+<lineText>There are a group of bandits who rob travellers on the road. I've heard that they sell their stolen loot to smugglers down at the eastern docks, but surely they have to store that loot somewhere first?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ON_CHESS</lineTag>
+<lineText>I've heard that there are five evil chessmasters in Lir's Reach who gather once a year for a chess tournament. If you're looking for missing chess pieces, it's a good bet they'll have found their way into those chessmasters' hands.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Where are they?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHESS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHESS_2</lineTag>
+<lineText>Well from what I gather, there's a bandit, an outlaw and a Norse chessmaster right here in Lir's Reach, then there's another chessmaster in Crookback Hollow. Maybe that one is a Hobgoblin! As for the fifth one, I don't know, but I hear they hold the tournament in Dustwither Catacombs - maybe the last chessmaster would be down there?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ON_NORSE</lineTag>
+<lineText>I saw a strange ship on the sea this morning, saling towards Lir's Reach from the north. It had shields on the side and a dragon's head on the prow. There were a lot of fierce looking warriors on board, and even some kind of giant!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ON_PUPPY</lineTag>
+<lineText>I was on the Western Road earlier and I saw a little puppy run off into Crookback Hollow. I hope he doesn't go to the kitchen or he might end up in the chef's stewpot - those Crookbacks eat anything!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ON_MAGPIE</lineTag>
+<lineText>I saw a silver arrowhead in a chest in the castle. Beautiful workmanship, but why would anyone want an arrowhead with no shaft or fletching? I just left it where it was.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ON_STARLING</lineTag>
+<lineText>Dustwither Catacombs is the name of the old Temple of Donn that lies below the graveyard here in Lir's Reach. It was here long before the Temple of Belenus was built, though it's been sealed up for years. Still, when I walk past, I fancy I can here groans and screams coming from below the earth. There's some ancient evil still lurking down there, and the thought of it chills me to the core.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ON_DIREHOUNDS</lineTag>
+<lineText>Both Direhounds and Beastwalkers come from the islands of Eileanan Siar, across the sea to the northwest. They say it's a harsh place, where storms lash the coast and wild beasts prowl the interior. I wouldn't go there if you paid me my own weight in gold.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ON_CHICKEN</lineTag>
+<lineText>When I was a youngster, a Common Chicken was a very valuable commodity. Now they seem to be ten a penny! I've seen chickens wandering all over Lir's Reach today though - has someone left Farmer Moffat's gate open again?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ON_EMRYS</lineTag>
+<lineText>My back's been playing up all week, it must be my humours out of balance. I should go and speak to Clan Doctor Emrys when I have a moment, or maybe I'll go and see Gildan the Healer instead.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ON_HAGVAR</lineTag>
+<lineText>There are some men on the Northern Peninsula. They look like warriors, with great horned helmets. Their leader seems to spend a lot of time at the campfire with his troops, but sometimes he goes off on his own and just stares out to sea. I wonder if he's looking for reinforcements, or just yearning for his home, back across the waves?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ON_TEMPLE</lineTag>
+<lineText>I heard someone had stolen the Sacred Fingers of Pontificus from the Temple of Belenus. It's strange, because I bought a set of ten of those fingers off one of the monks there last year. I think I've been duped.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Take care on the road, friend.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Welcome to the Smuggler's Rest Tavern, [class]. I'm sorry, but there's no-one to serve you at your table right now. Our barmaid, Jane, was bitten by a rat when she went to get dried meat from our storeroom. I've sent her to her room to recover. Nevertheless, feel free to relax and enjoy the atmosphere. Once I've found someone to get rid of the rats, we'll be running smoothly again.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Storeroom.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>You're interested in doing that yourself? Well, I suppose as a [class] you should be more than capable of taking on a few rats. Very well, you can get to the storeroom beyond the cellars in the southeast corner of the tavern. I want you to destroy any rats you find down there, but in particular you should get the rat that bit Jane. She said it was bigger than the others, so it shouldn't be too hard to spot. If you destroy all the rats, there'll be some gold for you as a reward.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll destroy the rats.</choiceText>
+<choiceAction>QUEST_ADD</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RATS_DEAD</lineTag>
+<lineText>Good to see you again, [name]. Do you bring good news? Have you dealt with our rat problem?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE</choiceAction>
+<choiceGoto>RATS_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RATS_DEAD_2</lineTag>
+<lineText>Well done, it's good to know that our storeroom's safe to go to again. Here's the gold I promised you. I'm sure Jane will want to know that it's safe to go back to the cellar again, and that the rat that bit her is no more.Would you mind telling her the good news? She's in her room upstairs.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll tell her.</choiceText>
+<choiceAction>QUEST_ADD</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RATS_CURRENT</lineTag>
+<lineText>I need those rats destroyed, [name]. You need to destroy the giant rats, as well as the 'wererat' that bit Jane, our barmaid. All the rats are in the storeroom beyond the cellars in the southwest corner of the tavern.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll destroy the rats.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>JANE_CURRENT</lineTag>
+<lineText>You should go and tell Jane the barmaid that you've got rid of the rats in the cellar, especially the one that bit her. I'm sure she'll be glad to hear the good news. She's upstairs in her room.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll tell her.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

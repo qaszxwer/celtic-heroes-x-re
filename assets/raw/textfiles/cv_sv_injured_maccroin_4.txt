@@ -1,0 +1,64 @@
+<xml>
+
+<!-- Injured MacCroin 4 -->
+
+<start>
+<startCondition>QUEST_COMPLETE 1461</startCondition>
+<startGoto>STAGE_COMPLETE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1461 3</startCondition>
+<startGoto>STAGE_COMPLETE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1461 3</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<!--<lineText>Curse these faeries! We were on our way from Stonevale when our party was attacked on the road, and in the panic I fled, pursued by the faeries. Their weapon may be small, but they still hurt. I hope that someone can help me...</lineText>-->
+<lineText>The Fae came from nowhere and fell upon us with savagery like I've never seen. What's worse is they might come back at any time. Run, [class], save yourself. It's the only way!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN</lineTag>
+<!--<lineText>Have you been sent by MacCroin leader? I would return, but my injuries are too severe. If you use your Bandage Wounds skill on me, I should be good to go in no time.</lineText>-->
+<lineText>Are those bandages I see? Find the others first, I can wait, I can... ooh, ow!\n\nOn second thoughts, [class], I'm in worse shape than I thought. Could you use your Bandage Wounds skill on me, please?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll bandage your wounds.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>STAGE_COMPLETE</lineTag>
+<!--<lineText>Thank you for bandaging my wounds, [name]. With any luck, the faeries will leave me alone, and as soon as I'm feeling well enough to walk, I'll make my way back to MacCroin leader.</lineText>-->
+<lineText>I didn't think you looked like much of a healer, but you've done a grand job with these bandages. Not long ago, I was stuck full of faeries' arrows, and now look at me. Thanks to you, I'll be able to get back to my fellow clansmen in no time.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

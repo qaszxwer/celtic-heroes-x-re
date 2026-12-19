@@ -1,0 +1,1270 @@
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2442 0</startCondition>
+<startGoto>QUEST_TALK</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome, [name]. I not only sell pets, but I have food for them too.\n\nAnything to keep your pet happy, healthy, bright-eyed and bushy-tailed.\n\nSo which pets interests you today?</lineText>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Hares.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RABBIT</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Mastiffs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DOG</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Wolves.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Spiders.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIDER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Boars.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BOAR</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Chickens.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CHICKEN</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More Pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Spirit Pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIRIT</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do pets work?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing, thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Welcome, [name]. I not only sell pets, but I have food for them too.\n\nAnything to keep your pet happy, healthy, bright-eyed and bushy-tailed.\n\nSo which pets interests you today?</lineText>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Dragons.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DRAGON</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Eagles.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_EAGLE</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Phoenixes.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PHOENIX</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Pigs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PIG</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Seedlings.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEDLING</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Festive Reindeers.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_REINDEER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Imps.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_IMP</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+</line>
+
+
+
+<line>
+<lineTag>OPEN_RABBIT</lineTag>
+<lineText>Welcome [name]. I not only sell Hares, I have food for them too.\n\nAnything to keep your Hare happy, healthy, bright-eyed and bushy-tailed.\n\nSo what interests you today?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy a Hare.</choiceText>
+<choiceAction>TOKENVENDOR 22</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Sell your Hare.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SELL_RABBIT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Hare Food.</choiceText>
+<choiceAction>SHOP 15023</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_DOG</lineTag>
+<lineText>Welcome [name]. I not only sell Mastiffs, I have food for them too.\n\nAnything to keep your Mastiff happy, strong and healthy!\n\nSo what interests you today?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy a Mastiff.</choiceText>
+<choiceAction>TOKENVENDOR 26</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Sell your Mastiff.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SELL_DOG</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Mastiff Food.</choiceText>
+<choiceAction>SHOP 15024</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WOLF</lineTag>
+<lineText>Welcome [name]. I not only sell Wolves, I have food for them too.\n\nAnything to keep your Wolf happy, strong and healthy!\n\nSo what interests you today?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy a Wolf.</choiceText>
+<choiceAction>TOKENVENDOR 69</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Sell your Wolf.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SELL_WOLF</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Wolf Food.</choiceText>
+<choiceAction>SHOP 15049</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SPIDER</lineTag>
+<lineText>Welcome [name]. I not only sell Spiders, I have food for them too.\n\nAnything to keep your Spider happy, strong and healthy!\n\nSo what interests you today?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy a Spider.</choiceText>
+<choiceAction>TOKENVENDOR 150</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Sell your Spider.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SELL_SPIDER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Spider Food.</choiceText>
+<choiceAction>SHOP 15058</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BOAR</lineTag>
+<lineText>Welcome [name]. I not only sell Boars, I have food for them too.\n\nAnything to keep your Boar happy, strong and healthy!\n\nSo what interests you today?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy a Boar.</choiceText>
+<choiceAction>TOKENVENDOR 151</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Sell your Boar.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SELL_BOAR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Boar Food.</choiceText>
+<choiceAction>SHOP 15059</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CHICKEN</lineTag>
+<lineText>Welcome [name]. I not only sell Chickens, I have food for them too.\n\nAnything to keep your Chicken happy, strong and healthy!\n\nSo what interests you today?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy a Chicken.</choiceText>
+<choiceAction>TOKENVENDOR 278</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Sell your Chicken.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SELL_CHICKEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Chicken Food.</choiceText>
+<choiceAction>SHOP 15074</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DRAGON</lineTag>
+<lineText>Welcome [name]. I offer a great rarity, young dragon Hatchlings in exchange for Dragon Hatchling Eggs collected from Mystery Chests! I have food for them too.\n\nAnything to keep your Hatchlings fierce, tough and fighting fit!\n\nSo what interests you today?\n\n[00CCFF]Dragon Hatchlings are upgraded by bringing your current hatchling and a new Dragon Hatchling Egg to [00CC00]Eva the Pet Breeder.[-][-]</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy a Hatchling.</choiceText>
+<choiceAction>TOKENVENDOR 289</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Sell your Hatchling.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SELL_DRAGON</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Dragon Food.</choiceText>
+<choiceAction>SHOP 15075</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_EAGLE</lineTag>
+<lineText>Welcome [name]. I not only sell Eagles, I have food for them too.\n\nAnything to keep your Eagle's talons sharp, and it's vision keen!\n\nSo what interests you today?</lineText>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy an Eagle.</choiceText>
+<choiceAction>TOKENVENDOR 324</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Sell your Eagle.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SELL_EAGLE</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Eagle Food.</choiceText>
+<choiceAction>SHOP 15084</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Phoenix -->
+<line>
+<lineTag>OPEN_PHOENIX</lineTag>
+<lineText>Welcome [name]. I not only sell Phoenixes, I have food for them too.\n\nAnything to keep your Phoenix's talons sharp, and its flame burning bright!\n\nSo what interests you today?</lineText>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy a Phoenix.</choiceText>
+<choiceAction>TOKENVENDOR 359</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Sell your Phoenix.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SELL_PHOENIX</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Phoenix Food.</choiceText>
+<choiceAction>SHOP 15092</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+<!-- End Phoenix -->
+
+<!-- Pigs -->
+<line>
+<lineTag>OPEN_PIG</lineTag>
+<lineText>Welcome [name]. I not only sell Pigs, I have food for them too.\n\nAnything to keep your Pig happy, strong and healthy!\n\nSo what interests you today?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy a Pig.</choiceText>
+<choiceAction>TOKENVENDOR 381</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Sell your Pig.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SELL_PIG</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Pig Food.</choiceText>
+<choiceAction>SHOP 15093</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+<!-- End Pigs -->
+
+<!-- Seedling -->
+<line>
+<lineTag>OPEN_SEEDLING</lineTag>
+<lineText>Welcome [name]. I can cleanse and plant any Corrupted Seeds you come across, into Seedlings. I also have food for them too.\n\nAnything to keep your Seedling healthy, and its teeth razor sharp!\n\nSo what interests you today?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy a Seedling.</choiceText>
+<choiceAction>TOKENVENDOR 391</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Sell your Seedling.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SELL_SEEDLING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Seedling Food.</choiceText>
+<choiceAction>SHOP 15094</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+<!-- End Seedling -->
+
+<!-- Reindeer -->
+<line>
+<lineTag>OPEN_REINDEER</lineTag>
+<lineText>Welcome [name]. I can help summon a Festive Reindeer pet using the Magical Bells found in the Mystery Chests! I have food for them too.\n\nAnything to keep your Reindeers tough, and its nose shining bright!\n\nSo what interests you today?\n\n[00CCFF]Festive Reindeers are upgraded by bringing your current Reindeer and a new Magical Bell to [00CC00]Eva the Pet Breeder.[-][-]</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy a Festive Reindeer.</choiceText>
+<choiceAction>TOKENVENDOR 441</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Sell your Reindeer.</choiceText>
+<choiceAction>TOKENVENDOR 456</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Festive Reindeer Food.</choiceText>
+<choiceAction>SHOP 15096</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+<!-- End Reindeer -->
+
+<!-- Imps -->
+<line>
+<lineTag>OPEN_IMP</lineTag>
+<lineText>Welcome [name]. I can help summon an Imp pet using the Cursed Coins found in the Mystery Chests! I have food for them too.\n\nAnything to keep your Imps nimble and strong!\n\nSo what interests you today?\n\n[00CCFF]Imps are upgraded by bringing your current Imp and a new Cursed Coin to [00CC00]Eva the Pet Breeder.[-][-]</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy an Imp.</choiceText>
+<choiceAction>TOKENVENDOR 459</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Sell your Imp.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SELL_IMP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Imp Food.</choiceText>
+<choiceAction>SHOP 15097</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+<!-- End Imps -->
+
+<!-- Spirit Pets -->
+<line>
+<lineTag>OPEN_SPIRIT</lineTag>
+<lineText>Spirit Pets? A cloud of mystery enshrouds these powerful creatures. \n\nMore powerful than any Elite mortal pet you have ever seen.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Spirit Pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIRIT_GENERAL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Divergent Spirit Pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIRIT_SPECIAL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SPIRIT_GENERAL</lineTag>
+<lineText>So you'd like to purchase a powerful Spirit Pet?\n\nI will need an exchange of 2 Giant Pets of the highest tier.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy a Spirit Pet.</choiceText>
+<choiceAction>TOKENVENDOR 469</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Sell your Spirit Pet.</choiceText>
+<choiceAction>TOKENVENDOR 474</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SPIRIT_SPECIAL</lineTag>
+<lineText>Some creatures are so powerful, that their spirits take on different forms.\n\nI will need an exchange of 2 Giant Pets of the same type.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy a Spirit Hatchling.</choiceText>
+<choiceAction>TOKENVENDOR 470</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy a Spirit Phoenix.</choiceText>
+<choiceAction>TOKENVENDOR 471</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy a Spirit Seedling.</choiceText>
+<choiceAction>TOKENVENDOR 472</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Buy a Spirit Imp.</choiceText>
+<choiceAction>TOKENVENDOR 473</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Sell your Divergent Spirit Pet.</choiceText>
+<choiceAction>TOKENVENDOR 475</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+<!-- End Spirit Pets -->
+
+<line>
+<lineTag>PET_INFO</lineTag>
+<lineText>Pets are new, permanent additions to Celtic Heroes.\n\nWhat do you want to know?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Getting Pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GET_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Pet Abilities.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ABILITY_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Upgrading Pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BREED_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About Pet Food.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FOOD_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GET_PET</lineTag>
+<lineText>You can buy pets with [FFFF33]Pet Tokens[-] from me, or with [FFFF33]Bounty Tokens[-] from [00CC00]Leigh the Sturdy[-].\n\nLeigh the Sturdy is in the castle courtyard.[-]\n\n[FFFF33]Pet Tokens[-] can be found in [FFFF33]Seasonal Mystery Chests[-] which you can buy from the [00CCFF]Item Shop[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ABILITY_PET</lineTag>
+<lineText>To get the most out of your pet you need to learn how to handle it!\n\nEach pet animal has it's own pet taming [00CCFF]ability[-] which you can learn from [00CC00]Druid Robina[-] standing across from me.\n\nThe higher your pet taming ability, the more powerful your pet's skill becomes!\n\n[FFFF33]Remember: The more you use your [FF9900]pet's skill[-], the better your taming ability will become.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BREED_PET</lineTag>
+<lineText>You can [FFFF33]upgrade[-] your pets by giving [00CC00]Elva the Pet Breeder[-] [FFFF33]two pets of the same colour and level[-], and in return she will give you a higher level pet of the same colour.\n\nSo, for example, if you give me [FFFF33]two Tiny Brown Hares[-], I will upgrade them and give you a [FFFF33]Small Brown Hare[-] in return.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FOOD_PET</lineTag>
+<lineText>Your pet will stay by your side as long as it has pet food available. You can buy pet food from me.\n\nEach pet type has it's [FFFF33]own type of food[-], and [FFFF33]higher level pets require better food[-], so make sure your pet food is the same or higher than the level of your pet. [FFFF33]While you are logged out your pets do not eat pet food, so your pet food is only used up when you are logged into the game.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>My pet disappeared.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INVISIBLE_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INVISIBLE_PET</lineTag>
+<lineText>Your pet will only stay by your side while you have the [FFFF33]correct pet food active[-].\n\nIf your pet is not fed it will wander off in search of food.\n\nIf you don't see your pet you will need to use the correct food for your type and level. [FFFF33]As soon as your food is active your pet will return by your side.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Appropriate Food?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FOOD_PET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about pets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Thanks for trading with me.\n\nI'll do anything I can for those cute critters.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Keep trading?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Selling Pet Section -->
+
+<line>
+<lineTag>SELL_RABBIT</lineTag>
+<lineText>So you're looking to exchange your Hare? Which type of Hare do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Brown Hare.</choiceText>
+<choiceAction>TOKENVENDOR 114</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>White Hare.</choiceText>
+<choiceAction>TOKENVENDOR 115</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Hare.</choiceText>
+<choiceAction>TOKENVENDOR 116</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Golden Hare.</choiceText>
+<choiceAction>TOKENVENDOR 117</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SELL_DOG</lineTag>
+<lineText>So you're looking to exchange your Mastiff? Which type of Mastiff do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Brown Mastiff.</choiceText>
+<choiceAction>TOKENVENDOR 118</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Tan Mastiff.</choiceText>
+<choiceAction>TOKENVENDOR 119</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Mastiff.</choiceText>
+<choiceAction>TOKENVENDOR 120</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Silver Mastiff.</choiceText>
+<choiceAction>TOKENVENDOR 121</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SELL_WOLF</lineTag>
+<lineText>So you're looking to exchange your Wolf? Which type of Wolf do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Brown Wolf.</choiceText>
+<choiceAction>TOKENVENDOR 122</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Grey Wolf.</choiceText>
+<choiceAction>TOKENVENDOR 123</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Wolf.</choiceText>
+<choiceAction>TOKENVENDOR 124</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Red Wolf.</choiceText>
+<choiceAction>TOKENVENDOR 125</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SELL_SPIDER</lineTag>
+<lineText>So you're looking to exchange your Spider? Which type of Spider do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Brown Spider.</choiceText>
+<choiceAction>TOKENVENDOR 152</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Spider.</choiceText>
+<choiceAction>TOKENVENDOR 153</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Red Spider.</choiceText>
+<choiceAction>TOKENVENDOR 154</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Yellow Spider.</choiceText>
+<choiceAction>TOKENVENDOR 155</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SELL_BOAR</lineTag>
+<lineText>So you're looking to exchange your Boar? Which type of Boar do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Brown Boar.</choiceText>
+<choiceAction>TOKENVENDOR 156</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Boar.</choiceText>
+<choiceAction>TOKENVENDOR 157</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Grey Boar.</choiceText>
+<choiceAction>TOKENVENDOR 158</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Tan Boar.</choiceText>
+<choiceAction>TOKENVENDOR 159</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SELL_CHICKEN</lineTag>
+<lineText>So you're looking to exchange your Chicken? Which type of Chicken do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Brown Chicken.</choiceText>
+<choiceAction>TOKENVENDOR 279</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Red Chicken.</choiceText>
+<choiceAction>TOKENVENDOR 280</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Chicken.</choiceText>
+<choiceAction>TOKENVENDOR 281</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Silver Chicken.</choiceText>
+<choiceAction>TOKENVENDOR 282</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SELL_DRAGON</lineTag>
+<lineText>So you're looking to exchange your Hatchling? Which type of Hatchling do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Green Hatchling.</choiceText>
+<choiceAction>TOKENVENDOR 443</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Red Hatchling.</choiceText>
+<choiceAction>TOKENVENDOR 444</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Blue Hatchling.</choiceText>
+<choiceAction>TOKENVENDOR 445</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Hatchling.</choiceText>
+<choiceAction>TOKENVENDOR 446</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SELL_EAGLE</lineTag>
+<lineText>So you're looking to exchange your Eagle? Which type of Eagle do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Brown Eagle.</choiceText>
+<choiceAction>TOKENVENDOR 325</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Red Eagle.</choiceText>
+<choiceAction>TOKENVENDOR 326</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Eagle.</choiceText>
+<choiceAction>TOKENVENDOR 327</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Silver Eagle.</choiceText>
+<choiceAction>TOKENVENDOR 328</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SELL_PHOENIX</lineTag>
+<lineText>So you're looking to exchange your Phoenix? Which type of Phoenix do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Red Phoenix.</choiceText>
+<choiceAction>TOKENVENDOR 447</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Orange Phoenix.</choiceText>
+<choiceAction>TOKENVENDOR 448</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Blue Phoenix.</choiceText>
+<choiceAction>TOKENVENDOR 449</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Purple Phoenix.</choiceText>
+<choiceAction>TOKENVENDOR 450</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SELL_PIG</lineTag>
+<lineText>So you're looking to exchange your Pig? Which type of Pig do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Pink Pig.</choiceText>
+<choiceAction>TOKENVENDOR 386</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Black Pig.</choiceText>
+<choiceAction>TOKENVENDOR 387</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>White Pig.</choiceText>
+<choiceAction>TOKENVENDOR 388</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Gold Pig.</choiceText>
+<choiceAction>TOKENVENDOR 389</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SELL_SEEDLING</lineTag>
+<lineText>So you're looking to exchange your Seedling? Which type of Seedling do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Blazeroot Seedling.</choiceText>
+<choiceAction>TOKENVENDOR 451</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Frostroot Seedling.</choiceText>
+<choiceAction>TOKENVENDOR 452</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Voltroot Seedling.</choiceText>
+<choiceAction>TOKENVENDOR 453</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Causticroot Seedling.</choiceText>
+<choiceAction>TOKENVENDOR 454</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Salveroot Seedling.</choiceText>
+<choiceAction>TOKENVENDOR 455</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SELL_IMP</lineTag>
+<lineText>So you're looking to exchange your Imp? Which type of Imp do you want to exchange?</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Bloodbound Imp.</choiceText>
+<choiceAction>TOKENVENDOR 464</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Hexbound Imp.</choiceText>
+<choiceAction>TOKENVENDOR 465</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Blightbound Imp.</choiceText>
+<choiceAction>TOKENVENDOR 466</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Soulbound Imp.</choiceText>
+<choiceAction>TOKENVENDOR 467</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Quest: Talk to the Animals -->
+
+<line>
+<lineTag>QUEST_TALK</lineTag>
+<lineText>Ah, [class], did Druid Robena send you to me to discover how to tame your pets?\n\nIf not you can simply trade with me or buy pet food.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>How do I tame pets?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_TALK_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>I just want to trade.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_TALK_2</lineTag>
+<lineText>It is really quite easy. All you need is to examine a selection of creatures with the Natural Divination skill, so you understand more about their very nature.\n\nI'll tell Druid Robena that you have a true heart and I deem you worthy to be taught the Natural Divination skill.\n\nYou should go and talk to her as soon as possible.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks, Sedric.</choiceText>
+<choiceAction>STAGE_COMPLETE 2442 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

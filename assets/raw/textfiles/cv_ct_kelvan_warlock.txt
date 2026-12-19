@@ -1,0 +1,370 @@
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1418 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1418</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1418</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1417 2</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1417</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1417</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1419 2</startCondition>
+<startGoto>GOT_ITEMS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1419</startCondition>
+<startGoto>CURRENT_FLESH_BONE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1419</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Ah [race], you seem to have explored deep into the catacombs but I'm not sure you're ready to help me yet.\n\nCome back when you are level 20 and I'm sure I can find something for you to do.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Ah [class], I have travelled far to uncover how the Cult of Donn have been raising the dead in these catacombs.\n\nI seek some of the mystical talismans they have used to do this.\n\nI expect you to get them!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Flesh and Bone</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>I need three Talismans of Awakening and three Talismans of Donn to cast an incantation, [class].\n\nThe legends say they can be combined to uncover the secrets of life and death.\n\nIf you get them I'll reward you.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the talismans.</choiceText>
+<choiceAction>QUEST_ADD 1419</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FLESH_BONE</lineTag>
+<lineText>Why are you back here bothering me?\n\nI need three Talismans of Awakening which are sometimes found on Bound Corpses to the East and three Talismans of Donn which are sometimes found on the Boneclaws to the West.\n\nYou seem to be the type of rugged hero who enjoys this type of task.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS</lineTag>
+<lineText>Have you completed the tasks yet [name]?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1419 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here are the talismans!</choiceText>
+<choiceAction>STAGE_COMPLETE 1419 2</choiceAction>
+<choiceGoto>COMPLETE_FLESH_BONE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_FLESH_BONE</lineTag>
+<lineText>Now I can merge the two into a powerful enchantment allowing me to control life and death itself and... *cough*... create a cure for sickness and disease.\n\nHere's what I promised you, [name].\n\nI will need more talismans to enhance the incantation.\n\nReturn to me when you are willing.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Repeatable Flesh and Bone and Black Knight Rises -->
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>Have you returned to aid my research, [name]?\n\nWhat are you here to discuss?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1417</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Flesh and Bone</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_FB</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1417</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1417 2</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Flesh and Bone</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_FB</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1417 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here are the talismans</choiceText>
+<choiceAction>STAGE_COMPLETE 1417 2</choiceAction>
+<choiceGoto>COMPLETE_FB</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1418</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Black Knight Rises</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1418</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1418 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>The Black Knight Rises</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1418 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated the Knights.</choiceText>
+<choiceAction>STAGE_COMPLETE 1418 1</choiceAction>
+<choiceGoto>COMPLETE_BK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now. Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1417 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here are the talismans!</choiceText>
+<choiceAction>STAGE_COMPLETE 1417 2</choiceAction>
+<choiceGoto>COMPLETE_FLESH_BONE_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1418 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The Knights are Slain!</choiceText>
+<choiceAction>STAGE_COMPLETE 1418 1</choiceAction>
+<choiceGoto>COMPLETE_KNIGHT</choiceGoto>
+</choice>
+-->
+
+
+<line>
+<lineTag>QUEST_FB</lineTag>
+<lineText>The incantation failed because the talismans had lost their magical power and yet I know the legend is true!\n\nI will be the sole warlock to uncover the ancient secrets when you get me three more Talismans of Awakening and three more Talismans of Donn.\n\nHurry, [class] my destiny awaits and you will be rewarded.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the talismans.</choiceText>
+<choiceAction>QUEST_ADD 1417</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FB</lineTag>
+<lineText>Do you always take this long?\n\nI need three Talismans of Awakening which are sometimes found on Bound Corpses to the East and three Talismans of Donn which are sometimes found on the Boneclaws to the West.\n\nYou seem to be one of those heroes who enjoys this type of task.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_FB</lineTag>
+<lineText>This time I'm sure these talismans will keep their power and when I merge them together it will be mine to control. Here's your prize, [name].\n\nI still need more talismans to enhance the incantation.\n\nReturn to me when you need more gold.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_BK</lineTag>
+<lineText>I must harness the souls of Black Knights to maintain the talismans powers and complete the incantation, [class]. I can do this once they have been defeated.\n\nAs you helped before, I expect you'll do this for me!\n\nYou will be rewarded, as always.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Black Knights?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO_KNIGHT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll slay those knights.</choiceText>
+<choiceAction>QUEST_ADD 1418</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BK</lineTag>
+<lineText>Don't tell me you haven't beaten the Black Knights yet, [name]!\n\nThey are located to the North of here and I need you to slay five of them so I can entrap their souls to use in my incantation.\n\nIf they have not appeared you should slay the Black Wards and Black Squires so the Black Knights will appear to avenge them.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_BK</lineTag>
+<lineText>I expected your return. Good.\n\nHere's the gift I promised, [name]\n\nI am still gathering the power of entrapped souls so if you wish to slay some more Black Knights for me there will be a further reward.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO</lineTag>
+<lineText>The Cult have used enchanted talismans to raise Boneclaw skeletons and Bound Corpses to guard the nearby chambers.\n\nI need three Talismans of Awakening which are sometimes found on Bound Corpses to the East\n\nI also need three Talismans of Donn which are sometimes found on the Boneclaws to the West.</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 1417</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_FB</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1417</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_FB</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1419</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1419</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO_KNIGHT</lineTag>
+<lineText>The Black Knights are to the North of this chamber [name].\n\nYou'll have to fight your way through the undead or skeletons to reach them so grouping together with others may make this task easier.</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 1418</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1418</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BK</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,66 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 510</startCondition>
+<startGoto>WRAITH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 509</startCondition>
+<startGoto>BURDOCK</startGoto>
+</start>
+
+<!--
+<start></start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>There's a strange creature lurking on the other side of the stream - a Chaos Wraith.\n\nI tried to confront the beast, but my sword was useless against it, and the Wraith's claws tore straight through my armour... I was able to make it back here, but I fear I'm not strong enough to move much further.\n\nThe Wraith's claws seemed to rend both my flesh and my sprit, for I grow weaker every passing moment.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BURDOCK</lineTag>
+<lineText>I'm... feeling a little better now, thanks to you, [class].\n\nThe crushed Burdock soothes the pain of my injuries. It will take me a little while to recover, but we Celts are made of strong stuff. I'm sure I'll be fully recovered before long.\n\nBe careful if you cross the bridge to the south. I wouldn't want you to suffer a similar fate to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WRAITH</lineTag>
+<lineText>You've slain the Chaos Wraith? I dare say your training as a [class] came in useful in the battle, eh?\n\nTo see such creatures as a Chaos Wraith in our lands bodes ill for the times ahead, though.\n\nMark my words, a storm is gathering and it is growing ever closer.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

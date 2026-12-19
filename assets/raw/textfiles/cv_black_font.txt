@@ -1,0 +1,119 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 458</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 458 3</startCondition>
+<startGoto>PURIFIED</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 458 3</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 458 1</startCondition>
+<startGoto>NOT_ENOUGH_FLOWERS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 458 2</startCondition>
+<startGoto>NOT_ENOUGH_FLOWERS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 458 3</startCondition>
+<startGoto>NOT_ENOUGH_FLOWERS</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<!--<lineText>The Black Font is dark and menacing.</lineText>-->
+<lineText>The water within the Black Font is still and dark, with a film of scum on the surface. It exudes a rank odour that makes your stomach churn.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 458 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Throw in the flowers.</choiceText>
+<choiceAction>STAGE_COMPLETE 458 3</choiceAction>
+<choiceGoto>GOT_FLOWERS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_FLOWERS_2</lineTag>
+<!--<lineText>The font is purified. You place your hands in the purified water.</lineText>-->
+<lineText>The water in the font churns and boils, then is still once more. The odour is gone, and the water is clean and pure. You detach a waterskin from your belt, and dip it into the pool, collecting some of the purified water.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PURIFIED</lineTag>
+<!--<lineText>You have already purified the Black Font. You should go back to the Loremaster now.</lineText>-->
+<lineText>The water in the font is clean and pure, and you have already collected some of it to take back to [LOREMASTER].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>The waters of the Black Font are clear and sweet, all trace of corruption is gone.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_ENOUGH_FLOWERS</lineTag>
+<!--<lineText>You have collected some of the flowers, but do not yet have enough to purify the Black Font. You should check your quest log to see which flowers you still have to collect.</lineText>-->
+<lineText>The water within the Black Font is still and dark, with a film of scum on the surface. It exudes a rank odour that makes your stomach churn. Although you have collected some of the flowers, you don't have enough to purify the water.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

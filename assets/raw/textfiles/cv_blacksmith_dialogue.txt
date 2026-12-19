@@ -1,0 +1,155 @@
+<!-- Fergus the Blacksmith -->
+
+<xml>
+
+    <stringSub originalString="class_armour_info">
+        <stringSubLine className="WARRIOR"  replacementString="A Warrior like you should wear heavy armour because your battles are brutal and bloody affairs where you go toe to toe with your enemies."/>
+        <stringSubLine className="DRUID" replacementString="A Druid like you should wear light armour, because you need a lot of energy for your powerful skills."/>
+        <stringSubLine className="RANGER" replacementString="A Ranger like you should wear medium armour, because it allows you to take some punishment on the battlefield but also use plenty of skills."/>
+            <stringSubLine className="MAGE" replacementString="A Mage like you should wear light armour, because you need a lot of energy for your poweful skills."/>
+        <stringSubLine className="ROGUE" replacementString="A Rogue like you should wear medium armour, because it allows you to take some punishment on the battlefield but also use plenty of skills."/>
+    </stringSub> 
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 3</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN_LOW_LEVEL</lineTag>
+<!--<lineText>My name's Fergus Munro, I'm the blacksmith for Clan MacLir. My blades ain't the best, but they're cheap, and pointy in all the right places. What more do you want?</lineText>-->
+<lineText>The weapons and armour I sell might be a little dear for one who has just started on the path of the [class]. Aislin the Trader sells a range of inexpensive items in Lir's Reach, just north of the Lighthouse, that you might find more suitable. Why not seek her out?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Equipment weight.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ARMOUR_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1067</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1068</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1069</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1070</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1071</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me everything.</choiceText>
+<choiceAction>SHOP 11010</choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll seek out Aislin.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN</lineTag>
+<!--<lineText>My name's Fergus Munro, I'm the blacksmith for Clan MacLir. My blades ain't the best, but they're cheap, and pointy in all the right places. What more do you want?</lineText>-->
+<lineText>My name's Fergus Munro. I make weapons and armour for Clan MacLir. You can use all of these items, but some of them will be a better fit than others. Would you like me to show you the items most suited to a [class] like yourself?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Equipment weight.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ARMOUR_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1067</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1068</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1069</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1070</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me [class] items.</choiceText>
+<choiceAction>SHOP 1071</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me everything.</choiceText>
+<choiceAction>SHOP 11010</choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ARMOUR_INFO</lineTag>
+<lineText>Your armour and weapons all weigh a certain amount. Look at the total weight for all the items you have equipped. The heavier this is, the more your energy will be reduced. You need armour for protection, but you need energy to use your skills. Finding the right balance between armour and energy is key to life as an adventurer. [class_armour_info]</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 4</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_LOW_LEVEL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 3</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+</xml>

@@ -1,0 +1,173 @@
+<!-- Bronwen the Druid -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_COMPLETE 199 3</startCondition>
+<startGoto>CURRENT_CATACOMBS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 199 2</startCondition>
+<startGoto>CURRENT_BEATHAN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 200 0</startCondition>
+<startGoto>GOT_ESSENCES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 200 0</startCondition>
+<startGoto>CURRENT_WIGHTS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 199 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I'd like to talk to you, [class], but I'm afraid I have other duties I must attend to.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Greetings, [race]. What can I help you with?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Dustwither Catacombs.</choiceText>
+<choiceAction>STAGE_COMPLETE 199 1</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText pageNext="What happened?">Dustwither Catacombs is an ancient temple of Donn, the god of death.\n\nLong ago, the Cult of Donn sought to summon Donn in his physical form through powerful dark magic...</lineText>
+
+<lineText>Alas, they did not realise their folly until it was too late. They summoned an Avatar of Donn, a mighty being who feeds off life energy.\n\nThe Avatar drained the life from the cultists, raising their withered husks as undead beings bound to his service.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Blessing of Belenus</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>Before you enter the Catacombs I have a task for you. Evil Grave Spirits have risen from the tombs to the east.\n\nIf you defeat them I can use their freezing cold essence to make you a charm - the Blessing of Belenus. This charm will help protect you from the cold undead magic used by the cultists.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Wight Essences.</choiceText>
+<choiceAction>QUEST_ADD 200</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WIGHTS</lineTag>
+<lineText>Evil Grave Spirits have risen from the tombs to the east.\n\nIf you defeat them I can use their freezing cold essence to make you a charm - the Blessing of Belenus. This charm will help protect you from the cold undead magic used by the cultists.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Wight Essences.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ESSENCES</lineTag>
+<lineText>Welcome back, [name]. I see you have the Wight Essences!\n\nThe secret to surviving the Cold magic is to reflect the cold, rather than absorb it, and that's just what these Essences will allow me to do. I just need to weave them into this amulet...</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Blessing of Belenus</choiceText>
+<choiceAction>STAGE_COMPLETE 200 1</choiceAction>
+<choiceGoto>GOT_ESSENCES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ESSENCES_2</lineTag>
+<lineText>...and there you go!\n\nThe Blessing of Belenus will help protect you from cold damage whenever you wear it, including the Cold magic used by the creatures in Dustwither Catacombs.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I equip it?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_ESSENCES_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ESSENCES_3</lineTag>
+<lineText>Apart from your armour and your weapons, you can equip jewellery items in your Ring, Neck, Wrist and Misc slots.\n\nThese items give you a variety of bonuses. Navigate to your inventory, find the Blessing of Belenus and drag it onto your character to equip it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What should I do now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_ESSENCES_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ESSENCES_4</lineTag>
+<lineText>Now you should go back to Beathan, and talk to him before you make the journey into Dustwither Catacombs.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BEATHAN</lineTag>
+<lineText>Now you should go back to Beathan, and talk to him before you make the journey into Dustwither Catacombs.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CATACOMBS</lineTag>
+<lineText>I hope the Blessing of Belenus I made for you comes in useful, [class].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

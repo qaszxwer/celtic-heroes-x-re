@@ -1,0 +1,231 @@
+<xml>
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+	<stringSub originalString="skill_name">
+        <stringSubLine className="WARRIOR"  replacementString="[00CCFF]Pummel[-]"/>
+        <stringSubLine className="RANGER" replacementString="[00CCFF]Sharp Shot[-]"/>
+        <stringSubLine className="DRUID" replacementString="[00CCFF]Lightning Strike[-]"/>
+        <stringSubLine className="MAGE" replacementString="[00CCFF]Fire Bolt[-]"/>
+        <stringSubLine className="ROGUE" replacementString="[00CCFF]Quick Strike[-]"/>
+    </stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 2150</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2150 1</startCondition>
+<startGoto>CURRENT_ERYN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2150</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2150</startCondition>
+<startGoto>QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1807 1</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail, [FF9900][Class][-]. My name is [00CC00]Mage Nolan[-], a young mage who was sent here to aid [00CC00]Brennan the Sturdy[-]!\n\nPlease go to his aid, [FF9900][Name][-]?\n\nYou can see where he is by the [OOCCFF]Exclamation Mark ![-] above his head.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN</lineTag>
+<lineText>Hail, [FF9900][Class][-]. My name is [00CC00]Mage Nolan[-], a young mage who was sent here to help [00CC00]Brennan the Sturdy[-]!\n\nI see you have aided him so he can escape.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I did indeed.</choiceText>
+<choiceAction>STAGE_COMPLETE 1807 1</choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>Now I need your help besting that damn giant [FFFF33]Skar Rokhammer[-]!\n\nI tried to fight him without using my [00CCFF]Skills[-] as I was low on energy and he completely destroyed my wand and now I can't get past him to help our forces at the lighthouse.\n\nYou need to use your [skill_name] [00CCFF]Skill[-] to defeat him.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Skar Rokhammer.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SKAR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Using skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SKILLS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat Skar.</choiceText>
+<choiceAction>QUEST_ADD 2150</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>You need to defeat [FFFF33]Skar Rokhammer[-] using your skills.\n\nJust select him as you did with the other enemies and then press the [skill_name] [00CCFF]Skill Icon[-] in the top right corner of the main screen.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Skar Rokhammer.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SKAR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Using skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SKILLS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat Skar.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ERYN</lineTag>
+<lineText>I see you've defeated [FFFF33]Skar Rokhammer[-], [FF9900][Name][-]!\n\nNow go and speak to [00CC00]Eryn the Lighthouse Keeper[-]. She can teach you a new [00CCFF]Skill[-].\n\nYou can find her next to the Lighthouse near where you fought Skar.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Skar Rokhammer.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SKAR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Using skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SKILLS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to Eryn.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You've defeated [FFFF33]Skar Rokhammer[-], [FF9900][Name][-]!\n\nNow go and speak to [00CC00]Eryn the Lighthouse Keeper[-].\n\nYou can find her next to the Lighthouse near where you fought [FFFF33]Skar[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Skar Rokhammer.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SKAR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Using skills.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SKILLS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- INFO -->
+
+<line>
+<lineTag>INFO_SKAR</lineTag>
+<lineText>[FFFF33]Skar Rokhammer[-] has been the champion of the Darkfell invaders for many years and his evil and malice is known throughout the lands.\n\nHis defeat at your hands will strike fear into the rest of the invaders and lead us to victory.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2150</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2150 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 2150 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_ERYN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2150</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_SKILLS</lineTag>
+<lineText>To use a [00CCFF]Skill[-] you should select the target, by tapping on them, and then simply [00CCFF]"Tap"[-] on the icon, on the Right Hand Side of the main screen, to use it.\n\n[00CCFF]Skills[-] enhance your characters in battle so they are valuable additions in your heroic quests and adventures.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2150</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2150 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 2150 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_ERYN</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2150</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+</xml>
+

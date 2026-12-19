@@ -1,0 +1,192 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 466</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 466 1</startCondition>
+<startGoto>DONE_TASK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 466</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 466</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!--Ranald the Strange -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Look, [race] - have you ever seen a beast as grand as my little Snappy here? He's grown so much since I got him, and it seems he's got such an appetite for Cave Moths that I can't capture enough on my own. I need some help, but I can't send you out into these caverns until you've got to know the area a little better. Come back to me when you're level 40 and I'll have some work for you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<!--<lineText>I've heard that there are many rare species of moth in this cave, so I came down hoping to capture a few samples for my collection. I didn't expect to see all these dangerous scorpions, though! I need a brave adventurer like you to help me capture some specimens.</lineText>-->
+<lineText>Look, [race] - have you ever seen a beast as grand as my little Snappy here? He's grown so much since I got him, and it seems he's got such an appetite for Cave Moths that I can't capture enough on my own. Care to help me? There'll be a reward in it for you if you do.</lineText>
+<!--Look, [race] - have you ever seen a beast like my little Snappy here? Why, seems like hardly two moons ago since I got that egg from one of the mercenaries in Carrowmore - and look at what hatched out of it! Snappy's going to be the envy of all my friends when I take him topside, but I want to treat him right and only feed him his favourite
+
+I didn't know what to feed him until one day he jumped up and grabbed himself a cave moth from the fire over yonder. Little Snappy's got quite an appetite on him, too. That's why I need some help, to get some more of those cave moths.
+
+This is Snappy. Isn't he great! He only eats moths, and he's got a big appetite because he's growing, so I need someone to help me collect them.-->
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Who's Snappy?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SNAPPY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Daily: Feeding Time</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SNAPPY</lineTag>
+<lineText>Why, he's the handsome scaly beast on the ground next to me! Some kind of 'Wyrm', so I'm told. I got him as an egg from one of the Fianna across the bridge. I waited until the egg hatched, and then little Snappy came out scarcely as long as my hand! Ah, he's my pride and joy, and I don't care who knows it. Until I take him topside, I'm just trying to make sure he eats his fill of moths and grows up to be big and strong - he's doing alright so far, ain't he?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<!--<lineText>Take the Moth Net from the chest next to me, and use it on the Cave Moths that can be found all around this cavern. When you've captured four moths, come back to me. Will you help me now?</lineText>-->
+<lineText>I'm glad you want to help, [class]. To capture Cave Moths you'll need a Moth Net. Take one from inside my tent and use it to capture four moths, then hurry back with them for your reward. Would you like to get the moths now?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Using Moth Nets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MOTH_NET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll capture the moths.</choiceText>
+<choiceAction>QUEST_ADD 466</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>MOTH_NET</lineTag>
+<lineText>Once you have a Moth Net, equip it to your hotbar from your Skills Page. To capture a moth, select the Moth by tapping on it, then tap the Moth Net in your hotbar. When you've captured four Cave Moths, hurry back to me.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 466</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 466</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TASK</lineTag>
+<lineText>Have you captured the Cave Moths I asked for, [class]? Snappy's getting hungry!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I captured the moths.</choiceText>
+<choiceAction>STAGE_COMPLETE 466 1</choiceAction>
+<choiceGoto>DONE_TASK_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_TASK_2</lineTag>
+<!--<lineText>Excellent. Ah, there are some fine specimens here, but I would still like more. Your untrained eye may not be able to see it, but each of these moths is different, each unique. Thus, the more moths I have, the better. Still, you have done enough for today. Come back to me tomorrow and I will have some more work for you.</lineText>-->
+<!--<lineText>Excellent, let me see... ah, these are some fine moths, no doubt, but they do not seem to recognise me. No, none of these is the moth from my dream. You have done well though, [class], and here is your deserved reward. If you come back to me tomorrow, we will try once again to capture my dream moth. I hope to see you then, [name].</lineText>-->
+<lineText>Oh, look at these moths, they're just the kind Snappy likes! Here, take a sip of this miner's draught as your reward. I think these moths will be enough for today, but come tomorrow Snappy's belly will be rumbling again. Perhaps I'll see you then, [name]?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>To capture Cave Moths you'll need a Moth Net. Take one from inside my tent and use it to capture four moths, then come back to me for your reward.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Using Moth Nets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MOTH_NET</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll capture the moths.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<!--<lineText>Snappy's getting pretty big, isn't he? You know what though, [name]? When Snappy's hungry, he sometimes looks at me with this... this look in his eye that I don't like at all. I wonder if Wyrms like him always eat moths or if, when they're all grown up, they get a taste for something a little more... meaty. Ah, why I am worrying - look at him! How could he ever be anything other than my dear little Snappy? Well, nice talking to you, [name]. If you want to earn a little more gold tomorrow, I'll be glad of your help.</lineText>-->
+<lineText>Snappy's getting big, isn't he? I wonder if he'll always eat moths or if... ah, I'm sure I'm worrying over nothing. Good talking to you, [class] - if you want another drink of Miner's Draught come back tomorrow, I'll be glad of your help.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Until tomorrow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

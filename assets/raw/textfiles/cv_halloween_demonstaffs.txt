@@ -1,0 +1,84 @@
+<xml>
+
+<start>
+<startCondition>HAS_COINS 5000</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I am Malazor, seeker of forbidden knowledge! Yet knowledge comes at a price, so I have come here to Farcrag Castle to sell my powerful Fellspines. I can tell from the look of you, however, that your coinpurse is far too light to afford any of my wares. Return to me when you have at least 5000 gold and I will show you what I have to offer.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>I am Malazor, seeker of forbidden knowledge! Yet knowledge comes at a price, so I have come here to Farcrag Castle to sell my powerful Fellspines, as well as other rare treasures of tremendous power and value. I have items to suit all tastes, so I am certain you will find something here to your liking. Do not tarry though, for I will only be here during Samhain!</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Samhain Shop</choiceText>
+<choiceAction>SHOP 12000</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Do not hesitate to return, [class], for the items I carry will only be available until Samhain's end, whereupon I shall leave this place to resume my endless quest for knowledge of all things secret and wicked.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Fellspines</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>The Fellspines I make are formed from the bones of creatures that live beyond the mortal realm, and once complete are animated with cantrips and incantations of my own devising. You know, [class], after a hard day studying the work of some of the most devious mages in history, it's nice to indulge one's creative side - if that makes me a little gold into the bargain, who am I to complain?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

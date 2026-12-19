@@ -1,0 +1,157 @@
+<xml>
+
+<!--
+<start>
+<startCondition>QUEST_COMPLETE 462</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 462 1</startCondition>
+<startGoto>DONE_QUEST_REQ</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 462</startCondition>
+<startGoto>OPEN_QUEST_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 462</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+-->
+
+<!--
+<start>
+<startCondition> </startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!--
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Through dust-covered aeons I have wandered, and now my path leads me here. Using mysterious magics I have created charms that can change your appearance to that of a wraith or spirit, but I think such garb is too ghastly for so inexperienced a [race] as you. Come back when you're level 17 and we'll talk further.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Through dust-covered aeons I have wandered, and now my path leads me here. Using mysterious magics I have created charms that can change your appearance to that of a wraith or spirit, but if you wish to see them you must do something for me...</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Wanderer's Task</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Severina the Alchemist wishes to study my ethereal form, and in return she will give me access to her many tomes of knowledge. However, she has asked that I find a willing accomplice to help her to gather some items needed for her research. Help Severina, and I will show you my wares.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 462</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help Severina.</choiceText>
+<choiceAction>QUEST_ADD 462</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 462</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll help Severina.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 462</choiceCondition>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_QUEST_REQ</lineTag>
+<lineText>Have you helped Severina the Alchemist acquire more Rotting Flesh?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 462 1</choiceAction>
+<choiceGoto>DONE_QUEST_REQ_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_QUEST_REQ_2</lineTag>
+<lineText>Then you have earned the right to look at the charms I am selling, [class]. Would you like to look at them now?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 1064</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>Through dust-covered aeons I have wandered, and now my path leads me here. Using mysterious magics I have created charms that can change your appearance to that of a wraith or spirit. Of course, you will not float as we do, but your appearance will fool all but Dis Pater, lord of the underworld, himself. Would you like to see what I have to offer, [class]?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 1064</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>These charms are specially designed to stay attached to you at all times, no matter how ethereal you may become. Farewell, [class], I hope to be seeing you again soon.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,101 @@
+<xml>
+
+<!-- Greygorge Tour Quest Scout -->
+
+<start>
+<startCondition>STAGE_AVAILABLE 452 1</startCondition>
+<startGoto>CURRENT_TOUR_OVERSEER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 452 0</startCondition>
+<startGoto>OPEN_TOUR</startGoto>
+</start>
+
+<!--
+<stringSub originalString="">
+<stringSubLine replacementString=""/>
+</stringSub>
+
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Good day, [race]. It's good to take a rest from digging and talk to an adventurer. If you're going to Fingal's Cave, you can get there by going through the tunnel mouth next to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TOUR</lineTag>
+<!--<lineText>I'm doing some digging to clear this tunnel. What do you want?</lineText>-->
+<lineText>Good day, [race]. It's good to take a rest from digging and talk to an adventurer. What can I do for you? Are you going to Fingal's Cave?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I am.</choiceText>
+<choiceAction>STAGE_COMPLETE 452 0</choiceAction>
+<choiceGoto>OPEN_TOUR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TOUR_2</lineTag>
+<lineText>You must have been sent by Steward Aldwin, I suppose. Well, [class], you can get to Fingal's Cave by going into the cave mouth next to me. Once you get into the cave, head across the river to the north and you'll get to Clan MacLir's mining camp. When you're there, talk to Overseer Greig. Would you like to know anything else?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What are you doing here?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_TOUR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>That's all I need.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_TOUR</lineTag>
+<lineText>Well, when the tremors in the earth started, it disloged a lot of the rocks blocking up this tunnel and a cave mouth was revealed beyond. I've been told it may even be Fingal's Cave, a place of legend that was hidden from us for many generations. My job is to move the remaining rocks, but I'm worried that the Connacht patrols below might spot us before we're done. I tell you, [class], I feel a lot safer with you around.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TOUR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TOUR_OVERSEER</lineTag>
+<lineText>You can get to Fingal's Cave by going into the cave mouth next to me. Once you get into the cave, head across the river to the north and you'll get to Clan MacLir's mining camp. When you're there, talk to Overseer Greig.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

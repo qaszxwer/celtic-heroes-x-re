@@ -1,0 +1,1051 @@
+<xml>
+
+<!-- Hand in Quest -->
+
+<start>
+<startCondition>STAGE_AVAILABLE 2232 1</startCondition>
+<startGoto>TURN_IN_SKILLS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2237 5</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2236 4</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+	
+<start>
+<startCondition>STAGE_AVAILABLE 2235 3</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2234 3</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2233 3</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+  
+<start>
+<startCondition>STAGE_AVAILABLE 2162 5</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2161 4</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+	
+<start>
+<startCondition>STAGE_AVAILABLE 2160 3</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2159 3</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2158 3</startCondition>
+<startGoto>TURN_IN_ALL</startGoto>
+</start>
+
+<!--  Turn in Part 1 -->
+
+<start>
+<startCondition>STAGE_AVAILABLE 2237 1</startCondition>
+<startGoto>TURN_IN_PART_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2236 1</startCondition>
+<startGoto>TURN_IN_PART_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2235 1</startCondition>
+<startGoto>TURN_IN_PART_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2234 1</startCondition>
+<startGoto>TURN_IN_PART_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2233 1</startCondition>
+<startGoto>TURN_IN_PART_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2162 1</startCondition>
+<startGoto>TURN_IN_PART_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2161 1</startCondition>
+<startGoto>TURN_IN_PART_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2160 1</startCondition>
+<startGoto>TURN_IN_PART_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2159 1</startCondition>
+<startGoto>TURN_IN_PART_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2158 1</startCondition>
+<startGoto>TURN_IN_PART_1</startGoto>
+</start>
+
+<!-- Not Complete Stage 1 -->
+
+<start>
+<startCondition>QUEST_CURRENT 2232</startCondition>
+<startGoto>CURRENT_SKILLS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2237</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2237 0</startCondition>
+<startGoto>CURRENT_2162_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2236</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2236 0</startCondition>
+<startGoto>CURRENT_2161_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2235</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2235 0</startCondition>
+<startGoto>CURRENT_2160_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2234</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2234 0</startCondition>
+<startGoto>CURRENT_2159_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2233</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2233 0</startCondition>
+<startGoto>CURRENT_2158_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2162</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2162 0</startCondition>
+<startGoto>CURRENT_2162_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2161</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2161 0</startCondition>
+<startGoto>CURRENT_2161_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2160</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2160 0</startCondition>
+<startGoto>CURRENT_2160_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2159</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2159 0</startCondition>
+<startGoto>CURRENT_2159_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2158</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2158 0</startCondition>
+<startGoto>CURRENT_2158_1</startGoto>
+</start>
+
+<!-- Not complete second stage -->
+
+<start>
+<startCondition>QUEST_CURRENT 2237</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2237 5</startCondition>
+<startGoto>CURRENT_2162_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2236</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2236 4</startCondition>
+<startGoto>CURRENT_2161_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2235</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2235 3</startCondition>
+<startGoto>CURRENT_2160_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2234</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2234 3</startCondition>
+<startGoto>CURRENT_2159_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2233</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2233 3</startCondition>
+<startGoto>CURRENT_2158_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2162</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2162 5</startCondition>
+<startGoto>CURRENT_2162_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2161</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2161 4</startCondition>
+<startGoto>CURRENT_2161_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2160</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2160 3</startCondition>
+<startGoto>CURRENT_2160_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2159</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2159 3</startCondition>
+<startGoto>CURRENT_2159_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2158</startCondition>
+<startCondition>STAGE_NOT_COMPLETE 2158 3</startCondition>
+<startGoto>CURRENT_2158_2</startGoto>
+</start>
+
+<!-- Quest Available -->
+
+<start>
+<startCondition>QUEST_AVAILABLE 2232</startCondition>
+<startGoto>OPEN_QUEST_SKILLS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2237</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2236</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2235</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2234</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2233</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2162</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2161</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2160</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2159</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2158</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-- The Quest Itself -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I am Sabrina MacDonald of the Riders of Epona, [class].\n\nI require urgent help in driving back Donn's forces from the lands of Dal Riata but I see you lack the skills to undertake my quest.\n\nPlease return to me once you have reached Level 5 and you will be a valuable hero to help me!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SKILLS</lineTag>
+<lineText>Hail, [class], I am Sabrina MacDonald of the Riders of Epona.\n\nI require urgent help in driving back Donn's forces but to help me you firstly need to learn some new skills from Grace Drummond.\n\nSpeak to Grace and she will teach you the new skills and explain more about Donn's forces.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2232</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Burning Question.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SKILLS_PICKUP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>I am Sabrina MacDonald of the Riders, [class], and require urgent help in driving back Donn's forces who plan to use explosive powders to destroy Farcrag Castle.\n\nTheir skeletal forces must be stopped! Will you help?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2158</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Signal the Win.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BANSHEE_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2233</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Signal the Win.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BANSHEE_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2159</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Best Beacon</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BANSHEE_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2234</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Best Beacon.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BANSHEE_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2160</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Guiding Light.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BANSHEE_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2235</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Guiding Light.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BANSHEE_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2161</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Fired Up.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BANSHEE_4</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2236</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Fired Up.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BANSHEE_4</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2162</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Flames of Victory.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BANSHEE_5</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2237</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Flames of Victory.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BANSHEE_5</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SKILLS_PICKUP</lineTag>
+<lineText>Grace Drummond is a pyromancer and understands the subtle skills required to light fires with a signal flame.\n\nThese flames do no damage and burn in different colours to signal events.\n\nCome back to me as soon as you have the skills.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2232</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll speak to Grace!</choiceText>
+<choiceAction>QUEST_ADD 2232</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>BANSHEE_1</lineTag>
+<lineText>Firstly I need you to loot ten bags of Yellow Powder from the Savage Skeletons who can be found in Lir's Reach, Shalemont Ravine, Stonevale and the Otherworld.\n\nWill you get the explosive powder, [name]?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2158</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the powder.</choiceText>
+<choiceAction>QUEST_ADD 2158</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2233</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the powder.</choiceText>
+<choiceAction>QUEST_ADD 2233</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BANSHEE_2</lineTag>
+<lineText>Firstly I need you to loot seven bags of Green Powder from the Entombed Bloodshanks who can be found in Lir's Reach, Shalemont Ravine, Stonevale and the Otherworld.\n\nWill you get the explosive powder, [name]?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2159</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the powder.</choiceText>
+<choiceAction>QUEST_ADD 2159</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2234</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the powder.</choiceText>
+<choiceAction>QUEST_ADD 2234</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BANSHEE_3</lineTag>
+<lineText>Firstly I need you to loot eight bags of Blue Powder from the Blood Moon Reapers who can be found in Lir's Reach, Shalemont Ravine, Stonevale and the Otherworld.\n\nWill you get the explosive powder, [name]?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2160</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the powder.</choiceText>
+<choiceAction>QUEST_ADD 2160</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2235</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the powder.</choiceText>
+<choiceAction>QUEST_ADD 2235</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BANSHEE_4</lineTag>
+<lineText>Firstly I need you to loot ten bags of Purple Powder from the Savage Bone Lord who can be found in Lir's Reach, Shalemont Ravine, Stonevale and the Otherworld.\n\nWill you get the explosive powder, [name]?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2161</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the powder.</choiceText>
+<choiceAction>QUEST_ADD 2161</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2236</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the powder.</choiceText>
+<choiceAction>QUEST_ADD 2236</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BANSHEE_5</lineTag>
+<lineText>Firstly I need you to loot ten bags of Black Powder from the Entombed Bone Lord who can be found in Lir's Reach, Shalemont Ravine, Stonevale and the Otherworld.\n\nWill you get the explosive powder, [name]?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2162</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the powder.</choiceText>
+<choiceAction>QUEST_ADD 2162</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2237</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the powder.</choiceText>
+<choiceAction>QUEST_ADD 2237</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Quest Current Part 1 -->
+
+<line>
+<lineTag>CURRENT_SKILLS</lineTag>
+<lineText>You need to speak to Grace Drummond to learn the skills required to light fires with a signal flame.\n\nThese flames do no damage and burn in different colours to signal events.\n\nCome back to me as soon as you have the skills.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Grace.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2158_1</lineTag>
+<lineText>Firstly I need you to loot ten bags of Yellow Powder from the Savage Skeletons who can be found in Lir's Reach, Shalemont Ravine, Stonevale and the Otherworld.\n\nWill you get the explosive powder, [name]?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll loot the powder.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2159_1</lineTag>
+<lineText>Firstly I need you to loot seven bags of Green Powder from the Entombed Bloodshanks who can be found in Lir's Reach, Shalemont Ravine, Stonevale and the Otherworld.\n\nWill you get the explosive powder, [name]?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll loot the powder.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2160_1</lineTag>
+<lineText>Firstly I need you to loot eight bags of Blue Powder from the Blood Moon Reapers who can be found in Lir's Reach, Shalemont Ravine, Stonevale and the Otherworld.\n\nWill you get the explosive powder, [name]?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll loot the powder.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2161_1</lineTag>
+<lineText>Firstly I need you to loot ten bags of Purple Powder from the Savage Bone Lord who can be found in Lir's Reach, Shalemont Ravine, Stonevale and the Otherworld.\n\nWill you get the explosive powder, [name]?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll loot the powder.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2162_1</lineTag>
+<lineText>I need you to loot ten bags of Black Powder from the Entombed Bone Lord who can be found in Lir's Reach, Shalemont Ravine, Stonevale and the Otherworld.\n\nWill you get the explosive powder, [name]?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll loot the powder.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Turn in part 1 -->
+
+<line>
+<lineTag>TURN_IN_PART_1</lineTag>
+<lineText>You have returned as I expected, [name].\n\nDo you have explosive powder I requested?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2237 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the powder.</choiceText>
+<choiceAction>STAGE_COMPLETE 2237 1</choiceAction>
+<choiceGoto>QUEST_PART_2_2237</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2236 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the powder.</choiceText>
+<choiceAction>STAGE_COMPLETE 2236 1</choiceAction>
+<choiceGoto>QUEST_PART_2_2236</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2235 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the powder.</choiceText>
+<choiceAction>STAGE_COMPLETE 2235 1</choiceAction>
+<choiceGoto>QUEST_PART_2_2235</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2234 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the powder.</choiceText>
+<choiceAction>STAGE_COMPLETE 2234 1</choiceAction>
+<choiceGoto>QUEST_PART_2_2234</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2233 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the powder.</choiceText>
+<choiceAction>STAGE_COMPLETE 2233 1</choiceAction>
+<choiceGoto>QUEST_PART_2_2233</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2162 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the powder.</choiceText>
+<choiceAction>STAGE_COMPLETE 2162 1</choiceAction>
+<choiceGoto>QUEST_PART_2_2162</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2161 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the powder.</choiceText>
+<choiceAction>STAGE_COMPLETE 2161 1</choiceAction>
+<choiceGoto>QUEST_PART_2_2161</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2160 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the powder.</choiceText>
+<choiceAction>STAGE_COMPLETE 2160 1</choiceAction>
+<choiceGoto>QUEST_PART_2_2160</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2159 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the powder.</choiceText>
+<choiceAction>STAGE_COMPLETE 2159 1</choiceAction>
+<choiceGoto>QUEST_PART_2_2159</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2158 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the powder.</choiceText>
+<choiceAction>STAGE_COMPLETE 2158 1</choiceAction>
+<choiceGoto>QUEST_PART_2_2158</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_PART_2_2158</lineTag>
+<lineText>Now we need Donn's forces to know of our victories.\n\nYou have a special skill to allow you to light specific fires with a coloured flame to signify your victory.\n\nNow go and show the forces of Samhain that we are not to be trifled with.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Signal Fire.</choiceText>
+<choiceGoto>FIRE_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_PART_2_2159</lineTag>
+<lineText>Now we need Donn's forces to know of our victories.\n\nYou have a special skill to allow you to light specific fires with a coloured flame to signify your victory.\n\nNow go and show the forces of Samhain that we are not to be trifled with.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Beacon Fire.</choiceText>
+<choiceGoto>FIRE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_PART_2_2160</lineTag>
+<lineText>Now we need Donn's forces to know of our victories.\n\nYou have a special skill to allow you to light specific fires with a coloured flame to signify your victory.\n\nNow go and show the forces of Samhain that we are not to be trifled with.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Guiding Fire.</choiceText>
+<choiceGoto>FIRE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_PART_2_2161</lineTag>
+<lineText>Now we need Donn's forces to know of our victories.\n\nYou have a special skill to allow you to light specific fires with a coloured flame to signify your victory.\n\nNow go and show the forces of Samhain that we are not to be trifled with.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Signal and Beacon Fire.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FIRE_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_PART_2_2162</lineTag>
+<lineText>Now we need Donn's forces to know of our victories.\n\nYou have a special skill to allow you to light specific fires with a coloured flame to signify your victory.\n\nNow go and show the forces of Samhain that we are not to be trifled with.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>All Fires.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FIRE_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_PART_2_2233</lineTag>
+<lineText>Now we need Donn's forces to know of our victories.\n\nYou have a special skill to allow you to light specific fires with a coloured flame to signify your victory.\n\nNow go and show the forces of Samhain that we are not to be trifled with.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Signal Fire.</choiceText>
+<choiceGoto>FIRE_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_PART_2_2234</lineTag>
+<lineText>Now we need Donn's forces to know of our victories.\n\nYou have a special skill to allow you to light specific fires with a coloured flame to signify your victory.\n\nNow go and show the forces of Samhain that we are not to be trifled with.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Beacon Fire.</choiceText>
+<choiceGoto>FIRE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_PART_2_2235</lineTag>
+<lineText>Now we need Donn's forces to know of our victories.\n\nYou have a special skill to allow you to light specific fires with a coloured flame to signify your victory.\n\nNow go and show the forces of Samhain that we are not to be trifled with.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Guiding Fire.</choiceText>
+<choiceGoto>FIRE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_PART_2_2236</lineTag>
+<lineText>Now we need Donn's forces to know of our victories.\n\nYou have a special skill to allow you to light specific fires with a coloured flame to signify your victory.\n\nNow go and show the forces of Samhain that we are not to be trifled with.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Signal and Beacon Fire.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FIRE_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_PART_2_2237</lineTag>
+<lineText>Now we need Donn's forces to know of our victories.\n\nYou have a special skill to allow you to light specific fires with a coloured flame to signify your victory.\n\nNow go and show the forces of Samhain that we are not to be trifled with.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>All Fires.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FIRE_5</choiceGoto>
+</choice>
+</line>
+
+
+
+
+<line>
+<lineTag>FIRE_1</lineTag>
+<lineText>Use your new Signal Fire skill to light the Signal Fire outside Farcrag Castle,[name].\n\nOn your return you will receive a Minor or Lesser Banshee Blade.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider them lit!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FIRE_2</lineTag>
+<lineText>Use your new Beacon Fire skill to light the Beacon Fire outside the Tavern, [name].\n\nOn your return you will receive a Mystic or Greater Banshee Blade.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider them lit!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FIRE_3</lineTag>
+<lineText>Use your new Guiding Fire skill to light the Guiding Fire outside the walls of the Dustwither Graveyard, [name].\n\nOn your return you will receive a Grand or Mighty Banshee Blade.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider them lit!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FIRE_4</lineTag>
+<lineText>Use your Signal Fire and Beacon Fire skills to light the Signal Fire outside Farcrag Castle and the Beacon Fire outside the Tavern in that order, [name].\n\nOn your return you will receive a Majestic or Royal Banshee Blade.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider them lit!</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FIRE_5</lineTag>
+<lineText>Use your Signal, Beacon and Guiding Fire skills to light the Signal, Beacon and Guiding Fires outside Farcrag Castle, the Tavern and Dustwither Catacomb walls in that order, [name].\n\nOn your return you will receive an Imperial or Godly Banshee Blade.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider them lit!</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2158_2</lineTag>
+<lineText>Use your new Signal Fire skill to light the Signal Fire outside Farcrag Castle,[name].\n\nOn your return you will receive a Minor or Lesser Banshee Blade.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll light the fire.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2159_2</lineTag>
+<lineText>Use your new Beacon Fire skill to light the Beacon Fire outside the Tavern, [name].\n\nOn your return you will receive a Mystic or Greater Banshee Blade.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll light the fire.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2160_2</lineTag>
+<lineText>Use your new Guiding Fire skill to light the Guiding Fire outside the walls of the Dustwither Graveyard, [name].\n\nOn your return you will receive a Grand or Mighty Banshee Blade.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll light the fire.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2161_2</lineTag>
+<lineText>Use your Signal Fire and Beacon Fire skills to light the Signal Fire outside Farcrag Castle and the Beacon Fire outside the Tavern in that order, [name].\n\nOn your return you will receive a Majestic or Royal Banshee Blade.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll light the fires.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_2162_2</lineTag>
+<lineText>Use your Signal, Beacon and Guiding Fire skills to light the Signal, Beacon and Guiding Fires outside Farcrag Castle, the Tavern and Dustwither Catacomb walls in that order, [name].\n\nOn your return you will receive an Imperial or Godly Banshee Blade.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll light the fires.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Place Quest Current Requirements Here -->
+
+<line>
+<lineTag>TURN_IN_SKILLS</lineTag>
+<lineText>Ah you're back, [name]. Did Grace teach you the skills and explain why they are needed.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2263 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I'm ready to help.</choiceText>
+<choiceAction>STAGE_COMPLETE 2263 1</choiceAction>
+<choiceGoto>QUEST_SKILLS_END</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>TURN_IN_ALL</lineTag>
+<lineText>I am delighted to see you, [name].\n\nDid you light the signal fires as I requested?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2237 5</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They burned brightly.</choiceText>
+<choiceAction>STAGE_COMPLETE 2237 5</choiceAction>
+<choiceGoto>QUEST_END</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2236 4</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They burned brightly.</choiceText>
+<choiceAction>STAGE_COMPLETE 2236 4</choiceAction>
+<choiceGoto>QUEST_END</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2235 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They burned brightly.</choiceText>
+<choiceAction>STAGE_COMPLETE 2235 3</choiceAction>
+<choiceGoto>QUEST_END</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2234 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They burned brightly.</choiceText>
+<choiceAction>STAGE_COMPLETE 2234 3</choiceAction>
+<choiceGoto>QUEST_END</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2233 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They burned brightly.</choiceText>
+<choiceAction>STAGE_COMPLETE 2233 3</choiceAction>
+<choiceGoto>QUEST_END</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2162 5</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They burned brightly.</choiceText>
+<choiceAction>STAGE_COMPLETE 2162 5</choiceAction>
+<choiceGoto>QUEST_END</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2161 4</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They burned brightly.</choiceText>
+<choiceAction>STAGE_COMPLETE 2161 4</choiceAction>
+<choiceGoto>QUEST_END</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2160 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They burned brightly.</choiceText>
+<choiceAction>STAGE_COMPLETE 2160 3</choiceAction>
+<choiceGoto>QUEST_END</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2159 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They burned brightly.</choiceText>
+<choiceAction>STAGE_COMPLETE 2159 3</choiceAction>
+<choiceGoto>QUEST_END</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2158 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>They burned brightly.</choiceText>
+<choiceAction>STAGE_COMPLETE 2158 3</choiceAction>
+<choiceGoto>QUEST_END</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SKILLS_END</lineTag>
+<lineText>Then you are ready to help me, [name].\n\nWould you like to take on the forces of Donn right now or would you like to come back later?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'll take them on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_END</lineTag>
+<lineText>You have excelled in the tasks you have been set, [name].\n\nPlease accept the reward of this Banshee Blade and feel free to return at any time to quest for another.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

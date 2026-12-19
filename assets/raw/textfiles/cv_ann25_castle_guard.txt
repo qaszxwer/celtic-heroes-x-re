@@ -1,0 +1,155 @@
+<xml>
+
+
+<start>
+	<startCondition>QUEST_COMPLETE 3359</startCondition>
+	<startGoto>QUEST_ANN_POST</startGoto>
+</start>
+
+<start>
+		<startCondition>STAGE_AVAILABLE 3359 2</startCondition>
+		<startGoto>QUEST_ANN_POST</startGoto>
+</start>
+
+<start>
+		<startCondition>STAGE_AVAILABLE 3359 1</startCondition>
+		<startGoto>QUEST_ANN_POST</startGoto>
+</start>
+
+<start>
+		<startCondition>STAGE_AVAILABLE 3359 0</startCondition>
+		<startGoto>QUEST_TAKEN</startGoto>
+</start>
+
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3359</startCondition>
+	<startGoto>QUEST_ANN_1</startGoto>
+</start>
+
+
+
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>A great danger is upon us! Any helping hand will be welcomed but I fear you are not powerful enough and we can't spare anymore lives. Get back to me when you are at least level 60. </lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_ANN_1</lineTag>
+	<lineText>You there! You a friend or a foe?</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText> A friend!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_ANN_CONV_1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText> A foe!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>FOE_ANSWEAR</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>FOE_ANSWEAR</lineTag>
+	<lineText>Then you better leave before I make you meet in person with your maker!</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText> Leave.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_ANN_CONV_1</lineTag>
+	<lineText>If that is true you will be willing to help us. We have ridden many days without rest. By order of the Crown.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Many days? Either you're mad... or something darker drives you.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_ANN_CONV_2</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>I don't have time to help right now!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	
+</line>
+
+<line>
+	<lineTag>QUEST_ANN_CONV_2</lineTag>
+	<lineText>It?s the Princess. She woke in the dead of night-screaming. Said she saw fire on these peaks. Shadows rising, wolves howling. She says death rides the wind out here.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Explain more!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_ANN_CONV_3</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_ANN_CONV_3</lineTag>
+	<lineText>I can't... not here, not now. Shhh... you hear? Flaps of wings! You never know who is listening.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Where can I find more information?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_ANN_CONV_4</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_ANN_CONV_4</lineTag>
+	<lineText>First, find one of ours! He went on an expedition in Lir's Reach to understand is it just a dream or an upcoming nightmare, he can give you more information.</lineText>
+	<choice>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>When Feathers Fall</choiceText>
+		<choiceAction>QUEST_ADD 3359</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<line>
+	<lineTag>QUEST_TAKEN</lineTag>
+	<lineText>Were you able to find him? He is roaming around Lir's Reach.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Still searching!</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+
+
+<line>
+	<lineTag>QUEST_ANN_POST</lineTag>
+	<lineText>By order of the Crown I protect these gates... I have to protect... I need to protect... I must protect... am I going insane?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction></choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+</xml>

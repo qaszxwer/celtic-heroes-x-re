@@ -1,0 +1,43 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1306</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN_GO_BACK</lineTag>
+<lineText>Hail, [race]. It is our duty to guard the mighty Farcrag Castle - to keep out our enemies, while giving our friends a safe haven in which to rest.\n\nIt looks like you have unfinished business behind you though, [race]. You should go back down the hill and talk to Sergeant Arnhuin.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Arnhuin.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>	
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Thorough these doors lies Farcrag Castle, ancestral seat of the mighty Clan MacLir. Any [race] who has pledged their support to us, as you have, is welcome in our home.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

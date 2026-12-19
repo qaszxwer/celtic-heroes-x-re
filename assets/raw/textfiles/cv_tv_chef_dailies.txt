@@ -1,0 +1,1611 @@
+<!-- Cooking Daily NPC for Tavern -->
+<xml>
+
+<!--===================== DECLARATION SECTION ======================-->
+<stringSub originalString="DAILY_QUEST_1">
+<stringSubLine replacementString="Oatcake Mastery"/>
+</stringSub>
+
+<stringSub originalString="QUEST_1_FOOD">
+<stringSubLine replacementString="Exquisite Oatcake"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_2">
+<stringSubLine replacementString="Pea Soup Mastery"/>
+</stringSub>
+
+<stringSub originalString="QUEST_2_FOOD">
+<stringSubLine replacementString="Exquisite Pea Soup"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_3">
+<stringSubLine replacementString="Scone Mastery"/>
+</stringSub>
+
+<stringSub originalString="QUEST_3_FOOD">
+<stringSubLine replacementString="Exquisite Scone"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_4">
+<stringSubLine replacementString="Pottage Mastery"/>
+</stringSub>
+
+<stringSub originalString="QUEST_4_FOOD">
+<stringSubLine replacementString="Exquisite Pottage"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_5">
+<stringSubLine replacementString="Ginger Bread Mastery"/>
+</stringSub>
+
+<stringSub originalString="QUEST_5_FOOD">
+<stringSubLine replacementString="Exquisite Ginger Bread"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_6">
+<stringSubLine replacementString="Scotch Broth Mastery"/>
+</stringSub>
+
+<stringSub originalString="QUEST_6_FOOD">
+<stringSubLine replacementString="Exquisite Scotch Broth"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_7">
+<stringSubLine replacementString="Shortbread Mastery"/>
+</stringSub>
+
+<stringSub originalString="QUEST_7_FOOD">
+<stringSubLine replacementString="Exquisite Shortbread"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_8">
+<stringSubLine replacementString="Carrot Soup Mastery"/>
+</stringSub>
+
+<stringSub originalString="QUEST_8_FOOD">
+<stringSubLine replacementString="Exquisite Carrot Soup"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_9">
+<stringSubLine replacementString="Pancake Mastery"/>
+</stringSub>
+
+<stringSub originalString="QUEST_9_FOOD">
+<stringSubLine replacementString="Exquisite Pancake"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_10">
+<stringSubLine replacementString="Frumenty Mastery"/>
+</stringSub>
+
+<stringSub originalString="QUEST_10_FOOD">
+<stringSubLine replacementString="Exquisite Frumenty"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_11">
+<stringSubLine replacementString="Flapjack Mastery"/>
+</stringSub>
+
+<stringSub originalString="QUEST_11_FOOD">
+<stringSubLine replacementString="Exquisite Flapjack"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_12">
+<stringSubLine replacementString="Sweet Porridge Mastery"/>
+</stringSub>
+
+<stringSub originalString="QUEST_12_FOOD">
+<stringSubLine replacementString="Exquisite Sweet Porridge"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_13">
+<stringSubLine replacementString="Bannock Mastery"/>
+</stringSub>
+
+<stringSub originalString="QUEST_13_FOOD">
+<stringSubLine replacementString="Exquisite Bannock"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_14">
+<stringSubLine replacementString="Mushroom Casserole Mastery"/>
+</stringSub>
+
+<stringSub originalString="QUEST_14_FOOD">
+<stringSubLine replacementString="Exquisite Mushroom Casserole"/>
+</stringSub>
+
+<stringSub originalString="DAILY_QUEST_15">
+<stringSubLine replacementString="Fruit Cake Mastery"/>
+</stringSub>
+
+<stringSub originalString="QUEST_15_FOOD">
+<stringSubLine replacementString="Exquisite Fruit Cake"/>
+</stringSub>
+
+<!--
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 2594</startCondition>
+<startGoto>START_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2594</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2594 0</startCondition>
+<startGoto>START_QUEST</startGoto>
+</start>
+
+-->
+
+<start>
+<startCondition>LEVEL_COOKING_LESS_THAN 20</startCondition>
+<startGoto>LEVEL_TOO_LOW</startGoto>
+</start>
+
+<!--===================== OPENING SECTION ======================-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!</lineText>
+
+<!--===================== DAILY QUEST SECTION ======================-->
+
+<!-- Daily Quest 1 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2947</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 19</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 30</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2947</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2948</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2949</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2950</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2951</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2952</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2953</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2954</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2955</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2956</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2957</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2958</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2959</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2960</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2961</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2947</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2947 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_1]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2947 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_1]</choiceText>
+<choiceAction>STAGE_COMPLETE 2947 1</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_1</choiceGoto>
+</choice>
+
+<!-- Daily Quest 2 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2948</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 29</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 40</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2947</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2948</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2949</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2950</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2951</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2952</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2953</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2954</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2955</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2956</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2957</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2958</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2959</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2960</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2961</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_2]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2948</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2948 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_2]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2948 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_2]</choiceText>
+<choiceAction>STAGE_COMPLETE 2948 1</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_2</choiceGoto>
+</choice>
+
+<!-- Daily Quest 3 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2949</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 39</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 50</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2947</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2948</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2949</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2950</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2951</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2952</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2953</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2954</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2955</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2956</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2957</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2958</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2959</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2960</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2961</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_3]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_3</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2949</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2949 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_3]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_3</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2949 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_3]</choiceText>
+<choiceAction>STAGE_COMPLETE 2949 1</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_3</choiceGoto>
+</choice>
+
+
+<!-- Daily Quest 4 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2950</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 49</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 60</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2947</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2948</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2949</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2950</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2951</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2952</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2953</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2954</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2955</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2956</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2957</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2958</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2959</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2960</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2961</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_4]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_4</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2950</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2950 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_4]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_4</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2950 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_4]</choiceText>
+<choiceAction>STAGE_COMPLETE 2950 1</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_4</choiceGoto>
+</choice>
+
+
+<!-- Daily Quest 5 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2951</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 59</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 70</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2947</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2948</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2949</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2950</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2951</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2952</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2953</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2954</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2955</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2956</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2957</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2958</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2959</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2960</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2961</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_5]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_5</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2951</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2951 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_5]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_5</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2951 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_5]</choiceText>
+<choiceAction>STAGE_COMPLETE 2951 1</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_5</choiceGoto>
+</choice>
+
+
+<!-- Daily Quest 6 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2952</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 69</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 80</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2947</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2948</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2949</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2950</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2951</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2952</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2953</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2954</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2955</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2956</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2957</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2958</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2959</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2960</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2961</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_6]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_6</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2952</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2952 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_6]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_6</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2952 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_6]</choiceText>
+<choiceAction>STAGE_COMPLETE 2952 1</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_6</choiceGoto>
+</choice>
+
+<!-- Daily Quest 7 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2953</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 79</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 90</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2947</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2948</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2949</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2950</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2951</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2952</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2953</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2954</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2955</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2956</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2957</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2958</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2959</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2960</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2961</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_7]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_7</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2953</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2953 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_7]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_7</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2953 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_7]</choiceText>
+<choiceAction>STAGE_COMPLETE 2953 1</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_7</choiceGoto>
+</choice>
+
+<!-- Daily Quest 8 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2954</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 89</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 100</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2947</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2948</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2949</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2950</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2951</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2952</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2953</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2954</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2955</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2956</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2957</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2958</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2959</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2960</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2961</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_8]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_8</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2954</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2954 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_8]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_8</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2954 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_8]</choiceText>
+<choiceAction>STAGE_COMPLETE 2954 1</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_8</choiceGoto>
+</choice>
+
+<!-- Daily Quest 9 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2955</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 99</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 110</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2947</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2948</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2949</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2950</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2951</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2952</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2953</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2954</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2955</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2956</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2957</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2958</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2959</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2960</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2961</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_9]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_9</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2955</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2955 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_9]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_9</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2955 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_9]</choiceText>
+<choiceAction>STAGE_COMPLETE 2955 1</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_9</choiceGoto>
+</choice>
+
+<!-- Daily Quest 10 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2956</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 109</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 120</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2947</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2948</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2949</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2950</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2951</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2952</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2953</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2954</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2955</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2956</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2957</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2958</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2959</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2960</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2961</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_10]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_10</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2956</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2956 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_10]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_10</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2956 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_10]</choiceText>
+<choiceAction>STAGE_COMPLETE 2956 1</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_10</choiceGoto>
+</choice>
+
+<!-- Daily Quest 11 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2957</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 119</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 130</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2947</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2948</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2949</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2950</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2951</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2952</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2953</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2954</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2955</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2956</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2957</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2958</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2959</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2960</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2961</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_11]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_11</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2957</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2957 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_11]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_11</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2957 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_11]</choiceText>
+<choiceAction>STAGE_COMPLETE 2957 1</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_11</choiceGoto>
+</choice>
+
+<!-- Daily Quest 12 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2958</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 129</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 140</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2947</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2948</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2949</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2950</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2951</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2952</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2953</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2954</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2955</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2956</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2957</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2958</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2959</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2960</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2961</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_12]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_12</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2958</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2958 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_12]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_12</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2958 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_12]</choiceText>
+<choiceAction>STAGE_COMPLETE 2958 1</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_12</choiceGoto>
+</choice>
+
+<!-- Daily Quest 13 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2959</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 139</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 150</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2947</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2948</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2949</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2950</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2951</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2952</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2953</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2954</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2955</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2956</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2957</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2958</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2959</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2960</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2961</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_13]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_13</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2959</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2959 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_13]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_13</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2959 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_13]</choiceText>
+<choiceAction>STAGE_COMPLETE 2959 1</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_13</choiceGoto>
+</choice>
+
+<!-- Daily Quest 14 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2960</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 149</choiceCondition>
+<choiceCondition>LEVEL_COOKING_LESS_THAN 160</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2947</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2948</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2949</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2950</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2951</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2952</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2953</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2954</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2955</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2956</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2957</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2958</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2959</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2960</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2961</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_14]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_14</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2960</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2960 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_14]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_14</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2960 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_14]</choiceText>
+<choiceAction>STAGE_COMPLETE 2960 1</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_14</choiceGoto>
+</choice>
+
+<!-- Daily Quest 15 -->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2961</choiceCondition>
+<choiceCondition>LEVEL_COOKING_GREATER_THAN 159</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2947</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2948</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2949</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2950</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2951</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2952</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2953</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2954</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2955</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2956</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2957</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2958</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2959</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2960</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2961</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[DAILY_QUEST_15]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_ADD_15</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_CURRENT 2961</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2961 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>[DAILY_QUEST_15]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DAILY_QUEST_CURRENT_15</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2961 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>[DAILY_QUEST_15]</choiceText>
+<choiceAction>STAGE_COMPLETE 2961 1</choiceAction>
+<choiceGoto>DAILY_QUEST_COMPLETE_15</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Exquisite Food?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_EXQUISITE</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+</line>
+
+<!-- Daily Quest 1 -->
+<line>
+<lineTag>DAILY_QUEST_ADD_1</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me an [QUEST_1_FOOD] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2947</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_1</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me an [QUEST_1_FOOD]![-]\n\nOnce you have managed that, bring it here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_1</lineTag>
+<lineText>Wonderful! This is simply wonderful!\n\nI'll happily impart a bit of cullinary wisdom to help you on your way in exchange, as well as a little something extra.\n\nPay me a visit again tomorrow and I'll have another task for you to accomplish.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Daily Quest 2 -->
+<line>
+<lineTag>DAILY_QUEST_ADD_2</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me an [QUEST_2_FOOD] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2948</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_2</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me an [QUEST_2_FOOD]![-]\n\nOnce you have managed that, bring it here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_2</lineTag>
+<lineText>Wonderful! This is simply wonderful!\n\nI'll happily impart a bit of cullinary wisdom to help you on your way in exchange, as well as a little something extra.\n\nPay me a visit again tomorrow and I'll have another task for you to accomplish.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Daily Quest 3 -->
+<line>
+<lineTag>DAILY_QUEST_ADD_3</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me an [QUEST_3_FOOD] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2949</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_3</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me an [QUEST_3_FOOD]![-]\n\nOnce you have managed that, bring it here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_3</lineTag>
+<lineText>Wonderful! This is simply wonderful!\n\nI'll happily impart a bit of cullinary wisdom to help you on your way in exchange, as well as a little something extra.\n\nPay me a visit again tomorrow and I'll have another task for you to accomplish.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Daily Quest 4 -->
+<line>
+<lineTag>DAILY_QUEST_ADD_4</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me an [QUEST_4_FOOD] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2950</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_4</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me an [QUEST_4_FOOD]![-]\n\nOnce you have managed that, bring it here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_4</lineTag>
+<lineText>Wonderful! This is simply wonderful!\n\nI'll happily impart a bit of cullinary wisdom to help you on your way in exchange, as well as a little something extra.\n\nPay me a visit again tomorrow and I'll have another task for you to accomplish.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Daily Quest 5 -->
+<line>
+<lineTag>DAILY_QUEST_ADD_5</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me an [QUEST_5_FOOD] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2951</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_5</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me an [QUEST_5_FOOD]![-]\n\nOnce you have managed that, bring it here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_5</lineTag>
+<lineText>Wonderful! This is simply wonderful!\n\nI'll happily impart a bit of cullinary wisdom to help you on your way in exchange, as well as a little something extra.\n\nPay me a visit again tomorrow and I'll have another task for you to accomplish.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Daily Quest 6 -->
+<line>
+<lineTag>DAILY_QUEST_ADD_6</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me an [QUEST_6_FOOD] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2952</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_6</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me an [QUEST_6_FOOD]![-]\n\nOnce you have managed that, bring it here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_6</lineTag>
+<lineText>Wonderful! This is simply wonderful!\n\nI'll happily impart a bit of cullinary wisdom to help you on your way in exchange, as well as a little something extra.\n\nPay me a visit again tomorrow and I'll have another task for you to accomplish.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Daily Quest 7 -->
+<line>
+<lineTag>DAILY_QUEST_ADD_7</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me an [QUEST_7_FOOD] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2953</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_7</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me an [QUEST_7_FOOD]![-]\n\nOnce you have managed that, bring it here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_7</lineTag>
+<lineText>Wonderful! This is simply wonderful!\n\nI'll happily impart a bit of cullinary wisdom to help you on your way in exchange, as well as a little something extra.\n\nPay me a visit again tomorrow and I'll have another task for you to accomplish.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Daily Quest 8 -->
+<line>
+<lineTag>DAILY_QUEST_ADD_8</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me an [QUEST_8_FOOD] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2954</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_8</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me an [QUEST_8_FOOD]![-]\n\nOnce you have managed that, bring it here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_8</lineTag>
+<lineText>Wonderful! This is simply wonderful!\n\nI'll happily impart a bit of cullinary wisdom to help you on your way in exchange, as well as a little something extra.\n\nPay me a visit again tomorrow and I'll have another task for you to accomplish.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Daily Quest 9 -->
+<line>
+<lineTag>DAILY_QUEST_ADD_9</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me an [QUEST_9_FOOD] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2955</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_9</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me an [QUEST_9_FOOD]![-]\n\nOnce you have managed that, bring it here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_9</lineTag>
+<lineText>Wonderful! This is simply wonderful!\n\nI'll happily impart a bit of cullinary wisdom to help you on your way in exchange, as well as a little something extra.\n\nPay me a visit again tomorrow and I'll have another task for you to accomplish.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Daily Quest 10 -->
+<line>
+<lineTag>DAILY_QUEST_ADD_10</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me an [QUEST_10_FOOD] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2956</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_10</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me an [QUEST_10_FOOD]![-]\n\nOnce you have managed that, bring it here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_10</lineTag>
+<lineText>Wonderful! This is simply wonderful!\n\nI'll happily impart a bit of cullinary wisdom to help you on your way in exchange, as well as a little something extra.\n\nPay me a visit again tomorrow and I'll have another task for you to accomplish.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Daily Quest 11 -->
+<line>
+<lineTag>DAILY_QUEST_ADD_11</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me an [QUEST_11_FOOD] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2957</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_11</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me an [QUEST_11_FOOD]![-]\n\nOnce you have managed that, bring it here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_11</lineTag>
+<lineText>Wonderful! This is simply wonderful!\n\nI'll happily impart a bit of cullinary wisdom to help you on your way in exchange, as well as a little something extra.\n\nPay me a visit again tomorrow and I'll have another task for you to accomplish.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Daily Quest 12 -->
+<line>
+<lineTag>DAILY_QUEST_ADD_12</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me an [QUEST_12_FOOD] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2958</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_12</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me an [QUEST_12_FOOD]![-]\n\nOnce you have managed that, bring it here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_12</lineTag>
+<lineText>Wonderful! This is simply wonderful!\n\nI'll happily impart a bit of cullinary wisdom to help you on your way in exchange, as well as a little something extra.\n\nPay me a visit again tomorrow and I'll have another task for you to accomplish.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Daily Quest 13 -->
+<line>
+<lineTag>DAILY_QUEST_ADD_13</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me an [QUEST_13_FOOD] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2959</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_13</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me an [QUEST_13_FOOD]![-]\n\nOnce you have managed that, bring it here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_13</lineTag>
+<lineText>Wonderful! This is simply wonderful!\n\nI'll happily impart a bit of cullinary wisdom to help you on your way in exchange, as well as a little something extra.\n\nPay me a visit again tomorrow and I'll have another task for you to accomplish.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Daily Quest 14 -->
+<line>
+<lineTag>DAILY_QUEST_ADD_14</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me an [QUEST_14_FOOD] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2960</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_14</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me an [QUEST_14_FOOD]![-]\n\nOnce you have managed that, bring it here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_14</lineTag>
+<lineText>Wonderful! This is simply wonderful!\n\nI'll happily impart a bit of cullinary wisdom to help you on your way in exchange, as well as a little something extra.\n\nPay me a visit again tomorrow and I'll have another task for you to accomplish.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Daily Quest 15 -->
+<line>
+<lineTag>DAILY_QUEST_ADD_15</lineTag>
+<lineText>Good to see you [class], I think a budding chef like you could benefit from a bit of technique refinement!\n\n[FFFF33]Cook me an [QUEST_15_FOOD] and I shall reward you appropriately![-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>No problem.</choiceText>
+<choiceAction>QUEST_ADD 2961</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_CURRENT_15</lineTag>
+<lineText>Remember [class], [FFFF33] I need you to cook me an [QUEST_15_FOOD]![-]\n\nOnce you have managed that, bring it here and I'll reward you appropriately, after assessing your skill, of course.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DAILY_QUEST_COMPLETE_15</lineTag>
+<lineText>Wonderful! This is simply wonderful!\n\nI'll happily impart a bit of cullinary wisdom to help you on your way in exchange, as well as a little something extra.\n\nPay me a visit again tomorrow and I'll have another task for you to accomplish.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Cooking Info -->
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>I'm happy to run you through any of the basics if you need assistance! Simply approach the oven in the kitchen and [00CCFF]target it, then interact with it to open the cooking window.[-]\n\nIf you're still struggling, I'm happy to show you over personally, if you'd like?</lineText>
+<choice>
+<choiceOptions>[CS]</choiceOptions>
+<choiceText>Show me where to cook!</choiceText>
+<choiceAction>COOKING 221</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do I cook?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_COOKING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Cooking Abilities.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ABILITY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Ingredients and Extracts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_INGREDIENTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks for the help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_COOKING</lineTag>
+<lineText>Cooking itself is a relatively simple task, at least on the surface!\n\nOnce you know at least one recipe, [00CCFF]Simply approach the oven here in the tavern kitchen, target it, then interact with it to open the cooking window.[-] You'll see recipes you can make as well as the required ingredients, and it's a simple matter of selecting what you want to make and then doing it!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Cooking Abilities.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ABILITY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Ingredients and Extracts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_INGREDIENTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks for the help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_ABILITY</lineTag>
+<lineText>Alongside your [00CCFF]Cooking Level[-] are your [00CCFF]Cooking Proficiency and Mastery[-], both important aspects of your progression to a skilled chef.\n\nA higher [00CCFF]Cooking Proficiency[-] means a lower chance to burn food when you aren't using extracts, and a higher [00CCFF]Cooking Mastery[-] increases your chance of a critical success while cooking!\n\nBoth Cooking Mastery and Proficiency increase as you cook more food.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do I cook?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_COOKING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Ingredients and Extracts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_INGREDIENTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks for the help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_INGREDIENTS</lineTag>
+<lineText>[FFFF33]Ingredients[-] come from many different places. More common ingredients can be found in the [FFFF33]fields surrounding Highshore Village[-], while uncommon ingredients can be found growing elsewhere, or purchased from merchants found around [FFFF33]Lir's Reach and Farcrag Castle![-]\n\nTo learn more about [FFFF33]Extracts[-], you should speak with [00CC00]Delia Dermont[-] behind the bar in the Tavern.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do I cook?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_COOKING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Cooking Abilities.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ABILITY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks for the help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_EXQUISITE</lineTag>
+<lineText>Exquisite food is a rare version of any given recipe that is produced by skilled chefs. Your [00CCFF]Cooking Mastery[-] stat influences how likely you are to produce an exquisite meal.\n\nSome particularly talented culinarians claim to be able to make food with [FFFF33]even higher quality...[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks for the help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--===================== END SECTION ======================-->
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Goodbye [name]. I look forward to your next visit. \n\nGood luck with your Cooking!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEVEL_TOO_LOW</lineTag>
+<lineText>Apologies [name], but I don't feel you've quite got enough of a handle on the culinary arts to undertake the tasks I can offer.\n\nReturn to me when you reach [00CCFF]Cooking Level 20[-] and I'll be able to offer you a realistic challenge!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

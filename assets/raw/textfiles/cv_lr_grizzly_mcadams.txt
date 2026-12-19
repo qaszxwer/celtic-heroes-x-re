@@ -1,0 +1,956 @@
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2652 5</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2652</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2652</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2653 5</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2653</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2653</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2654 5</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2654</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2654</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2655 5</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2655</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2655</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2656 5</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2656</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2656</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2657 5</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2657</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2657</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome to Highshore Pier [name]! How can I help you?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What am I looking for?</choiceText>
+<choiceCondition>QUEST_CURRENT 2652</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2652 5</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What am I looking for?</choiceText>
+<choiceCondition>QUEST_CURRENT 2653</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2653 5</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What am I looking for?</choiceText>
+<choiceCondition>QUEST_CURRENT 2654</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2654 5</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What am I looking for?</choiceText>
+<choiceCondition>QUEST_CURRENT 2655</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2655 5</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What am I looking for?</choiceText>
+<choiceCondition>QUEST_CURRENT 2656</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2656 5</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_5</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What am I looking for?</choiceText>
+<choiceCondition>QUEST_CURRENT 2657</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2657 5</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_6</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Bear Food</choiceText>
+<choiceAction>SHOP 15048</choiceAction>
+<choiceGoto>AFTER_OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_BEAR_TAMING</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Do you have other Bears?</choiceText>
+<choiceCondition>QUEST_NOT_CURRENT 2652</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2653</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2654</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2655</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2656</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2657</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_BEAR_LEVEL</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing, thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>NEXT_BEAR_LEVEL</lineTag>
+<lineText>As you level up your Fishing skill I will have other challenges for you [name]. \n\nThere are many Relics hidden throughout Dal Riata and I want to document as many as possible.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>When's my next Bear quest?</choiceText>
+<choiceCondition>LEVEL_FISH_LESS_THAN 45</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_QUEST_INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>When's my next Bear quest?</choiceText>
+<choiceCondition>LEVEL_FISH_GREATER_THAN 45</choiceCondition>
+<choiceCondition>LEVEL_FISH_LESS_THAN 80</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_QUEST_INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>When's my next Bear quest?</choiceText>
+<choiceCondition>LEVEL_FISH_GREATER_THAN 80</choiceCondition>
+<choiceCondition>LEVEL_FISH_LESS_THAN 120</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_QUEST_INFO_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>When's my next Bear quest?</choiceText>
+<choiceCondition>LEVEL_FISH_GREATER_THAN 120</choiceCondition>
+<choiceCondition>LEVEL_FISH_LESS_THAN 160</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_QUEST_INFO_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>When's my next Bear quest?</choiceText>
+<choiceCondition>LEVEL_FISH_GREATER_THAN 160</choiceCondition>
+<choiceCondition>LEVEL_FISH_LESS_THAN 190</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_QUEST_INFO_5</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>When's my next Bear quest?</choiceText>
+<choiceCondition>QUEST_COMPLETE 2657</choiceCondition>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_QUEST_INFO_6</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>Welcome to Highshore Pier [name]! \n\nMy name is Grizzly McAdams and if you're interested in getting a Bear to help with your fishing I have a few challenges for you.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2652</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Relics of Lir</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2652</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2652 5</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Relics of Lir</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2652 5</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Relics you wanted!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_QUEST_COMPLETE_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2653</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Sunken Treasure</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2653</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2653 5</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Sunken Treasure</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2653 5</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Relics you wanted!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_QUEST_COMPLETE_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2654</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Briny Bears</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2654</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2654 5</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Briny Bears</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2654 5</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Relics you wanted!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_QUEST_COMPLETE_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2655</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Relics Recovered</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2655</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2655 5</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Relics Recovered</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_4</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2655 5</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Relics you wanted!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_QUEST_COMPLETE_4</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2656</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Tunnels of Treasure</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2656</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2656 5</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tunnels of Treasure</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_5</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2656 5</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Relics you wanted!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_QUEST_COMPLETE_5</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2657</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Treasure Trove</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_6</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2657</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2657 5</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Treasure Trove</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_QUEST_6</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2657 5</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Relics you wanted!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BEAR_QUEST_COMPLETE_6</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Bear Taming?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PET_BEAR_TAMING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Bear Food</choiceText>
+<choiceAction>SHOP 15048</choiceAction>
+<choiceGoto>AFTER_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing, thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_QUEST_1</lineTag>
+<lineText>While fishing in the local area I managed to fish up a crumbling relic!\n\nI've never seen their like before, ancient beyond anything I thought possible, and certainly something scholarly folk would pay a pretty penny for!\n\nIf you find any relics, bring them to me, so that I can make sure they end up in the right hands.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What will I get?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BEAR_INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find them!</choiceText>
+<choiceAction>QUEST_ADD 2652</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Those Relics that you found for me were incredible! They made me very popular with the local historians. \n\nI've had word from a well known fisherman in Shalemont Ravine, Thom Gifford, you might have heard of him. He says that he found a similar chest deep within the rivers of Shalemone Ravine! \n\nCan you travel to Shalemont Ravine and find any Aged Relics from the local area?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What will I get?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BEAR_INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find them!</choiceText>
+<choiceAction>QUEST_ADD 2653</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>I never knew that Shalemont Ravine has such an interesting past! The historians just can't wait for the new Relics that I bring them. \n\nI was recently travelling in Stonevale, visiting friends and I heard a rumour that there have been more relics found within the waters of Stonevale. \n\nCan you do your best to find any of these Tarnished Relics from Stonevale?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What will I get?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BEAR_INFO_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find them!</choiceText>
+<choiceAction>QUEST_ADD 2654</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>Those last Relics that you brought me were something else! \n\nAfter much studying of these Relics we have discovered mention of many more Ancient societies that we want to learn more of. \n\nFishermen have heard rumours of more Archaic Relics hidden within the waters of Fingal's Cave, can you learn the truth of this?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What will I get?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BEAR_INFO_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find them!</choiceText>
+<choiceAction>QUEST_ADD 2655</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_5</lineTag>
+<lineText>Wow, it looks like those nasty Pirates weren't able to steal all the wealth hidden within Fingal's Cave, those Relics were priceless. \n\nIf you really feel like a challenge I have a task for you! I heard stories of more relics hidden within Dunskeig Sewers and the Murky Vaults. If you feel up to it I ask that you travel there and see what secret Grimy Relics you can uncover within.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO_5</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What will I get?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BEAR_INFO_5</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find them!</choiceText>
+<choiceAction>QUEST_ADD 2656</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_6</lineTag>
+<lineText>Who would have believed that the sewers held so many amazing Relics, I must have more! \n\nYou must journey to Carrowmore Tunnels for me and find what else still lies undsicovered.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_INFO_6</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What will I get?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BEAR_INFO_6</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find them!</choiceText>
+<choiceAction>QUEST_ADD 2657</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current Quests -->
+<line>
+<lineTag>CURRENT_QUEST_1</lineTag>
+<lineText>Have you found any of the Ancient Relics? \n\nThey can be found by fishing in any of the Rippling Waters off the coast of Lir's Reach. They are hard to find, but they're well worth looking for!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll keep looking!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_2</lineTag>
+<lineText>Have you found any of the Ancient Relics? \n\nThey can be found by fishing in any of the Rippling Waters in the waters of Shalemont Ravine. They are hard to find, but they hold fabulous riches. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_3</lineTag>
+<lineText>Have you found any of the Ancient Relics? \n\nThey can be found from any of the Rippling Waters in Stonevale. They are hard to find, but they hold fabulous riches. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_4</lineTag>
+<lineText>Have you found any of the Archaic Relics? They can be fished up from any of the Rippling Waters in the dark recesses of Fingal's Cave.\n\nThey are hard to find, but they hold a great deal of value to me! </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_5</lineTag>
+<lineText>Have you found any of the Grimy Relics? \n\nThey can be fished up from any of the Rippling Waters in the depths of Dunskeig Sewers or the Murky Vaults. They are hard to find, but they hold ancient secrets untold. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_QUEST_6</lineTag>
+<lineText>Have you found any of the Ancient Relics? \n\nThey can be fished up from any of the Rippling Waters in Carrowmore Tunnels. They are hard to find, but they hold fabulous riches. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+<!-- INFORMATION -->
+<line>
+<lineTag>PET_BEAR_TAMING</lineTag>
+<lineText>If you are wanting to raise your Bear as you train your Fishing I recommend that you learn the Bear Taming Ability. \n\nBear Taming will let your Bear's skill do more damage as you increase in level. \n\nMake sure to speak with [00CC00]Druid Robena[-] in Farcrag Castle who will teach you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will, thank you!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>QUEST_INFO_1</lineTag>
+<lineText>The Relics can be found from any of the Rippling Waters off the coast of Lir's Reach. \n\nThey are hard to find, but they are well worth searching for!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_BEAR_INFO_1</lineTag>
+<lineText>If you are able to find all of the Crumbling Relics I will award you with an amazing Tiny Brown Bear to help you with your Fishing!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO_2</lineTag>
+<lineText>The Relics can be found from any of the Rippling Waters in the lochs and rivers of Shalemont Ravine. \n\nThey are hard to find, but they hold fabulous riches. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_BEAR_INFO_2</lineTag>
+<lineText>If you are able to find all of the Aged Relics I will award you with an amazing Small Brown Bear to help you with your Fishing! </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO_3</lineTag>
+<lineText>The Relics can be found from any of the Rippling Waters in the mystical waters of Stonevale. \n\nThey are hard to find, but they hold fabulous riches. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_BEAR_INFO_3</lineTag>
+<lineText>If you are able to find all of the Tarnished Relics I will award you with an amazing Medium Brown Bear to help you with your Fishing! </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO_4</lineTag>
+<lineText>The various Archaic Relics can be found from any of the Rippling Waters within the dark recesses of Fingal's Cave.\n\nThey are hard to find, but they are priceless relics that I am in desperate need of! </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_BEAR_INFO_4</lineTag>
+<lineText>If you are able to find all of the Archaic Relics I will award you with an amazing Large Brown Bear to help you with your Fishing! </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO_5</lineTag>
+<lineText>The various Grimy Relics can be found from any of the Rippling Waters in within the sewers of Dunskeig or in the depths of the Murky Vaults.\n\nThey are hard to find, but they hold untold knowledge! </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_BEAR_INFO_5</lineTag>
+<lineText>If you are able to find all of the Grimy Relics I will award you with an amazing Huge Brown Bear to help you with your Fishing! </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_INFO_6</lineTag>
+<lineText>The Ancient Relics can be found from any of the Rippling Waters in Carrowmore Tunnels.\n\nThey are hard to find, but they hold fabulous riches. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_BEAR_INFO_6</lineTag>
+<lineText>If you are able to find all of the Ancient Relics I will award you with an amazing Giant Brown Bear to help you with your Fishing! </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_6</choiceGoto>
+</choice>
+</line>
+
+<!-- Next Quest info -->
+
+<line>
+<lineTag>BEAR_QUEST_INFO_1</lineTag>
+<lineText>You will be able to get your next Bear when you achieve level 45 Fishing!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_BEAR_LEVEL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BEAR_QUEST_INFO_2</lineTag>
+<lineText>You will be able to get your next Bear when you achieve level 80 Fishing!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_BEAR_LEVEL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BEAR_QUEST_INFO_3</lineTag>
+<lineText>You will be able to get your next Bear when you achieve level 120 Fishing!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_BEAR_LEVEL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BEAR_QUEST_INFO_4</lineTag>
+<lineText>You will be able to get your next Bear when you achieve level 160 Fishing!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_BEAR_LEVEL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BEAR_QUEST_INFO_5</lineTag>
+<lineText>You will be able to get your next Bear when you achieve level 190 Fishing!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_BEAR_LEVEL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BEAR_QUEST_INFO_6</lineTag>
+<lineText>You have the highest level of Bear. I hope that he has helped you with your Fishing.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_BEAR_LEVEL</choiceGoto>
+</choice>
+</line>
+
+<!-- Complete -->
+<line>
+<lineTag>BEAR_QUEST_COMPLETE_1</lineTag>
+<lineText>Thank you for your help [name]! \n\nAs I promised here is a Tiny Brown Bear. Take good care of him, treat him nicely and make sure he gets properly fed. When you're Fishing make sure to have your Bear equipped as he will help you catch those Fish quicker!\n\n[FFFF33]Make sure to visit [00CC00]Druid Robena[-] in Farcrag Castle to learn your Bear Taming ability![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction>STAGE_COMPLETE 2652 5</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BEAR_QUEST_COMPLETE_2</lineTag>
+<lineText>Thank you for your help [name]! \n\nAs I promised here is a Small Brown Bear. Take good care of him, treat him nicely and make sure he gets properly fed. When you're Fishing make sure to have your Bear equipped as he will help you catch those Fish quicker!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction>STAGE_COMPLETE 2653 5</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+<line>
+<lineTag>BEAR_QUEST_COMPLETE_3</lineTag>
+<lineText>Thank you for your help [name]! \n\nAs I promised here is a Medium Brown Bear. Take good care of him, treat him nicely and make sure he gets properly fed. When you're Fishing make sure to have your Bear equipped as he will help you catch those Fish quicker!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction>STAGE_COMPLETE 2654 5</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BEAR_QUEST_COMPLETE_4</lineTag>
+<lineText>Thank you for your help [name]! \n\nAs I promised here is a Large Brown Bear. Take good care of him, treat him nicely and make sure he gets properly fed. When you're Fishing make sure to have your Bear equipped as he will help you catch those Fish quicker!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction>STAGE_COMPLETE 2655 5</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BEAR_QUEST_COMPLETE_5</lineTag>
+<lineText>Thank you for your help [name]! \n\nAs I promised here is a Huge Brown Bear. Take good care of him, treat him nicely and make sure he gets properly fed. When you're Fishing make sure to have your Bear equipped as he will help you catch those Fish quicker!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction>STAGE_COMPLETE 2656 5</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BEAR_QUEST_COMPLETE_6</lineTag>
+<lineText>Thank you for your help [name]! \n\nAs I promised here is a Giant Brown Bear. Take good care of him, treat him nicely and make sure he gets properly fed. When you're Fishing make sure to have your Bear equipped as he will help you catch those Fish quicker!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction>STAGE_COMPLETE 2657 5</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- After -->
+
+<line>
+<lineTag>AFTER_OPEN</lineTag>
+<lineText>Thank you for your help [name]!\n\nBe careful with that Bear and make sure you feed him regularly.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Keep trading?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_QUEST_ALL</lineTag>
+<lineText>Thank you for your help [name]!\n\nBe careful with that Bear and make sure you feed him regularly.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Keep trading?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

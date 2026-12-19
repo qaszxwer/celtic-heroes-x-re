@@ -1,0 +1,179 @@
+<xml>
+
+
+<start>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>QUEST_NOT_COMPLETE 2432</startCondition>
+<startGoto>OPEN_MAGE</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS MAGE</startCondition>
+<startCondition>QUEST_NOT_COMPLETE 163</startCondition>
+<startGoto>OPEN_NAIRN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 168 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 168</startCondition>
+<startCondition>QUEST_NOT_COMPLETE 164</startCondition>
+<startGoto>TRAINING_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 164</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings, [race]. I am Adyna Firestorm, chief advisor to Lord MacLir concerning all things about the Mage class.
+
+I'm afraid the skills and knowledge I offer would be of little use to a [class] like you.</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 3169</choiceCondition>
+<choiceCondition>STAGE_NOT_COMPLETE 3169 0 </choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Phoenix Taming</choiceText>
+<choiceAction>STAGE_COMPLETE 3169 0 </choiceAction>
+<choiceGoto>PHOENIX</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MAGE</lineTag>
+<lineText>Greetings, [name]. I had heard a new [class] hero had landed on our shores.
+
+My name is Adyna Firestorm and I am chief advisor to Lord MacLir, aiding him with my advice and council concerning all things related to the Mage class.
+
+You seem to have strayed from the path a little though, you should [FFFF33]go back and speak to [00CC00]Gate Captain Grun[-] at the main gate of Farcrag Castle[-].</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 3169</choiceCondition>
+<choiceCondition>STAGE_NOT_COMPLETE 3169 0 </choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Phoenix Taming</choiceText>
+<choiceAction>STAGE_COMPLETE 3169 0 </choiceAction>
+<choiceGoto>PHOENIX</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_NAIRN</lineTag>
+<lineText>Greetings, [name]. I had heard a new [class] hero had landed on our shores.
+
+My name is Adyna Firestorm and I am chief advisor to Lord MacLir, aiding him with my advice and council concerning all things related to the Mage class.
+
+You seem to have strayed from the path a little though, you should [FFFF33]go back and speak to [00CC00]Nairn the Guard[-] towards the main gate of Farcrag Castle[-].</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 3169</choiceCondition>
+<choiceCondition>STAGE_NOT_COMPLETE 3169 0 </choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Phoenix Taming</choiceText>
+<choiceAction>STAGE_COMPLETE 3169 0 </choiceAction>
+<choiceGoto>PHOENIX</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Greetings, [name]. I had heard a new [class] hero had defeated the Draken who threatened our livelihood.
+
+My name is Adyna Firestorm and Lord MacLir has commanded me to teach you the [FF9900]Cloak of Fire[-] skill before you speak to him.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Cloak of Fire?</choiceText>
+<choiceAction>STAGE_COMPLETE 168 0</choiceAction>
+<choiceGoto>TRAINING</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TRAINING_2</lineTag>
+<lineText>Now it's time for you to speak to [00CC00]Lord MacLir[-].
+
+[FFFF33]He's standing before the great keep at the south of  Farcrag Castle Courtyard. The courtyard is just beyond the Guild Alley.[-]
+
+I know he wishes to speak to you about your achievements so far and a rising evil that has beset the land.</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 3169</choiceCondition>
+<choiceCondition>STAGE_NOT_COMPLETE 3169 0 </choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Phoenix Taming</choiceText>
+<choiceAction>STAGE_COMPLETE 3169 0 </choiceAction>
+<choiceGoto>PHOENIX</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll speak to Lord MacLir.</choiceText>
+<choiceAction>QUEST_ADD 164</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I hope your skills come in useful on your adventures, [name].
+
+Make sure you get everything you need here in Farcrag Castle before you head out into the wild - it can be dangerous out there.</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 3169</choiceCondition>
+<choiceCondition>STAGE_NOT_COMPLETE 3169 0 </choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Phoenix Taming</choiceText>
+<choiceAction>STAGE_COMPLETE 3169 0 </choiceAction>
+<choiceGoto>PHOENIX</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TRAINING</lineTag>
+<lineText>[FFFF33][FF9900]Cloak of Fire[-] is a [class] only skill that makes you skin as hot as a fire when you cast it.[-]
+
+This means any enemy who attacks you gets burned, causing them extra damage.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceGoto>TRAINING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PHOENIX</lineTag>
+<lineText>Robena sent you? Ah Phoenixes, they truly are beautiful creatures. Bright like the sun, with flames that will scorch you if you aren't careful. Swift like an Eagle but strong like a Dragon. 
+
+Treat them with respect and they will do the same.
+
+Good luck taming them.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Thank you</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

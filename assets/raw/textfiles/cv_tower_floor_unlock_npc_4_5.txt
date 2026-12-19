@@ -1,0 +1,283 @@
+<xml>
+
+<!--
+<stringSub originalString "">
+<stringSubLine replacementString ""/>
+</stringSub>
+-->
+
+<stringSub originalString = "TASK_MINE">
+<stringSubLine replacementString = "defeat the five Sorcerers who have imbibed Gelebron's power"/>
+</stringSub>
+
+<stringSub originalString = "TASK_OTHER_A">
+<stringSubLine replacementString = "seek out Sentinel Beta, who has other challenges for you"/>
+</stringSub>
+
+<stringSub originalString = "TASK_OTHER_B">
+<stringSubLine replacementString = "complete the three challenges set for you by Sentinel Beta"/>
+</stringSub>
+
+<stringSub originalString = "TURN_IN_TEXT_NPC">
+<stringSubLine replacementString = "Did you defeat the Sorcerers"/>
+</stringSub>
+
+<stringSub originalString = "TURN_IN_TEXT_PLAYER">
+<stringSubLine replacementString = "I defeated them"/>
+</stringSub>
+
+<stringSub originalString = "NEXT_FLOOR">
+<stringSubLine replacementString = "Forbidden Halls"/>
+</stringSub>
+
+<stringSub originalString = "THIS_FLOOR">
+<stringSubLine replacementString = "Summoning Chambers"/>
+</stringSub>
+
+<stringSub originalString = "CHALLENGE_NPC">
+<stringSubLine replacementString = "Sentinel Beta"/>
+</stringSub>
+
+<stringSub originalString = "LEVEL">
+<stringSubLine replacementString = "200"/>
+</stringSub>
+
+<stringSub originalString = "TOWER_NAME">
+<stringSubLine replacementString = "Tower of Gallan Marrak"/>
+</stringSub>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 1721</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1721 5</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1721</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1721</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I am Shyla, a powerful mage. I wish to ensure that certain vassals of Gelebron are destroyed so I can search the rest of this tower safely.\n\nUnfortunately, I cannot enlist your aid until you have become more accomplished as a [class] - please return to me when you reach level [LEVEL].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>I am Shyla, a powerful mage. I wish to ensure that certain vassals of Gelebron are destroyed so I can search the rest of this tower safely.\n\nHelp me to defeat the Sorcerers I seek, and I will reward you.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gelebron</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Five Sorcerers</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>Gelebron defied Branwen's wishes, ignored her warnings and came to the Otherworld to feed upon its raw energies.\n\nHe entered that realm because he had concluded it to be the home of the Gods until The Morrigan's children tricked them with vile deception, poisoning both them and this land so it descended into the turmoil that surrounds us.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Wizards of Gallan Marrak</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WIZARDS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Tower of Gallan Marrak</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GALLAN_MARRAK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 1721</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1721</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WIZARDS</lineTag>
+<lineText>Unlike mages, wizards are pure evil, [class]. Corrupted from the very core they seek out might and power, trying to ingratiate themselves with their master so they can learn his secrets.\n\nThey use the dark and ancient magicks which radiate from this tower to enhance their powers and use this to defend themselves and their plans from being disturbed.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gelebron</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Tower of Gallan Marrak</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GALLAN_MARRAK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 1721</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1721</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GALLAN_MARRAK</lineTag>
+<lineText>You are within the tower of Gallan Marrak, crafted from enchanted spyrestone and flowing with its power.\n\nIt is said that Gelebron found golems building the foundations and enslaved them to his will, making them build the tower to his own design and naming it Gallan Marrak, each floor telling the tale of his fall to evil.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gelebron</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Wizards of Gallan Marrak</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WIZARDS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 1721</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1721</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>As Gelebron's mind was twisted he cast off items that reminded him of the past, replacing them with those crafted for him by his minions. Yet five of his followers seized them, drawing Gelebron's power from them, turning them into powerful denizens who block my further access to the knowledge that lies within.\n\nI need you to [TASK_MINE]. Will you aid me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat them.</choiceText>
+<choiceAction>QUEST_ADD 1721</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help you now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I need you to [TASK_MINE].\n\nTheir names are Zanthulus, Carribos, Merogon, Beshamet, and Torrebog, and you can find them here in the [THIS_FLOOR].\n\nIf you are struggling to find any of the Sorcerers, try defeating their Apprentices - this should draw them out into the open.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN</lineTag>
+<lineText>You've returned, [class], and in one piece too. The question is, did you defeat the Sorcerers, or have you yet to face them?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1721 5</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_2</lineTag>
+<lineText>Excellent, [name]! Your help is much appreciated in ridding this place of such evil.\n\nMay fortune smile upon you on your travels, [name]. Farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>My thanks for your help, good [class]. Farewell.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Gelebron</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,277 @@
+<!-- Swamp Hemit -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 338</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 338 3</startCondition>
+<startGoto>GOT_WOOD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 338 2</startCondition>
+<startGoto>CURRENT_WOOD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 338 1</startCondition>
+<startGoto>GOT_PLANTS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 338 0</startCondition>
+<startGoto>CURRENT_PLANTS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 338</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Hello [class]. Name's Swampy. All I want to do is be left alone to sit by my swamp. All these creatures have moved in here and now there's no rest from all the fighting. It's too dangerous for me to stay here now. If everyone had just sat down and chewed on some Toady Chew, I'm sure we'd all be getting along just fine.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Toady Chew</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>About the swamp.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ABOUT_SWAMP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ABOUT_SWAMP</lineTag>
+<lineText pageNext="Next.">I came through the portal many years ago by accident. I couldn't find a way back, so I settled down by this here swamp. Since the portal opened up again recently, what with the Blackstone Cabal coming and going, the way back to Lir's Reach is clear again. Thing is, I'm not sure if I want to go. I kind of like it here, you know?</lineText>
+
+<lineText pageNext="Next.">The swamp water is thick and slimy, 'Vile Sludge' I heard someone call it once. Well, that's as good a name as any. It sticks to your boots and slows you down, leaving you at the mercy of any beastie that fancies you for its dinner. I've got some boots that let me move through the swamp though, I made 'em myself from the frog skins - the slime of the frog skins stops the sludge sticking to them, see?</lineText>
+
+<lineText pageNext="Next.">Of course, the Wardens didn't have boots like mine, so they never came here much, but I've seen plenty of them over the years. They said there was an evil god named Crom Cruach locked in that prison south of here, but I was never sure whether to believe them until half of them turned to worshipping Crom and they all started fighting each other.</lineText>
+
+<lineText pageNext="Next.">Then the Kelpies arrived, surfacing from the deepest parts of the swamp. I spoke to Piranus, the apprentice of Gelebron the mage, about it. That was before he decided to go through the portal, of course. He said that there were deep holes in the bottom of the swamp, tunnels that led to the land of the Fomorian sea-demons. Sea demons indeed, they're just a myth! I wonder what became of that Piranus, anyway...</lineText>
+
+<lineText>Even the great mage Gelebron himself, who made his home in the tower to the west, is said to have fallen under the spell of Crom Cruach. And now these Kelpies, treemen and flying eyes have shown up... I don't know, [class] - the swamp overrun with dangerous creatures, evil gods taking control of you... all I want is a bit of peace!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>I don't mind moving on, but I'll miss my Toady Chew! It's made from a plant called Toadwort, along with a splash of swampwater, all ground up into a paste. You form it into a ball, pop it in your mouth and chomp on it. It's not a summer evening at the swampside without some Toady Chew!</lineText>
+
+<lineText>I've got Swamp Boots that allow me to cross the swamp with ease, but there are too many hostile creatures there now for me to gather the Toadwort. I suppose I've munched on my last ball of Toady Chew, haven't I?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I could help you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>You'd help ol' Swampy? Well, there's a thing. Tell you what then - you collect nine pieces of Toadwort and I'll give you my Swamp Boots in exchange. They'll help you cross the swamp without getting bogged down. How does that sound?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the Toadwort.</choiceText>
+<choiceAction>QUEST_ADD 338</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Where do I find them?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PLANTS_WHERE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PLANTS_WHERE</lineTag>
+<lineText>Toadwort is an aquatic plant that grows in the swamp. You can find them in the water, but be careful of the Kelpies that lurk there!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PLANTS</lineTag>
+<lineText>Hello again, [name]. What's that you've got there? Have you found the Toadwort?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 338 1</choiceAction>
+<choiceGoto>GOT_PLANTS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PLANTS_2</lineTag>
+<lineText>Ah, those are some nice plants you've got there. Now I'll put them in the bowl and grind them up with my... by the gods, where is it?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Where's what?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_PLANTS_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PLANTS_3</lineTag>
+<lineText>I've lost my pestle somewhere - that's the stick I use to grind the plants with. Curses! Sorry, [name], but I can't let you have those boots quite yet. We've got to get a new pestle before I can make the Toady Chew.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What do we need?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_PLANTS_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PLANTS_4</lineTag>
+<lineText>Only one sort of wood will do for the pestle - we'll need an Alder Branch, and that can only be found on a kind of treeman called an Alderfoot. They're usually found near the Ashborn treemen on the edge of the swamp. Could you get an Alder Branch for me, [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the branch.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_WOOD</lineTag>
+<lineText>Welcome back, [class]! I hope you bring good news?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Alder Branch.</choiceText>
+<choiceAction>STAGE_COMPLETE 338 3</choiceAction>
+<choiceGoto>GOT_WOOD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_WOOD_2</lineTag>
+<lineText>Thank you, [name]! Here, please take my Swamp  Boots - they will allow you to walk through the swamp here in the Otherworld without penalty. I'll stay here while I'm making my new batch of Toady Chew with the plants you brought for me, then I'll be off to Lir's Reach, or wherever I choose to call my home next. Good luck crossing the swamp, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farwell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PLANTS</lineTag>
+<lineText>I need you to collect nine pieces of Toadwort so I can make my Toady Chew. In exchange, I'll give you my Swamp Boots that'll stop you getting bogged down when crossing the swamp.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What is Toady Chew?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TOADY_PLANTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find the plants.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TOADY_PLANTS</lineTag>
+<lineText>Toady Chew is a mixture of a plant called Toadwort and a good splash of swampwater, ground into a paste. You form it into a ball, pop it in your mouth and chomp on it. It's not a summer evening at the swampside without some Toady Chew!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_PLANTS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WOOD</lineTag>
+<lineText>I've lost my pestle so I can't crush together the ingredients for the Toady Chew. Only one sort of wood will do for the pestle - we'll need an Alder Branch, and that can only be found on a kind of treeman called an Alderfoot. This is the last task I'll ask of you before I give you the Swamp Boots, [name]. Can you help me?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What is Toady Chew?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TOADY_WOOD</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the branch.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TOADY_WOOD</lineTag>
+<lineText>Toady Chew is a mixture of a plant called Toadwort and a good splash of swampwater, ground into a paste. You form it into a ball, pop it in your mouth and chomp on it. It's not a summer evening at the swampside without some Toady Chew!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_WOOD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Soon I'll be off to Lir's Reach, or wherever I choose to call my home next. Good luck crossing the swamp, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

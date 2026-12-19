@@ -1,0 +1,1770 @@
+<xml>
+
+<!-- Magi Nandag -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<!--
+
+<stringSub originalString="this_thing">
+<stringSubLine className="WARRIOR"  replacementString="AA"/>
+<stringSubLine className="DRUID" replacementString="BB"/>
+<stringSubLine className="RANGER" replacementString="CC"/>
+<stringSubLine className="MAGE" replacementString="DD"/>
+<stringSubLine className="ROGUE" replacementString="EE"/>
+</stringSub>
+
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 2557</startCondition>
+<startGoto>POSTCOMP_GATE_RATH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2551</startCondition>
+<startGoto>POSTCOMP_TWISTED</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2550 1</startCondition>
+<startGoto>DONE_DANCE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2549 1</startCondition>
+<startGoto>DONE_GHOST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2549</startCondition>
+<startCondition>STAGE_AVAILABLE 2537 2</startCondition>
+<startGoto>OPEN_QUEST_ALL_GHOST_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2549</startCondition>
+<startCondition>STAGE_AVAILABLE 2536 2</startCondition>
+<startGoto>OPEN_QUEST_ALL_GHOST_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2549</startCondition>
+<startCondition>STAGE_AVAILABLE 2535 2</startCondition>
+<startGoto>OPEN_QUEST_ALL_GHOST_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2548 1</startCondition>
+<startGoto>DONE_SHIELD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2548</startCondition>
+<startCondition>STAGE_AVAILABLE 2537 2</startCondition>
+<startGoto>OPEN_SHIELD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2548</startCondition>
+<startCondition>STAGE_AVAILABLE 2536 2</startCondition>
+<startGoto>OPEN_SHIELD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2548</startCondition>
+<startCondition>STAGE_AVAILABLE 2535 2</startCondition>
+<startGoto>OPEN_SHIELD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_CURRENT 2548</startCondition>
+<startCondition>STAGE_AVAILABLE 2537 2</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_CURRENT 2548</startCondition>
+<startCondition>STAGE_AVAILABLE 2536 2</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_CURRENT 2548</startCondition>
+<startCondition>STAGE_AVAILABLE 2535 2</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2534 2</startCondition>
+<startGoto>DONE_BURNING</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 2533</startCondition>
+<startCondition>QUEST_COMPLETE 2502</startCondition>
+<startGoto>POSTCOMP_UNLOCK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2502 4</startCondition>
+<startGoto>DONE_UNLOCK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2501 2</startCondition>
+<startGoto>DONE_EVERLAST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2551</startCondition>
+<startGoto>CURRENT_TWISTED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2550</startCondition>
+<startGoto>CURRENT_GHOST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2549</startCondition>
+<startGoto>CURRENT_GHOST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2549</startCondition>
+<startCondition>QUEST_CURRENT 2537</startCondition>
+<startGoto>OPEN_QUEST_ALL_GHOST_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2549</startCondition>
+<startCondition>QUEST_CURRENT 2536</startCondition>
+<startGoto>OPEN_QUEST_ALL_GHOST_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2549</startCondition>
+<startCondition>QUEST_CURRENT 2535</startCondition>
+<startGoto>OPEN_QUEST_ALL_GHOST_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2548</startCondition>
+<startGoto>CURRENT_SHIELD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2548</startCondition>
+<startCondition>QUEST_CURRENT 2537</startCondition>
+<startGoto>OPEN_SHIELD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2548</startCondition>
+<startCondition>QUEST_CURRENT 2536</startCondition>
+<startGoto>OPEN_SHIELD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2548</startCondition>
+<startCondition>QUEST_CURRENT 2535</startCondition>
+<startGoto>OPEN_SHIELD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2537</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2536</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2535</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2534</startCondition>
+<startGoto>CURRENT_BURNING</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2502</startCondition>
+<startGoto>CURRENT_UNLOCK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2551</startCondition>
+<startGoto>OPEN_TWISTED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2550</startCondition>
+<startGoto>OPEN_TWISTED_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2548</startCondition>
+<startCondition>QUEST_NOT_COMPLETE 2551</startCondition>
+<startCondition>QUEST_NOT_AVAILABLE 2549</startCondition>
+<startGoto>OPEN_GHOST_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2549</startCondition>
+<startCondition>QUEST_CURRENT 2537</startCondition>
+<startGoto>OPEN_QUEST_ALL_GHOST_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2549</startCondition>
+<startCondition>QUEST_CURRENT 2536</startCondition>
+<startGoto>OPEN_QUEST_ALL_GHOST_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2549</startCondition>
+<startCondition>QUEST_CURRENT 2535</startCondition>
+<startGoto>OPEN_QUEST_ALL_GHOST_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2549</startCondition>
+<startGoto>OPEN_GHOST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2548</startCondition>
+<startGoto>OPEN_SHIELD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2537</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2536</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2535</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2534</startCondition>
+<startGoto>OPEN_BURNING</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2502</startCondition>
+<startGoto>OPEN_UNLOCK</startGoto>
+</start>
+
+
+<!-- Quests -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Do you ever sit and ponder the stars, [class]? Consider the power that rages in the sun or is locked in the strongest storm?\n\nI seek the purest of these sources to further my understanding of the very origin of the earth on which we stand and the skies overhead. To comprehend what powers wrought it all.\n\nYet I am busy now, please let me contemplate but feel free to return if I can help you further.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll let you contemplate!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Everlasting Sight -->
+
+<line>
+<lineTag>DONE_EVERLAST</lineTag>
+<lineText>Hmmm... just a minute, [class], I just need to note my findings down.\n\nYes... ah... that's perfect.\n\nNow how can I help you and what is that casket you're holding?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Kester sent me.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_EVERLAST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_EVERLAST_2</lineTag>
+<lineText>He did! Then this will be something to pique my interest. Let me see...\n\nSorry, [class], I forget my manners. I would be delighted to have a look for you.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Of course. Here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 2501 2</choiceAction>
+<choiceGoto>OPEN_UNLOCK</choiceGoto>
+</choice>
+</line>
+
+
+<!-- The Art of Unlocking -->
+
+<line>
+<lineTag>OPEN_UNLOCK</lineTag>
+<lineText>Oh, Kester... Surely if we were younger and free of this accursed place then he and I would... well, 'tis but the stuff of dreams.\n\nHe passes me the most interesting and delightful conundrums though, and this Casket of Whispers is sealed tightly with pure elemental magic.\n\nNo, don't frown, [name], I am well versed in the power of the elements and know exactly where we can find pure ones.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Art of Unlocking.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_UNLOCK_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm a bit busy now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_UNLOCK_2</lineTag>
+<lineText>[FFFF33]I require the Element of Fire, Water, Air and Earth[-] to unlock the casket and [FFFF33]I know that those elements exist in the ichor of the [FF3300]red eyes[-] that wander across the glade to the east.[-]\n\nUnfortunately, I cannot define which red eyes carry which element and so you will have to keep defeating them until you find the four we need.\n\nI wish you success on your quest.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>My thanks.</choiceText>
+<choiceAction>QUEST_ADD 2502</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_UNLOCK</lineTag>
+<lineText>I can feel the four elements you carry vying for dominance.\n\nLet me quickly take them from you and control them using my mastery of the elements, forging them together to crack this lock and release whatever is within.\n\nStand back as the true might of the universe is unleash... oh, it popped open. Perhaps I'm getting too good at this.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What was inside!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>END_UNLOCK</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_UNLOCK</lineTag>
+<lineText>This Disrupted Stone, [name]. It appears that it was once set in some jewelery and, although quite dull, it appears to be of great power; almost as if the forces that tore the jewelery apart in the first place were... were.\n\nWell they were not elemental, I can certainly confirm that fact.\n\n[FFFF33]Return to [00CC00]Arbiter Kester[-], he may be able to discern more.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>A Magi with a sword?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_MAGI</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall go at once!</choiceText>
+<choiceAction>STAGE_COMPLETE 2502 4</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_UNLOCK</lineTag>
+<lineText>'Tis good to see you, [name]. My research goes well, as always... but I would that my life had turned out differently and I had not been left stranded in this place of horrors.\n\nHowever as time has slowly passed it has allowed me to study the very roots of our creation and the [CC00FF]Oran Mor, the song of the universe[-], in order that I shall leave great tracts of knowledge for those who come in my wake.\n\nLife may not be perfect but, oh, the things I have seen have oft been extraordinary and amazing.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall leave you be.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Burning Ambition -->
+
+<line>
+<lineTag>OPEN_BURNING</lineTag>
+<lineText>So, [name], I expected that you'd return. Kester is definitely like a hound with a bone when he has help and you have been the best person to help him.\n\nA hero like yourself is rare but one who marks their course with honourable actions is precisely who is needed to solve the issues with this place.\n\nNow tell me what you need and I will do my utmost to aid you.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>We've discovered the following...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BURNING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BURNING_2</lineTag>
+<lineText>My, that's quite a tale and one that gives me some clear ideas as to how to proceed.\n\nTo gain the knowledge of what happened at the time I need to question the pure spirits of the wardens and so if we purify them with a mystical fire I will discover what has gone on.\n\nThese cleansing fires have been granted to you by Arbiter Kester, if you had not known them before, and they will be essential in you completing the tasks I have laid out.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Burning Ambition.</choiceText>
+<choiceAction>QUEST_ADD 2534</choiceAction>
+<choiceGoto>OPEN_BURNING_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BURNING_3</lineTag>
+<lineText>[FFFF33]This first task will see you use the Signal Fire skill on three [FF3300]Captive Souls[-] and then, once the souls have been released the enraged husks of the [FF3300]Captive Souls[-] shall need to be defeated.[-]\n\nSo cast the skill on a Captive Soul and then destroy the Captive Soul three times over.\n\nOnce that is done you can return to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Sounds easy enough.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BURNING</lineTag>
+<lineText>As the spirits were released I listened as they journeyed to [CC00FF]Annwyn, the realm of the dead ruled by Arawn[-], each spirit there protected in the great forest by his hounds and huntsmen and free from the chains they had been ensnared by.\n\nTheir voices were clear to me as they travelled on and they wished me to pass on their gratitude for your actions, saving them from their torment.\n\nYour deeds transcend this mortal world, as was prophesied.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What did they say.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_BURNING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BURNING_2</lineTag>
+<lineText>Many tales... so many tales that brought a tear to my eye or a warmth to my heart. Such brave souls, one and all, but amongst them one who was here from the beginning. Who came to this place with Scathach to act as the wardens of Crom's imprisonment and who had seen it all.\n\nYou see, like Kester and myself, [name], we are far, far older than you can imagine as time here was almost stationary as in the world of men the seasons flitted by.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>But not now?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_BURNING_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BURNING_3</lineTag>
+<lineText>Something has changed, whilst I aged before but slowly now I feel the augury of time take hold, my bones ache a little more and the lines course across my face.\n\nI have felt this before at times but never really questioned the intention of this place until now. As who questions a land formed by the gods themselves.\n\nYet now, I see I should have been more wise and read the omens. Feel I didn't act as the evil seeped loose.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What do you mean?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_BURNING_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BURNING_4</lineTag>
+<lineText>The [CC00FF]Occulus[-] was indeed a great stone that sat within the main temple of [CC00FF]Rath Parras[-], maintaining the [CC00FF]timelessness of The Otherworld[-] and acting as a [CC00FF]further lock to ensure that Crom's chains would never age[-].\n\nYet, in the [CC00FF]Age of Mist[-], when a maelstrom crossed the world of men and the moon eclipsed the sun, the darkness seeped into The Otherworld itself, causing the stars to disappear and the land be thrown into shadow and when all returned to normal he noticed the stone had become tarnished, as if touched by some dark hand and evil started to seep into the land.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What next, Magi Nandag?</choiceText>
+<choiceAction>STAGE_COMPLETE 2534 2</choiceAction>
+<choiceGoto>DONE_BURNING_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BURNING_5</lineTag>
+<lineText>[FFFF33]Take this news back to [00CC00]Kester[-][-], [name], [FFFF33]he will decide how to proceed.[-]\n\nYet, any time after that, if you wish to help free more of these souls so I can gather more information there are many who roam the paths to Rath Parras and we can see what other stories freeing them will reveal.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to Kester.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Signal of Freedom, Beacon of Destiny, Guiding Flame Quest Set -->
+
+<line>
+<lineTag>OPEN_QUEST_ALL</lineTag>
+<lineText>I'm glad you've decided to help free more trapped spirits of the wardens.\n\nWhat can you help with?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2535</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Signal of Freedom.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FREEDOM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2535</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2535 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Captive Souls?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_FREEDOM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2535 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've freed Captive Souls!</choiceText>
+<choiceAction>STAGE_COMPLETE 2535 2</choiceAction>
+<choiceGoto>DONE_FREEDOM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2536</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Beacon of Destiny</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEACON</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2536</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2536 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Entwined Souls?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BEACON</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2536 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've freed Entwined Souls.</choiceText>
+<choiceAction>STAGE_COMPLETE 2536 2</choiceAction>
+<choiceGoto>DONE_BEACON</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2537</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Guiding Flame.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FLAME</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2537</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2537 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are Distressed Souls.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_FLAME</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2537 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've freed Distressed Souls.</choiceText>
+<choiceAction>STAGE_COMPLETE 2537 2</choiceAction>
+<choiceGoto>DONE_FLAME</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Signal of Freedom -->
+
+<line>
+<lineTag>OPEN_FREEDOM</lineTag>
+<lineText>There is more to learn from the Captive Souls that still roam the path towards the palace of Rath Parras.\n\nPerhaps you would aid me in freeing some more of them from their torment?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes, I would.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FREEDOM_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not at this time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FREEDOM_2</lineTag>
+<lineText>[FFFF33]This task will see you use the Signal Fire skill on three [FF3300]Captive Souls[-] and then, once the souls have been released, the enraged husks of the [FF3300]Captive Souls[-] shall need to be defeated.[-]\n\nSo cast the skill on a Captive Soul and then destroy the Captive Soul three times over.\n\nOnce that is done you can return to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Sounds easy enough.</choiceText>
+<choiceAction>QUEST_ADD 2535</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FREEDOM</lineTag>
+<lineText>Yet more spirits have travelled to Annwyn, the place of rest.\n\nYou have yet again eased their pain and helped drive back wraiths who would otherwise block the path to the palace and cause us harm.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What did they say.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_FREEDOM_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FREEDOM_2</lineTag>
+<lineText>Sad stories of the corruption that occurred as the darkness spread across this land.\n\nHow something started to seep into the conversations of the Wardens, how greed and desire started to take hold and embitter the trust and how then, one started to draw others to him. Whispering in secret huddles about the fact other could not be trusted.\n\nSpeaking of a new way, of Crom's imprisonment being false, voicing his hideous corruption.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Any more?</choiceText>
+<choiceAction>STAGE_COMPLETE 2535 2</choiceAction>
+<choiceGoto>DONE_FREEDOM_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FREEDOM_3</lineTag>
+<lineText>Mere shards of knowledge which seem incomplete.\n\nHowever as you grow in strength, [name], you can help free the more powerful spirits who may tell us more.\n\nWould you like to aid me further or do you have other places that you should be?</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I am indeed!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GHOST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 112</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I feel ready!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2549</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Beacon of Destiny -->
+
+<line>
+<lineTag>OPEN_BEACON</lineTag>
+<lineText>So you wish for a harder challenge, [name].\n\nI am more than grateful you would do so as for each soul released you gain my greater respect.\n\nAlong the same path, but deeper into the horrors that lurk there are Entwined Souls, who were Wardens of a higher rank within that force.\n\nIf you would aid me in freeing them then perchance we will learn more about the Wardens fall from grace and the powers that tore them apart?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to help.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEACON_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not at this time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BEACON_2</lineTag>
+<lineText>[FFFF33]To complete this quest you need to use the Beacon Fire skill on three [FF3300]Entwined Souls[-] and then, once the souls have been released, the incensed shell of the [FF3300]Entwined Souls[-] needs to be defeated.[-]\n\nSo cast the Beacon Fire skill on a Entwined Soul and then destroy the Entwined Soul three times over.\n\nOnce that is done you can return to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Sounds easy enough.</choiceText>
+<choiceAction>QUEST_ADD 2536</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BEACON</lineTag>
+<lineText>So, [name], yet more voices travel on to become part of the Oran Mor and take their place in Annwyn.\n\nThese ones know more about the path that led them to the fall from grace and a name of the traitor who led the revolt from within.\n\nThe first of the Blackstone Cabal, [CC00FF]Connell Teare![-]</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Who was he?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_BEACON_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BEACON_2</lineTag>
+<lineText>Once a brave hero, who fought on the front line at the battle of [CC00FF]Magh Tuiread[-], Connell Teare, was seriously injured saving the rest of his column from the fiery breath of the dragon [CC00FF]Mordris[-], using his great shield to deflect the flame but receiving burns across his body.\n\nYet whilst the great healers managed to restore his body something of Mordris' evil had seeped deeper into his mind and was the source that Crom's evil fed upon, eating at his soul and making him resent his duty. Leading him to hate!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Sounds bad!</choiceText>
+<choiceAction>STAGE_COMPLETE 2536 2</choiceAction>
+<choiceGoto>DONE_BEACON_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BEACON_3</lineTag>
+<lineText>It was unseen to those around him until it came too late.\n\nScathach being called away from her station for some reason I never really knew and our new leader, [CC00FF]Armel Eceni[-], was left in charge of the [CC00FF]Wardens Council[-],  until Connell Teare started spreading doubt within the ranks.\n\nThere is more but there is one other type of spirit yet to free when you have gained enough experience.\n\nYou are welcome to help some more, however.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I am indeed!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GHOST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 112</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I feel ready!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2549</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Guiding Flame -->
+
+<line>
+<lineTag>OPEN_FLAME</lineTag>
+<lineText>The final challenge I can offer for now, [name], is that to release the Distressed Spirits from their ordeal.\n\nMuch as with the other spirits it will require you to use the magic powers you have been granted by Arbiter Kester to allow them to escape from the grasp of Crom's evil.\n\nAre you willing to take this challenge?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I certainly am!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FLAME_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not at this time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FLAME_2</lineTag>
+<lineText>[FFFF33]To complete this endeavour you need to use the Guiding Fire skill on three [FF3300]Distressed Souls[-] and then, once the souls have been released the defiled remnant of the [FF3300]Distressed Souls[-] needs to be defeated.[-]\n\nSo cast the Guiding Fire skill on a Distressed Soul and then destroy the Distressed Soul three times over.\n\nOnce that is done you can return to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider it done.</choiceText>
+<choiceAction>QUEST_ADD 2537</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FLAME</lineTag>
+<lineText>There were some amongst those you freed that I knew of. I thanks you for each of those, [name], as when you see your friends struck down around you and know that it is time to escape, to warn others of this foul deception, you never rid yourself of the guilt.\n\nYet with these releases I learn even more about what came, and the cruelty of Connell Teare and perhaps I see the seed of evil was always at his heart and this just made it clear but, I am sure as you explore further, more issues will come to light.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What happened?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_FLAME_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FLAME_2</lineTag>
+<lineText>The Blackstone drove the Wardens from the Otherworld, bar small pockets of resistance that remained, and then sought out the remaining discs, as those of sun and moon had fractured when the darkness of the eclipse had reached it's tainted fingers across The Otherworld, realising that many Wardens had sacrificed themselves so that they could be stolen away.\n\n[CC00FF]These discs being the keys to Crom's incarceration[-] and each being shattered into many pieces so they could be hidden within the lands of Dal Riata.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Sounds bad!</choiceText>
+<choiceAction>STAGE_COMPLETE 2537 2</choiceAction>
+<choiceGoto>DONE_FLAME_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FLAME_3</lineTag>
+<lineText>Angered, Connell Teare, called for every Warden to be hunted and killed and yet, as if divine light had touched some of their number or that since the battle had ended they saw friends and comrades lying dead, some reneged against both Crom and him and left.\n\nThese men and women, deep in guilt, and wishing to atone for their sins, took the name [CC00FF]Curar Liath, the Grey Wardens[-], and sought to drive the Blackstone from the Otherworld and ensure that Crom would never be released.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>That explains a lot!</choiceText>
+<choiceAction>STAGE_COMPLETE 2537 2</choiceAction>
+<choiceGoto>DONE_FLAME_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FLAME_4</lineTag>
+<lineText>I doubt that you can learn more by releasing further souls but by doing so you allow them to go to rest.\n\nIf you have other paths to follow then I bid you safe travels, [name].\n\nWhat you have achieved here is beyond measure.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>[Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I am indeed!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GHOST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2549</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 112</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I feel ready!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2549</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Let's free some more spirits!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll go for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Spirit Shield -->
+
+<line>
+<lineTag>OPEN_SHIELD</lineTag>
+<lineText>Hail, [name], I see you have undertaken many tasks to reach this point and now stand before me on this final juncture.\n\nKester has spoken of your bravery and has expressed some other thoughts as to your place within the world and from what I have seen I tend to agree, as you have crossed the barrier to reach this world and now seek further knowledge of Rath Parras.\n\nIndeed the import of this task has merely increased as the place is sure to lead us to more clues about the Occulus.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I hope so.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHIELD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHIELD_2</lineTag>
+<lineText>In order for me to help you further at this time I need protection.\n\nOnce the evil spirits we will challenge get wind of what you are trying to achieve they will not only try to strike you down but will also try and target the source of your guidance and whilst, in the past, Kester would have helped me fend off this threat I feel he is too tired from his recent exertions to be able to help me now.\n\nAre you ready to gather what I need to create a spirit shield to protect myself.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Spirit Shield.</choiceText>
+<choiceAction>QUEST_ADD 2548</choiceAction>
+<choiceGoto>OPEN_SHIELD_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I've spirits to deal with first.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not at this time.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHIELD_3</lineTag>
+<lineText>[FFFF33]I need you to gather three branches of Dryad's Breath from the [FF3300]Oakheart Truewoods[-] who can be found at the far side of the swamp.[-]\n\nThe Oakheart Truewoods are a tough adversary but each one you defeat will certainly drop Dryad's Breath.\n\nYou should take care not to wander too deep beyond that point however, as the monsters beyond are dangerous, and when you have all three branches you should return to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm away.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SHIELD</lineTag>
+<lineText>It is good to see your face, [name], and I expect you return with the items I asked for.\n\nIf you pass them to me I can craft the item needed to protect me from the threat.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 2548 1</choiceAction>
+<choiceGoto>DONE_SHIELD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SHIELD_2</lineTag>
+<lineText>My thanks, [name], I feel safer now and ready to direct your path deeper along the road to Rath Parras.\n\nI have heard rumours that there is one to speak to, a spirit themselves, who has been waiting for aeons for a hero of your ilk. Are you ready to prepare for that journey or you can take have one final chance to free some spirits?</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I am indeed!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I am indeed!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I am indeed!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I am indeed!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I am indeed!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I am indeed!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I am indeed!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 111</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2535</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2536</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2537</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I am indeed!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GHOST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 112</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I feel ready!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Ghost Dance -->
+
+<line>
+<lineTag>OPEN_GHOST_NOT</lineTag>
+<lineText>You certainly are eager and the hero for this task but I worry your experience is not yet honed to the levels required.\n\n[FFFF33]Either seek some other tasks or you can free more spirits for me to gain experience and then return when you are [00CCFF]Level 112[-].[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll free some more spirits first.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall leave for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_ALL_GHOST_NOT</lineTag>
+<lineText>[FFFF33]Before you can proceed towards Rath Parras you need to complete any quests freeing spirits first[-]. Or can train further.\n\nWhat do you want to do?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2535</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Signal of Freedom.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FREEDOM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2535</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2535 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Captive Souls?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_FREEDOM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2535 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've freed Captive Souls!</choiceText>
+<choiceAction>STAGE_COMPLETE 2535 2</choiceAction>
+<choiceGoto>DONE_FREEDOM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2536</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Beacon of Destiny</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEACON</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2536</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2536 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Entwined Souls?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BEACON</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2536 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've freed Entwined Souls.</choiceText>
+<choiceAction>STAGE_COMPLETE 2536 2</choiceAction>
+<choiceGoto>DONE_BEACON</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2537</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Guiding Flame.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FLAME</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2537</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2537 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are Distressed Souls.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_FLAME</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2537 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've freed Distressed Souls.</choiceText>
+<choiceAction>STAGE_COMPLETE 2537 2</choiceAction>
+<choiceGoto>DONE_FLAME</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GHOST</lineTag>
+<lineText>Some of the wraiths that patrol the path to Rath Parras were once magi like myself. Some of them were even friends, lost when the darkness engulfed our number.\n\nThese wraiths have been influenced by Donn. master of the dark undead, and carry summoning stones so that all those who are banished from this realm can be wrenched back from the gates of Annwyn by the dark forces in Yoch-Darach.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What should we do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GHOST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GHOST_2</lineTag>
+<lineText>If we can gather some of those summoning stones we can at least quell their numbers but once you have completed this quest you will be no longer able to free spirits for me.\n\nAre you willing to proceed, [name].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More spirits, first!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL_GHOST_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Ghost Dance.</choiceText>
+<choiceAction>QUEST_ADD 2549</choiceAction>
+<choiceGoto>OPEN_GHOST_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return soon.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GHOST_3</lineTag>
+<lineText>[FFFF33]The targets you need to defeat are the [FF3300]Wraith Summoners[-] and they are to the south of the path leading to the gates of Rath Parras, the path that leads south from the area just beyond this gate.[-]\n\nOften a Wraith Summoner will do its utmost to destroy the Summoning Stone you are seeking when drawn into combat and they work closely with the other wraiths in the area, so be careful of your path.\n\n[FFFF33]Once you have three Summoning Stones you should return to me forthwith.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the stones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GHOST</lineTag>
+<lineText>Did you get the Summoning Stones I required, [name].\n\nHave we slowed the rise in the wraiths numbers?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Certainly have.</choiceText>
+<choiceAction>STAGE_COMPLETE 2549 1</choiceAction>
+<choiceGoto>DONE_GHOST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GHOST_2</lineTag>
+<lineText>Much as I would prefer to have freed all, the forces at work here are too powerful for us to challenge in that way and, it is time for us to take more forceful action as we drive on towards our goal.\n\nIt sparks memories of the past, of the Battle of Magh Tuiread, and I worry that yet again these are desperate times where we are trying to stop the rise of evil.\n\nAre you ready to proceed, [name], as I'm sure I am.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 113</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TWISTED</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 114</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TWISTED_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll wait a while!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Dances with Wraiths -->
+
+<line>
+<lineTag>OPEN_DANCE</lineTag>
+<lineText>[FFFF33]The targets you need to defeat are the [FF3300]Wraith Summoners[-] and they are to the south of the path leading to the gates of Rath Parras, the path that leads south from the area just beyond this gate.[-]\n\nOften a Wraith Summoner will do its utmost to destroy the Summoning Stone you are seeking when drawn into combat and they work closely with the other wraiths in the area, so be careful of your path.\n\n[FFFF33]Once you have three Summoning Stones you should return to me forthwith.[-]</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Dances with Wraiths.</choiceText>
+<choiceAction>QUEST_ADD 2550</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_DANCE</lineTag>
+<lineText>Have you returned with more Summoning Stones, driving back the evil influences from this world, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have more.</choiceText>
+<choiceAction>STAGE_COMPLETE 2550 1</choiceAction>
+<choiceGoto>DONE_DANCE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_DANCE_2</lineTag>
+<lineText>Then I am grateful once again, as we are driving evil back, making it scurry down into the cracks to hide and we should keep driving forward with this task and others as we battle towards the gates of Rath Parras.\n\nAre you ready to go back into battle?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2551</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready for battle!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TWISTED</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2551</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready for battle!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TWISTED_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll wait a while!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Twisted Chaos -->
+
+<line>
+<lineTag>OPEN_TWISTED_NOT</lineTag>
+<lineText>That is good, [name], but as soon as you finished the task I knew that Donn would tighten his grasp upon the undead and there would be no chance of freeing any further souls from the path.\n\nWhilst I regret the sacrifice we have had to make here it is necessary for us to continue as we are marking the first stages of a new war to stop the world descending into chaos. [FFFF33]You are not ready to carry out the final stage until [00CCFF]Level 114[-] you are quite capable of gathering more Summoning Stones.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get more stones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DANCE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TWISTED</lineTag>
+<lineText>That is good, [name], but as soon as you finished the task I knew that Donn would tighten his grasp upon the undead and there would be no chance of freeing any further souls from the path.\n\nWhilst I regret the sacrifice we have had to make here it is necessary for us to continue as we are marking the first stages of a new war to stop the world descending into chaos. Now you have a choice, [name], as you can finally seek out the Spirit of the Wardens or gather more stones.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>The Spirit of the Wardens.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TWISTED_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get more stones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DANCE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll return soon.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TWISTED_2</lineTag>
+<lineText>When, Scathach, was called from her command, Armel Eceni replaced her, a stout and brave man who had battled against the forces of [CC00FF]Taranis[-] at his mountain stronghold and who had used his powers to guide the lightning away from his forces to protect them as they broke through the main gate.\n\nHowever the darkness had already seeped out and Armel was targeted by Connell Teare, whose corrupted heart saw his downfall and demise.\n\nYet I can sense in some way that Armel presence is still here, as if clinging on until he resolves his fate.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Twisted Chaos.</choiceText>
+<choiceAction>QUEST_ADD 2551</choiceAction>
+<choiceGoto>OPEN_TWISTED_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TWISTED_3</lineTag>
+<lineText>He stands near the Fortress Outskirts Leystone, which is at the end of the path leading to Rath Parras.\n\nHowever I feel he will not speak until you [FFFF33]use your Divine Flame, which you received from Oskar, upon the leystone itself, read the divine writings upon it and then say those words to him, the [00CC00]Spirit of the Wardens[-], to awaken him from his slumber and resolve his problems.[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll awaken the Spirit of the Wardens.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_TWISTED</lineTag>
+<lineText>I am glad you have awakened Armel Eceni, I feel he will help you in your path to find the true heart of the Wardens loss and reach the gates of Rath Parras.\n\nHowever at this time you can still aid me in finding the Summoning Stones which the wraiths use to keep adding to their number.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2550</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get more stones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DANCE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2550</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2550 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the stones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_GHOST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2550 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the stones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_DANCE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>All the best, Magi Nandag.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- The Gates of Rath Parras -->
+
+<line>
+<lineTag>POSTCOMP_GATE_RATH</lineTag>
+<lineText>You have taken the first steps to defeating the scourge of the Blackstone Cabal, discovering more about The Occulus and letting others know what is coming.\n\nIf there is to be a fresh ballad sung then it will be about you, [name], and I have been both honoured and heartened to help you.\n\nIn your actions you have helped alleviate some of my guilt for leaving my colleagues behind, although their fates were sealed and mine would have been much the same.\n\nI think Kester may be right about you.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Right about me?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP_GATE_RATH_2</choiceGoto>
+</choice>
+</line> 
+
+<line>
+<lineTag>POSTCOMP_GATE_RATH_2</lineTag>
+<lineText>Yes, you certainly do have a most individual style and that is of great merit but there is something more.\n\nThere are few who could have even considered, let alone done what you have, and certain fables and legends speak of one returning, one who will part the mists and discover the gods themselves. I think that may be you to come.\n\nIf you want to aid me further then there are always Summoning Stones to gather.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2550</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get more stones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DANCE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2550</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2550 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the stones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_GHOST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2550 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the stones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_DANCE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>All the best, Magi Nandag.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line> 
+
+
+<!--
+
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+OR
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceCondition></choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_UNLOCK</lineTag>
+<lineText>[FFFF33]I require the Element of Fire, Water, Air and Earth to unlock the casket and I know that those elements exist in the ichor of the [FF3300]Red Eyes[-] that wander across the glade to the east.[-]\n\nUnfortunately, I cannot define which red eye carries which element and so you will have to keep defeating them until you find the four we need.\n\nI wish you success on your quest.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the scrolls!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BURNING</lineTag>
+<lineText>[FFFF33]This first task will see you use the Signal Fire skill on three [FF3300]Captive Souls[-] and then, once the souls have been released the enraged husks of the [FF3300]Captive Souls[-] shall need to be defeated.[-]\n\nSo cast the skill on a Captive Soul and then destroy the Captive Soul three times over.\n\nOnce that is done you can return to me and I can tell you more as to what has transpired.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do that for you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FREEDOM</lineTag>
+<lineText>[FFFF33]This task will see you use the Signal Fire skill on three [FF3300]Captive Souls[-] and then, once the souls have been released, the enraged husks of the [FF3300]Captive Souls[-] shall need to be defeated.[-]\n\nSo cast the skill on a Captive Soul and then destroy the Captive Soul three times over.\n\nOnce that is done you can return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get it done.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BEACON</lineTag>
+<lineText>[FFFF33]To complete this quest you need to use the Beacon Fire skill on three [FF3300]Entwined Souls[-] and then, once the souls have been released the incensed shell of the [FF3300]Entwined Souls[-] needs to be defeated.[-]\n\nSo cast the Beacon Fire skill on an Entwined Soul and then destroy the Entwined Soul three times over.\n\nOnce that is done you can return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm off to free them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FLAME</lineTag>
+<lineText>[FFFF33]To complete this endeavour you need to use the Guiding Fire skill on three [FF3300]Distressed Souls[-] and then, once the souls have been released the defiled remnant of the [FF3300]Distressed Souls[-] needs to be defeated.[-]\n\nSo cast the Guiding Fire skill on a Distressed Soul and then destroy the Distressed Soul three times over.\n\nOnce that is done you can return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Consider it done.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SHIELD</lineTag>
+<lineText>I need you to [FFFF33]gather three branches of Dryad's Breath from the [FF3300]Oakheart Truewoods[-] who can be found at the far side of the swamp.[-]\n\nThe Oakheart Truewoods are a tough adversary but each one you defeat will certainly drop Dryad's Breath.\n\nYou should take care not to wander too deep beyond that point however, as the monsters beyond are dangerous, and when you have all three branches you should return to me.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About freeing spirits.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm away.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GHOST</lineTag>
+<lineText>The targets [FFFF33]you need to defeat are the [FF3300]Wraith Summoners[-] and they are to the south of the path leading to the gates of Rath Parras, the path that leads south from the area just beyond this gate.[-]\n\nOften a Wraith Summoner will do its utmost to destroy the Summoning Stone you are seeking when drawn into combat and they work closely with the other wraiths in the area, so be careful of your path.\n\n[FFFF33]Once you have three Summoning Stones you should return to me forthwith.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About freeing spirits.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the stones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>CURRENT_TWISTED</lineTag>
+<lineText>[FFFF33]The [00CC00]Spirit of the Wardens[-] stands near the Fortress Outskirts Leystone, which is at the end of the path leading to Rath Parras.\n\nHowever I feel he will not speak until you use your Divine Flame upon the leystone itself, read the divine writings upon it and then say those words to him to awaken him from his slumber and resolve his problems.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll awaken the Spirit of the Wardens.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2550</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get more stones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DANCE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2550</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2550 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the stones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_GHOST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2550 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the stones.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_DANCE</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Info -->
+
+<line>
+<lineTag>INFO_MAGI</lineTag>
+<lineText>I come from the [CC00FF]Age of Chaos[-], [name], a time when evil sought to bury the last vestiges of the divine and rule the world with an iron fist.\n\nThen we learned more than one skill, more than one fighting technique so we could engage our enemies in battle at any time and counter their advances.\n\nThey were trying times indeed and the raw spirit of hope kept us fighting together watching each others backs, for danger was lurking, ready to strike.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I understand.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>END_UNLOCK</choiceGoto>
+</choice>
+</line>
+
+
+
+</xml>

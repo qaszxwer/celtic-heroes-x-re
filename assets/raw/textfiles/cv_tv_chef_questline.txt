@@ -1,0 +1,2733 @@
+<!-- Cooking Questline NPC for Tavern -->
+<xml>
+
+<!--===================== DECLARATION SECTION ======================-->
+<stringSub originalString="ZONE_QUEST">
+<stringSubLine replacementString="Lakes and Rivers"/>
+</stringSub>
+
+<stringSub originalString="QUEST_1">
+<stringSubLine replacementString="A Gruelling Task"/>
+</stringSub>
+
+<stringSub originalString="QUEST_1_FOOD">
+<stringSubLine replacementString="Gruel"/>
+</stringSub>
+
+<stringSub originalString="QUEST_1_2">
+<stringSubLine replacementString="A Gruelling Task P2"/>
+</stringSub>
+
+<stringSub originalString="QUEST_1_2_FOOD">
+<stringSubLine replacementString="Gruel"/>
+</stringSub>
+
+<stringSub originalString="QUEST_2">
+<stringSubLine replacementString="Making Flat Bread"/>
+</stringSub>
+
+<stringSub originalString="QUEST_2_FOOD">
+<stringSubLine replacementString="Flat Bread"/>
+</stringSub>
+
+<stringSub originalString="QUEST_3">
+<stringSubLine replacementString="Making Broth"/>
+</stringSub>
+
+<stringSub originalString="QUEST_3_FOOD">
+<stringSubLine replacementString="Broth"/>
+</stringSub>
+
+<stringSub originalString="QUEST_4">
+<stringSubLine replacementString="Making Fresh Bread"/>
+</stringSub>
+
+<stringSub originalString="QUEST_4_FOOD">
+<stringSubLine replacementString="Fresh Bread"/>
+</stringSub>
+
+<stringSub originalString="QUEST_5">
+<stringSubLine replacementString="Making Lentil Soup"/>
+</stringSub>
+
+<stringSub originalString="QUEST_5_FOOD">
+<stringSubLine replacementString="Lentil Soup"/>
+</stringSub>
+
+<stringSub originalString="QUEST_6">
+<stringSubLine replacementString="Making Oatcakes"/>
+</stringSub>
+
+<stringSub originalString="QUEST_6_FOOD">
+<stringSubLine replacementString="Oatcakes"/>
+</stringSub>
+
+<stringSub originalString="QUEST_7">
+<stringSubLine replacementString="Making Pea Soup"/>
+</stringSub>
+
+<stringSub originalString="QUEST_7_FOOD">
+<stringSubLine replacementString="Pea Soup"/>
+</stringSub>
+
+<stringSub originalString="QUEST_8">
+<stringSubLine replacementString="Making Scones"/>
+</stringSub>
+
+<stringSub originalString="QUEST_8_FOOD">
+<stringSubLine replacementString="Scones"/>
+</stringSub>
+
+<stringSub originalString="QUEST_9">
+<stringSubLine replacementString="Making Pottage"/>
+</stringSub>
+
+<stringSub originalString="QUEST_9_FOOD">
+<stringSubLine replacementString="Pottage"/>
+</stringSub>
+
+<stringSub originalString="QUEST_10">
+<stringSubLine replacementString="Making Ginger Bread"/>
+</stringSub>
+
+<stringSub originalString="QUEST_10_FOOD">
+<stringSubLine replacementString="Ginger Bread"/>
+</stringSub>
+
+<stringSub originalString="QUEST_11">
+<stringSubLine replacementString="Making Scotch Broth"/>
+</stringSub>
+
+<stringSub originalString="QUEST_11_FOOD">
+<stringSubLine replacementString="Scotch Broth"/>
+</stringSub>
+
+<stringSub originalString="QUEST_12">
+<stringSubLine replacementString="Making Shortbread"/>
+</stringSub>
+
+<stringSub originalString="QUEST_12_FOOD">
+<stringSubLine replacementString="Shortbread"/>
+</stringSub>
+
+<stringSub originalString="QUEST_13">
+<stringSubLine replacementString="Making Carrot Soup"/>
+</stringSub>
+
+<stringSub originalString="QUEST_13_FOOD">
+<stringSubLine replacementString="Carrot Soup"/>
+</stringSub>
+
+<stringSub originalString="QUEST_14">
+<stringSubLine replacementString="Making Pancakes"/>
+</stringSub>
+
+<stringSub originalString="QUEST_14_FOOD">
+<stringSubLine replacementString="Pancakes"/>
+</stringSub>
+
+<stringSub originalString="QUEST_15">
+<stringSubLine replacementString="Making Frumenty"/>
+</stringSub>
+
+<stringSub originalString="QUEST_15_FOOD">
+<stringSubLine replacementString="Frumenty"/>
+</stringSub>
+
+<stringSub originalString="QUEST_16">
+<stringSubLine replacementString="Making Flapjacks"/>
+</stringSub>
+
+<stringSub originalString="QUEST_16_FOOD">
+<stringSubLine replacementString="Flapjack"/>
+</stringSub>
+
+<stringSub originalString="QUEST_17">
+<stringSubLine replacementString="Making Sweet Porridge"/>
+</stringSub>
+
+<stringSub originalString="QUEST_17_FOOD">
+<stringSubLine replacementString="Sweet Porridge"/>
+</stringSub>
+
+<stringSub originalString="QUEST_18">
+<stringSubLine replacementString="Making Bannocks"/>
+</stringSub>
+
+<stringSub originalString="QUEST_18_FOOD">
+<stringSubLine replacementString="Bannocks"/>
+</stringSub>
+
+<stringSub originalString="QUEST_19">
+<stringSubLine replacementString="Making Mushroom Casserole"/>
+</stringSub>
+
+<stringSub originalString="QUEST_19_FOOD">
+<stringSubLine replacementString="Mushroom Casserole"/>
+</stringSub>
+
+<stringSub originalString="QUEST_20">
+<stringSubLine replacementString="Making Fruit Cake"/>
+</stringSub>
+
+<stringSub originalString="QUEST_20_FOOD">
+<stringSubLine replacementString="Fruit Cake"/>
+</stringSub>
+
+<!--===================== QUEST LOGIC SECTION ======================-->
+
+
+<start>
+<startCondition>QUEST_COMPLETE 2946</startCondition>
+<startGoto>AFTER_FRUITCAKE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2946 3</startCondition>
+<startGoto>DONE_FRUITCAKE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2946</startCondition>
+<startGoto>CURRENT_FRUITCAKE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2946</startCondition>
+<startGoto>OPEN_FRUITCAKE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2945</startCondition>
+<startGoto>AFTER_CASSEROLE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2945 3</startCondition>
+<startGoto>DONE_CASSEROLE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2945</startCondition>
+<startGoto>CURRENT_CASSEROLE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2945</startCondition>
+<startGoto>OPEN_CASSEROLE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2944</startCondition>
+<startGoto>AFTER_BANNOCK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2944 3</startCondition>
+<startGoto>DONE_BANNOCK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2944</startCondition>
+<startGoto>CURRENT_BANNOCK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2944</startCondition>
+<startGoto>OPEN_BANNOCK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2943</startCondition>
+<startGoto>AFTER_PORRIDGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2943 3</startCondition>
+<startGoto>DONE_PORRIDGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2943</startCondition>
+<startGoto>CURRENT_PORRIDGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2943</startCondition>
+<startGoto>OPEN_PORRIDGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2942</startCondition>
+<startGoto>AFTER_FLAPJACK</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2942 3</startCondition>
+<startGoto>DONE_FLAPJACK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2942</startCondition>
+<startGoto>CURRENT_FLAPJACK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2942</startCondition>
+<startGoto>OPEN_FLAPJACK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2941</startCondition>
+<startGoto>AFTER_FRUMENTY</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2941 3</startCondition>
+<startGoto>DONE_FRUMENTY</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2941</startCondition>
+<startGoto>CURRENT_FRUMENTY</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2941</startCondition>
+<startGoto>OPEN_FRUMENTY</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2940</startCondition>
+<startGoto>AFTER_PANCAKE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2940 3</startCondition>
+<startGoto>DONE_PANCAKE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2940</startCondition>
+<startGoto>CURRENT_PANCAKE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2940</startCondition>
+<startGoto>OPEN_PANCAKE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2939</startCondition>
+<startGoto>AFTER_CARROT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2939 3</startCondition>
+<startGoto>DONE_CARROT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2939</startCondition>
+<startGoto>CURRENT_CARROT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2939</startCondition>
+<startGoto>OPEN_CARROT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2938</startCondition>
+<startGoto>AFTER_SHORTBREAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2938 3</startCondition>
+<startGoto>DONE_SHORTBREAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2938</startCondition>
+<startGoto>CURRENT_SHORTBREAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2938</startCondition>
+<startGoto>OPEN_SHORTBREAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2937</startCondition>
+<startGoto>AFTER_SCOTCH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2937 3</startCondition>
+<startGoto>DONE_SCOTCH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2937</startCondition>
+<startGoto>CURRENT_SCOTCH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2937</startCondition>
+<startGoto>OPEN_SCOTCH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2936</startCondition>
+<startGoto>AFTER_GINGERBREAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2936 3</startCondition>
+<startGoto>DONE_GINGERBREAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2936</startCondition>
+<startGoto>CURRENT_GINGERBREAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2936</startCondition>
+<startGoto>OPEN_GINGERBREAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2935</startCondition>
+<startGoto>AFTER_POTTAGE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2935 3</startCondition>
+<startGoto>DONE_POTTAGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2935</startCondition>
+<startGoto>CURRENT_POTTAGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2935</startCondition>
+<startGoto>OPEN_POTTAGE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2934</startCondition>
+<startGoto>AFTER_SCONES</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2934 2</startCondition>
+<startGoto>DONE_SCONES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2934</startCondition>
+<startGoto>CURRENT_SCONES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2934</startCondition>
+<startGoto>OPEN_SCONES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2933</startCondition>
+<startGoto>AFTER_PEA</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2933 2</startCondition>
+<startGoto>DONE_PEA</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2933</startCondition>
+<startGoto>CURRENT_PEA</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2933</startCondition>
+<startGoto>OPEN_PEA</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2932</startCondition>
+<startGoto>AFTER_OATCAKE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2932 2</startCondition>
+<startGoto>DONE_OATCAKE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2932</startCondition>
+<startGoto>CURRENT_OATCAKE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2932</startCondition>
+<startGoto>OPEN_OATCAKE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2931</startCondition>
+<startGoto>AFTER_LENTIL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2931 2</startCondition>
+<startGoto>DONE_LENTIL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2931</startCondition>
+<startGoto>CURRENT_LENTIL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2931</startCondition>
+<startGoto>OPEN_LENTIL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2930</startCondition>
+<startGoto>AFTER_FRESHBREAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2930 1</startCondition>
+<startGoto>DONE_FRESHBREAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2930</startCondition>
+<startGoto>CURRENT_FRESHBREAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2930</startCondition>
+<startGoto>OPEN_FRESHBREAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2929</startCondition>
+<startGoto>AFTER_BROTH</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2929 2</startCondition>
+<startGoto>DONE_BROTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2929</startCondition>
+<startGoto>CURRENT_BROTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2929</startCondition>
+<startGoto>OPEN_BROTH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2985</startCondition>
+<startGoto>AFTER_FLATBREAD_PART2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2985 1</startCondition>
+<startGoto>DONE_FLATBREAD_PART2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2985</startCondition>
+<startGoto>CURRENT_FLATBREAD_PART2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2985</startCondition>
+<startGoto>OPEN_FLATBREAD_PART2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2928 1</startCondition>
+<startGoto>DONE_FLATBREAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2928</startCondition>
+<startGoto>CURRENT_FLATBREAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2928</startCondition>
+<startGoto>OPEN_FLATBREAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2984 1</startCondition>
+<startGoto>DONE_GRUEL_PART2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2984</startCondition>
+<startGoto>CURRENT_GRUEL_PART2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2984</startCondition>
+<startGoto>OPEN_GRUEL_PART2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2927 1</startCondition>
+<startGoto>DONE_GRUEL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2927</startCondition>
+<startGoto>CURRENT_GRUEL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2927</startCondition>
+<startGoto>OPEN_GRUEL</startGoto>
+</start>
+
+<!--===================== OPENING SECTION ======================-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!</lineText>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--===================== QUESTLINE SECTION ======================-->
+
+<!-- Gruel and Gruel P2 -->
+
+<line>
+<lineTag>OPEN_GRUEL</lineTag>
+<lineText>So, you fancy learning about the culinary arts then [name]? A wise choice, heroes that can provide for themselves and those around them are invaluable assets!\n\nLet's get to work!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>A Gruelling Task</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GRUEL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GRUEL_2</lineTag>
+<lineText>I want you to gather some [FFFF33]Oats[-] for me from [FFFF33]the fields around Highshore Village[-], and then return here.\n\nThey will form the basis of the first recipe every aspiring chef must learn!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll gather the ingredients.</choiceText>
+<choiceAction>QUEST_ADD 2927</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GRUEL</lineTag>
+<lineText>Remember [name], if you want to begin your journey in the culinary arts, I need you to [FFFF33]gather some Oats from the fields around Highshore Village.[-]\n\nOnce you've done this, return to me and I will help you turn those oats into something edible!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GRUEL</lineTag>
+<lineText>Well then [name], here you are back again!\n\nGot those Oats handy?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2927 1</choiceAction>
+<choiceAction>LEARN_ABILITY 38 0</choiceAction>
+<choiceAction>LEARN_ABILITY 39 0</choiceAction>
+<choiceGoto>DONE_GRUEL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GRUEL_2</lineTag>
+<lineText>Now that you've gathered the ingredients to create your gruel, I shall teach you how to use them...\n\nI hope you're hungry!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GRUEL_PART2</choiceGoto>
+</choice>
+</line>
+
+<!-- Part 2 -->
+
+<line>
+<lineTag>OPEN_GRUEL_PART2</lineTag>
+<lineText>Are you ready to try your hand at cooking some of your own gruel?\n\nDon't shy away now, the hard part may be on the horizon, but to back down in the face of the challenge of something new, well, it isn't becoming of a hero such as you!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>More Gruelling Work</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GRUEL_PART2_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GRUEL_PART2_2</lineTag>
+<lineText>I've given you back the oats you've gathered, [name]. Head into the kitchen and use the oven to turn those oats into a rich gruel!\n\nAnd don't worry about burning it, I've yet to see even the most wet behind the ears chef fail to cook a satisfying gruel!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2984</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GRUEL_PART2</lineTag>
+<lineText>Back so soon? But I can't smell any Gruel.\n\nRemember [name], [FFFF33]head over to the oven in the kitchen and interact with it. Use your oats to make some Gruel, and bring it back to me.[-]\n\nI eagerly await your triumphant return!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GRUEL_PART2</lineTag>
+<lineText>Smells like you've managed to cook some Gruel!\n\nThe taste test, however, is the most important part of any culinary process!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the Gruel.</choiceText>
+<choiceAction>STAGE_COMPLETE 2984 1</choiceAction>
+<choiceGoto>DONE_GRUEL_PART2_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GRUEL_PART2_2</lineTag>
+<lineText>Wonderful wonderful! A rich taste, as rich as you can get from gruel anyway!\n\nOnward we move, no time to waste, something a little more complex may suit you!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FLATBREAD</choiceGoto>
+</choice>
+</line>
+
+<!-- Flatbread and Flatbread P2 -->
+
+<line>
+<lineTag>OPEN_FLATBREAD</lineTag>
+<lineText>Now that you've taken the oven for a spin, how about trying something a little more complicated?\n\nSure you've shown me you can cook, but can you bake?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Flour to Flatbread</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FLATBREAD_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FLATBREAD_2</lineTag>
+<lineText>I want you to gather some [FFFF33]Barley[-] for me from [FFFF33]the fields around Highshore Village[-], and then return here.\n\nAfter you've managed that, I'll impart some knowledge about the correct techniques you need to refine the Barley into the finished product!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll gather the Barley.</choiceText>
+<choiceAction>QUEST_ADD 2928</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FLATBREAD</lineTag>
+<lineText>Remember [name], I need you to [FFFF33]gather some Barley from the fields around Highshore Village.[-]\n\nOnce you've done this, return to me and I will help you bake it and turn it into something delicious!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FLATBREAD</lineTag>
+<lineText>There we go, a bundle of fresh Barley, just what I wanted to see!\n\nHand it over for a second [name], I'll give it the once over just to make sure it's up to scratch. Can't have you using sub-par ingredients!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2928 1</choiceAction>
+<choiceGoto>DONE_FLATBREAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FLATBREAD_2</lineTag>
+<lineText>Looking good looking good, now it's just a matter of turning it into something edible.\n\n...Edible beyond chewing on a bit of the stuff of course, you don't look like the farming type!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Teach me how!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FLATBREAD_PART2</choiceGoto>
+</choice>
+</line>
+
+<!-- Part 2 -->
+
+<line>
+<lineTag>OPEN_FLATBREAD_PART2</lineTag>
+<lineText>As soon as you're ready to cook some Flatbread you just let me know. Broadening those culinary horizons is the key to being a truly excellent chef!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Barley's the grain...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FLATBREAD_PART2_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FLATBREAD_PART2_2</lineTag>
+<lineText>Alright [name], Barley's the grain and Flatbread's the aim, fire up that oven and put seasoned cooks to shame!\n\nWhat?\n\n Just because I'm a chef, doesn't mean I can't be a poet as well!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2985</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FLATBREAD_PART2</lineTag>
+<lineText>Now remember [name], [FFFF33]you've gotta take that Barley over to the oven in the kitchen and turn it into Flatbread![-].\n\nIt's not as easy as Gruel, but it's certainly within the bounds of your experience. Get baking!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FLATBREAD_PART2</lineTag>
+<lineText>Smells like you've managed to cook some Flatbread, and mighty good stuff it seems too.\n\nPass it over so I can have a closer look!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the Flatbread.</choiceText>
+<choiceAction>STAGE_COMPLETE 2985 1</choiceAction>
+<choiceGoto>DONE_FLATBREAD_PART2_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FLATBREAD_PART2_2</lineTag>
+<lineText>Magnificent! That should be enough to keep you going for now [name]. Practice those recipes and return to me when you reach [00CCFF]cooking level 5,[-] I'll have some more for you to learn then!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Broth -->
+
+<line>
+<lineTag>OPEN_BROTH</lineTag>
+<lineText>Ah, [name], good to see you!\n\nYou're obviously here and raring to go, so let's get cracking on with a new recipe!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_3]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BROTH_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BROTH_2</lineTag>
+<lineText>For a good hearty broth, we'll need some [FFFF33]Barley[-], which you should be familiar with by now, and a nice fresh [FFFF33]Onion[-].\n\nHop to it [name], we've got a fine recipe to cook!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>At once, chef!</choiceText>
+<choiceAction>QUEST_ADD 2929</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BROTH</lineTag>
+<lineText>Remember [name], for a good hearty broth, we'll need some [FFFF33]Barley[-], which you should be familiar with by now, and a nice fresh [FFFF33]Onion[-].\n\nQuick as you can, we've not got all day!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BROTH</lineTag>
+<lineText>There we go, the ingredients provided as requested for a hearthy Broth!\n\nNow, keep your eyes peeled [name], this how we culinarians whip up a nice healthy broth!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to learn the recipe.</choiceText>
+<choiceAction>STAGE_COMPLETE 2929 2</choiceAction>
+<choiceGoto>DONE_BROTH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BROTH_2</lineTag>
+<lineText>There we go, nice and simple! Give it a try yourself, swing by the oven in the kitchen and whip some Broth up!\n\nAs always [name], return to me when you've reached [00CCFF]cooking level 10[-] and we can discuss a new recipe!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Fresh Bread -->
+
+<line>
+<lineTag>OPEN_FRESHBREAD</lineTag>
+<lineText>Ah, [name], good to see you!\n\nYou're obviously here and raring to go, so let's get cracking on with a new recipe!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_4]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FRESHBREAD_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FRESHBREAD_2</lineTag>
+<lineText>For a loaf of Fresh Bread, we'll need some [FFFF33]Wheat[-], gathered from the fields near highshore village, of course.\n\nGet a move on [name], there's only so many hours in the day!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2930</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FRESHBREAD</lineTag>
+<lineText>Remember [name], For a loaf of Fresh Bread, we'll need some [FFFF33]Wheat[-], [FFFF33]gathered from the fields near highshore village.[-]\n\nGet a move on [name], there's only so many hours in the day!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FRESHBREAD</lineTag>
+<lineText>Ah, you've brought me some ingredients for a loaf of Fresh Bread!\n\nI'll teach you how to bake some yourself! Watch closely now, there's a knack to it...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2930 1</choiceAction>
+<choiceGoto>DONE_FRESHBREAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FRESHBREAD_2</lineTag>
+<lineText>There we go, nice and simple! Give it a try yourself, swing by the oven in the kitchen and bake up some Fresh Bread!\n\nAs always [name], return to me when you've reached [00CCFF]cooking level 15[-] and we can discuss a new recipe!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Lentil Soup -->
+
+<line>
+<lineTag>OPEN_LENTIL</lineTag>
+<lineText>Ah, [name], good to see you!\n\nYou're obviously here and raring to go, so let's get cracking on with a new recipe!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_5]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_LENTIL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_LENTIL_2</lineTag>
+<lineText>For a bowl of Lentil Soup, we'll need some [FFFF33]Lentils[-], gathered from the fields near highshore village, and an [FFFF33]Onion![-]\n\nGet a move on [name], I bet you're hungry to learn!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2931</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LENTIL</lineTag>
+<lineText>Remember [name], for a bowl of Lentil Soup, we'll need some [FFFF33]Lentils,[-] [FFFF33]gathered from the fields near highshore village,[-] and an [FFFF33]Onion![-]\n\nGet a move on [name], I bet you're hungry to learn!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_LENTIL</lineTag>
+<lineText>Ah, you've brought me some ingredients for a portion of Lentil Soup! I'll teach you how to cook some yourself!\n\nKeep your eyes open now [name], there's a trick to be learnt...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2931 2</choiceAction>
+<choiceGoto>DONE_LENTIL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_LENTIL_2</lineTag>
+<lineText>There we go, nice and simple! Give it a try yourself, swing by the oven in the kitchen and whip up some Lentil Soup!\n\nAs always [name], return to me when you've reached [00CCFF]cooking level 20[-] and we can discuss a new recipe!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Oatcake -->
+
+<line>
+<lineTag>OPEN_OATCAKE</lineTag>
+<lineText>Ah, [name], good to see you!\n\nYou're obviously here and raring to go, so let's get cracking on with a new recipe!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_6]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_OATCAKE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_OATCAKE_2</lineTag>
+<lineText>Now, to make Oatcakes, we'll need some [FFFF33]Oats[-], obviously, gathered from the fields near highshore village, and a portion of [FFFF33]Butter![-]\n\nGet a move on [name], time's a-wasting!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2932</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_OATCAKE</lineTag>
+<lineText>Remember [name], to make Oatcakes, we obviously need some [FFFF33]Oats[-], gathered from the fields near highshore village, and then we need a portion of [FFFF33]Butter![-]\n\nGet a move on [name], time's a-wasting!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_OATCAKE</lineTag>
+<lineText>Ah, you've brought me some ingredients for an Oatcake! I'll teach you how to cook some yourself!\n\nKeep an eye [name], you need to use the butter like this...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2932 2</choiceAction>
+<choiceGoto>DONE_OATCAKE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_OATCAKE_2</lineTag>
+<lineText>There we go, nice and simple! Give it a try yourself, swing by the oven in the kitchen and make some Oatcakes!\n\nAs always [name], return to me when you've reached [00CCFF]cooking level 30[-] and we can discuss a new recipe!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Pea Soup -->
+
+<line>
+<lineTag>OPEN_PEA</lineTag>
+<lineText>Ah, [name], good to see you!\n\nYou're obviously here and raring to go, so let's get cracking on with a new recipe!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_7]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PEA_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PEA_2</lineTag>
+<lineText>For a nice portion of Pea Soup, we'll need some [FFFF33]Lentils[-] as a base, gathered from the fields near highshore village, and naturally we'll need some [FFFF33]Peas[-] as well.\n\nGet a move on [name], no time like the present!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2933</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PEA</lineTag>
+<lineText>Remember [name], for a nice portion of Pea Soup, we'll need some [FFFF33]Lentils[-] as a base, gathered from the fields near highshore village, and naturally we'll need some [FFFF33]Peas[-] as well.\n\nGet a move on [name], no time like the present!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_PEA</lineTag>
+<lineText>Ah, you've brought me some ingredients for a portion of Pea Soup! I'll teach you how to cook some yourself!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2933 2</choiceAction>
+<choiceGoto>DONE_PEA_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_PEA_2</lineTag>
+<lineText>There we go, nice and simple! Give it a try yourself, swing by the oven in the kitchen and stir up a portion of Pea Soup!\n\nAs always [name], return to me when you've reached [00CCFF]cooking level 40[-] and we can discuss a new recipe!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Scones -->
+
+<line>
+<lineTag>OPEN_SCONES</lineTag>
+<lineText>Ah, [name], good to see you!\n\nYou're obviously here and raring to go, so let's get cracking on with a new recipe!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_8]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SCONES_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SCONES_2</lineTag>
+<lineText>For some of the nicest Scones in the land, we'll need some [FFFF33]Barley[-], gathered from the fields near highshore village, and a portion of [FFFF33]Butter[-].\n\nGet a move on [name], there's only so many hours in the day!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2934</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SCONES</lineTag>
+<lineText>Remember [name], if you want to bake some of the nicest Scones in the land, we'll need some [FFFF33]Barley[-], gathered from the fields near highshore village, and a portion of [FFFF33]Butter[-].\n\nGet a move on [name], there's only so many hours in the day!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SCONES</lineTag>
+<lineText>Ah, you've brought me some ingredients for some freshly baked Scones! I'll teach you how to bake some yourself!\n\nNow pay attention, you need to make them like this or they won't rise properly...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2934 2</choiceAction>
+<choiceGoto>DONE_SCONES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SCONES_2</lineTag>
+<lineText>There we go, nice and simple eh? Give it a try yourself, swing by the oven in the kitchen and bake up some Scones!\n\nAs always [name], return to me when you've reached [00CCFF]cooking level 50[-] and we can discuss a new recipe!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Pottage -->
+
+<line>
+<lineTag>OPEN_POTTAGE</lineTag>
+<lineText>Ah, [name], good to see you!\n\nYou're obviously here and raring to go, so let's get cracking on with a new recipe!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_9]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_POTTAGE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_POTTAGE_2</lineTag>
+<lineText>For a portion of scrumptious Pottage, we'll need some [FFFF33]Oats[-], gathered from the fields near highshore village, a portion of [FFFF33]Peas[-] and a [FFFF33]Leek![-]\n\nGet a move on [name], people are going hungry!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2935</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_POTTAGE</lineTag>
+<lineText>Remember [name], for a portion of scrumptious Pottage, we'll need some [FFFF33]Oats[-], gathered from the fields near highshore village, a portion of [FFFF33]Peas[-] and a [FFFF33]Leek![-]\n\nGet a move on [name], people are going hungry!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_POTTAGE</lineTag>
+<lineText>Ah, you've brought me some ingredients for some fresh Pottage! I'll teach you how to cook some yourself!\n\nWatch closely, it's a little tricky to get the consistency just right...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2935 3</choiceAction>
+<choiceGoto>DONE_POTTAGE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_POTTAGE_2</lineTag>
+<lineText>There we go, nice and simple! Give it a try yourself, swing by the oven in the kitchen and cook up some Pottage of your own!\n\nAs always [name], return to me when you've reached [00CCFF]cooking level 60[-] and we can discuss a new recipe!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Ginger Bread -->
+
+<line>
+<lineTag>OPEN_GINGERBREAD</lineTag>
+<lineText>Ah, [name], good to see you!\n\nYou're obviously here and raring to go, so let's get cracking on with a new recipe!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_10]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_GINGERBREAD_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_GINGERBREAD_2</lineTag>
+<lineText>For a batch of Gingerbread, we'll need some [FFFF33]Wheat[-], gathered from the fields near highshore village, a portion of [FFFF33]Butter[-] and a sprig of [FFFF33]Ginger![-]\n\nGet a move on [name], the oven doesn't stay hot all day!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2936</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GINGERBREAD</lineTag>
+<lineText>Remember [name], for a batch of Gingerbread, we'll need some [FFFF33]Wheat[-], gathered from the fields near highshore village, a portion of [FFFF33]Butter[-] and a sprig of [FFFF33]Ginger![-]\n\nGet a move on [name], the oven doesn't stay hot all day!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GINGERBREAD</lineTag>
+<lineText>Ah, you've brought me some ingredients for some fresh Gingerbread! I'll teach you how to cook some yourself!\n\nThe trick is not to leave it in too long you see...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2936 3</choiceAction>
+<choiceGoto>DONE_GINGERBREAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_GINGERBREAD_2</lineTag>
+<lineText>There we go, nice and simple! Give it a try yourself, swing by the oven in the kitchen and bake up some Gingerbread of your own!\n\nAs always [name], return to me when you've reached [00CCFF]cooking level 70[-] and we can discuss a new recipe!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Scotch Broth -->
+
+<line>
+<lineTag>OPEN_SCOTCH</lineTag>
+<lineText>Ah, [name], good to see you!\n\nYou're obviously here and raring to go, so let's get cracking on with a new recipe!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_11]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SCOTCH_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SCOTCH_2</lineTag>
+<lineText>For a portion of Scotch Broth, we'll need some [FFFF33]Barley[-], gathered from the fields near highshore village, a portion of [FFFF33]Peas[-] and a [FFFF33]Carrot![-]\n\nGet a move on [name], there's only so many hours in the day!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2937</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SCOTCH</lineTag>
+<lineText>Remember [name], for a portion of Scotch Broth, we'll need some [FFFF33]Barley[-], gathered from the fields near highshore village, a portion of [FFFF33]Peas[-] and a [FFFF33]Carrot![-]\n\nGet a move on [name], there's only so many hours in the day!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SCOTCH</lineTag>
+<lineText>Ah, you've brought me some ingredients for some fresh Scotch Broth! I'll teach you how to cook some yourself!\n\nThe quality of the vegetables makes a big difference, as you can see...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2937 3</choiceAction>
+<choiceGoto>DONE_SCOTCH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SCOTCH_2</lineTag>
+<lineText>There we go, nice and simple! Give it a try yourself, swing by the oven in the kitchen and whip up a portion of Scotch Broth for yourself!\n\nAs always [name], return to me when you've reached [00CCFF]cooking level 80[-] and we can discuss a new recipe!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Shortbread -->
+
+<line>
+<lineTag>OPEN_SHORTBREAD</lineTag>
+<lineText>Ah, [name], good to see you!\n\nYou're obviously here and raring to go, so let's get cracking on with a new recipe!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_12]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHORTBREAD_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHORTBREAD_2</lineTag>
+<lineText>For a portion of traditional Shortbread, we'll need some [FFFF33]Wheat[-], gathered from the fields near highshore village, a portion of [FFFF33]Butter[-] and a portion of [FFFF33]Sugar![-].\n\nGet a move on [name], I haven't got all day to dawdle!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2938</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SHORTBREAD</lineTag>
+<lineText>Remember [name], for a portion of traditional Shortbread, we'll need some [FFFF33]Wheat[-], gathered from the fields near highshore village, a portion of [FFFF33]Butter[-] and a portion of [FFFF33]Sugar![-].\n\nGet a move on [name], I haven't got all day to dawdle</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SHORTBREAD</lineTag>
+<lineText>Ah, you've brought me some ingredients for some fresh Shortbread! I'll teach you how to cook some yourself!\n\nDon't let them get too browned and dried out now...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2938 3</choiceAction>
+<choiceGoto>DONE_SHORTBREAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SHORTBREAD_2</lineTag>
+<lineText>There we go, nice and simple! Give it a try yourself, swing by the oven in the kitchen and bake up some of your own Lir's Reach Shortbread!\n\nAs always [name], return to me when you've reached [00CCFF]cooking level 90[-] and we can discuss a new recipe!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Carrot Soup -->
+
+<line>
+<lineTag>OPEN_CARROT</lineTag>
+<lineText>Ah, [name], good to see you!\n\nYou're obviously here and raring to go, so let's get cracking on with a new recipe!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_13]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CARROT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CARROT_2</lineTag>
+<lineText>For a fresh and delicious Carrot Soup, we'll need some [FFFF33]Lentils[-] as a base, gathered from the fields near highshore village, a measure of [FFFF33]Milk[-] and naturally, a [FFFF33]Carrot![-].\n\nGet a move on [name], I can't dawdle forever!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2939</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CARROT</lineTag>
+<lineText>Remember [name], for a fresh and delicious Carrot Soup, we'll need some [FFFF33]Lentils[-] as a base, gathered from the fields near highshore village, a measure of [FFFF33]Milk[-] and naturally, a [FFFF33]Carrot![-].\n\nGet a move on [name], I can't dawdle forever!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CARROT</lineTag>
+<lineText>Ah, you've brought me some ingredients for some fresh Carrot Soup! I'll teach you how to cook some yourself!\n\nThe miners in Fingal's Cave love this dish you know...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2939 3</choiceAction>
+<choiceGoto>DONE_CARROT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CARROT_2</lineTag>
+<lineText>There we go, nice and simple! Give it a try yourself, swing by the oven in the kitchen and whip up a tasty portion of Carrot Soup!\n\nAs always [name], return to me when you've reached [00CCFF]cooking level 100[-] and we can discuss a new recipe!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Pancakes -->
+
+<line>
+<lineTag>OPEN_PANCAKE</lineTag>
+<lineText>Ah, [name], good to see you!\n\nYou're obviously here and raring to go, so let's get cracking on with a new recipe!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_14]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PANCAKE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PANCAKE_2</lineTag>
+<lineText>For a batch of delicious Pancakes, we'll need some [FFFF33]Barley[-], gathered from the fields near highshore village, an [FFFF33]Egg[-] and a portion of [FFFF33]Sugar[-].\n\nGet a move on [name], we've got to get cracking!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2940</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PANCAKE</lineTag>
+<lineText>Remember [name], for a batch of delicious Pancakes, we'll need some [FFFF33]Barley[-], gathered from the fields near highshore village, an [FFFF33]Egg[-] and a portion of [FFFF33]Sugar[-].\n\nGet a move on [name], we've got to get cracking!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_PANCAKE</lineTag>
+<lineText>Ah, you've brought me some ingredients for some fresh Pancakes! I'll teach you how to cook some yourself!\n\nNice and fluffy is what we're aiming for here...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2940 3</choiceAction>
+<choiceGoto>DONE_PANCAKE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_PANCAKE_2</lineTag>
+<lineText>There we go, nice and simple! Give it a try yourself, swing by the oven in the kitchen and bake up your own batch of Pancakes!\n\nAs always [name], return to me when you've reached [00CCFF]cooking level 110[-] and we can discuss a new recipe!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Frumenty -->
+
+<line>
+<lineTag>OPEN_FRUMENTY</lineTag>
+<lineText>Ah, [name], good to see you!\n\nYou're obviously here and raring to go, so let's get cracking on with a new recipe!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_15]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FRUMENTY_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FRUMENTY_2</lineTag>
+<lineText>For a portion of delicious Frumenty, we'll need some [FFFF33]Wheat[-], gathered from the fields near highshore village, an [FFFF33]Egg[-], and a portion of [FFFF33]Raisins[-] for a nice fruity flavour.\n\nGet a move on [name], I don't have all day!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2941</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FRUMENTY</lineTag>
+<lineText>Remember [name], for a portion of delicious Frumenty, we'll need some [FFFF33]Wheat[-], gathered from the fields near highshore village, an [FFFF33]Egg[-], and a portion of [FFFF33]Raisins[-] for a nice fruity flavour.\n\nGet a move on [name], I don't have all day!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FRUMENTY</lineTag>
+<lineText>Ah, you've brought me some ingredients for some hearty Frumenty! I'll teach you how to cook some yourself!\n\nMake sure to use plenty of raisins to enhance the flavour...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2941 3</choiceAction>
+<choiceGoto>DONE_FRUMENTY_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FRUMENTY_2</lineTag>
+<lineText>There we go, nice and simple! Give it a try yourself, swing by the oven in the kitchen and whip up a portion of Frumenty for yourself!\n\nAs always [name], return to me when you've reached [00CCFF]cooking level 120[-] and we can discuss a new recipe!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Flapjacks -->
+
+<line>
+<lineTag>OPEN_FLAPJACK</lineTag>
+<lineText>Ah, [name], good to see you!\n\nYou're obviously here and raring to go, so let's get cracking on with a new recipe!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_16]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FLAPJACK_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FLAPJACK_2</lineTag>
+<lineText>For a batch of fresh Flapjacks, we'll need some [FFFF33]Oats[-] to start, gathered from the fields near highshore village, a portion of [FFFF33]Butter[-] and a portion of [FFFF33]Honey[-].\n\nGet a move on [name], time's a-wastin'!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2942</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FLAPJACK</lineTag>
+<lineText>Remember [name], for a batch of fresh Flapjacks, we'll need some [FFFF33]Oats[-] to start, gathered from the fields near highshore village, a portion of [FFFF33]Butter[-] and a portion of [FFFF33]Honey[-].\n\nGet a move on [name], time's a-wastin'!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FLAPJACK</lineTag>
+<lineText>Ah, you've brought me some ingredients for some delicious Flapjacks! I'll teach you how to cook some yourself!\n\nKeep your eyes peeled, I'm about to impart some cooking secrets...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2942 3</choiceAction>
+<choiceGoto>DONE_FLAPJACK_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FLAPJACK_2</lineTag>
+<lineText>There we go, nice and simple! Give it a try yourself, swing by the oven in the kitchen and bake up some Flapjacks for yourself!\n\nAs always [name], return to me when you've reached [00CCFF]cooking level 130[-] and we can discuss a new recipe!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Sweet Porridge -->
+
+<line>
+<lineTag>OPEN_PORRIDGE</lineTag>
+<lineText>Ah, [name], good to see you!\n\nYou're obviously here and raring to go, so let's get cracking on with a new recipe!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_17]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_PORRIDGE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_PORRIDGE_2</lineTag>
+<lineText>For a portion of delicious Sweet Porridge, we'll need some [FFFF33]Oats[-], gathered from the fields near highshore village, a measure of [FFFF33]Milk[-] and a portion of [FFFF33]Honey[-] to finish off!\n\nGet a move on [name], I'm itching to teach you how to make this one!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2943</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_PORRIDGE</lineTag>
+<lineText>Remember [name], for a portion of delicious Sweet Porridge, we'll need some [FFFF33]Oats[-], gathered from the fields near highshore village, a measure of [FFFF33]Milk[-] and a portion of [FFFF33]Honey[-] to finish off!\n\nGet a move on [name], I'm itching to teach you how to make this one!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_PORRIDGE</lineTag>
+<lineText>Ah, you've brought me some ingredients for Sweet Porridge! I'll teach you how to cook some yourself!\n\nNot too sweet now, it's all about striking a balance...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2943 3</choiceAction>
+<choiceGoto>DONE_PORRIDGE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_PORRIDGE_2</lineTag>
+<lineText>There we go, nice and simple! Give it a try yourself, swing by the oven in the kitchen and put those skills to the test making your own Sweet Porridge!\n\nAs always [name], return to me when you've reached [00CCFF]cooking level 140[-] and we can discuss a new recipe!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Bannocks -->
+
+<line>
+<lineTag>OPEN_BANNOCK</lineTag>
+<lineText>Ah, [name], good to see you!\n\nYou're obviously here and raring to go, so let's get cracking on with a new recipe!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_18]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BANNOCK_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BANNOCK_2</lineTag>
+<lineText>For some fresh Bannocks, we'll need some [FFFF33]Barley[-] to start, gathered from the fields near highshore village, an [FFFF33]Egg[-] and a portion of [FFFF33]Raisins[-].\n\nGet a move on [name], there's only so many hours in the day!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2944</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BANNOCK</lineTag>
+<lineText>Remember [name], for some fresh Bannocks, we'll need some [FFFF33]Barley[-] to start, gathered from the fields near highshore village, an [FFFF33]Egg[-] and a portion if [FFFF33]Raisins[-].\n\nGet a move on [name], there's only so many hours in the day!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BANNOCK</lineTag>
+<lineText>Ah, you've brought me some ingredients for Bannocks! I'll teach you how to cook some yourself!\n\nPay attention now, I don't want you burning these...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2944 3</choiceAction>
+<choiceGoto>DONE_BANNOCK_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BANNOCK_2</lineTag>
+<lineText>There we go, nice and simple! Give it a try yourself, swing by the oven in the kitchen and bake up some Bannocks of your own!\n\nAs always [name], return to me when you've reached [00CCFF]cooking level 150[-] and we can discuss a new recipe!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Mushroom Casserole -->
+
+<line>
+<lineTag>OPEN_CASSEROLE</lineTag>
+<lineText>Ah, [name], good to see you!\n\nYou're obviously here and raring to go, so let's get cracking on with a new recipe!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_19]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CASSEROLE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CASSEROLE_2</lineTag>
+<lineText>For a satisfying Mushroom Casserole, we'll need some [FFFF33]Lentils[-] to form a base, gathered from the fields near highshore village, a measure of [FFFF33]Milk[-], and a [FFFF33]King Bolete[-] mushroom, naturally!\n\nGet a move on [name], I've just started heating up the oven for you!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2945</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CASSEROLE</lineTag>
+<lineText>Remember [name], for a satisfying Mushroom Casserole, we'll need some [FFFF33]Lentils[-] to form a base, gathered from the fields near highshore village, a measure of [FFFF33]Milk[-], and a [FFFF33]King Bolete[-] mushroom, naturally!\n\nGet a move on [name], I've just started heating up the oven for you!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CASSEROLE</lineTag>
+<lineText>Ah, you've brought me some ingredients for Mushroom Casserole! I'll teach you how to cook some yourself!\n\nThe trick is to not overcook the bolete...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2945 3</choiceAction>
+<choiceGoto>DONE_CASSEROLE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CASSEROLE_2</lineTag>
+<lineText>There we go, nice and simple! Give it a try yourself, swing by the oven in the kitchen and cook up your own gourmet Mushroom Casserole!\n\nReturn to me when you've reached [00CCFF]cooking level 160[-], and I can pass on the last of my recipes to you!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Fruit Cake -->
+
+<line>
+<lineTag>OPEN_FRUITCAKE</lineTag>
+<lineText>Ah, [name], good to see you!\n\nYou're obviously here and raring to go, so let's get cracking on with a new recipe!\n\nThe last one I have to teach you mind, you've come a long way!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>[QUEST_20]</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FRUITCAKE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FRUITCAKE_2</lineTag>
+<lineText>For the perfect Fruit Cake, we'll need some [FFFF33]Wheat[-], gathered from the fields near highshore village, an [FFFF33]Egg[-] and a portion of assorted [FFFF33]Dried Fruit[-].\n\nHop to it [name], this is the last recipe I have for you, don't keep me waiting around!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 2946</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm not interested.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FRUITCAKE</lineTag>
+<lineText>Remember [name], for the perfect Fruit Cake, we'll need some [FFFF33]Wheat[-], gathered from the fields near highshore village, an [FFFF33]Egg[-] and a portion of assorted [FFFF33]Dried Fruit[-].\n\nHop to it [name], this is the last recipe I have for you, don't keep me waiting around!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FRUITCAKE</lineTag>
+<lineText>Ah, you've brought me some ingredients for a delicious Fruitcake! I'll teach you how to cook some yourself!\n\nBake it just right, and use plenty of that dried fruit...</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the ingredients.</choiceText>
+<choiceAction>STAGE_COMPLETE 2946 3</choiceAction>
+<choiceGoto>DONE_FRUITCAKE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FRUITCAKE_2</lineTag>
+<lineText>There we go, your crowning glory! Give it a try yourself, swing by the oven in the kitchen and bake up a Fruit Cake of your own.\n\nYou've learnt everything I have to teach [name], it's been a pleasure.\n\nNow you should try to master those recipes you've learnt!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- "After" Segment -->
+
+<line>
+<lineTag>AFTER_FLATBREAD_PART2</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!\n\n[FFFF33]Return to me when you've reached [00CCFF]Cooking Level 5[-] and I'll be more than happy to teach you a new recipe!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_BROTH</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!\n\n[FFFF33]Return to me when you've reached [00CCFF]Cooking Level 10[-] and I'll be more than happy to teach you a new recipe!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_FRESHBREAD</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!\n\n[FFFF33]Return to me when you've reached [00CCFF]Cooking Level 15[-] and I'll be more than happy to teach you a new recipe!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_LENTIL</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!\n\n[FFFF33]Return to me when you've reached [00CCFF]Cooking Level 20[-] and I'll be more than happy to teach you a new recipe!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_OATCAKE</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!\n\n[FFFF33]Return to me when you've reached [00CCFF]Cooking Level 30[-] and I'll be more than happy to teach you a new recipe!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_PEA</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!\n\n[FFFF33]Return to me when you've reached [00CCFF]Cooking Level 40[-] and I'll be more than happy to teach you a new recipe!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_SCONES</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!\n\n[FFFF33]Return to me when you've reached [00CCFF]Cooking Level 50[-] and I'll be more than happy to teach you a new recipe!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_POTTAGE</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!\n\n[FFFF33]Return to me when you've reached [00CCFF]Cooking Level 60[-] and I'll be more than happy to teach you a new recipe!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_GINGERBREAD</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!\n\n[FFFF33]Return to me when you've reached [00CCFF]Cooking Level 70[-] and I'll be more than happy to teach you a new recipe!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_SCOTCH</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!\n\n[FFFF33]Return to me when you've reached [00CCFF]Cooking Level 80[-] and I'll be more than happy to teach you a new recipe!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_SHORTBREAD</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!\n\n[FFFF33]Return to me when you've reached [00CCFF]Cooking Level 90[-] and I'll be more than happy to teach you a new recipe!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_CARROT</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!\n\n[FFFF33]Return to me when you've reached [00CCFF]Cooking Level 100[-] and I'll be more than happy to teach you a new recipe!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_PANCAKE</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!\n\n[FFFF33]Return to me when you've reached [00CCFF]Cooking Level 110[-] and I'll be more than happy to teach you a new recipe!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_FRUMENTY</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!\n\n[FFFF33]Return to me when you've reached [00CCFF]Cooking Level 120[-] and I'll be more than happy to teach you a new recipe!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_FLAPJACK</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!\n\n[FFFF33]Return to me when you've reached [00CCFF]Cooking Level 130[-] and I'll be more than happy to teach you a new recipe!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_PORRIDGE</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!\n\n[FFFF33]Return to me when you've reached [00CCFF]Cooking Level 140[-] and I'll be more than happy to teach you a new recipe!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_BANNOCK</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!\n\n[FFFF33]Return to me when you've reached [00CCFF]Cooking Level 150[-] and I'll be more than happy to teach you a new recipe!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_CASSEROLE</lineTag>
+<lineText>Welcome [class], glad to have you here!\n\nWe've expanded our culinary facilities here at the Smuggler's Rest, forming the Culinarian's Guild! It doesn't matter if you're a novice chef or an expert in the art, all are welcome and all are taught by our members!\n\n[FFFF33]Return to me when you've reached [00CCFF]Cooking Level 160[-] and I'll be more than happy to teach you a new recipe!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER_FRUITCAKE</lineTag>
+<lineText>You've learnt everything I have to teach [name], it's been a pleasure.\n\nNow you should try to master those recipes you've learnt! I'm convinced the more you work at raising your mastery and proficiency, the better you'll get at making high quality food!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Rumours...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>RUMOURS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have some questions.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RUMOURS</lineTag>
+<lineText>Funny you should ask about rumours [name], I did actually hear one circling around the guild a while back...\n\nSeems there's talk of some unsavoury culinarians who left this land a while back, departed to scour another world for the rarest of ingredients. [FFFF33]Apparently they reside in a large and dangerous tower where they can practice their craft in peace...[-]\n\nI wouldn't take it seriously though, probably just nonsense!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Very interesting...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Cooking Info -->
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>I'm happy to run you through any of the basics if you need assistance! Simply approach the oven in the kitchen and [00CCFF]target it, then interact with it to open the cooking window.[-]\n\nIf you're still struggling, I'm happy to show you over personally, if you'd like?</lineText>
+<choice>
+<choiceOptions>[CS]</choiceOptions>
+<choiceText>Show me where to cook!</choiceText>
+<choiceAction>COOKING 221</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do I cook?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_COOKING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Cooking Abilities.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ABILITY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Ingredients and Extracts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_INGREDIENTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks for the help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_COOKING</lineTag>
+<lineText>Cooking itself is a relatively simple task, at least on the surface!\n\nOnce you know at least one recipe, [00CCFF]Simply approach the oven here in the tavern kitchen, target it, then interact with it to open the cooking window.[-] You'll see recipes you can make as well as the required ingredients, and it's a simple matter of selecting what you want to make and then doing it!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Cooking Abilities.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ABILITY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Ingredients and Extracts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_INGREDIENTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks for the help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_ABILITY</lineTag>
+<lineText>Alongside your [00CCFF]Cooking Level[-] are your [00CCFF]Cooking Proficiency and Mastery[-], both important aspects of your progression to a skilled chef.\n\nA higher [00CCFF]Cooking Proficiency[-] means a lower chance to burn food when you aren't using extracts, and a higher [00CCFF]Cooking Mastery[-] increases your chance of a critical success while cooking!\n\nBoth Cooking Mastery and Proficiency increase as you cook more food.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do I cook?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_COOKING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Ingredients and Extracts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_INGREDIENTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks for the help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_INGREDIENTS</lineTag>
+<lineText>[FFFF33]Ingredients[-] come from many different places. More common ingredients can be found in the [FFFF33]fields surrounding Highshore Village[-], while uncommon ingredients can be found growing elsewhere, or purchased from merchants found around [FFFF33]Lir's Reach and Farcrag Castle![-]\n\nTo learn more about [FFFF33]Extracts[-], you should speak with [00CC00]Delia Dermont[-] behind the bar in the Tavern.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Back.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do I cook?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_COOKING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Cooking Abilities.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ABILITY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks for the help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

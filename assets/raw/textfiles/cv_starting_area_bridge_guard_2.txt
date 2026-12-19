@@ -1,0 +1,61 @@
+<xml>
+
+<start>
+<startCondition>QUEST_CURRENT 1625</startCondition>
+<startGoto>FALL2014_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1624</startCondition>
+<startGoto>FALL2014_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1623</startCondition>
+<startGoto>FALL2014_QUEST</startGoto>
+</start>
+
+    <stringSub originalString="class_starting_weapon">
+        <stringSubLine className="WARRIOR"  replacementString="sword"/>
+        <stringSubLine className="RANGER" replacementString="bow"/>
+        <stringSubLine className="DRUID" replacementString="staff"/>
+        <stringSubLine className="MAGE" replacementString="wand"/>
+        <stringSubLine className="ROGUE" replacementString="dagger"/>
+    </stringSub>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>You bet a gold coin on it if you like, you can even bet that nice [class_starting_weapon], but there's no Pict that will be getting past me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FALL2014_QUEST</lineTag>
+<lineText>Ooh... that was very strange. I remember being bitten by a spider, then everything is a blur.\n\nAll I can recall after that is a swimming sensation in my head, and the sound of hundreds of tiny legs all scuttling together... then suddenly, you're standing in front of me with some sort of talisman.\n\nI don't know what you did, but I'm certainly feeling better.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm glad you're better.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

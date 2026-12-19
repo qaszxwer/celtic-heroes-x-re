@@ -1,0 +1,88 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2436</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hmm [race], I cannot hear the happy rattle of contraption pieces and cores from your pockets.\n\nPerhaps you should speak to Azhar the Fugitive, do some jobs for him and then, once you have some of those bits 'n' bobs, I'll be quite willing to trade with you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>Oh hello, [class]. I've found a few remarkable bracelets, here and there, and I'm interested in trading them for any [FFFF33]Contraption Piece[-] or [FFFF33]Contraption Core[-] you've gathered from [00CC00]Azhar the Fugitive[-].\n\nWould you like to see what I have to offer?</lineText>
+
+<choice>
+<choiceCondition>OPEN_VENDOR</choiceCondition>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>Armlets of Strength.</choiceText>
+<choiceAction>TOKENVENDOR 17</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>OPEN_VENDOR</choiceCondition>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>Bracelets of Dexterity</choiceText>
+<choiceAction>TOKENVENDOR 18</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>OPEN_VENDOR</choiceCondition>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>Armbands of Focus</choiceText>
+<choiceAction>TOKENVENDOR 19</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>OPEN_VENDOR</choiceCondition>
+<choiceOptions>[TVG]</choiceOptions>
+<choiceText>Bracers of Vitality</choiceText>
+<choiceAction>TOKENVENDOR 20</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+
+
+
+</line>
+
+</xml>

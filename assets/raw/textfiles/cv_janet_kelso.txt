@@ -1,0 +1,409 @@
+<!-- Janet Kelso -->
+
+<xml>
+
+<!--
+<start>
+<startCondition> </startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!-- 'Dammit, Janet' talking to Janet -->
+<start>
+<startCondition>STAGE_AVAILABLE 87 0</startCondition>
+<startGoto>PROPOSAL</startGoto>
+</start>
+
+<!-- On 'Tam Lin's Sword', has sword -->
+<start>
+<startCondition>STAGE_AVAILABLE 84 4</startCondition>
+<startCondition>HAVE_ITEM 17441 1</startCondition>
+<startGoto>GOT_SWORD</startGoto>
+</start>
+
+<!-- On 'Tam Lin's Brooch', has brooch -->
+<start>
+<startCondition>STAGE_AVAILABLE 85 4</startCondition>
+<startCondition>HAVE_ITEM 17442 1</startCondition>
+<startGoto>GOT_BROOCH</startGoto>
+</start>
+
+<!-- 'The Man in the River', talking to Janet -->
+<start>
+<startCondition>STAGE_AVAILABLE 81 0</startCondition>
+<startGoto>GOT_CHICKEN</startGoto>
+</start>
+
+<!-- 'Tam Lin's Memories' is current quest -->
+<start>
+<startCondition>QUEST_CURRENT 81</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<!-- Tam Lin's Memories', returning from Brothag-->
+<start>
+<startCondition>STAGE_AVAILABLE 82 2</startCondition>
+<startGoto>GOT_INFO</startGoto>
+</start>
+
+<!-- On 'Tam Lin's Sword', no sword -->
+<start>
+<startCondition>STAGE_AVAILABLE 84 1</startCondition>
+<startGoto>CURRENT_SWORD</startGoto>
+</start>
+
+<!-- On 'Tam Lin's Brooch', no brooch -->
+<start>
+<startCondition>QUEST_CURRENT 85</startCondition>
+<startGoto>CURRENT_BROOCH</startGoto>
+</start>
+
+<!-- On 'Storybook Love' -->
+<start>
+<startCondition>QUEST_CURRENT 86</startCondition>
+<startGoto>CURRENT_RING</startGoto>
+</start>
+
+<!-- 'Tam Lin's Sword' has been completed -->
+<start>
+<startCondition>QUEST_AVAILABLE 85</startCondition>
+<startGoto>QUEST_BROOCH</startGoto>
+</start>
+
+<!-- 'Tam Lin's Memories' is available -->
+<start>
+<startCondition>QUEST_AVAILABLE 82</startCondition>
+<startGoto>GOT_CHICKEN_7</startGoto>
+</start>
+
+<!-- Tam Lin and Janet Quests Complete -->
+<start>
+<startCondition>QUEST_COMPLETE 87</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 85</startCondition>
+<startGoto>CURRENT_RING</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 84</startCondition>
+<startGoto>QUEST_BROOCH</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'Tam Lin's Memories' -->
+<start>
+<startCondition>QUEST_COMPLETE 82</startCondition>
+<startGoto>GOT_INFO_2</startGoto>
+</start>
+
+<!-- Nothing to do, after completing 'The Man in the Stream' -->
+<start>
+<startCondition>QUEST_COMPLETE 81</startCondition>
+<startGoto>GOT_CHICKEN_2</startGoto>
+</start>
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Good day. I've seen a few [class]s around here of late, but few who have looked as striking as you!\n\nStill, Stonevale has certainly become dangerous lately, so watch your step. I tried to cross the bridge earlier and a Fae with a bow and arrow took a shot at me!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>If anyone knows how to get Tam Lin's memories back it's [00CC00]Brothag[-] - he's a wise old druid who lives in a sacred grove to the northeast. If you follow the road heading north away from Stonevale Farm you should find him.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN</lineTag>
+<lineText>Hello there! I've been helping a dear man called [00CC00]Tam Lin[-] out.\n\nHe's in quite a state and seems to stare out into the lake, as if all is lost.\n\nIs there anything I can help you with?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Farmer Forbes sent me.</choiceText>
+<choiceAction>STAGE_COMPLETE 81 0</choiceAction>
+<choiceGoto>GOT_CHICKEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN_2</lineTag>
+<lineText>He did? Oh dear... I'm afraid people in Stonevale are a little wary of strangers.\n\nI'm surprised he trusted you - people have been giving poor Tam here strange looks ever since I found him in the stream two days ago.\n\nI know Tam though... it's quite a story, would you like to hear it?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_CHICKEN_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>No thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_CHICKEN_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN_3</lineTag>
+<lineText>Well, Tam Lin used to be a wealthy landowner of some repute. And... and he and I were very much in love.\n\nOf course, his family wouldn't dream of him ever marrying a poor common girl like me, but he didn't care. He said he'd give it all up - land, money - just to be with me.\n\nWe used to meet on the bridge crossing the stream. All that came to an end though... on the day he vanished.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Vanished?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_CHICKEN_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN_4</lineTag>
+<lineText>It was the strangest thing. We met on the bridge, as usual. I remember how the light of the full moon lit up his face.\n\nHe said he had something for me, and asked me to close my eyes. He kissed me on the lips, and I asked him whether that was it. No, he said, it wasn't, and he asked me to open my eyes.\n\nI opened them and there in his hand was a ring... the most beautiful ring I've ever seen.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>And then?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_CHICKEN_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN_5</lineTag>
+<lineText>He held it out to me, and I knew this was it. The moment I had been waiting for. Tam Lin, my love, was going to ask me to marry him.\n\nBut no words ever issued forth from his mouth. I... I don't remember quite what happened. There was a flash of light, and then the next thing I knew I was lying on the floor, and it was daylight.\n\nI looked up, and Tam Lin - and the ring - were nowhere to be seen. That was five years ago.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What happened next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_CHICKEN_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN_6</lineTag>
+<lineText>I went back to my cottage, and I cried until it hurt. I didn't really know what had happened - all I knew was that Tam was gone, and my happiness had gone with him.\n\nAs the months and years passed, I would go down to the bridge from time to time, just hoping that he would be there.\n\nTwo days ago, I went to my usual place, and what did I see but Tam, lying face down in the water. He was cold, frail... but alive!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>That's great!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_CHICKEN_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN_7</lineTag>
+<lineText>When I pulled Tam out of the stream I was so happy. He was barely conscious, so I took him back to my cottage to recover.\n\nWell, his body got better, but his mind never did. He remembers who he is... just about. But of me, he has no memory at all, nor of the last five years.\n\nI must know what has happened, and I must help him to remember me!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Tam Lin's Memories</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>If anyone knows how to get Tam Lin's memories back it's [00CC00]Brothag[-] - he's a wise old druid who is exploring a sacred grove to the northeast.\n\nIf you follow the road heading north away from Stonevale Farm you should find him near the Northern Woods Leystone.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll speak to [00CC00]Brothag[-].</choiceText>
+<choiceAction>QUEST_ADD 82</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Tam and I are going to get away from here.\n\nA fresh start in a new land. Wherever we go, though, we'll never forget the brave [class] who helped us.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_INFO</lineTag>
+<lineText>You're back, [name].\n\nDid you manage to learn anything from Brothag?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I did.</choiceText>
+<choiceAction>STAGE_COMPLETE 82 2</choiceAction>
+<choiceGoto>GOT_INFO_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_INFO_2</lineTag>
+<lineText>I see, so we need to find something of Tam's that would help to jog his memory.\n\nThere must be something, let me think... Of course! [name], Tam had two items he always carried with him. His sword, and the brooch that depicted his family crest.\n\nHe doesn't have them on him now, but I'm sure if you could find them they would help his memories to return.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Tam Lin's Sword</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_SWORD</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_SWORD</lineTag>
+<lineText>Perhaps [FFFF33]Tam Lin's sword[-] is here in Stonevale? You've been so good in helping me already [name], that I almost hate to ask, but would you find this sword for me?\n\nI daren't look for it myself with all the dangers here in Stonevale, but I know a [class] like you will be alright.\n\nI don't know where to look, I'm afraid, but there are several people nearby who have taken refuge here in the farm. Maybe one of them has seen something?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll speak to them.</choiceText>
+<choiceAction>QUEST_ADD 84</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_BROOCH</lineTag>
+<lineText>I can still hardly believe you found the sword, [name].\n\nIt makes me so happy to hear Tam's memories returning. However... the fact that he doesn't remember me pains me terribly. What if... what if he does not wish to remember?\n\nNo, I must put that thought from my mind. Perhaps you would be able to help us again?</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 56</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Tam Lin's Brooch.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BROOCH_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 57</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_BROOCH_LOW_LEVEL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_BROOCH_2</lineTag>
+<lineText>I think [FFFF33]Tam Lin's Brooch[-] would help to restore his memories further. Alas, I have as little idea about where to find this as I did with the sword.\n\nPerhaps if you talk to people nearby you may get some clues about where to search.\n\nWell, good luck. I shall await your return with an expectant heart.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find the brooch.</choiceText>
+<choiceAction>QUEST_ADD 85</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_BROOCH_LOW_LEVEL</lineTag>
+<lineText>Ah, I fear I spoke too soon. Many areas of Stonevale are still too dangerous, even for you.\n\nReturn to me when you have reached level 57 and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SWORD</lineTag>
+<lineText>Have you had any luck finding [FFFF33]Tam Lin's sword[-]?\n\nA number of people from the neighbouring farms and houses in Stonevale have taken refuge here at Stonevale Farm. It seems to be the only safe place in the whole area right at the moment.\n\nYou should try talking to some of them, they might be able to aid you in your search.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_SWORD</lineTag>
+<lineText>By the Goddess, you found the sword!\n\nOh, well done [name]. Quick, give it to [00CC00]Tam Lin[-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BROOCH</lineTag>
+<lineText>Have you had any luck finding [FFFF33]Tam Lin's brooch[-]?\n\nA number of people from the neighbouring farms and houses in Stonevale have taken refuge here at Stonevale Farm. It seems to be the only safe place in the whole area right at the moment.\n\nYou should try talking to some of them, they might be able to aid you in your search.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_BROOCH</lineTag>
+<lineText>You've recovered [FFFF33]Tam Lin's brooch[-]?\n\nThat is glad news indeed. Why don't you go and give the brooch to him now?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RING</lineTag>
+<lineText>Have Tam's memories come back yet?\n\nHe's being a little furtive... I get the feeling he's not telling me something, but I don't know what!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PROPOSAL</lineTag>
+<lineText>Oh tell [00CC00]Tam Lin[-], of course I'll marry him! I've never forgotten him, or stopped loving him.\n\nI can't count the times I wandered Stonevale, looking up at the clouds, or the stars, and wondering if somewhere he was looking up at the same sky and thinking of me.\n\nNow I know he was. So tell him yes, I'll marry him and never leave his side.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Aww, that's sweet.</choiceText>
+<choiceAction>STAGE_COMPLETE 87 0</choiceAction>
+<choiceGoto>PROPOSAL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PROPOSAL_2</lineTag>
+<lineText>Well, [name]. It's been quite a day, hasn't it? I can't thank you enough for your help.\n\nPlease, take this ring as a token of my thanks. I found it once when I was walking in the forest. There's something unusual about it and it's always been very precious to me but...\n\nI have a new ring now to take its place, and that is very special too!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PROPOSAL_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PROPOSAL_3</lineTag>
+<lineText>I want to thank you for all that you've done for Tam today, and for me.\n\nI know that a [class] like you is normally used to helping kings and generals or fighting armies of troops on the battlefield, so it makes me glad to know that you'd help simple folk like us.\n\nI mentioned your good deeds to [00CC00]Bericus MacCroin[-] and he said that he had some items you might be interested in.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>He did?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>PROPOSAL_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>PROPOSAL_4</lineTag>
+<lineText>Yes. Apparently he has some powerful Ancient items that he's willing to sell to any hero who proves themselves worthy.\n\nWell, I'd say that you've more that proven yourself today, [name]! Why don't you go and talk to him?\n\n[00CC00]Tam Lin[-] has regained his memories, escaped from the Glimmerwing Fae, and we're going to get married - you don't need to help us any more, but you'll forever have our thanks. Farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

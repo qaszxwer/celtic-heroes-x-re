@@ -1,0 +1,419 @@
+<xml>
+
+    <stringSub originalString="class_starting_weapon">
+        <stringSubLine className="WARRIOR"  replacementString="sword"/>
+        <stringSubLine className="RANGER" replacementString="bow"/>
+        <stringSubLine className="DRUID" replacementString="staff"/>
+        <stringSubLine className="MAGE" replacementString="wand"/>
+        <stringSubLine className="ROGUE" replacementString="dagger"/>
+    </stringSub>
+
+    <stringSub originalString="class_skill">
+        <stringSubLine className="WARRIOR"  replacementString="Giant Swing"/>
+        <stringSubLine className="RANGER" replacementString="Barbed Shot"/>
+        <stringSubLine className="DRUID" replacementString="Strangling Vines"/>
+        <stringSubLine className="MAGE" replacementString="Ice Shards"/>
+        <stringSubLine className="ROGUE" replacementString="Rend"/>
+    </stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 1302</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1302 1</startCondition>
+<startGoto>CURRENT_ANDRA</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1302</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1302</startCondition>
+<startGoto>OPEN_QUEST_FIRST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1305 2</startCondition>
+<startGoto>TURN_IN_PREVIOUS</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[FF33CC]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I saw Brennan the Mighty fighting the Draken near the pier, where you landed. Perhaps you could go to his aid, [class]?\n\n[FFFF33]Go back to the pier, to the east, and talk to [00CC00]Brennan the Mighty[-].[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_PREVIOUS</lineTag>
+<lineText>Hail, [class]! I watched you fight your way through the Draken invaders to reach this lighthouse.\n\nIt's great to have a fresh hero aid us in our battle!</lineText>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've driven back the Draken.</choiceText>
+<choiceAction>STAGE_COMPLETE 1305 2</choiceAction>
+<choiceAction>LEARN_ABILITY 0 0</choiceAction>
+<choiceAction>LEARN_ABILITY 7 0</choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've driven back the Draken.</choiceText>
+<choiceAction>STAGE_COMPLETE 1305 2</choiceAction>
+<choiceAction>LEARN_ABILITY 3 0</choiceAction>
+<choiceAction>LEARN_ABILITY 10 0</choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've driven back the Draken.</choiceText>
+<choiceAction>STAGE_COMPLETE 1305 2</choiceAction>
+<choiceAction>LEARN_ABILITY 6 0</choiceAction>
+<choiceAction>LEARN_ABILITY 8 0</choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've driven back the Draken.</choiceText>
+<choiceAction>STAGE_COMPLETE 1305 2</choiceAction>
+<choiceAction>LEARN_ABILITY 5 0</choiceAction>
+<choiceAction>LEARN_ABILITY 12 0</choiceAction>
+<choiceAction>LEARN_ABILITY 13 0</choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've driven back the Draken.</choiceText>
+<choiceAction>STAGE_COMPLETE 1305 2</choiceAction>
+<choiceAction>LEARN_ABILITY 4 0</choiceAction>
+<choiceAction>LEARN_ABILITY 11 0</choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_FIRST</lineTag>
+<lineText>Then you are welcome, but the danger has not passed. The Draken Wyldfire are on their way here, with intent to burn this lighthouse to the ground!\n\nI have granted you the skill [FF9900][class_skill][-] and now I need you to [FFFF33]defeat two Draken Wyldfire[-], then [FFFF33]take their War Torches to [00CC00]Andra the Scout[-][-] to prove that the lighthouse is safe.\n\nI also see you have [00CCFF]Levelled Up[-], [class], Well done!</lineText>
+<!--
+<choice>
+<choiceCondition>SERVER_LEVEL_LESS_THAN 6</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Level Up.</choiceText>
+<choiceAction>UI_TUTORIAL STATS</choiceAction>
+<choiceGoto>QUEST_REMINDER</choiceGoto>
+</choice>
+-->
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[class_skill].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_WARRIOR</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[class_skill].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_DRUID</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[class_skill].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_RANGER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[class_skill].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_MAGE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[class_skill].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ROGUE</choiceGoto>
+</choice>
+<choice>
+<!--
+<choiceCondition>SERVER_LEVEL_GREATER_THAN 5</choiceCondition>
+-->
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the torches.</choiceText>
+<choiceAction>QUEST_ADD 1302</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_REMINDER</lineTag>
+<lineText>Where were we, ah yes. The Draken Wyldfire are on their way here, with intent to burn this lighthouse to the ground!\n\nI have granted you the skill [FF9900][class_skill][-] and now I need you to [FFFF33]defeat two Draken Wyldfire[-], then [FFFF33]take their War Torches to [00CC00]Andra the Scout[-][-] to prove that the lighthouse is safe.\n\nWill you aid me, [class]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the torches.</choiceText>
+<choiceAction>QUEST_ADD 1302</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the torches.</choiceText>
+<choiceAction>QUEST_ADD 1302</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+-->
+
+
+<!--As a reward I will teach you to be even more deadly with your [class_starting_weapon] in battle, and I'll also teach you a new skill, [class_skill_2], that you can use to defeat your foes.-->
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>I need you to [FFFF33]defeat two Draken Wyldfire and take their War Torches[-] from them, so they cannot burn down this lighthouse.\n\n[FFFF33]Loot two War Torches[-] from the Draken Wyldfire, then [FFFF33]take them to [00CC00]Andra the Scout[-][-] as proof of the deed.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Lighthouse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the torches.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ANDRA</lineTag>
+<lineText>You have the War Torches?\n\nYou should make haste now, and [FFFF33]take the War Torches to [00CC00]Andra the Scout[-] as proof of the deed. You can find her hiding in the ruined tower, just west of here[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Lighthouse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the torches.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thank you for helping me, [name].\n\nMy lighthouse is safe now, and thanks to you it will stand for many years to come, guiding heroes like you to our lands in times of need.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Lighthouse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS WARRIOR</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[class_skill].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_WARRIOR</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS DRUID</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[class_skill].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_DRUID</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS RANGER</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[class_skill].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_RANGER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS MAGE</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[class_skill].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_MAGE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>CLASS ROGUE</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>[class_skill].</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ROGUE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>This lighthouse was built by the stonemasons of [FF33CC]Clan MacLir[-] to help guide ships to the harbour.\n\nIt has stood for centuries, its constant flame warning of the rocks below and guiding seafarers to safety.</lineText>
+<choice>
+<choiceCondition>QUEST_CURRENT 1302</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_CURRENT_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1302</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_WARRIOR</lineTag>
+<lineText>[FFFF33][FF9900][class_skill][-] is a devastating attack and that adds damage to your weapons own.[-]\n\nStriking your opponent powerfully with a mighty cleave.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1302</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1302</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DRUID</lineTag>
+<lineText>[FFFF33][FF9900][class_skill][-] entwines your enemies in a thorny embrace.[-]\n\nThe thorns pierce the skin and keep injuring your foe over a period of time.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1302</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1302</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_RANGER</lineTag>
+<lineText>[FFFF33][FF9900][class_skill][-] shoots a barbed arrow into your enemy.[-]\n\nThe arrow keeps injuring your foe over a period of time.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1302</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1302</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_MAGE</lineTag>
+<lineText>[FFFF33][FF9900][class_skill][-] projects deadly shards of ice towards your opponent.[-]\n\nThe shards puncture the skin causing powerful damage to your foe.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1302</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1302</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_ROGUE</lineTag>
+<lineText>[FFFF33][FF9900][class_skill][-] leaves an open wound on your enemy.\n\nThe wound keeps injuring your foe over a period of time.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1302</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_FIRST</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1302</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

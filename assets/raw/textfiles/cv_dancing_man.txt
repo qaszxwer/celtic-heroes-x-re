@@ -1,0 +1,39 @@
+<!-- Dancing Man -->
+
+<xml>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+<!-- You're the hero -->
+<start>
+<startCondition>QUEST_COMPLETE 74</startCondition>
+<startGoto>HERO</startGoto>
+</start>   
+
+<line>
+<lineTag>DANCING</lineTag>
+<lineText>The music this bard plays makes me want to tap my feet, [class].\n\nHave a dance with me and lift your spirits in these dangerous times.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+    
+<line>
+<lineTag>HERO</lineTag>
+<lineText>The bard is singing the song of  a hero called, [name].\n\nWhat! Is that you!\n\nI will dance even harder to celebrate the hero of Shalemont.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

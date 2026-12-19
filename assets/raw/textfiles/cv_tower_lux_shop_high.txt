@@ -1,0 +1,39 @@
+<xml>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>You are now deep within Gelebron's Tower, [class].\n\nPerhaps one of the items I have crafted from the mysteries I have found will aid you as you search the upper echelons of the tower.\n\nWould you like to see what items I have to sell?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me your weapons.</choiceText>
+<choiceAction>SHOP 15013</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me other items.</choiceText>
+<choiceAction>SHOP 15012</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

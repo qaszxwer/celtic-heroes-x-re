@@ -1,0 +1,140 @@
+<xml>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3277</startCondition>
+		<startGoto>EXPAC_5_QUEST_4_POST</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3277 3</startCondition>
+		<startGoto>EXPAC_5_QUEST_4_TURNIN</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]This man has an air of quiet vigilance about him, like an animal ready to leap. He regards you with the watchful eyes of a sentinel.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Don't disturb him.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_4_TURNIN</lineTag>
+		<lineText>[i]This Dweller seems far calmer. This man has an air of quiet vigilance about him, like an animal ready to leap, and he regards you with the watchful eyes of a sentinel.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I'm looking for this Valley's Seer.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q4_4</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q4_4</lineTag>
+		<lineText>[i]His eyes travel like following scent. They settle on food.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Offer him a cut of meat.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q4_4_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q4_4_1</lineTag>
+		<lineText>[i]He takes it, but unlike the other, is in no dire hurry to eat.[/i]I know of whom you seek. Though exiled I may be, I will not betray her.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Not asking you to do that. We need her help.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q4_4_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q4_4_2</lineTag>
+		<lineText>Who's 'we'? What kind of help?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Tell him about your quest.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q4_4_3_v1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Tell him, but keep some secrets.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q4_4_3_v2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q4_4_3_v1</lineTag>
+		<lineText>The Arches and the Gods? You've come to the right place, at least.\n\n[i]A flash of consideration crosses his eyes.[/i]\n\nI won't tell you where she is. But I can give you a start. At the base of the mountain you'll find stairs carved into the stone. Begin there.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>How come the others can't tell me this?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q4_4_4</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q4_4_3_v2</lineTag>
+		<lineText>Ah. A cautious soul. Then I'll be cautious too.\n\nBut it should be easy if you follow the stones. The man-made ones...The gods-made ones.\n\nHardly matters. It all blends together.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>How come the others can't tell me this?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q4_4_4</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q4_4_4</lineTag>
+		<lineText>They were forbidden from it. I was too. But some magic are stronger than others.\n\nThe Seer's just a Seer. Not a god.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Some god is intervening? Which?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q4_4_5</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q4_4_5</lineTag>
+		<lineText>[i]He nods aside, at a great structure of rough stone half-buried in the mountainside.[/i]\n\nCrom.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Here? Right in that structure?</choiceText>
+			<choiceAction>STAGE_COMPLETE 3277 3</choiceAction>
+			<choiceGoto>EX5_Q4_4_6</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q4_4_6</lineTag>
+		<lineText>Wouldn't know. Haven't looked. I'm not one of his, if you're wondering that too.\n\nBut being close to him starts taking autonomy from you. Maybe one day, but not today.</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>The Way is Shut.</choiceText>
+			<choiceAction>QUEST_ADD 3278</choiceAction>
+			<choiceGoto>EXPAC_5_QUEST_4_POST</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_4_POST</lineTag>
+		<lineText>It's good to keep healthy suspicion around here, stranger. Some of us recognise strength. Not most.\n\nWhen - if - you get closer to the Seer, expect the same distrust. I suggest emulation. You're not likely to be assigned any character-proving errands.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>I should be on my way.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

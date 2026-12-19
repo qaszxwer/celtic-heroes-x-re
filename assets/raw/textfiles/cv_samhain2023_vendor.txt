@@ -1,0 +1,99 @@
+<xml>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome [name]. I sell a range of items for special Pumpkins and Samhain Pumpkin Tokens who can be retrieved from Seasonal Mystery Chests or by defeating special undead enemies across the land. Collect [FFFF33]Pumpkins and Samhain Pumpkin Tokens[-] to get one step closer to a rare piece of fashion or valuable consumables.</lineText>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Samhain Fashion.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Samhain Supply Shop.</choiceText>
+<choiceAction>TOKENVENDOR 496</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Exchange your Pumpkins!</choiceText>
+<choiceAction>TOKENVENDOR 495</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>Welcome [name]. I sell a range of items for special Pumpkins and Samhain Pumpkin Tokens who can be retrieved from Seasonal Mystery Chests or by defeating special undead enemies across the land. Collect [FFFF33]Pumpkins and Samhain Pumpkin Tokens[-] to get one step closer to a rare piece of fashion or valuable consumables.</lineText>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Beoite Fall Hats.</choiceText>
+<choiceAction>TOKENVENDOR 492</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Blooddust Beoite Fall Dark Rider Fashion.</choiceText>
+<choiceAction>TOKENVENDOR 493</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Novelty and Charms Vendor.</choiceText>
+<choiceAction>TOKENVENDOR 494</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Thanks again for helping cleansing the lands of Dal Riata by slaying those undeads, [name].\n\nI hope to see you again soon.</lineText>
+<choice>
+<choiceOptions>[TVB]</choiceOptions>
+<choiceText>Keep trading?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

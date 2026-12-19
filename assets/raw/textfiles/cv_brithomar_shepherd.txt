@@ -1,0 +1,336 @@
+<!-- Brithomar the Shepherd -->
+
+<xml>
+
+<!-- 'Tam's Sword', looking for the sword -->
+<start>
+<startCondition>STAGE_AVAILABLE 84 2</startCondition>
+<startGoto>GOT_CHICKEN</startGoto>
+</start>
+
+<!-- Tam Lin's Brooch', looking for the brooch -->
+<start>
+<startCondition>STAGE_AVAILABLE 85 2</startCondition>
+<startGoto>GOT_CHICKEN_2</startGoto>
+</start>
+
+<!-- 'The Engagement Ring', looking for the ring -->
+<start>
+<startCondition>STAGE_AVAILABLE 86 2</startCondition>
+<startGoto>RING</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1466 1</startCondition>
+<startGoto>TURN_IN_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1459 2</startCondition>
+<startGoto>TURN_IN_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1459 0</startCondition>
+<startGoto>OPEN_SECOND</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1466</startCondition>
+<startGoto>OPEN_QUEST_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 84</startCondition>
+<startGoto>GOT_CHICKEN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 85</startCondition>
+<startGoto>GOT_CHICKEN_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 86</startCondition>
+<startGoto>RING</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1466</startCondition>
+<startGoto>CURRENT_THIRD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1459 3</startCondition>
+<startGoto>CURRENT_SECOND_TO_DRUID</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1459 1</startCondition>
+<startGoto>CURRENT_SECOND_TO_BEARS</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I'm a shepherd, so I'm used to wandering the land. Sometimes I see strange things.\n\nYou know what the damndest thing about all these Fae is? I used to like the fact that it was only me who saw them, when I was in the quieter, wilder parts of the world. Now all my experiences seem... ordinary.\n\nStill, you don't want to be on the wrong side of a Fae with a bow. That's why I'm here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>You should go and talk to [00CC00]Janet Kelso[-]. She's just across the field to the west and she'll know more about this [00CC00]Tam Lin[-] character than anyone.\n\nAfter all, by all accounts it was her that found the fellow floating face down in the stream in the first place.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN</lineTag>
+<lineText>If you want to see a Red Imp, you should head over to the southern road. Just cross the bridge over the stream here, then turn left at the windmill. Be careful though, those imps can put up quite a fight. And remember, Red Imps are born of the fire element, so they are resistant to heat-based damage.\n\nGood luck in your search, [race].</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 84 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction>STAGE_COMPLETE 84 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 84 2</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN_2</lineTag>
+<lineText>You don't very often see Fae with shields - too cumbersome for them to be able to carry around when they're flying, perhaps.\n\nI saw one going into the Fae Grove earlier today though, a way down the road south of here. How unusual.\n\nGood luck in your search, [race].</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 85 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction>STAGE_COMPLETE 85 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 85 2</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>RING</lineTag>
+<lineText>I saw Blue Imp today following a bright blue Fae with red hair. Maybe they're friends, or perhaps the imp is the Fae's pet? Very strange creatures, I'm sure.\n\nNow I know a thing or two about Fae. A Fae like that is known as a [FF3300]Glimmerwing Thief[-]. Apparently they like nothing better than stealing things from humans.\n\nGood luck in your search, [race].</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 86 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction>STAGE_COMPLETE 86 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 86 2</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>If [00CC00]Janet[-] thinks [00CC00]Tam Lin's[-] alright, it's good enough for me.\n\nI'm still worried about all these creatures that are causing us trouble though. The whole harvest will be ruined if we don't manage to sort it out soon.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SECOND</lineTag>
+<lineText>You've been sent by [00CC00]Pedrek the Druid[-], I expect. Am I right?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'm here for the grimoire.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SECOND</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_SECOND</lineTag>
+<lineText>Here for my grimoire, eh? Well, I found it on the road a few days ago. Full of all sorts of strange symbols and words that I can't make head nor tail of. Still, that Druid's not seeing it 'til him - or you - have done me a favour first.\n\nTell you what, slay five [FF3300]Frenzied Bears[-] for me, and I'll lend my grimoire to your druid friend.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Frenzied Bears?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_BEARS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the bears.</choiceText>
+<choiceAction>STAGE_COMPLETE 1459 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_BEARS</lineTag>
+<lineText>For a while now, the bears that roam the road north of here have been getting increasingly territorial, attacking anyone who comes close to them and I need to move my herd around, but there's nowhere we can go without being attacked.\n\nThe [FF3300]Frenzied Bears[-] are the worst of them, mind. They're vicious beasts, and without them this area would be a lot safer.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1459 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_SECOND</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 1459 0</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SECOND</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_SECOND</lineTag>
+<lineText>Have you slain the [FF3300]Frenzied Bears[-], [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 1459 2</choiceAction>
+<choiceGoto>TURN_IN_SECOND_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_SECOND_2</lineTag>
+<lineText>Then you have my thanks. I may risk moving my flock to a new pasture outside the village now, though the other bears in these parts still make it quite dangerous.\n\nIn any case, you can go and tell [00CC00]Pedrek the Druid[-] that I'll lend him my copy of [FFFF33]Falgren's Grimoire[-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll tell him that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SECOND_TO_BEARS</lineTag>
+<lineText>I need you to slay five [FF3300]Frenzied Bears[-].\n\nYou can find them on the road north of here, though you may have to defeat some other bears in the area before the [FF3300]Frenzied Bears[-] will make their presence known.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat the bears.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SECOND_TO_DRUID</lineTag>
+<lineText>What are you waiting for, [class]?\n\nGo and tell [00CC00]Pedrek the Druid[-] that I'll lend him my copy of [FFFF33]Falgren's Grimoire[-].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll tell him that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_THIRD</lineTag>
+<!--<lineText>I'm glad to see you, [name]. Once again, I need your help. I've been speaking to Elwen the Scholar, and she tells me that the reason for the boars being crazy is that they've been eating Toxic Toadstools placed in their territory by the faeries! Well, normally I'm the type to say live and let live, but this has got to stop!</lineText>-->
+<lineText>It's good to see you, [name]. I'm in need your help, as it happens.\n\n[00CC00]Elwen the Scholar[-] tells me that the reason for the bears becoming frenzied is that they've been eating magical Toxic Toadstools planted in their territory by the Imps!\n\nNormally I'm the type to say live and let live, but this has got to stop!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Fearsome Fungus</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_THIRD_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_THIRD_2</lineTag>
+<!--<lineText>I want you to gather five of those Toxic Toadstools and bring them back to me. Oh, and be sure not to eat any yourself - after seeing that effect they have on the boars, who knows what they'll do to you! Will you help?</lineText>-->
+<lineText>Those imps are here to wreak destruction. To sort this problem is to pick those toadstools right back up from where they've been planted.\n\nCould you pick ten [FFFF33]Toxic Toadstools[-] and bring them back to me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the toadstools.</choiceText>
+<choiceAction>QUEST_ADD 1466</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_THIRD</lineTag>
+<lineText>I'm glad to see you've returned, [name].\n\nDo you have the [FFFF33]Toxic Toadstools[-]? I hope you didn't eat any!</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, please take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1466 1</choiceAction>
+<choiceGoto>TURN_IN_THIRD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_THIRD_2</lineTag>
+<!--<lineText>Thank you. With these toadstools out of reach of the boars' hungry mouth, they should calm down before too long. It's only a matter of time before some troublesome faerie plants some more, I suppose, but we'll deal with that when the time comes. For now, [name], farewell.</lineText>-->
+<lineText>My thanks, [name]. With these toadstools out of reach of the bears' hungry mouths, they should calm down before too long.\n\nIt's only a matter of time before some troublesome imps plant some more, I suppose, but we'll deal with that when the time comes. For now, [name], farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_THIRD</lineTag>
+<lineText>I need you to gather ten [FFFF33]Toxic Toadstools[-] for me - you can find them growing on the road north of here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the toadstools.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_THIRD</lineTag>
+<lineText>With the [FFFF33]Toxic Toadstools[-] out of reach of the bears' hungry mouths, they should calm down before too long.\n\nIt's only a matter of time before some troublesome imps plant some more, I suppose, but we'll deal with that when the time comes. For now, [name], thank you, and farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

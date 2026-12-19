@@ -1,0 +1,155 @@
+<xml>
+
+<!-- Gwen the Gossip -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+
+
+<start>
+<startCondition>QUEST_COMPLETE 2449</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 2449 1</startCondition>
+<startGoto>DONE_WOLF</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2449</startCondition>
+<startGoto>CURRENT_CACHE</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition>STAGE_AVAILABLE 2449 0</startCondition>
+<startGoto>CURRENT_WOLF</startGoto>
+</start>
+-->
+
+<start>
+<startCondition>QUEST_AVAILABLE 2449</startCondition>
+<startGoto>OPEN_WOLF</startGoto>
+</start>
+
+
+
+<!-- Matthew Test Quest -->
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>If I am here things have gone wrong!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Whoops!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WOLF</lineTag>
+<lineText>Hi, [class]. My name is Gwen the Gossip and I'm a hive of information but those damn Scrawny Grey Wolves keep killing off all my sources.\n\nYou wouldn't be a dreamboat and go and defeat some of them for me and also collect some Cargo Caches, they're full of juicy news?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Matthew Test Quest!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nope, not interested!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WOLF_2</lineTag>
+<lineText>Those wolves are really voracious and love chewing on my sources of information.\n\nI need you to defeat five Scrawny Grey Wolves who can be found to the south of Highshore village and then collect two Cargo Caches which are in the corn field to the east of the village.\n\nThen come back to me and I'll reward you.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider it done!</choiceText>
+<choiceAction>QUEST_ADD 2449</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_WOLF</lineTag>
+<lineText>You look a little bloody, [name].\n\nDid you defeat those Scrawny Grey Wolves?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>That I did!</choiceText>
+<choiceAction>STAGE_COMPLETE 2449 2</choiceAction>
+<choiceGoto>END_WOLF</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_WOLF</lineTag>
+<lineText>Then I shower you with kisses my hero, all the new news and gossip will come staright to me.\n\nI'll be the source of all the bits of information you never wanted to know.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Great, I Guess!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You can come back as many times as you want, [name], I'm simply not interested in your plain old hero gossip.\n\nBut did you hear about Farmer Moffat...</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm off!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_WOLF</lineTag>
+<lineText>I need you to defeat five Scrawny Grey Wolves who can be found to the south of Highshore village.\n\nThen come back to me and I'll reward you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Consider them gone!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CACHE</lineTag>
+<lineText>I need you to defeat five Scrawny Grey Wolves who can be found to the south of Highshore village and then collect two Cargo Caches which are in the corn field to the east of the village.\n\nThen come back to me and I'll reward you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Consider them gone!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+
+</xml>

@@ -1,0 +1,76 @@
+<!-- Roy the Wig Seller -->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 6000</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_NO_MONEY</lineTag>
+<lineText>Dear me. My wigs are high quality expensive items and far more than you can afford. Come back when you have at least 6000 gold.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<!--<lineText>A life of adventure can be very tough on the hair, but wigs aren't just for the follicly-challenged - they're also perfect for those who want a glamourous change of style! I can only carry ten wigs at a time, but every time an item is purchased I'll fetch another from my store.</lineText>-->
+<lineText>Good day, adventurer. Your coin purse looks fat enough to try one of my fine wigs. Why not change your appearance and make your friends and enemies jealous of your finery? I can only carry ten wigs at a time, but every time an item is purchased I'll fetch another from my store.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Men's Wigs</choiceText>
+<choiceAction>SHOP 11002</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Women's Wigs</choiceText>
+<choiceAction>SHOP 11003</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Do I wear a wig, you say? Well... ah... no, of course not! I've always been blessed with these beautiful black locks! Now make sure to check back often, I'm always getting in fresh stock and you never know what you might find.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

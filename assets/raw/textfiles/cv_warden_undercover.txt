@@ -1,0 +1,333 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 510</startCondition>
+<startCondition>QUEST_COMPLETE 94</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 510</startCondition>
+<startCondition>QUEST_CURRENT 94</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 510</startCondition>
+<startCondition>QUEST_NOT_CURRENT 94</startCondition>
+<startCondition>QUEST_NOT_COMPLETE 94</startCondition>
+<startGoto>CURRENT_WARDENS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 510 1</startCondition>
+<startGoto>ENEMY_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 510</startCondition>
+<startGoto>CURRENT_DAGGER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 510</startCondition>
+<startGoto>GOT_ITEMS_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 509 1</startCondition>
+<startGoto>GOT_ITEMS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 509</startCondition>
+<startGoto>CURRENT_BURDOCK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 509</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Be careful, [class]! Across the river lurk powerful [FF3300]Chaos Wraiths[-] - these creatures cannot be defeated!\n\nMy friend Aedan tried to fight it, but a Chaos Aura surrounds these creatures, protecting it from damage. The beasts cut poor Aedan down as if he were nothing.\n\nIf the [FF3300]Chaos Wraiths[-] cross the stream, all our lives will be forfeit. I would ask for your help, but you'd have to be at least level 55 before you could aid me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Be careful, [class]! Across the river lurk powerful [FF3300]Chaos Wraiths[-]! My friend Aedan tried to fight it, but a Chaos Aura surrounds these creatures, protecting it from damage. It cut Aedan down as if he were nothing and his life now hangs in the balance.\n\nI need your help in saving the life of my friend, then ridding Stonevale of these unnatural terrors.. If the [FF3300]Chaos Wraiths[-] cross the stream, all our lives will be forfeit.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Chaos in Stonevale</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>[FFFF33]Burdock[-] plants grow around and about this village and I can make a salve to treat Aedan's injuries with the leaves.\n\nPlease collect three [FFFF33]Burdock[-] plants and bring them back to me. In the meantime, I will search for a way to breach the Chaos Aura that surrounds those [FF3300]Chaos Wraiths[-].\n\nWill you help me?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Chaos Aura?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAOS_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the Burdock.</choiceText>
+<choiceAction>QUEST_ADD 509</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help you now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS</lineTag>
+<lineText>I'm glad to see you again, [class]. Aedan's skin has turned a sickly shade, and I fear he will not last much longer.\n\nDo you have the [FFFF33]Burdock[-]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here you are.</choiceText>
+<choiceAction>STAGE_COMPLETE 509 1</choiceAction>
+<choiceGoto>GOT_ITEMS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_2</lineTag>
+<lineText pageNext="Do you have such an item?">Oh, thank you! I'll make this into a healing salve for Aedan right away. I had a chance to look at my books of lore and I found something interesting.\n\nIt is written that long ago, the gods would bless the weapons and armour of their chosen champions. Only these items were effective against the Chaos Aura, and could be identified by the soft glow that radiated from them.</lineText>
+
+<lineText>It so happens that I do - an ancient dagger that I bought from an adventurer some years ago.\n\nThis Ceremonial Dagger used to be just an ordinary weapon, blunted and dirtied by the passage of time, but of late it has also begun to exude a spiritual energy - surely a sign that this weapon has been blessed by the gods.\n\nI think you were meant to have this dagger, [name]. Please, take it.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Ceremonial Dagger</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_ITEMS_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_ITEMS_3</lineTag>
+<lineText>The Ceremonial Dagger I gave you is blessed by the gods, and deals Divine Damage to enemies imbued with a Chaos Aura.\n\nEquip the weapon, [name], and rid us of the [FF3300]Chaos Wraiths[-] that lurks south of the stream. When you return, I will reward you with some of my valuable books of lore.\n\nWill you defeat a [FF3300]Chaos Wraith[-]?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Divine Damage?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DIVINE_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the Wraith</choiceText>
+<choiceAction>QUEST_ADD 510</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help you now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ENEMY_DEAD</lineTag>
+<lineText>I'm glad to see you've returned safely, [name].\n\nHave you defeated a [FF3300]Chaos Wraith[-]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 510 1</choiceAction>
+<choiceGoto>ENEMY_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ENEMY_DEAD_2</lineTag>
+<lineText>Thank the gods - I am glad you came to our aid when you did. Please accept these books as a reward - a Book of Alteration and a Book of Rebirth, among the most valuable tomes in my collection.\n\n Although Stonevale is safe for now, I fear that the appearance of a creature imbued with the Chaos Aura bodes ill for our lands.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Who can help?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ENEMY_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ENEMY_DEAD_3</lineTag>
+<lineText>[00CC00]Sweyn the Messenger[-], here in Stonevale, works for the Wardens. He's been looking for a brave [class] to help the Wardens in an important quest.\n\nIf you haven't done so already, you should go and speak to him. I will stay here with Aedan until he is fully healed.\n\nFarewell, [name], and thank you once more for your aid.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BURDOCK</lineTag>
+<lineText>Aedan tried to fight the [FF3300]Chaos Wraiths[-], but a Chaos Aura surrounds the creature, protecting it from damage. The beast cut poor Aedan down as if he were nothing.\n\nI need you to collect three [FFFF33]Burdock[-] plants and bring them back to me so I can make a healing salve to treat Aedan's wounds. You can find [FFFF33]Burdock[-] growing in various places in this farm.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About the Chaos Aura.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAOS_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Burdock.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DAGGER</lineTag>
+<lineText>I have given you a Ceremonial Dagger that has been blessed by the gods, and deals Divine Damage to enemies imbued with a Chaos Aura.\n\nFind the weapon in your inventory, equip it, and use it to rid us of the [FF3300]Chaos Wraiths[-] that lurk south of the stream.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Divine Damage?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DIVINE_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do as you ask.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WARDENS</lineTag>
+<lineText>[00CC00]Sweyn the Messenger[-], here in Stonevale, works for the Wardens. He's been looking for a brave [class] to help the Wardens in an important quest.\n\nIf you haven't done so already, you should go and speak to him. Aedan and myself will be fine here, though I think we'll eventually move on to Lir's Reach - I don't think it's safe in Stonevale any more. Farewell, [name].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About the Chaos Aura.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAOS_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CHAOS_INFO</lineTag>
+<lineText pageNext="Where does it come from?">You can always tell a creature that is imbued with the power of chaos by the 'Chaos Aura' effect that it carries. Creatures imbued with the power of Chaos are resistant to conventional attacks - you'll find that most of your weapons and spells are less effective against such foes.\n\nIn addition, creatures with a Chaos Aura deal Chaos Damage, against which regular armour offers little protection.</lineText>
+
+<lineText>It is said that in ancient times [FF33CC]The Morrigan[-], goddess of chaos, would imbue her greatest allies with a portion of her power that surrounded them like a dark fog.\n\n[FF33CC]The Morrigan[-] was defeated during the ancient wars with the gods, though, so how the Chaos Aura that we see now has come about, and why it has appeared at this particular time, I cannot say.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 509</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 509</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_BURDOCK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 509</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About Divine Damage.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DIVINE_INFO</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DIVINE_INFO</lineTag>
+<lineText>In ancient times, the gods singled out mortal heroes and placed a portion of their power into their weapons and armour, blessing weapons with Divine Damage that could breach the protection of [FF33CC]The Morrigan's[-] Chaos Aura, and granting armour the ability to resist the Chaos Damage dealt by such foes.\n\nSome of these items still exist today - the Ceremonial Dagger that I gave you is one, though in time you may gain others.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 510</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_ITEMS_3</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 510</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DAGGER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 510</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 94</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 94</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_WARDENS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 510</choiceCondition>
+<choiceCondition>QUEST_CURRENT 94</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 94</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 510</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 94</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 94</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I'm going to look after Aedan until he recovers. We are safe from the [FF3300]Chaos Wraiths[-] now, thanks to you, but who knows what else might be lurking out there in the wilderness beyond this farm.\n\nWhen Aedan is well enough to travel, we may head for Lir's Reach, where such creatures as [FF3300]Chaos Wraiths[-] do not roam.\n\nMay fortune smile upon you on your travels, [name].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About the Chaos Aura.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CHAOS_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

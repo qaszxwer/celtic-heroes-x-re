@@ -1,0 +1,172 @@
+<!-- Warding Statue -->
+
+<xml>
+
+<start>
+<startCondition>HAS_ABILITY 22</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 294</startCondition>
+<startGoto>DONE_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 294</startCondition>
+<startGoto>GOT_GEMS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 294</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>This statue is dedicated to Gofannon, god of blacksmithing. There is something special about this statue, but you lack the experience to say what. Return when you are level 15, and the purpose of the statue will become clear.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>This statue is dedicated to Gofannon, god of blacksmithing. The statue is ancient, and likely predates the mine it now stands in. The symbol of the forge of Gofannon is carved into the rock of the statue. Five small hollows in the rock show where gems should adorn the symbol.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 294</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Favour of Gofannon</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>You examine the statue closely. The first hollow looks like a Jasper would fit in it. The second could hold an Agate. The third, a Bloodstone. The fourth, an Amber, and the fifth, a Tiger's Eye. Below the carving is the faded inscription: "The favoured gems of Gofannon." You wonder whether you should seek out the gems.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I want to do it.</choiceText>
+<choiceAction>QUEST_ADD 294</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_GEMS</lineTag>
+<lineText>The symbol of the forge of Gofannon, god of blacksmithing, is carved into the rock of this statue. Five small hollows in the rock show where gems should adorn the symbol. The first hollow looks like a Jasper would fit in it. The second could hold an Agate. The third, a Bloodstone. The fourth, an Amber, and the fifth, a Tiger's Eye. Below the carving is the faded inscription: "The favoured gems of Gofannon."</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 294 5</choiceCondition>
+<choiceCondition>HAVE_ITEM 15043 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 15044 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 15045 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 15046 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 15047 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Make an offering.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GOT_GEMS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_GEMS_2</lineTag>
+<lineText>Are you sure you want to offer the treasures to Gofannon?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 294 5</choiceCondition>
+<choiceCondition>HAVE_ITEM 15043 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 15044 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 15045 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 15046 1</choiceCondition>
+<choiceCondition>HAVE_ITEM 15047 1</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Yes, make the offering.</choiceText>
+<choiceAction>STAGE_COMPLETE 294 5</choiceAction>
+<choiceAction>LEARN_ABILITY 22 0</choiceAction>
+<choiceGoto>GOT_GEMS_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No, not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_GEMS_3</lineTag>
+<lineText>Leaving the offering at the statue's feet, you become suddely aware of a force within you. A fire, rekindled, that will enable you to ignore the worst slights your enemies may throw at you. You feel powerful, vigourous, able to take on the world.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_QUEST</lineTag>
+<lineText>You place your offering at the statue's feet. As you look upon the statue, you feel the favour of the goddess begin to manifest itself.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction>LEARN_ABILITY 22 0</choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have already gained the favour of Gofannon.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

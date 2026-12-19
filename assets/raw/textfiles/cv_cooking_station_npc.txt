@@ -1,0 +1,73 @@
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<xml>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 2927</startCondition>
+<startGoto>OPEN_COOK</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN_NOT_COOK</lineTag>
+<lineText>You have not yet trained to cook.\n\nPay a visit to [00CC00]Gideon Ramsford[-] here in the Tavern, and follow his instructions to begin your journey in the culinary arts.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_COOK</lineTag>
+<lineText>The oven radiates a powerful heat, even from this distance. It would be wise to take care not to burn yourself if you intend on making use of it.\n\nWhat would you like to do?</lineText>
+<choice>
+<choiceOptions>[CS]</choiceOptions>
+<choiceText>Start Cooking!</choiceText>
+<choiceAction>COOKING 221</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

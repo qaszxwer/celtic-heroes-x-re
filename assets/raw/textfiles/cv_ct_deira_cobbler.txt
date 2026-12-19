@@ -1,0 +1,75 @@
+<!-- Deira the Cobbler -->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 1000</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_NO_MONEY</lineTag>
+<lineText>Oh dear, someone's fallen on hard times, haven't they? I'm afraid there's not much point looking at what I have to sell unless you've 1000 gold or more, but Bogan the Ragged sells all sorts of things for those on a budget. A very tight budget. You can find him to the east of here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>Greetings, friend. You look like you've walked many miles in your time. Why not treat yourself to some new footwear? I've got a range of stock, and I pride myself in only stocking items that are both comfortable and fashionable.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Men's Shoes</choiceText>
+<choiceAction>SHOP 1017</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Women's Shoes</choiceText>
+<choiceAction>SHOP 1018</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>I hope I'll see you again when your path leads back to Farcrag Castle, [name]. You never know when I might have some new stock in!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

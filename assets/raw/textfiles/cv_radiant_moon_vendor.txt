@@ -1,0 +1,40 @@
+<xml>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome [name]. Have a spare Moon Mask? Trade your lesser colors for rarer ones, Champion. Even VFX masks may be earned - by offering normal masks of matching color and a few [99CCFF]Harvest Coins[-]. A special token shaped by starlight and forged in the glow of the harvest season.</lineText>
+
+
+    <choice>
+    <choiceOptions>[TVB]</choiceOptions>
+    <choiceText>Moon and Wraithlight Moon Masks</choiceText>
+    <choiceAction>TOKENVENDOR 646</choiceAction>
+    <choiceGoto>AFTER</choiceGoto>
+    </choice>
+        
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Goodbye</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>-1</choiceGoto>
+    </choice>
+</line>
+
+
+
+</xml>

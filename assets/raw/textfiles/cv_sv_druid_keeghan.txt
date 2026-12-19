@@ -1,0 +1,713 @@
+<!-- Keeghan Stewart -->
+ 
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2332 3</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2332</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2332</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2330 7</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2330</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2330 0</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2330</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2337</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2316 6</startCondition>
+<startGoto>DONE_FALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2316</startCondition>
+<startGoto>CURRENT_FALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2316</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2315 2</startCondition>
+<startGoto>DONE_BEAR</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2315 0</startCondition>
+<startGoto>NEXT_BEAR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2315</startCondition>
+<startGoto>CURRENT_BEAR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2315</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2334 6</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2334</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2334</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+
+<!-- Quest Lines -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hello, [class]. My name is Keeghan Stewart, a master druid of Cernunnos.\n\nYou appear to be a little lost and possibly you should be speaking to my colleague [00CC00]Ula Thistlethorn[-] or questing in Shalemont Ravine or even Lir's Reach.\n\nThese areas may have creatures for you to fight that are more appropriate to your power.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Bear Quest -->
+
+<line>
+<lineTag>NEXT_BEAR</lineTag>
+<lineText>Ah, [class]. I can sense you have been helping out my novitiate, Ula Thistlethorn, in the east of Stonevale.\n\nI was delighted to sense her presence when her amulet was returned and I know you were the brave hero who helped her, so well met.\n\nNow, I seem to be in a bit of bother myself.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Can I help?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_BEAR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_BEAR_2</lineTag>
+<lineText>There is a bear that is blocking my path to the west. I distracted it so some of our companions on the cart could escape but it is a powerful beast, corrupted by whatever has afflicted this land, and I can merely distract it and cannot defeat it.\n\nIt's name is [FFFF33]Mag Torach[-], "The Chasing Claw", and [FFFF33]if you defeat it[-] I can gather resources from Stonevale Farm and continue my research.\n\nWill you help?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Anything else?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_BEAR_3</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>NEXT_BEAR_3</lineTag>
+<lineText>You are as generous as you are brave, [name].\n\nThis bear is mighty and incensed by the rage that has corrupted Stonevale.\n\nIt resides to the west of here and often roams out of the deeper forest so it should be easy to find.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat Mag Torach.</choiceText>
+<choiceAction>STAGE_COMPLETE 2315 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_BEAR</lineTag>
+<lineText>I can sense that Mag Torach has been driven back from the path, [name].\n\nThough I abhor natures bounty being damaged I understand the corruption in the land has changed the creatures dramatically.\n\nNow, there are a couple of other things you could do for me if you have the time?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What can I help with?</choiceText>
+<choiceAction>STAGE_COMPLETE 2315 2</choiceAction>
+<choiceGoto>OPEN_LADY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Meeting a Lady -->
+
+<line>
+<lineTag>OPEN_LADY</lineTag>
+<lineText>When the cart was raided I escaped with a lady called [00CC00]Ginessa of the Tor[-] and her retinue.\n\nI would like you to check on the lady.</lineText>
+<choice>
+<choiceAction>QUEST_NOT_CURRENT 2337</choiceAction>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Meeting a Lady?</choiceText>
+<choiceAction>QUEST_ADD 2337</choiceAction>
+<choiceGoto>OPEN_LADY_2</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_LADY_2</lineTag>
+<lineText>Ginessa and her retinue escaped into the Stonevale Village when I distracted Mag Torach.\n\n[FFFF33]I've heard she is now near the lake bridge that crosses the river to the windmill.[-]\n\nHowever as we ran I dropped my book of ballads and as I turned saw one of those loathsome imps tearing it apart.\n\nWould you also be able to seek out the pages of a specific ballad for me?</lineText>
+<choice>
+<choiceAction>QUEST_NOT_CURRENT 2316</choiceAction>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Ballad of the Fall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll speak to Ginessa first.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Repeatable Balld Hunt and Mephetic Mushrooms -->
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>Ah, [name], glad you are back. Can you help me or can I aid you?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2316</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Ballad of the Fall</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2316</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2316 6</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Ballad Pages.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_FALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2316 6</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here are the pages</choiceText>
+<choiceAction>STAGE_COMPLETE 2316 6</choiceAction>
+<choiceGoto>DONE_FALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2334</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Ballad Hunt</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HUNT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2334</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2334 6</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Ballad Pages.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_FALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2334 6</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Here are the pages</choiceText>
+<choiceAction>STAGE_COMPLETE 2334 6</choiceAction>
+<choiceGoto>DONE_FALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2332</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Mephitic Management</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MUSHROOM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2332</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2332 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Finding Mushrooms.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_MUSHROOM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2332 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Mushrooms.</choiceText>
+<choiceAction>STAGE_COMPLETE 2332 3</choiceAction>
+<choiceGoto>DONE_MUSHROOM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2330 0</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The Imps in Stonevale.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_STEEL_START</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2330</choiceCondition>
+<choiceCondition>STAGE_COMPLETE 2330 0</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2330 7</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Corruption in the South.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_STEEL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2330 7</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Bloodgrove Druids.</choiceText>
+<choiceAction>STAGE_COMPLETE 2330 7</choiceAction>
+<choiceGoto>NEXT_STEEL_END</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2337</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Ginessa?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_LADY_1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2315</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What You've discovered.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I don't think so.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Ballad Quests -->
+
+<line>
+<lineTag>OPEN_FALL</lineTag>
+<lineText>Well, [name]. One song seems to resonate with the events happening in Stonevale at the moment.\n\nIt is called the Ballad of the Fall, yet I kept the book as a memento of my youth and cannot remember the story well.\n\nThis corruption here reminds me of the lyrics and I really want to read it again, in the hopes that it will help.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'll get the pages.</choiceText>
+<choiceAction>QUEST_ADD 2316</choiceAction>
+<choiceGoto>OPEN_FALL_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FALL_2</lineTag>
+<lineText>You will. That is marvellous, [name], you are a true hero of honour.\n\nThe imps will not know the value of the pages, trading them between their number to try and make profit.\n\nIt may take a while but I sense that Imp [FF3300]Denchiefs[-] and [FF3300]LairLords[-] will have a much higher chance of having them than the basic troops, so you should seek those enemies as a priority.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Which imps have verses?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FALL_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll hunt them out.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FALL_3</lineTag>
+<lineText>The [FFFF33]First[-] and [FFFF33]Second Verses[-] can be found on the [FF3300]Sleatskean Imps[-] all across Stonevale, The [FFFF33]Third Verse[-] is only found on [FF3300]Sleatskean Renders[-], [FF3300]Mastermages[-], [FF3300]Denchiefs[-] and [FF3300]Lairlords[-].\n\nThe [FFFF33]Fourth[-] and [FFFF33]Fifth Verses[-] can be found on the [FF3300]Inferno Imps[-] all across Stonevale, The [FFFF33]Sixth Verse[-] is only found on [FF3300]Inferno Renders[-], [FF3300]Mastermages[-], [FF3300]Denchiefs[-] and [FF3300]Lairlords[-].\n\nThen return to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll hunt them out.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FALL</lineTag>
+<lineText>Many thanks, [name]. I sensed you had the pages I was looking for. It is only when we lose the things of our youth that we realise how much they mean to us.\n\nCome back to me tomorrow to seek another ballad from my book or please ask me anything else that puzzles you.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What have you found out?</choiceText>
+<choiceGoto>OPEN_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HUNT</lineTag>
+<lineText>Well, [name]. There were many other ballads in my book and it would be great to retrieve them all.\n\nAs I kept the book as a memento of my youth and cannot remember the stories well and as with anything from your youth, once lost you yearn for its return.\n\nWill you get more ballad pages for me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the pages.</choiceText>
+<choiceAction>QUEST_ADD 2334</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Mushroom Quest -->
+
+
+<line>
+<lineTag>OPEN_MUSHROOM</lineTag>
+<lineText>Glad to see you back, [name]. You were a great help to me before so perhaps I can help you now.\n\nI know you plan to challenge [FF3300]Grak Vileshank[-] and his [FF3300]Mephitic Imps[-] and I may be able to create a Nostrum which will help.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>A Nostrum?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MUSHROOM_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MUSHROOM_2</lineTag>
+<lineText>[FF3300]Grak Vileshank[-] and his [FF3300]Mephitic Imps[-] use poison on their weapons and spells. Nasty toxins that can cause you great harm.\n\nYou may be able to protect yourself already but if not I can make a Nostrum, a special potion, which will counter some of the effects of the poison if you gather some blue mushrooms for me.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Mephetic Imps.</choiceText>
+<choiceGoto>INFO_MEPHETIC_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Mephitic Management</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MUSHROOM_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_MUSHROOM_3</lineTag>
+<lineText>I need [FFFF33]Three Sapphire Mushrooms[-], which grow around the whole of Stonevale and should be easy to find. [FFFF33]Two Cerulean Mushrooms[-], which only grow in the northern expanse of Stonevale and just [FFFF33]One Beryl Mushroom[-], which only grow on the north side of the northern expanse.\n\nOnce you have them all return to me and I will create this [FFFF33]Nostrum[-] for you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the Mushrooms.</choiceText>
+<choiceAction>QUEST_ADD 2332</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MUSHROOM</lineTag>
+<lineText>You have returned with the mushrooms, [name]? I'm delighted to create a Nostrum for you and can do so once a day.\n\nSo if you collect more mushrooms I can make more [FFFF33]Nostrum[-] for you on a daily basis.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction>STAGE_COMPLETE 2332 3</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Blood and Steel -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[FF33CC]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>NEXT_STEEL_START</lineTag>
+<lineText>Hello, [name]. Good to see you back but I'll warrant the look on your face isn't anything to smile about.\n\nHow can I help you?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Leigh MacLeod sent me.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_STEEL_START_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_STEEL_START_2</lineTag>
+<lineText>Ah, yes, the corruption, [name]. This dark grasp of evil is spreading from a point in the south of Stonevale and I need to gather more information of the instigators of this crime against nature.\n\nUla Thistlethorn taught you the [00CC00]Natural Divination skill[-] and I need you to use that to gather more information from the perpatrators.\n\nMy spirit will be with you so I see what you see but first go to [00CC00]Venetia Ross[-] at the [00CCFF]Southern Dales Leystone[-] who will call out your targets.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Right then. I'm off.</choiceText>
+<choiceAction>STAGE_COMPLETE 2330 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_STEEL_END</lineTag>
+<lineText>[FF3300]Bloodgrove Druids[-] are the source of this corruption but they are being controlled.\n\nThe scales clear from my eyes as I see that the [FF3300]Blackstone Cabal[-] are the ones who are manipulating these druids; seeping their poison into the very heart of that culture and twisting it to evil. To serve [FF33CC]Crom's[-] hand.\n\nIt's time to put a stop to this.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXT_STEEL_END_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NEXT_STEEL_END_2</lineTag>
+<lineText>The ritual they are performing needs to be stopped!\n\nIndeed, [name], by shattering their ritual, breaking their resolve and striking back against the [FF3300]Blackstone Cabal[-] both Ula, the Druids of Danu and myself can start cleaning up the 'vale and ensuring that peace will once again reign in its leafy glades.\n\nI have faith in you, [name]. Come back if you need my help!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks Keeghan.</choiceText>
+<choiceAction>STAGE_COMPLETE 2330 7</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current Quest Info -->
+
+<line>
+<lineTag>CURRENT_BEAR</lineTag>
+<lineText>The bears name is [FFFF33]Mag Torach[-], "The Chasing Claw", and [FFFF33]I need you to defeat it[-] so I can gather resources and continue my research.\n\nIt is mighty and incensed by the rage that has corrupted Stonevale. It resides to the west of here and comes out of the woods quite often.\n\nReturn to me once it has been driven back.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Indeed.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LADY</lineTag>
+<lineText>[00CC00]Ginessa of the Tor[-] can be [FFFF33]found in Stonevale Village, on the east side of the lake bridge[-].\n\nYou should talk to her and see if there is any way you can offer assistance.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll seek her out.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LADY_1</lineTag>
+<lineText>[00CC00]Ginessa of the Tor[-] can be [FFFF33]found in Stonevale Village, on the east side of the lake bridge[-].\n\nYou should talk to her and see if there is any way you can offer assistance.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll seek her out.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FALL</lineTag>
+<lineText>The [FFFF33]First[-] and [FFFF33]Second Verses[-] can be found on the [FF3300]Sleatskean Imps[-] all across Stonevale, The [FFFF33]Third Verse[-] is only found on [FF3300]Sleatskean Renders[-], [FF3300]Mastermages[-], [FF3300]Denchiefs[-] and [FF3300]Lairlords[-].\n\nThe [FFFF33]Fourth[-] and [FFFF33]Fifth Verses[-] can be found on the [FF3300]Inferno Imps[-] all across Stonevale, The [FFFF33]Sixth Verse[-] is only found on [FF3300]Inferno Renders[-], [FF3300]Mastermages[-], [FF3300]Denchiefs[-] and [FF3300]Lairlords[-].\n\nThen return to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the pages.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>CURRENT_STEEL</lineTag>
+<lineText>You should go and speak to [00CC00]Venetia Ross[-] at the [00CC00]Southern Dales Leystone[-] and follow her instructions.\n\nYou'll need to use the [00CC00]Natural Divination skill[-] Ula Thistlethorn taught you and then I shall see what you see and explain things on your return.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Venetia.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MUSHROOM</lineTag>
+<lineText>I need [FFFF33]Three Sapphire Mushrooms[-], which grow around the whole of Stonevale and should be easy to find. [FFFF33]Two Cerulean Mushrooms[-], which only grow in the northern expanse of Stonevale and just [FFFF33]One Beryl Mushroom[-], which only grow on the north side of the northern expanse.\n\nOnce you have them all return to me and I will create this [FFFF33]Nostrum[-] for you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find the mushrooms.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Information -->
+
+<line>
+<lineTag>OPEN_INFO</lineTag>
+<lineText>What would you like to know about?</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2316</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Ballad of the Fall.</choiceText>
+<choiceGoto>INFO_FALL_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>The Fall.</choiceText>
+<choiceGoto>INFO_FALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2331</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Mephetic Imps.</choiceText>
+<choiceGoto>INFO_MEPHETIC</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_FALL</lineTag>
+<lineText>Ah, [name]. The Fall was our darkest hour, when [FF33CC]The Morrigan[-] cursed all the lands and seas across [FF33CC]Domhan[-], the whole world we know, with her chaos and evil.\n\nMankind struggled under her thrall and great Firbolg citadels, like Dunsekig, rose up to enforce the chaos and instill fear.\n\nIt was a terrible time, [FF33CC]The Age of Chaos[-], and I hope that those dark days never return. Yet I now worry that the darkness is looming again and the ballad may give me some clues to the corruption here.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_INFO</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_FALL_2</lineTag>
+<lineText>Verse: I call upon those bold and true to listen to my song,\n?Tis of The Fall of man, my dear, our battle with the throng.\nOf evil forces, risen up, from deep beneath the ground,\nThe Morrigan did lead them all, a curse upon mankind.\n\nChorus: Six heroes did gather, the bold and the strong,\nThey drew back the darkness so we could go on.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Second Verse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_FALL_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_FALL_3</lineTag>
+<lineText>Verse: Her offspring they had fooled the gods and left them deep asleep,\nSo they could spread their evil spell and cause mankind to weep.\nThey evil summoned from their camps bore banners of pitch black,\nWith sharpened bladed and leathered shield they planned a great attack.\n\nChorus: Six heroes did gather, the bold and the strong,\nThey drew back the darkness so we could go on.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Third Verse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_FALL_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_FALL_4</lineTag>
+<lineText>Verse: Whilst men did try to hold their place, the dark corruption spread,\nSpewed from the maw of chaos fiends, to leave their victims dead.\nThose of them who did not pass on, were soaked unto their pores,\nThey rose again, as savage brutes to drive mankind back more.\n\nChorus: Six heroes did gather, the bold and the strong,\nThey drew back the darkness so we could go on.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Fourth Verse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_FALL_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_FALL_5</lineTag>
+<lineText>Verse: Then to suppress the very spark of hope and beauty there,\nThe citadels of darkness rose, ensuring we were snared.\nThralled by the chaos on all sides mankind would surely pass,\nWhen Scathach raised her spear on high and said, ?this shall not last.?\n\nChorus: Six heroes did gather, the bold and the strong,\nThey drew back the darkness so we could go on.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Fifth Verse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_FALL_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_FALL_6</lineTag>
+<lineText>Verse: She gathered mighty heroes to her, five of each brave class,\nThey stormed the doors of Rath Parras, the palace of the gods.\nAwakening the giant lords who slumbered, poisoned there,\nThey looked upon the chaos, the destruction and despair.\n\nChorus: Six heroes did gather, the bold and the strong,\nThey drew back the darkness so we could go on.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Final Verse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_FALL_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_FALL_7</lineTag>
+<lineText>Verse: Nuada led them out to fight, Morrigan?s evil hoard,\nThe battle raged both night and day and fatigue was ignored.\nThen at the field of Magh Tuirhead, The Morrigan, was slain,\nAnd mankind did regain the world, our lifeblood shall remain.\n\nChorus: Six heroes did gather, the bold and the strong,\nThey drew back the darkness so we now go on.</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 2314</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_INFO</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_MEPHETIC</lineTag>
+<lineText>[FF33CC]Taranis[-] bathed a division of his imps were bathed in the Bogs of Nimheil, a terrible place wher the merest insect bite causes suppurating boils and the marsh itself is said to rot human flesh.\n\nThey came out different, not simply evil but filled with the bile of the bog and able to use it to poison their enemies.\n\nEven feared and shunned by their own kind they are evil incarnate and a dangerous foe.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_INFO</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_MEPHETIC_1</lineTag>
+<lineText>[FF33CC]Taranis[-] bathed a division of his imps were bathed in the Bogs of Nimheil, a terrible place wher the merest insect bite causes suppurating boils and the marsh itself is said to rot human flesh.\n\nThey came out different, not simply evil but filled with the bile of the bog and able to use it to poison their enemies.\n\nEven feared and shunned by their own kind they are evil incarnate and a dangerous foe.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MUSHROOM_2</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

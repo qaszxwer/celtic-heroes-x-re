@@ -1,0 +1,110 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 466</startCondition>
+<startGoto>OPEN_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 466</startCondition>
+<startGoto>OPEN_DURING</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN_BEFORE</lineTag>
+<lineText>As you draw closer, Snappy wags his tail enthusiastically.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Pet Snappy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEFORE_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave Snappy alone.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BEFORE_2</lineTag>
+<lineText>Snappy rolls onto his back, and you scratch the soft scales of his belly, eliciting soft, happy noises from the creature.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave Snappy alone.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DURING</lineTag>
+<lineText>Snappy is hungry and agitated, bouncing around on his hind legs.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Pet Snappy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DURING_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave Snappy alone.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DURING_2</lineTag>
+<lineText>As you bend down to scratch his head, Snappy springs forward and latches onto your hand with his sharp teeth! You manage to free yourself and quickly back off, nursing your hand - now you know where Snappy got his name from!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave Snappy alone.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_AFTER</lineTag>
+<lineText>After eating his fill of the Cave Moths you captured, Snappy is contented and docile.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Pet Snappy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_AFTER_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave Snappy alone.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_AFTER_2</lineTag>
+<lineText>Snappy wags his tail a little, and allows you to pat him on the head before curling up on the ground to rest.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave Snappy alone.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

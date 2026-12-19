@@ -1,0 +1,113 @@
+<xml>
+
+<!--Comment -->
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Welcome [name]. I sell a range of items for [FFFF33]Silver Jolly Jingles[-] and [FFFF33]Golden Jolly Jingles[-] which can be retrieved by defeating special seasonal mobs across Lir's Reach, Shalemont Ravine, Stonevale and Otherworld. Collect some [FFFF33]Jolly Jingles[-] to get one step closer to a rare piece of fashion or valuable item.</lineText>
+	
+	<choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Exchange Jolly Jingles</choiceText>
+    <choiceAction>TOKENVENDOR 700</choiceAction>
+    <choiceGoto>AFTER</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[P]</choiceOptions>
+    <choiceText>Golden Jolly Jingle Shop</choiceText>
+    <choiceAction></choiceAction>
+    <choiceGoto>GOLDEN_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[P]</choiceOptions>
+    <choiceText>Silver Jolly Jingle Shop</choiceText>
+    <choiceAction></choiceAction>
+    <choiceGoto>SILVER_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Goodbye.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>-1</choiceGoto>
+    </choice>
+
+</line>
+
+<!--GOLDEN SHOP -->
+
+ <line>
+    <lineTag>GOLDEN_SHOP</lineTag>
+    <lineText>Here you can find items that sell for [FFFF33]Golden Jolly Jingles[-], which can be retrieved by defeating seasonal mobs across Lir's Reach, Shalemont Ravine, Stonevale and Otherworld.</lineText>
+
+
+    <choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Seasonal Hats</choiceText>
+    <choiceAction>TOKENVENDOR 701</choiceAction>
+    <choiceGoto>GOLDEN_SHOP</choiceGoto>
+    </choice>
+    
+	<choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Seasonal Particle Fashion</choiceText>
+    <choiceAction>TOKENVENDOR 702</choiceAction>
+    <choiceGoto>GOLDEN_SHOP</choiceGoto>
+    </choice>
+
+	<choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Seasonal Novelty Weapons</choiceText>
+    <choiceAction>TOKENVENDOR 703</choiceAction>
+    <choiceGoto>GOLDEN_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Special Seasonal Shop</choiceText>
+    <choiceAction>TOKENVENDOR 704</choiceAction>
+    <choiceGoto>GOLDEN_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Return.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>OPEN</choiceGoto>
+    </choice>
+
+    </line>
+
+	<!--SILVER SHOP -->
+
+	<line>
+    <lineTag>SILVER_SHOP</lineTag>
+    <lineText>Here you can find items that sell for [FFFF33]Silver Jolly Jingles[-], which can be retrieved by defeating seasonal mobs across Lir's Reach, Shalemont Ravine, Stonevale and Otherworld.</lineText>
+
+
+    <choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Supply Shop Potions</choiceText>
+    <choiceAction>TOKENVENDOR 705</choiceAction>
+    <choiceGoto>SILVER_SHOP</choiceGoto>
+    </choice>
+    
+	<choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Supply Shop Elixirs</choiceText>
+    <choiceAction>TOKENVENDOR 706</choiceAction>
+    <choiceGoto>SILVER_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Return.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>OPEN</choiceGoto>
+    </choice>
+
+    </line>
+
+</xml>

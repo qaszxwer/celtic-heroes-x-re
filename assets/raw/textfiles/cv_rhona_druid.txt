@@ -1,0 +1,475 @@
+<!-- Rhona the Druid -->
+
+<xml>
+
+<!-- Meeting of the Minds -->
+
+<start>
+<startCondition>STAGE_AVAILABLE 2318 0</startCondition>
+<startGoto>CURRENT_MEETING</startGoto>
+</start>
+
+<!-- Quest is complete -->
+<start>
+<startCondition>QUEST_COMPLETE 80</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<!-- Killed Evil Druid -->
+<start>
+<startCondition>STAGE_AVAILABLE 80 9</startCondition>
+<startGoto>KILLED_MOB_9</startGoto>
+</start>
+
+<!-- On the way to kill Evil Druid -->
+<start>
+<startCondition>STAGE_AVAILABLE 80 8</startCondition>
+<startGoto>CURRENT_DRUID</startGoto>
+</start>
+
+<!-- Killed Unicorn -->
+<start>
+<startCondition>STAGE_AVAILABLE 80 7</startCondition>
+<startGoto>KILLED_MOB_7</startGoto>
+</start>
+
+<!-- On the way to kill Unicorn -->
+<start>
+<startCondition>STAGE_AVAILABLE 80 6</startCondition>
+<startGoto>CURRENT_UNI</startGoto>
+</start>
+
+<!-- Killed White Wisp -->
+<start>
+<startCondition>STAGE_AVAILABLE 80 5</startCondition>
+<startGoto>KILLED_MOB_5</startGoto>
+</start>
+
+<!-- On the way to kill White Wisp -->
+<start>
+<startCondition>STAGE_AVAILABLE 80 4</startCondition>
+<startGoto>CURRENT_WWISP</startGoto>
+</start>
+
+<!-- Killed blue Wisp -->
+<start>
+<startCondition>STAGE_AVAILABLE 80 3</startCondition>
+<startGoto>KILLED_MOB_3</startGoto>
+</start>
+
+<!-- On the way to kill blue Wisp -->
+<start>
+<startCondition>STAGE_AVAILABLE 80 2</startCondition>
+<startGoto>CURRENT_BWISP</startGoto>
+</start>
+
+<!-- Killed red Wisp --> 
+<start>
+<startCondition>STAGE_AVAILABLE 80 1</startCondition>
+<startGoto>KILLED_MOB_1</startGoto>
+</start>
+
+<!-- On the way to kill red Wisp -->
+<start>
+<startCondition>STAGE_AVAILABLE 80 0</startCondition>
+<startGoto>CURRENT_RWISP</startGoto>
+</start>
+
+<!-- Can take quest -->
+<start>
+<startCondition>QUEST_AVAILABLE 80</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startCondition>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Dark forces are at work here, [class]. Do you feel them? Even the roads are not safe. I could certainly use the help of a [class] like you, but only when you're more experienced. Come back when you're level 60 or higher.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>As a druid, I have a keen sense of the natural world, and an affinity with all plants and animals. However, something dark and dangerous has made its way into Stonevale, and has brought with it death and fear. We druids have a duty to fight this evil, but we need someone to help us. Someone, [class], like you.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Evil in Stonevale</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_1</lineTag>
+<lineText>Not all druids respect the tranquility and order of the natural world. There are those who acknowledge the power of nature, but see it as a force to be bent to their will. To them nature is not an endless and beautiful cycle of life and rebirth, but a single road with death as its only destination. The Bloodgrove Druids follow this latter path. Would you like to hear about them?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Let's skip it.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_10</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Stonevale has always been a unique and fascinating place. There is a sense of magic here - in the air, in the water, in the earth. Long ago, a group of druids decided to form together to protect this special place. The Stonevale Druids, as we are called, helped to maintain balance in the region, and deter any force that would threaten it.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>Under the protection of the druids, Stonevale flourished, but there was one small grove that was... wrong somehow. The trees there were withered and dead, the ground bare and rocky. An open sore on Stonevale's beauty, a wasteland in the midst of our paradise. One of our most powerful and respected druids, Falgren Greenleaf, took an interest in this area, and decided to heal this wound in the land.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>Try as he might though, nothing Falgren did worked. The more the land seemed to resist his power, the more determined he became. Eventually it became an obsession - he would spend longer and longer in the dead grove, until eventually he didn't leave at all. When we eventually tried to make him stop, to give up his battle, he renounced us, and left our group.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_5</lineTag>
+<lineText>Then something strange happened. Falgren disappeared. For twenty years, no one saw Falgren, and everything continued as it had before... until a few days ago. Falgren had reappeared, but now he had a new name - [FF3300]Falgren Bloodbinder [-] - and a large group of followers known as the Bloodgrove Druids!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_6</lineTag>
+<lineText>[FF3300]Falgren[-] said that he had travelled to a world where everything was a wasteland. He said that order and balance could only come through returning the 'disorder' of nature back to its most basic, inert state. He asked that we join him, and turn Stonevale into the dead lands he envisioned. Of course, we refused and vowed to resist him. We hadn't reckoned, though, on how powerful [FF3300]Falgren[-] had become.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_7</lineTag>
+<lineText>He said that we would have no choice in the matter, and swore that we would regret our decision. He returned to the original dead grove, in the northwest of Stonevale, and set to work corrupting the land. Soon, the creatures who had once been our friends - the Imps, the Bears, even the noble unicorns - had become hostile and violent.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_8</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_8</lineTag>
+<lineText>In addition to this, he infused the most ancient creatures of Stonevale with his evil energy. Bloated with his power, they became nodes to spread his influence even further through the land. We druids have used our powers to make this farm a safe area for the inhabitants of Stonevale, but it won't be long before Falgren launches his assault on us. If we fall, then all of Stonevale will fall with us!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_9</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_9</lineTag>
+<lineText>Where Falgren went for those twenty years and how he came by his new powers is a mystery I would greatly like to solve. For now though, there is a more pressing demand - Falgren and the ancient creatures he has corrupted must be destroyed, for only then can we begin to restore peace to Stonevale. We lack the power for such a task, but you, [class]... I believe you were made for challenges like this.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_10</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_10</lineTag>
+<lineText>I need you to destroy all the ancient creatures that Falgren has corrupted, before finally slaying [FF3300]Falgren Bloodbinder[-] himself. I will warn you though, these creatures are mighty beings, any of which could slay a mortal man with a single blow. However, in return I will give you a powerful Book of Rebirth. Do you still wish to proceed?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Yes, I do.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I've changed my mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>Good, I am glad you wish to aid us. The first ancient creature is [FF3300]Inferno Fellfire[-], a red Imp of tremendous size. Like all red Imps, [FF3300]Inferno Fellfire[-] will use Fire Magic, and will be resistant to heat-based attacks. I would counsel you to use cold-based attacks where possible, as he and his minions are particularly vulnerable. Slay [FF3300]Inferno Fellfire[-], then return to me. </lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it.</choiceText>
+<choiceAction>QUEST_ADD 80</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>KILLED_MOB_1</lineTag>
+<lineText>I am glad to see you back here safely, [name]. Have you slain [FF3300]Inferno Fellfire[-]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 80 1</choiceAction>
+<choiceGoto>KILLED_MOB_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>KILLED_MOB_2</lineTag>
+<lineText>Excellent. The second creature is the giant blue Imp known as [FF3300]Sleatskean Chillmist[-]. As a blue Imp it will use Ice Magic and will resist your cold-based attacks, so heat-based attacks like Fire Magic spells are what I'd recommend. Are you up to the task?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help you.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>KILLED_MOB_3</lineTag>
+<lineText>Hello again, [name]. Have you slain [FF3300]sleatskean Chillmist[-]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 80 3</choiceAction>
+<choiceGoto>KILLED_MOB_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>KILLED_MOB_4</lineTag>
+<lineText>Outstanding, though there is still much to do. The next creature you need to destroy is [FF3300]Aberrant Starspell[-], the ancient grey Imp. Like all grey Imps, [FF3300]Aberrant Starspell[-] will resist your normal weapons, but will be vulnerable to magic, heat and cold attacks. Be careful though, for grey Imps themselves are powerful wielders of Nature Magic. Are you ready to defeat [FF3300]Aberrant Starspell[-]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I am.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>KILLED_MOB_5</lineTag>
+<lineText>Hello again, [name]. Have you slain [FF3300]Aberrant Starspell[-]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 80 5</choiceAction>
+<choiceGoto>KILLED_MOB_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>KILLED_MOB_6</lineTag>
+<lineText>That is good news. There is one more creature to defeat before you must face [FF3300]Falgren Bloodbinder[-]. That creature is [FF3300]Spirehoof[-], the mighty unicorn. Once a powerful guardian of the forest, he was one of the first creatures to fall under the dominion of Falgren and his followers, whereupon he became known as [FF3300]Spirehoof the Corrupted[-]. Like all unicorns, he is resistant to magic. Are you ready to do battle with this beast?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>KILLED_MOB_7</lineTag>
+<lineText>Hello again, [name]. Have you slain [FF3300]Spirehoof the Corrupted[-]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 80 7</choiceAction>
+<choiceGoto>KILLED_MOB_8</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>KILLED_MOB_8</lineTag>
+<lineText>It is sad to see a noble beast brought so low, but you have done well. The final battle for Stonevale awaits you now. [FF3300]Falgren Bloodbinder[-] will be aware of you now - of that I have no doubt - and will be waiting for you in the dead grove where this all began twenty years ago. He is a tremendously powerful adversary, so gather your allies to you, and show no mercy. The eyes of Stonevale are upon you, [name]. Are you prepared?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I am ready.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>KILLED_MOB_9</lineTag>
+<lineText>Welcome back, [name]. Have you slain [FF3300]Falgren Bloodbinder[-]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 80 9</choiceAction>
+<choiceGoto>KILLED_MOB_10</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>KILLED_MOB_10</lineTag>
+<lineText>Then it is truly a great day for all of us here in Stonevale. With Falgren dead, and the creatures that spread his power gone too, the corruption that has held Stonevale in its grip will fade. I expect, too, that the remaining Bloodgrove Druids will disperse now that their leader is gone. Well done, [name]. Long will you be remembered by the Stonevale Druids as the [class] who saved our beloved land.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Thank you.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>KILLED_MOB_10</lineTag>
+<lineText>There is one thing that still puzzles me, and that is where Falgren went for all those years, and how he came by such incredible powers. Perhaps we'll never know. Anyway, he's gone now, and the most important thing is repairing the damage that he's done. Once again, [name], you have the thanks of myself and my fellows. May good fortune always be with you on your travels.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MEETING</lineTag>
+<lineText>What is this message you have passed to me, [class].\n\nOh... right...you will! I need to be clear, I find this wholly unacceptable.\n\nThe answer you seek is, "Not close. Not close at all!". Now begone.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Fair enough.</choiceText>
+<choiceAction>STAGE_COMPLETE 2318 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RWISP</lineTag>
+<lineText>You need to defeat [FF3300]Inferno Fellfire[-] who resides in the north of Stonevale and can be drawn out if Inferno Hearthfire, Charfire or Marshfire are defeated. Red Imps are born of the element of fire, so any weapons that do heat damage are likely to be less effective.\n\nLikewise, it may be a good idea to find some armour that protects you against heat-based attacks.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BWISP</lineTag>
+<lineText>You need to defeat [FF3300]sleatskean Chillmist[-] who resides in the north of Stonevale and can be drawn out if Sleatskean Icemist, Frostmist and Crystalmist are defeated. Blue Imps are born of the element of ice, so any weapons that do cold damage are likely to be less effective. Likewise, it may be a good idea to find some armour that protects you against cold-based attacks.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WWISP</lineTag>
+<lineText>You need to defeat [FF3300]Aberrant Starspell[-] who resides in the north of Stonevale and can be drawn out if Aberrant Moonspell, Glowspell or Shimmerspell are defeated. Grey Imps are insubstantial, ethereal creatures, and will resist attacks from normal weapons. I counsel you to use heat, cold and magic attacks to defeat this foe.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_UNI</lineTag>
+<lineText>You need to defeat [FF3300]Spirehoof the Corrupted[-], who resides in the north of Stonevale and can be drawn out if Lancehorn, Whitemane or Crumblehorn are defeated.\n\nUnicorns are magical creatures, and so can resist your magic attacks, though heat and cold-based attacks will still affect them.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DRUID</lineTag>
+<lineText>You need to defeat [FF3300]Falgren Bloodbinder[-], the leader of the Bloodgrove Druids near the portal to The Otherworld. He can be drawn out if Ventus, Murwell or Brutus are defeated.\n\nBe careful, for Falgren is a formidable opponent with an arsenal of powerful spells at his disposal. Good luck.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have the gratitude of all the Stonevale Druids, [name]. I look forward to meeting you again in more peaceful times, when the balance of nature in Stonevale has been restored.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

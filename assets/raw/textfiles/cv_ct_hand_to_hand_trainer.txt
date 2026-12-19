@@ -1,0 +1,158 @@
+<!-- Stony Morgan the Hand to Hand Trainer -->
+
+<xml>
+
+<start>
+<startCondition>HAS_ABILITY 18</startCondition>
+<startGoto>ALREADY_HAS</startGoto>
+</start>
+
+<start>
+<startCondition>HAS_COINS 100</startCondition>
+<startGoto>OPEN_CAN</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN_MONEY</lineTag>
+<lineText>Ah, [class]! What do you do if you find yourself without a weapon? Just give up? No, you put your fists up and you hit 'em with a one two!</lineText>
+<choice>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Hand to Hand training.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CAN</lineTag>
+<lineText>Ah, [class]! What do you do if you find yourself without a weapon? Just give up? No, you put your fists up and you hit 'em with a one two!</lineText>
+<choice>
+<choiceOptions>[T]</choiceOptions>
+<choiceText>Hand to Hand training.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ALREADY_HAS</lineTag>
+<lineText>How's your training going, [name]? Remember, keep your hands up, keep your eye on your opponent, and as soon as they drop their guard hit 'em with a straight right to the sweet spot!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CAN_TRAIN</lineTag>
+<lineText>You want to train with me? That's good, there's no tool you can rely on like your own body. It's the best weapon you'll ever own.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand to Hand (100 Gold)</choiceText>
+<choiceAction>LEARN_ABILITY 18 100</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What is the Hand to Hand?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I don't want to train.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CAN_TRAIN_2</lineTag>
+<lineText>You want to train with me? That's good, there's no tool you can rely on like your own body. It's the best weapon you'll ever own.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand to Hand (100 Gold)</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NO_MONEY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What is the Hand to Hand?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I don't want to train.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NO_MONEY</lineTag>
+<lineText>I love training [class]s in Hand to Hand fighting, but I need a little gold to cover my costs. If you bring me 100 gold, I'll teach you what I know.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>The Hand to Hand ability makes your Hand to Hand attacks more effective, whether you're unarmed or using a special Hand to Hand weapon. Anyone can learn, and it's a great backup when you're not using your main weapon.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>The Hand to Hand ability makes your Hand to Hand attacks more effective, whether you're unarmed or using a special Hand to Hand weapon. Anyone can learn, and it's a great backup when you're not using your main weapon.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CAN_TRAIN_2</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

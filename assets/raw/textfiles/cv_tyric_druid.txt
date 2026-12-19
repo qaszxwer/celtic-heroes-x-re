@@ -1,0 +1,203 @@
+<!-- Tyric the Druid -->
+
+<xml>
+
+<start>
+<startCondition>STAGE_COMPLETE 202 0</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 202 0</startCondition>
+<startGoto>CURRENT_CANONACH</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 202</startCondition>
+<startGoto>GUARDS_DEAD_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 201 0</startCondition>
+<startCondition>STAGE_COMPLETE 201 1</startCondition>
+<startGoto>GUARDS_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 201</startCondition>
+<startGoto>CURRENT_GUARDS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 201</startCondition>
+<startGoto>OPEN_QUEST_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 200 2</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>You may be a [class], but you should still be careful down here. It's dangerous, you know!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Are you a [class]? I'm glad to see another friendly face.\n\nThe undead have not ventured into this room yet, though I fear it is only a matter of time.\n\nMay I ask what brings you to this dreaded place?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Manus Blackstone.</choiceText>
+<choiceAction>STAGE_COMPLETE 200 3</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Did Stratton send you? You must know about the Blackstone Cabal and be here to aid us, as you are not shrouded in evil like the rest of this place.\n\nHigh Druid Canonach and I chased the vile Manus into these catacombs after he sought to convert us to his evil order and whilst Cannonach managed to bind the Blackstone Bodyguards and rush ahead, deeper into Dustwither I was blocked by them and have remained here awaitng his return.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Blackstone Guards</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>However it has been days since I last saw him and I am now concerned that he has been engulfed by the evil that has beset this place.\n\n[FFFF33]I ask that you defeat the two Blackstone Bodyguards[-] that are blocking the passages leading deeper into the catacombs and then return to me to plan what to do next.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat the guards.</choiceText>
+<choiceAction>QUEST_ADD 201</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GUARDS</lineTag>
+<lineText>I ask that you [FFFF33]defeat the two Blackstone Bodyguards[-] that are blocking the passages leading deeper into the catacombs and then return to me to plan what to do next.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat the guards.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GUARDS_DEAD</lineTag>
+<lineText>I heard the muffled sound of battle, [name], have you defeated both of the Blackstone Bodyguards?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I defeated them.</choiceText>
+<choiceAction>STAGE_COMPLETE 201 2</choiceAction>
+<choiceGoto>GUARDS_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GUARDS_DEAD_2</lineTag>
+<lineText>I want to give you this [FFFF33]Resurrection Idol[-]... If you are defeated in battle a Resurrection Idol allows you to resurrect on the spot rather than at the nearest Leystone.\n\nThe Resurrection Idol is consumed upon use, but you can get more from the [FF9900]Item Shop[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Excellent, thanks!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GUARDS_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GUARDS_DEAD_3</lineTag>
+<lineText>Now we should strike quickly whilst the iron is hot. Will you aid me further and delve further into these desecrated catacombs, search for Canonach and, if possible, defeat Manus Blackstone himself?\n\n[FFFF33]I believe Canonach may be at a second Leystone, a place they call Death's Caress.[-] A morbid name, I know, but then this is a morbid place.\n\nYou should seek out Canonach there, he may be able to help you in your quest to defeat Manus Blackstone.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find Canonach.</choiceText>
+<choiceAction>QUEST_ADD 202</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CANONACH</lineTag>
+<lineText>[FFFF33]I believe Canonach may be at a second Leystone, a place they call Death's Caress.[-] A morbid name, I know, but then this is a morbid place.\n\nYou should seek out Canonach there, he may be able to help you in your quest to defeat Manus Blackstone.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find Canonach.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Good luck in your quest, [name].\n\nMay the light of Belenus shine on you, even in this dark place.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

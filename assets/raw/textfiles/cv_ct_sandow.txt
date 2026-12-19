@@ -1,0 +1,212 @@
+<!-- Sandow the Strong -->
+
+<xml>
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 2646</startCondition>
+<startGoto>POSTCOMP_QUEST</startGoto>
+</start>
+
+
+<start>
+<startCondition>STAGE_AVAILABLE 2646 1</startCondition>
+<startGoto>DONE_HIT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2646</startCondition>
+<startGoto>CURRENT_HIT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2646</startCondition>
+<startGoto>OPEN</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome to Farcrag Castle, [race]. I'm Sandow the Strong and would still be out there battling the forces of evil if it hadn't been for the crossbow bolt to my elbow.\n\nWould you like me to tell you about upgrading your [00CCFF]Stats[-] or teaching you the [FFFF33]Critical Hits[-] ability?</lineText>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 6</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Critical Hits.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ABILITIES_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 5</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Critical Hits.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HITS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Upgrading stats.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STATS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ABILITIES_NOT</lineTag>
+<lineText>I'm not sure you're quite ready to learn that ability yet, [name].\n\nHow about you run along for now and FFFF33]come back to me when you are [00CCFF]Level 6[-].[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Strike it Lucky Critical Strike Ability Quest -->
+
+<line>
+<lineTag>OPEN_HIT</lineTag>
+<lineText>Well, [name], when you're fighting in a battle it's always great to get through your enemies defences and land a [FFFF33]Critical Hit[-]. I can't tell you how often that has saved me in times of need.\n\nDo you want me to instruct you in the ability?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Strike it Lucky.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HIT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HIT_2</lineTag>
+<lineText>You need to destroy [FFFF33]five Military Training Dummies which appear around the castle.[-]\n\nYou'll have to find them yourself as I'm not here to hold your hand, [name].\n\nNow get a move on and when you're finished come back here and I'll teach you the [FFFF33]Critical Hit[-] ability.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I think I can do that.</choiceText>
+<choiceAction>QUEST_ADD 2646</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_HIT</lineTag>
+<lineText>I hear you smashed up five Military Training Dummies, [name]?\n\nMy people are all around the castle and keep me informed about what's going on.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>You're right, Sandow.</choiceText>
+<choiceAction>STAGE_COMPLETE 2646 1</choiceAction>
+<choiceAction>LEARN_ABILITY 29 0</choiceAction>
+<choiceGoto>DONE_HIT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_HIT_2</lineTag>
+<lineText>Then I feel you deserve to learn the [FFFF33]Critical Hit[-] ability.\n\nEach time you get a Critical Hit you'll manage to get past your enemies armour and do a bunch more damage. Also, each time it happens it improves very slightly so it's a valuable thing to have.\n\nCan I help with anything else?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Stats?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STATS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll leave now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Postcomp all -->
+
+<line>
+<lineTag>POSTCOMP_QUEST</lineTag>
+<lineText>Well, [name], I've trained you in all I know but there are others in the castle who can train you in other special abilities and, to let you into a secret, there are new abilities that are taught by the gods.\n\nSo any time you see a statue to a god you should find out how to make an offering, learning an ability once those offerings have been made.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Upgrading stats.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>STATS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Respect, Sandow.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_HIT</lineTag>
+<lineText>You need to destroy [FFFF33]five Military Training Dummies which appear around the castle.[-]\n\nYou'll have to find them yourself as I'm not here to hold your hand, [name].\n\nNow get a move on and when you're finished come back here and I'll teach you the [FFFF33]Critical Skill[-] ability.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I have another question.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks, Aldo.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Information -->
+
+<line>
+<lineTag>STATS</lineTag>
+<lineText pageNext="Next.">Each level you gain gives you five points to put into your Stats.\n\nYou have four Stats: Strength affects the amount of damage you do. Dexterity affects your chance to hit with your weapons, as well as your chance to dodge your enemies' attacks. Focus affects your total energy, while Vitality affects your total health.</lineText>
+
+<lineText pageNext="Next.">You can upgrade your Stats to make yourself more powerful. Tap the menu button in the upper-left corner of the screen, and go to the Stats Page.\n\nFrom here you can upgrade your Stats with any points you have available.</lineText>
+
+<lineText>As a [class], many of your skills become more powerful the more points you put into [class_stat], so make sure you allocate plenty of points to [class_stat].\n\nThat being said, a good balance of Stats is always useful.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

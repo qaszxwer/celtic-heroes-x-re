@@ -1,0 +1,1072 @@
+<xml>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome, [name]. I'm James the Mount Breeder, and I can upgrade your Battle Mounts for you.\n\nWhich mounts would you like to upgrade?</lineText>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>War Bears.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEAR</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>War Wolves.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>War Horses.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HORSE</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>War Elk.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ELK</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>War Tiger.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TIGER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Hellsteed.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HELLSTEED</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Nightmare Steed.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_NIGHTMARESTEED</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Spirit Empowerment.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SPIRIT_UPGRADE</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How do Battle Mounts work?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MOUNT_INFO</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing, thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Spirit Upgrade -->
+
+
+<line>
+	<lineTag>OPEN_SPIRIT_UPGRADE</lineTag>
+		<lineText>Once your mount has ascended to Spirit form, they can no longer be bred, obviously. But that's not the end of their improvements.\n\nInstead, if you bring me Mount Tokens, Dark Essences, or Nightmare Essences, I can help them grow in power by drawing out the potential from the Tokens and Essences. Interested?</lineText>
+	<choice>
+		<choiceOptions>[TVM]</choiceOptions>
+		<choiceText>Spirit Wolf Empowerment.</choiceText>
+		<choiceAction>TOKENVENDOR 602</choiceAction>
+		<choiceGoto>AFTER</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[TVM]</choiceOptions>
+		<choiceText>Spirit Bear Empowerment.</choiceText>
+		<choiceAction>TOKENVENDOR 603</choiceAction>
+		<choiceGoto>AFTER</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[TVM]</choiceOptions>
+		<choiceText>Spirit Horse Empowerment.</choiceText>
+		<choiceAction>TOKENVENDOR 604</choiceAction>
+		<choiceGoto>AFTER</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[TVM]</choiceOptions>
+		<choiceText>Spirit Elk Empowerment.</choiceText>
+		<choiceAction>TOKENVENDOR 605</choiceAction>
+		<choiceGoto>AFTER</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[TVM]</choiceOptions>
+		<choiceText>Spirit Tiger Empowerment.</choiceText>
+		<choiceAction>TOKENVENDOR 606</choiceAction>
+		<choiceGoto>AFTER</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[TVM]</choiceOptions>
+		<choiceText>Spirit Hellsteed Empowerment.</choiceText>
+		<choiceAction>TOKENVENDOR 607</choiceAction>
+		<choiceGoto>AFTER</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[TVM]</choiceOptions>
+		<choiceText>Spirit Nightmare Steed Empowerment.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>SPIRIT_NIGHTMARE_UPGRADES</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Nothing, thanks.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>SPIRIT_NIGHTMARE_UPGRADES</lineTag>
+		<lineText>Which Nightmare Steed variant would you like to empower?</lineText>
+	<choice>
+		<choiceOptions>[TVM]</choiceOptions>
+		<choiceText>Spirit Nightmare Fire Steed.</choiceText>
+		<choiceAction>TOKENVENDOR 608</choiceAction>
+		<choiceGoto>AFTER</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[TVM]</choiceOptions>
+		<choiceText>Spirit Nightmare Frost Steed.</choiceText>
+		<choiceAction>TOKENVENDOR 609</choiceAction>
+		<choiceGoto>AFTER</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[TVM]</choiceOptions>
+		<choiceText>Spirit Nightmare Magic Steed.</choiceText>
+		<choiceAction>TOKENVENDOR 610</choiceAction>
+		<choiceGoto>AFTER</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[TVM]</choiceOptions>
+		<choiceText>Spirit Nightmare Umbral Steed.</choiceText>
+		<choiceAction>TOKENVENDOR 611</choiceAction>
+		<choiceGoto>AFTER</choiceGoto>
+	</choice>
+</line>
+
+<!-- Bears -->
+
+<line>
+<lineTag>OPEN_BEAR</lineTag>
+<lineText>New Battle Mounts start at [00CCFF]Level 1[-], but you can upgrade them all the way to [00CCFF]Level 6[-] to make them more powerful! Bring me [FFFF33]two Bear mounts of the same colour and level[-], and [FFFF33]I will give you a higher level Bear mount in return[-]. [FFFF33]Be aware, as the [00CCFF]level[-] of your mount goes up so does the [00CCFF]level requirement[-] to handle it![-]</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Brown War Bears.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEAR_BROWN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Grey War Bears.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEAR_WHITE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Black War Bears.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEAR_BLACK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Silver War Bears.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEAR_GOLDEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Tier Upgrade.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEAR_TIER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Wolves -->
+
+<line>
+<lineTag>OPEN_WOLF</lineTag>
+<lineText>New Battle Mounts start at [00CCFF]Level 1[-], but you can upgrade them all the way to [00CCFF]Level 6[-] to make them more powerful! Bring me [FFFF33]two Wolf mounts of the same colour and level[-], and [FFFF33]I will give you a higher level Wolf mount in return[-]. [FFFF33]Be aware, as the [00CCFF]level[-] of your mount goes up so does the [00CCFF]level requirement[-] to handle it![-]</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Brown War Wolves.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF_BROWN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Red War Wolves.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF_GREY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Black War Wolves.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF_BLACK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Silver War Wolves.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF_RED</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Tier Upgrade.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF_TIER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Horses -->
+
+<line>
+<lineTag>OPEN_HORSE</lineTag>
+<lineText>New Battle Mounts start at [00CCFF]Level 1[-], but you can upgrade them all the way to [00CCFF]Level 6[-] to make them more powerful! Bring me [FFFF33]two Horse mounts of the same colour and level[-], and [FFFF33]I will give you a higher level Horse mount in return[-]. [FFFF33]Be aware, as the [00CCFF]level[-] of your mount goes up so does the [00CCFF]level requirement[-] to handle it![-]</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Brown War Horses.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HORSE_BROWN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Red War Horses.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HORSE_RED</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Black War Horses.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HORSE_BLACK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Silver War Horses.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HORSE_SILVER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Tier Upgrade.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HORSE_TIER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Elk -->
+
+<line>
+<lineTag>OPEN_ELK</lineTag>
+<lineText>New Battle Mounts start at [00CCFF]Level 1[-], but you can upgrade them all the way to [00CCFF]Level 6[-] to make them more powerful! Bring me [FFFF33]two Elk mounts of the same colour and level[-], and [FFFF33]I will give you a higher level Elk mount in return[-]. [FFFF33]Be aware, as the [00CCFF]level[-] of your mount goes up so does the [00CCFF]level requirement[-] to handle it![-]</lineText>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Brown War Elk.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ELK_BROWN</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Red War Elk.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ELK_RED</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Black War Elk.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ELK_BLACK</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Silver War Elk.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ELK_SILVER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Tier Upgrade.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ELK_TIER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Tiger -->
+
+<line>
+<lineTag>OPEN_TIGER</lineTag>
+<lineText>New Battle Mounts start at [00CCFF]Level 1[-], but you can upgrade them all the way to [00CCFF]Level 6[-] to make them more powerful! Bring me [FFFF33]two Tiger mounts of the same colour and level[-], and [FFFF33]I will give you a higher level Tiger mount in return[-]. [FFFF33]Be aware, as the [00CCFF]level[-] of your mount goes up so does the [00CCFF]level requirement[-] to handle it![-]</lineText>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Orange Tiger.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TIGER_ORANGE</choiceGoto>
+</choice>
+
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Yellow Tiger.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TIGER_YELLOW</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Black Tiger.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TIGER_BLACK</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>White Tiger.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TIGER_WHITE</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Tier Upgrade.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TIGER_TIER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Hellsteed -->
+
+<line>
+<lineTag>OPEN_HELLSTEED</lineTag>
+<lineText>New Battle Mounts start at [00CCFF]Level 1[-], but you can upgrade them all the way to [00CCFF]Level 6[-] to make them more powerful! Bring me [FFFF33]two Hellsteed mounts of the same level[-], and [FFFF33]I will give you a higher level Hellsteed mount in return[-]. [FFFF33]Be aware, as the [00CCFF]level[-] of your mount goes up so does the [00CCFF]level requirement[-] to handle it![-]</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Hellsteeds.</choiceText>
+<choiceAction>TOKENVENDOR 439</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another Mount.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!-- Nightmare Steed -->
+
+<line>
+<lineTag>OPEN_NIGHTMARESTEED</lineTag>
+<lineText>New Battle Mounts start at [00CCFF]Level 1[-], but you can upgrade them all the way to [00CCFF]Level 6[-] to make them more powerful! Bring me [FFFF33]two Nightmare Steed mounts of the same level and type[-], and [FFFF33]I will give you a higher level Nightmare Steed mount in return[-]. [FFFF33]Be aware, as the [00CCFF]level[-] of your mount goes up so does the [00CCFF]level requirement[-] to handle it![-]</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Nightmare Fire Steed.</choiceText>
+<choiceAction>TOKENVENDOR 486 </choiceAction>
+<choiceGoto>OPEN_NIGHTMARESTEED_FIRE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Nightmare Frost Steed.</choiceText>
+<choiceAction>TOKENVENDOR 488 </choiceAction>
+<choiceGoto>OPEN_NIGHTMARESTEED_FROST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Nightmare Magic Steed.</choiceText>
+<choiceAction>TOKENVENDOR 489 </choiceAction>
+<choiceGoto>OPEN_NIGHTMARESTEED_MAGIC</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Nightmare Umbral Steed.</choiceText>
+<choiceAction>TOKENVENDOR 534 </choiceAction>
+<choiceGoto>OPEN_NIGHTMARESTEED_Umbral</choiceGoto>
+</choice>
+</line>
+
+
+<!-- OPEN STATEMENTS -->
+
+<!-- BEARS -->
+<line>
+<lineTag>OPEN_BEAR_BROWN</lineTag>
+<lineText>So you want to upgrade your Brown Bears today, [name]?\n\nAnything to keep your Bear strong and fighting fit!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Brown War Bears.</choiceText>
+<choiceAction>TOKENVENDOR 186</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Bear.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEAR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BEAR_WHITE</lineTag>
+<lineText>So you want to upgrade your Grey Bears today, [name]!\n\nAnything to keep your Bear strong and fighting fit!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Grey War Bears.</choiceText>
+<choiceAction>TOKENVENDOR 187</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Bear.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEAR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BEAR_BLACK</lineTag>
+<lineText>So you want to upgrade your Black Bears today, [name]!\n\nAnything to keep your Bear strong and fighting fit!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Black War Bears.</choiceText>
+<choiceAction>TOKENVENDOR 188</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Bear.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEAR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BEAR_GOLDEN</lineTag>
+<lineText>So you want to upgrade your Silver Bears today, [name]!\n\nAnything to keep your Bear strong and fighting fit!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Silver War Bears.</choiceText>
+<choiceAction>TOKENVENDOR 189</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Bear.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEAR</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_BEAR_TIER</lineTag>
+<lineText>So you want a higher tier War Bear, [name]!\n\nYour mount can never be too powerful.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Get a higher tier War Bear.</choiceText>
+<choiceAction>TOKENVENDOR 374</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I changed my mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_BEAR</choiceGoto>
+</choice>
+</line>
+
+<!-- WOLVES -->
+<line>
+<lineTag>OPEN_WOLF_BROWN</lineTag>
+<lineText>So you want to upgrade your Brown Wolves today, [name]!\n\nAnything to keep your Wolf strong and fighting fit!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Brown War Wolves.</choiceText>
+<choiceAction>TOKENVENDOR 182</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Wolf.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WOLF_GREY</lineTag>
+<lineText>So you want to upgrade your Red Wolves today, [name]!\n\nAnything to keep your Wolf strong and fighting fit!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Red War Wolves.</choiceText>
+<choiceAction>TOKENVENDOR 183</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Wolf.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WOLF_BLACK</lineTag>
+<lineText>So you want to upgrade your Black Wolves today, [name]!\n\nAnything to keep your Wolf strong and fighting fit!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Black War Wolves.</choiceText>
+<choiceAction>TOKENVENDOR 184</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Wolf.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WOLF_RED</lineTag>
+<lineText>So you want to upgrade your Silver Wolves today, [name]!\n\nAnything to keep your Wolf strong and fighting fit!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Silver War Wolves.</choiceText>
+<choiceAction>TOKENVENDOR 185</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Wolf.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_WOLF_TIER</lineTag>
+<lineText>So you want a higher tier War Wolf, [name]!\n\nYour mount can never be too powerful.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Get a higher tier War Wolf.</choiceText>
+<choiceAction>TOKENVENDOR 375</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I changed my mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WOLF</choiceGoto>
+</choice>
+</line>
+
+
+<!-- HORSES -->
+<line>
+<lineTag>OPEN_HORSE_BROWN</lineTag>
+<lineText>So you want to upgrade your Brown Horse today, [name]!\n\nAnything to keep your Horse strong and fighting fit!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Brown War Horses.</choiceText>
+<choiceAction>TOKENVENDOR 263</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Horse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HORSE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HORSE_RED</lineTag>
+<lineText>So you want to upgrade your Red Horse today, [name]!\n\nAnything to keep your Horse strong and fighting fit!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Red War Horses.</choiceText>
+<choiceAction>TOKENVENDOR 264</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Horse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HORSE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HORSE_BLACK</lineTag>
+<lineText>So you want to upgrade your Black Horses today, [name]!\n\nAnything to keep your Horse strong and fighting fit!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Black War Horses.</choiceText>
+<choiceAction>TOKENVENDOR 265</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Horse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HORSE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HORSE_SILVER</lineTag>
+<lineText>So you want to upgrade your Silver Horses today, [name]!\n\nAnything to keep your Horse strong and fighting fit!</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Silver War Horses.</choiceText>
+<choiceAction>TOKENVENDOR 266</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Horse.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HORSE</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_HORSE_TIER</lineTag>
+<lineText>So you want a higher tier War Horse, [name]!\n\nYour mount can never be too powerful.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Get a higher tier War Horse.</choiceText>
+<choiceAction>TOKENVENDOR 376</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I changed my mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_HORSE</choiceGoto>
+</choice>
+</line>
+
+<!-- ELK -->
+<line>
+<lineTag>OPEN_ELK_BROWN</lineTag>
+<lineText>So you want to upgrade your Brown Elk today, [name]!\n\nA wise choice hero, you'll need all the help you can get out there.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Brown War Elk.</choiceText>
+<choiceAction>TOKENVENDOR 315</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Elk.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ELK</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ELK_RED</lineTag>
+<lineText>So you want to upgrade your Red Elk today, [name]!\n\nA wise choice hero, you'll need all the help you can get out there.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Red War Elk.</choiceText>
+<choiceAction>TOKENVENDOR 316</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Elk.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ELK</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ELK_BLACK</lineTag>
+<lineText>So you want to upgrade your Black Elk today, [name]!\n\nA wise choice hero, you'll need all the help you can get out there.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Black War Elk.</choiceText>
+<choiceAction>TOKENVENDOR 317</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Elk.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ELK</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ELK_SILVER</lineTag>
+<lineText>So you want to upgrade your Silver Elk today, [name]!\n\nA wise choice hero, you'll need all the help you can get out there.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Silver War Elk.</choiceText>
+<choiceAction>TOKENVENDOR 318</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Elk.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ELK</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ELK_TIER</lineTag>
+<lineText>So you want a higher tier War Elk, [name]!\n\nYour mount can never be too powerful.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Get a higher tier War Elk.</choiceText>
+<choiceAction>TOKENVENDOR 377</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I changed my mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ELK</choiceGoto>
+</choice>
+</line>
+
+
+<!-- TIGER -->
+
+<line>
+<lineTag>OPEN_TIGER_ORANGE</lineTag>
+<lineText>So you want to upgrade your Orange Tiger today, [name]!\n\nA formidable mount controls the battlefield.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Orange War Tiger.</choiceText>
+<choiceAction>TOKENVENDOR 369</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Tiger.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TIGER</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_TIGER_YELLOW</lineTag>
+<lineText>So you want to upgrade your Yellow Tiger today, [name]!\n\nA formidable mount controls the battlefield.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Yellow War Tiger.</choiceText>
+<choiceAction>TOKENVENDOR 370</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Tiger.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TIGER</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_TIGER_BLACK</lineTag>
+<lineText>So you want to upgrade your Black Tiger today, [name]!\n\nA formidable mount controls the battlefield.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your Black War Tiger.</choiceText>
+<choiceAction>TOKENVENDOR 371</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Tiger.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TIGER</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TIGER_WHITE</lineTag>
+<lineText>So you want to upgrade your White Tiger today, [name]!\n\nA formidable mount controls the battlefield.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Breed your White War Tiger.</choiceText>
+<choiceAction>TOKENVENDOR 372</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I meant another type of Tiger.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TIGER</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TIGER_TIER</lineTag>
+<lineText>So you want a higher tier War Tiger, [name]!\n\nYour mount can never be too powerful.</lineText>
+<choice>
+<choiceOptions>[TVP]</choiceOptions>
+<choiceText>Get a higher tier War Tiger.</choiceText>
+<choiceAction>TOKENVENDOR 378</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I changed my mind.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_TIGER</choiceGoto>
+</choice>
+</line>
+
+
+<!-- INFO -->
+
+<!-- Info -->
+
+<line>
+<lineTag>MOUNT_INFO</lineTag>
+<lineText>Battle Mounts are new, permanent additions to Celtic Heroes.\n\nWhat do you want to know?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Getting Battle Mounts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GET_MOUNT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Battle Mount Ability.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ABILITY_MOUNT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Upgrading Battle Mounts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BREED_MOUNT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About Mount Whistles.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WHISTLE_MOUNT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>About Tier Upgrades.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TIER_MOUNT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GET_MOUNT</lineTag>
+<lineText>[00CC00]Remus the Mount Vendor[-] sells these mounts in exchange for [FFFF33]Mount Tokens[-]. You can get these tokens from [FFFF33]Seasonal Mystery Chests[-] in the item shop, and [FFFF33]Sunken Lockboxes[-] from fishing.\n\nIf you don't have any Mount Tokens, you can also buy mounts from [00CC00]Leigh the Sturdy[-] in exchange for completing bounties and collecting Bounty Prizes.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about Battle Mounts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MOUNT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ABILITY_MOUNT</lineTag>
+<lineText>To get the most out of your Battle Mount you need to learn how to handle it!\n\nEach one has it's own mount riding [00CCFF]ability[-], which I will be happy to teach you.\n\nThe higher your riding ability, the more powerful your mounts's skill becomes!\n\n[FFFF33]Remember: The more you use your [FF9900]mount's skill[-], the better your riding ability will become.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about Battle Mounts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MOUNT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BREED_MOUNT</lineTag>
+<lineText>I can [FFFF33]upgrade[-] your mounts if you bring me [FFFF33]two mounts of the same colour and level[-], and in return I will give you a higher level mount of the same colour.\n\nSo, for example, if you give me [FFFF33]two Tame Brown Bears[-], I will upgrade them and give you a [FFFF33]Trained Brown Bear[-] in return.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about Battle Mounts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MOUNT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WHISTLE_MOUNT</lineTag>
+<lineText>If you are defeated while in mounted combat, you will be [FFFF33]Dismounted[-]. When you revive with an idol or return to the laystone, you will not be able to use your mount for a while.\n\nThere are two ways around this: you can pay a visit to [FFFF33]Bowen the Horsemaster[-], or you can use a [FFFF33]Mount Whistle[-] to immediately bring your mount back to you. Mount whistles are avaliable in the [FFFF33]Item Shop[-].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about Battle Mounts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MOUNT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TIER_MOUNT</lineTag>
+<lineText>I can [FFFF33]tier upgrade[-] your mounts if you bring me [FFFF33]two primal mounts of the same colour[-]. In return I will give you a higher tier primal mount.\n\nSo, for example, if you give me [FFFF33]two Primal Orange Tigers[-], I will tier upgrade them and give you a [FFFF33]Primal Yellow Tiger[-] in return.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about Battle Mounts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MOUNT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<!--
+
+<line>
+<lineTag>INVISIBLE_MOUNT</lineTag>
+<lineText>Your pet will only stay by your side while you have the [FFFF33]correct pet food active[-].\n\nIf your pet is not fed it will wander off in search of food.\n\nIf you don't see your pet you will need to use the correct food for your type and level. [FFFF33]As soon as your food is active your pet will return by your side.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>A Mount Whistle?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WHISTLE_MOUNT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>More about Battle Mounts.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MOUNT_INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Back to the store.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+-->
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Thanks for trading with me, [name].\n\nFeel free to swing by any time!</lineText>
+<choice>
+<choiceOptions>[TVM]</choiceOptions>
+<choiceText>Keep trading?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll be off.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

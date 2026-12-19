@@ -1,0 +1,162 @@
+<!-- Doctor Cormac -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_AVAILABLE 57</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 57 4</startCondition>
+<startGoto>DELIVERED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 57</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 57</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings. I need an experienced [class] to help me with some important duties. Unfortunately, you need to be at least level 20 before you can help me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Greetings, [class]. My name's Doctor Cormac. I've been doing my best to patch up the injured warriors of Clan MacCroin, but there are some of our troops still out there. I need someone to take some medical supplies to them. Want to volunteer? I'll give you some revitalisting energy potions from my personal medicine store if you're successful.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Behind Enemy Lines</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not now, sorry.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>All right, there are two pockets of our soldiers out there, fighting the Connacht or trapped behind their lines. I need you to sneak or fight your way through the enemy lines and get these supplies to them. The first group is at our Forward Base. You can get there by making your way past the Connacht Skirmishers to the east of here, and then head around the lake.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>And the second?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2</lineTag>
+<lineText>The second group is in Grey Gorge, to the southwest - a war party that was sent to retake a bridge held by the Connacht. I don't know where they might be exactly, so you'll have to do some scouting. The route down there is likely to be dangerous though, so keep your wits about you and your weapon always ready!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find them.</choiceText>
+<choiceAction>QUEST_ADD 57</choiceAction>
+<choiceGoto>QUEST_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_3</lineTag>
+<lineText>Good, good. Well the first thing you'll have to do is go and speak to Brogan the Quartermaster. Tell him I sent you and he'll give you the supplies. Good luck, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DELIVERED</lineTag>
+<lineText>Have you delivered those supplies, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 57 4</choiceAction>
+<choiceGoto>DELIVERED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DELIVERED_2</lineTag>
+<lineText>Good work, [name]. You've really helped our soldiers. Here's something from my own medical bag - I hope it comes in useful. Have you spoken to Ashlen yet? She's looking after the ancient weapons of our clan - powerful relics from the times of our ancestors. I think that the time has come to let powerful heroes like you wield these weapons. Why don't you go and talk to her - she's right here in the encampment. </lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>You're... still here, [name]. You're not waiting for me to carry those supplies myself, are you? I'm a doctor, not a [class] - I'm not built for fighting battles! You should get the Medical Supplies from Brogan the Quartermaster here in the MacCroin Encampment, and then take them to our troops at the Forward Base to the southeast, and in Grey Gorge to the southwest.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Thank you for your help, [name]. Have you spoken to Ashlen yet? She's responsible for looking after the ancient weapons of our clan - powerful relics from the times of our ancestors. Although we'd never normally use such artifacts in battle, I think that the time has come to let powerful heroes like you wield these weapons in the defence of our lands. Why don't you go and talk to her - she's right here in the encampment.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

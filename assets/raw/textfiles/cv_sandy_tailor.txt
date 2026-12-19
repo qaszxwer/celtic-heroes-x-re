@@ -1,0 +1,105 @@
+<!-- Sandy the Tailor -->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 1000</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN_NO_MONEY</lineTag>
+<lineText>Oh. You... ah... you don't actually want to buy any of my fine clothing do you, [class]? Not with a budget so obviously... uh... modest as your own? Certainly, only those with 1000 gold or more could afford the magificent pieces I sell. Why not pay Bogan the Ragged a visit, I'm sure he'll cater for someone of your means. He should be skulking around Farcrag Castle somewhere, just follow the smell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>Well hello, [class]. Ooh, poor dear, it must be so tiring trooping around in that armour all day long. Between you and me, you're not going to turn many heads in it either. Perhaps you'd like to try on something a little more... refined?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Fashion Shop</choiceText>
+<choiceAction>SHOP 1014</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag>SHOP_CLOSED</lineTag>
+<lineText>Oops, silly me! We haven't got this season's stock in yet. Come back soon and maybe we can dress you up in something nice.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any women's clothes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FEMALE_CLOTHES</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>You have such a fine figure, [name]. If only you were a model and not a [class]. Ah, well... do come back if ever you'd like to look at this season's fashions.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Any women's clothes?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>FEMALE_CLOTHES</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>FEMALE_CLOTHES</lineTag>
+<lineText>For women's fashions you want to speak to my assistant, Muriel. Careful though, [name], she's got a bit of an attitude problem - it's almost like she thinks I'm HER assistant!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

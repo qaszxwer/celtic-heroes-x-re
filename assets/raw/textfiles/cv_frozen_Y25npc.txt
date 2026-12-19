@@ -1,0 +1,184 @@
+<xml>
+
+<!--Comment -->
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Well met, wanderer. Here you'll find Frozen armour refashioned into splendid attire. Protection? Nay - but elegance aplenty. </lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Frozen Cosmetic Set</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>FROZEN_SIMPLE_CLASS_SHOPS</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Frozen Particle Cosmetic Set</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>FROZEN_PARTICLE_CLASS_SHOPS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Samhain Frozen Particle Cosmetic Set</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>FROZEN_SAMHAIN_CLASS_SHOPS</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave</choiceText> 
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+</line>
+
+<line>
+	<lineTag>FROZEN_SIMPLE_CLASS_SHOPS</lineTag>
+	<lineText>Here is what I can offer you for your class!</lineText>
+	<choice>
+			<choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Frozen Warrior Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 664</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+	</choice>
+		<choice>
+			<choiceCondition>CLASS DRUID</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Frozen Druid Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 660</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	<choice>
+			<choiceCondition>CLASS MAGE</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Frozen Mage Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 661</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Frozen Ranger Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 662</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Frozen Rogue Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 663</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+
+		<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Return</choiceText> 
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN</choiceGoto>
+		</choice>
+
+</line>
+
+<line>
+	<lineTag>FROZEN_PARTICLE_CLASS_SHOPS</lineTag>
+	<lineText>Here is what I can offer you for your class!</lineText>
+	<choice>
+			<choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Luaith Frozen Warrior Particle Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 689</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+	</choice>
+		<choice>
+			<choiceCondition>CLASS DRUID</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Beatha Frozen Druid Particle Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 685</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	<choice>
+			<choiceCondition>CLASS MAGE</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Draiocht Frozen Mage Particle Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 686</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Gaoth Frozen Ranger Particle Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 687</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Ceo Frozen Rogue Particle Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 688</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+
+		<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Return</choiceText> 
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN</choiceGoto>
+		</choice>
+
+</line>
+
+
+
+<line>
+	<lineTag>FROZEN_SAMHAIN_CLASS_SHOPS</lineTag>
+	<lineText>Here is what I can offer you for your class in these spooky times!</lineText>
+	<choice>
+			<choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Batwing Frozen Warrior Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 774</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+	</choice>
+		<choice>
+			<choiceCondition>CLASS DRUID</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Batwing Frozen Druid Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 770</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	<choice>
+			<choiceCondition>CLASS MAGE</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Batwing Frozen Mage Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 771</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Batwing Frozen Ranger Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 772</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[TVG]</choiceOptions>
+			<choiceText>Batwing Frozen Rogue Cosmetics</choiceText>
+			<choiceAction>TOKENVENDOR 773</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+
+		<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Return</choiceText> 
+		<choiceAction> </choiceAction>
+		<choiceGoto>OPEN</choiceGoto>
+		</choice>
+
+</line>
+
+
+</xml>

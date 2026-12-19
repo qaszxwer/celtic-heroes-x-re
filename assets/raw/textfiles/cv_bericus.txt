@@ -1,0 +1,50 @@
+<!-- Bericus the Wise -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 81</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Greetings, [class]. I am a keeper of the relics of Clan MacCroin - powerful items from the days of our ancestors. I may be persuaded to part with some of these items to those who wish to protect the Clan and our allies.\n\nAlas, I do not know you well enough yet. Why not show your worth by aiding Farmer Forbes? I will watch, and will do business with you when I have you proven yourself to me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>We moved the most valuable relics of Clan MacCroin to Stonevale for safety. This place is usually so quiet and peaceful - we didn't expect it to be overrun with wild boars and imps!\n\nI need to keep the bulk of our relics safe, so I'm willing to part with a few of the items I'm carrying if it's to ensure the safety of this region. Would you like to take a look at what I have?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 11011</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>These items once belonged to the most powerful [class]s of the ancient world.\n\nSome say that time, hidden deep in the mists of history, has gone forever. I think it could live again through heroes like you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

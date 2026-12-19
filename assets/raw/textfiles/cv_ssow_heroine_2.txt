@@ -1,0 +1,548 @@
+<xml>
+
+<stringSub originalString = "GOD_NAME">
+<stringSubLine replacementString = "Branwen"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_HANDS_NUM">
+<stringSubLine replacementString = "five"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_HANDS_NAME">
+<stringSubLine replacementString = "Enchanted Leaves"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_HANDS_LOCATION">
+<stringSubLine replacementString = "from any of the Dryads in the Otherworld, but particularly the Ashborns"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_FEET_NUM">
+<stringSubLine replacementString = "five"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_FEET_NAME">
+<stringSubLine replacementString = "Captured Souls"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_FEET_LOCATION">
+<stringSubLine replacementString = "from any of the Wraiths in the Otherworld, but particularly those in green robes"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_HELMET_NUM">
+<stringSubLine replacementString = "five"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_HELMET_NAME">
+<stringSubLine replacementString = "Golden Apples"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_HELMET_LOCATION">
+<stringSubLine replacementString = "from any of the Dryads in the Otherworld, but particularly the Quickthorns"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_LEGS_NUM">
+<stringSubLine replacementString = "five"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_LEGS_NAME">
+<stringSubLine replacementString = "Living Ambers"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_LEGS_LOCATION">
+<stringSubLine replacementString = "from any of the Dryads in the Otherworld, but particularly the Oakhearts"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_TORSO_NUM">
+<stringSubLine replacementString = "five"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_TORSO_NAME">
+<stringSubLine replacementString = "Crystalline Nexuses"/>
+</stringSub>
+
+<stringSub originalString = "ITEM_TORSO_LOCATION">
+<stringSubLine replacementString = "from any of the Wraiths in the Otherworld, but particularly those in grey robes"/>
+</stringSub>
+
+<start>
+<startCondition>QUEST_COMPLETE 1431</startCondition>
+<startCondition>QUEST_COMPLETE 1432</startCondition>
+<startCondition>QUEST_COMPLETE 1433</startCondition>
+<startCondition>QUEST_COMPLETE 1434</startCondition>
+<startCondition>QUEST_COMPLETE 1435</startCondition>
+<startGoto>POSTCOMP_ALL</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<!--<lineText>Greetings, [class]. I went into the Otherworld to bargain with [GOD_NAME] for my husband's life. The offering I must leave to [GOD_NAME], however, has proven too hard for me to get. If you can help me, I'll give you some powerful armour in return.</lineText>-->
+<lineText>Hello, [class]. My husband, Phelan, lies dying in Lir's Reach and the only hope of saving him exists here, in the Otherworld.\n\nI did not know this place would be so strange and frightening though, and I cannot accomplish my task alone. I'm looking for a [class] to help me, and I can offer my Spiritshadow Armour in return.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Saving his life?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 99</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Spiritshadow Armour</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 100</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Spiritshadow Armour</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>LEVEL_TOO_LOW</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>You'll help me? Thank you, [class] - it's good to have a friend in this strange land.\n\nWhich piece of armour are you interested in?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1431</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Spiritshadow Gauntlets</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_HANDS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1431</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1431 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Spiritshadow Gauntlets</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_HANDS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1431 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Spiritshadow Gauntlets</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_HANDS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1432</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Spiritshadow Boots</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_FEET</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1432</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1432 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Spiritshadow Boots</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_FEET</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1432 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Spiritshadow Boots</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_FEET</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1433</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Spiritshadow Helm</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_HELMET</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1433</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1433 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Spiritshadow Helm</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_HELMET</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1433 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Spiritshadow Helm</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_HELMET</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1434</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Spiritshadow Greaves</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_LEGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1434</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1434 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Spiritshadow Greaves</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_LEGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1434 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Spiritshadow Greaves</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_LEGS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 1435</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Spiritshadow Breastplate</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_TORSO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 1435</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 1435 1</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Spiritshadow Breastplate</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_TORSO</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1435 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Spiritshadow Breastplate</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TURN_IN_TORSO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nothing right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<!--<lineText>My husband, Phelan, was injured in Lir's Reach when the Skullcrushers landed on our shores. Even now, he lies near death. With the help of a local Druid, I have been able to send my spirit into the Otherworld. Here, I hope to gain the attention of [GOD_NAME], the goddess of love, in the hope that she may look kindly upon my husband and save his life.</lineText>-->
+<lineText pageNext="Next.">Phelan is a fisherman, and though Lir's Reach is almost surrounded by coastline, his favourite fishing spot has always been on the dock near the Smuggler's Rest Tavern.\n\nPhelan was fishing in his usual spot the day the Skullcrushers attacked. They left him for dead, but he managed to crawl to the tavern. By the time I arrived, though, he was unconscious... and that is how he remains.</lineText>
+
+<lineText pageNext="Next.">Alva, a Druid of [GOD_NAME], came to see Phelan. She said that he was mortally injured and was edging closer to death, a fate that her powers alone could not prevent.\n\nAlva said that the only hope of saving Phelan's life was to appeal directly to [GOD_NAME], goddess of love, in the hope that she would see my love for my husband, and spare his life.</lineText>
+
+<lineText pageNext="Next.">To appeal to [GOD_NAME] in such a way, though, requires rare materials that can only be found in the Otherworld.\n\nIn this regard Alva could help - she put me into a trance and sent my spiritual form here. I was allowed to bring one item with me, and I chose a set of armour that has been in my family for generations, in the hope that it would protect me against any hostile forces I might encounter in this realm.</lineText>
+
+<lineText pageNext="Next.">The Otherworld has proven to be more unusual and more threatening than I imagined, however. Although I now know where to find the items I need, I have not the strength to claim them. \n\nFurthermore, time is running short, for soon my spirit will be drawn back into my body and I will return to Lir's Reach, with or without that which I need to appeal to [GOD_NAME].</lineText>
+
+<lineText>It is heartening, then, to see a [class] like yourself in this strange land.\n\nI must ask for your assistance, [race], for I fear that my beloved Phelan's fate lies in the hands of an adventurer who can brave the terrors of this place better than I.\n\nI only hope that you can help.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>LEVEL_TOO_LOW</lineTag>
+<!--<lineText>I'm afraid you lack the experience for what I will ask of you. Come back when you've reached level 100 and we'll talk again.</lineText>-->
+<lineText>I'm truly thankful for your offer of aid, [race]. I'm afraid, though, that if I send you through those gates you will not return from the hostile lands that lie beyond.\n\nReturn to me when you reach level 100 and we will talk again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_HANDS</lineTag>
+<!--<lineText>I need you to get me [ITEM_HANDS_NUM] [ITEM_HANDS_NAME]. You can find these [ITEM_HANDS_LOCATION]. Will you help me?</lineText>-->
+<lineText>Burning [ITEM_HANDS_NAME] will show [GOD_NAME] where Phelan's spirit has wandered.\n\nI think [ITEM_HANDS_NUM] should be enough - they can be found [ITEM_HANDS_LOCATION].\n\nWill you get the [ITEM_HANDS_NAME] for me, [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction>QUEST_ADD 1431</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_FEET</lineTag>
+<!--<lineText>I need you to get me [ITEM_FEET_NUM] [ITEM_FEET_NAME]. You can find these [ITEM_FEET_LOCATION]. Will you help me?</lineText>-->
+<lineText>The soul of a Wraith can acts as an envoy to [GOD_NAME], to ask her to return a spirit to its body.\n\nI need you to get [ITEM_FEET_NUM] [ITEM_FEET_NAME] for me - they can be found [ITEM_FEET_LOCATION].\n\nWill you help me, [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction>QUEST_ADD 1432</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_HELMET</lineTag>
+<!--<lineText>I need you to get me [ITEM_HELMET_NUM] [ITEM_HELMET_NAME]. You can find these [ITEM_HELMET_LOCATION]. Will you help me?</lineText>-->
+<lineText>The fruit of a Dryad is given in offering to [GOD_NAME], and allows a lost spirit to hear the call of its greatest love. \n\nI require [ITEM_HELMET_NUM] [ITEM_HELMET_NAME], which can be gained [ITEM_HELMET_LOCATION].\n\nWill you get them for me, [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction>QUEST_ADD 1433</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_LEGS</lineTag>
+<!--<lineText>I need you to get me [ITEM_LEGS_NUM] [ITEM_LEGS_NAME]. You can find these [ITEM_LEGS_LOCATION]. Will you help me?</lineText>-->
+<lineText>A dryad's amber is used as incense to guide a lost spirit back towards its greatest love.\n\nYou can get [ITEM_LEGS_NAME] [ITEM_LEGS_LOCATION], and I will need [ITEM_LEGS_NUM] such items.\n\nWill you aid me, [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction>QUEST_ADD 1434</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_TORSO</lineTag>
+<!--<lineText>I need you to get me [ITEM_TORSO_NUM] [ITEM_TORSO_NAME]. You can find these [ITEM_TORSO_LOCATION]. Will you help me?</lineText>-->
+<lineText>A Crystalline Matrix is offered to [GOD_NAME] in the hope that she will allow a spirit to return to its body and be reunited with its true love.\n\nI need [ITEM_TORSO_NUM] [ITEM_TORSO_NAME], which you can find [ITEM_TORSO_LOCATION].\n\nCan I count on your help, [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction>QUEST_ADD 1435</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HANDS</lineTag>
+<lineText>I need you to get [ITEM_HANDS_NUM] [ITEM_HANDS_NAME] for me - they can be found [ITEM_HANDS_LOCATION].\n\nI will reward you with the Spiritshadow Gauntlets upon your return.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FEET</lineTag>
+<lineText>I need you to get [ITEM_FEET_NUM] [ITEM_FEET_NAME] for me - they can be found [ITEM_FEET_LOCATION]. When you return, I will give you the Spiritshadow Boots as a reward.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_HELMET</lineTag>
+<lineText>I require [ITEM_HELMET_NUM] [ITEM_HELMET_NAME], which can be gained [ITEM_HELMET_LOCATION]. Upon you return, I will reward you with the Spiritshadow Helm.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_LEGS</lineTag>
+<lineText>I require [ITEM_LEGS_NUM] [ITEM_LEGS_NAME], which can be gained [ITEM_LEGS_LOCATION]. I will give you the Spiritshadow Greaves as a reward when you return.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TORSO</lineTag>
+<lineText>I need you to get [ITEM_TORSO_NUM] [ITEM_TORSO_NAME] for me - they can be found [ITEM_TORSO_LOCATION]. When you return, I will reward you with the Spiritshadow Breastplate.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find these items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_HANDS</lineTag>
+<lineText>It's good to see you again, [name]. Have you brought me the [ITEM_HANDS_NAME]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1431 1</choiceAction>
+<choiceGoto>TURN_IN_HANDS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_HANDS_2</lineTag>
+<lineText>Thank you. With these [ITEM_HANDS_NAME] I am a little closer to being able to call upon the aid of [GOD_NAME] and, I hope, restoring my beloved Phelan to life.\n\nHere are the Spiritshadow Gauntlets I promised, I hope they serve you well. Farewell, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farwell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FEET</lineTag>
+<lineText>It's good to see you again, [name]. Are those the [ITEM_FEET_NAME] that you have there?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1432 1</choiceAction>
+<choiceGoto>TURN_IN_FEET_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_FEET_2</lineTag>
+<lineText>Thank you. With these [ITEM_FEET_NAME] I am a little closer to being able to call upon the aid of [GOD_NAME] and, I hope, restoring my beloved Phelan to life.\n\nHere are the Spiritshadow Boots I promised, I hope they serve you well. Farewell, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farwell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_HELMET</lineTag>
+<lineText>It's good to see you again, [name]. Have you brought me the [ITEM_HELMET_NAME]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1433 1</choiceAction>
+<choiceGoto>TURN_IN_HELMET_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_HELMET_2</lineTag>
+<lineText>Thank you. With these [ITEM_HELMET_NAME] I am a little closer to being able to call upon the aid of [GOD_NAME] and, I hope, restoring my beloved Phelan to life.\n\nHere is the Spiritshadow Helm I promised, I hope it serves you well. Farewell, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farwell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_LEGS</lineTag>
+<lineText>It's good to see you again, [name]. Are those the [ITEM_LEGS_NAME] that you have there?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1434 1</choiceAction>
+<choiceGoto>TURN_IN_LEGS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_LEGS_2</lineTag>
+<lineText>Thank you. With these [ITEM_LEGS_NAME] I am a little closer to being able to call upon the aid of [GOD_NAME] and, I hope, restoring my beloved Phelan to life.\n\nHere are the Spiritshadow Greaves I promised, I hope they serve you well. Farewell, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farwell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_TORSO</lineTag>
+<lineText>It's good to see you again, [name]. Have you brought me the [ITEM_TORSO_NAME]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, take them.</choiceText>
+<choiceAction>STAGE_COMPLETE 1435 1</choiceAction>
+<choiceGoto>TURN_IN_TORSO_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_TORSO_2</lineTag>
+<lineText>Thank you. With these [ITEM_TORSO_NAME] I am a little closer to being able to call upon the aid of [GOD_NAME] and, I hope, restoring my beloved Phelan to life.\n\nHere is the Spiritshadow Breastplate I promised, I hope it serves you well. Farewell, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farwell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_ALL</lineTag>
+<!--<lineText>Well done, you've done everything. Now I must wait until my spirit returns to my body. Thank you for your help, [class]. I hope you find the Spiritshadow Armour useful.</lineText>-->
+<lineText>You've gathered everything I need. Soon my spirit will return to my body, and under Alva's guidance I will be able to appeal to Branwen and ask her to spare Phelan's life and send his spirit back to his body.\n\nFor now, though, I must be patient and wait until Alva's magic ends. Good luck in your adventures in this realm, [name]. I, for one, do not wish to return anytime soon.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

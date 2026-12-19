@@ -1,0 +1,32 @@
+<xml>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I could hear the sounds of battle wafting across the causeway from Heroes Landing, [class].\n\nPray tell me how our forces fare against the Draken invasion?</lineText>
+<choice>
+<choiceCondition>QUEST_COMPLETE 776</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>They fare well!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_2</lineTag>
+<lineText>That brings joy to my heart and a skip to my step, [name].\n\nClearly you must have a hand in helping them defeat those Draken scum and we can turn our attention to other things happening in Lir's Reach.\n\nYou should travel on quickly, there is much to be done.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

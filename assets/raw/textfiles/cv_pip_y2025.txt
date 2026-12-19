@@ -1,0 +1,359 @@
+<xml>
+
+<start>
+	<startCondition>QUEST_COMPLETE 3448</startCondition>
+	<startCondition>QUEST_COMPLETE 3447</startCondition>
+	<startGoto>COME_BACK_NEXT_DAY</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3448</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3448</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3447</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3447</startCondition>
+	<startGoto>QUEST_HUB</startGoto>
+</start>
+
+<start>
+	<startCondition>STAGE_AVAILABLE 3446 1</startCondition>
+	<startGoto>YULE_QUEST_PRODUCTION_HAND_IN</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3446</startCondition>
+	<startGoto>YULE_QUESTS_STILL_IN_PROGRESS</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3446</startCondition>
+	<startGoto>YULE_QUEST_PRODUCTION</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_CURRENT 3445</startCondition>
+	<startGoto>YULE_QUESTS_STILL_IN_PROGRESS</startGoto>
+</start>
+
+<start>
+	<startCondition>QUEST_AVAILABLE 3445</startCondition>
+	<startGoto>YULE_QUEST_CHEER</startGoto>
+</start>
+
+
+
+
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>You?ve got heart, I?ll give you that! But heart alone won?t melt what?s waiting beyond the snowdrifts. Come back once you?ve reached level 60, and I?ll show you where to start.</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>YULE_QUEST_CHEER</lineTag>
+	<lineText>Oh, thank the stars you?ve come! You have no idea how bad things have gotten? Yule is under attack!</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Under attack? What?s happened?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>YULE_QUEST_CHEER_2</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>YULE_QUEST_CHEER_2</lineTag>
+	<lineText>Everything?s gone wrong! We?ve worked for months - sorting wishes, carving toys, wrapping gifts with care? The Yulefather?s helpers poured their hearts into it all! Every dream whispered before bed, every letter sent in hope - we turned them into joy made real.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>And now it?s all missing?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>YULE_QUEST_CHEER_3</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>YULE_QUEST_CHEER_3</lineTag>
+	<lineText>Aye? vanished! The shelves stand empty, the toy bins bare. All that work - gone! The Yulefather?s sleigh might as well be hollow this year if something isn?t done.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Do you know who?s behind it?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>YULE_QUEST_CHEER_4</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>YULE_QUEST_CHEER_4</lineTag>
+	<lineText>No? not yet. But whatever?s out there, it?s no blizzard or bad luck - it?s something darker. The Yulefather is holding hope as best he can, but he needs help. Your help.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>What can I do?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>YULE_QUEST_CHEER_5</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>YULE_QUEST_CHEER_5</lineTag>
+	<lineText>I went out on my own to see where all the presents went? but what I found - it wasn?t right.\n\nCreatures? ones that looked just like the imps I worked beside in the workshop. But they?ve changed. Twisted. Something?s taken hold of them - something dark. There?s no going back for them now.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Did they take the presents?</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>YULE_QUEST_CHEER_6</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>YULE_QUEST_CHEER_6</lineTag>
+	<lineText>Aye, I saw gifts scattered everywhere! Some of the bad creatures dropped them on the ground. You?ll have to gather what you can - every present counts if we?re to save Yule!</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText> I will gather the fallen presents!</choiceText>
+		<choiceAction>QUEST_ADD 3445</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<!-- QUEST IN PROGRESS -->
+
+<line>
+	<lineTag>YULE_QUESTS_STILL_IN_PROGRESS</lineTag>
+	<lineText>You found what I need already?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3445 3</choiceCondition>
+		<choiceText>Not yet, working on it!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceCondition>STAGE_AVAILABLE 3445 3</choiceCondition>
+		<choiceText>Yes, I did. Here they are.</choiceText>
+		<choiceAction>STAGE_COMPLETE 3445 3 </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- PRODUCTION Quest -->
+
+<line>
+	<lineTag>YULE_QUEST_PRODUCTION</lineTag>
+	<lineText>The Yulefather says many children still wait for their gifts. If we can?t recover them all, we?ll have to make more! But the workshop?s shelves are empty, no timber left for toy-making.\n\nFind what wood you can - unfrozen timber, warm to the touch. Bring it here, and I?ll get the tools working again. We?ll fill those shelves!</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText> I will bring you some timber!</choiceText>
+		<choiceAction>QUEST_ADD 3446</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- QUEST PRODUCTION IN PROGRESS-->
+
+<line>
+	<lineTag>YULE_PRODUCTION_STILL_IN_PROGRESS</lineTag>
+	<lineText>You found what I need already?</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceCondition> </choiceCondition>
+		<choiceText>Not yet, working on it!</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<!-- QUEST STAGE 0 PRODUCTION COMPLETE -->
+
+<line>
+	<lineTag>YULE_QUEST_PRODUCTION_HAND_IN</lineTag>
+	<lineText>Ah? perfect. I can stat work now.</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Is this enough now?</choiceText>
+		<choiceAction>STAGE_COMPLETE 3446 1</choiceAction>
+		<choiceGoto>YULE_QUEST_PRODUCTION_HAND_IN_2</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>YULE_QUEST_PRODUCTION_HAND_IN_2</lineTag>
+	<lineText>No, nope absolutely not. We need more, more presents found, more wood for toys. Keep them coming!</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Okay I will aid you with more then.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_HUB</choiceGoto>
+	</choice>
+</line>
+
+<!-- QUEST HUB -->
+
+<line>
+	<lineTag>QUEST_HUB</lineTag>
+	<lineText>You?ve proven yourself worthy. Let's keep it going! Many children are counting on us. </lineText>
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3447</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: The Stolen Cheer</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_CHEER_DAILY</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3447</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3447 3</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: The Stolen Cheer</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>YULE_QUESTS_STILL_IN_PROGRESS</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3447</choiceCondition>
+		<choiceCondition>STAGE_AVAILABLE 3447 3</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: The Stolen Cheer</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>CHEER_DONE</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceCondition>QUEST_AVAILABLE 3448</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: Fueling the Toy Production</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>QUEST_PRODUCTION_DAILY</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3448</choiceCondition>
+		<choiceCondition>STAGE_NOT_AVAILABLE 3448 1</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: Fueling the Toy Production</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>YULE_QUESTS_STILL_IN_PROGRESS</choiceGoto>
+	</choice>
+	<choice>
+		<choiceCondition>QUEST_CURRENT 3448</choiceCondition>
+		<choiceCondition>STAGE_AVAILABLE 3448 1</choiceCondition>
+		<choiceOptions>[Q]</choiceOptions>
+		<choiceText>Daily: Fueling the Toy Production</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>PRODUCTION_DONE</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+
+</line>
+
+<line>
+	<lineTag>QUEST_CHEER_DAILY</lineTag>
+	<lineText>You?ll find colorful presents scattered across these lands - Lir?s Reach, Shalemont Ravine, Stonevale, Otherworld. In return you will get our most priced possessions Golden Jolly Jingle Tokens. </lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Then I?ll find them all!</choiceText>
+		<choiceAction>QUEST_ADD 3447</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>QUEST_PRODUCTION_DAILY</lineTag>
+	<lineText>You?ll find unfrozen timber scattered across these lands - Lir?s Reach, Shalemont Ravine, Stonevale, Otherworld. In return you will get our most priced possessions Golden Jolly Jingle Tokens.</lineText>
+	<choice>
+		<choiceOptions>[Y]</choiceOptions>
+		<choiceText>Then I?ll gather them all!</choiceText>
+		<choiceAction>QUEST_ADD 3448</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+<line>
+	<lineTag>CHEER_DONE</lineTag>
+	<lineText>Great work! Come back tomorrow if you are willing to help us more!</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Okay.</choiceText>
+		<choiceAction>STAGE_COMPLETE 3447 3</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+<line>
+	<lineTag>PRODUCTION_DONE</lineTag>
+	<lineText>Great work! Come back tomorrow if you are willing to help us more!</lineText>
+	<choice>
+		<choiceOptions>[P]</choiceOptions>
+		<choiceText>Okay.</choiceText>
+		<choiceAction>STAGE_COMPLETE 3448 1</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+<!-- QUESTS ARE DONE -->
+
+<line>
+	<lineTag>COME_BACK_NEXT_DAY</lineTag>
+	<lineText>See you very soon hero!</lineText>
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>Leave him.</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+</line>
+
+
+
+
+
+</xml>

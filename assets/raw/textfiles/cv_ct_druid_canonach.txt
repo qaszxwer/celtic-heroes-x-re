@@ -1,0 +1,433 @@
+<!-- High Druid Canonach -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 56</startCondition>
+<startCondition>QUEST_COMPLETE 204</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 56 3</startCondition>
+<startGoto>GOT_PICKS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 56</startCondition>
+<startGoto>OPEN_DARKNESS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 205</startCondition>
+<startGoto>CURRENT_VICTORY</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 205</startCondition>
+<startGoto>BLACKSTONE_DEAD_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 204 1</startCondition>
+<startGoto>BLACKSTONE_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 204 0</startCondition>
+<startGoto>CURRENT_BLACKSTONE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 204</startCondition>
+<startGoto>OBELISK_DESTROYED_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 203 1</startCondition>
+<startGoto>OBELISK_DESTROYED</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 203 0</startCondition>
+<startGoto>CURRENT_OBELISK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 203</startCondition>
+<startGoto>OPEN_QUEST_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 202 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 56</startCondition>
+<startGoto>CURRENT_DARKNESS</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Something is wrong here... the barrier that the druids put in place to hold back the evil in these Catacombs has been broken!\n\nBe warned, [class], if you wander far in these tunnels you'll be in for a fight.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>A [race]! What brings you to Dustwither Catacombs?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Manus Blackstone.</choiceText>
+<choiceAction>STAGE_COMPLETE 202 0</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Then we seek the same goal, though you may succeed where I have not.\n\nI tracked down Manus Blackstone and fought him, but his power was far beyond my own.\n\nI was driven back, and had to flee to the relative safety of this Leystone.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>Since then I have been trying to work out how Manus Blackstone has become so powerful, and now I know.\n\nTo the east there is a strange obelisk, an artefact from the Otherworld. It is an Obelisk of Crom, and is a conduit to the Otherworld and whatever fell power the Blackstone Cabal serve.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Obelisk of Crom</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>Manus Blackstone draws his power from the Obelisk of Crom. It gives him extraordinary magical capabilities, but worse still, while the Obelisk still stands it will bring Manus Blackstone back from the brink of death.\n\nBefore you defeat Manus Blackstone, the Obelisk of Crom must be destroyed.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll destroy it.</choiceText>
+<choiceAction>QUEST_ADD 203</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OBELISK_DESTROYED</lineTag>
+<lineText>You're back, [name].\n\nHave you destroyed the Obelisk of Crom?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 203 1</choiceAction>
+<choiceGoto>OBELISK_DESTROYED_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OBELISK_DESTROYED_2</lineTag>
+<lineText>I knew it - I felt a darkness lift from this place, and I knew you must have triumphed.\n\nNow your greatest task lies before you. It is time to do battle with Manus Blackstone and finally end the Curse that has sown so much chaos among us.\n\nThe salvation of Lir's Reach lies in your hands, [name].</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Blackstone.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OBELISK_DESTROYED_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OBELISK_DESTROYED_3</lineTag>
+<!--<lineText>You must defeat Manus Blackstone, [name] and ensure Lir's Reach is saved for good. He lurks in a passage far into these Catacombs, further than you have yet travelled. It will be a difficult journey, and a harder battle still... but you must seek him out, and defeat him, for all our sakes.\n\nI will ask Belenus to protect you, [name], and I wish you luck. It's time to show our enemies what a [class] can really do.</lineText>-->
+<lineText>You must defeat Manus Blackstone, [name] and ensure Lir's Reach is saved for good. He lurks in a passage to the northwest -  you must seek him out, and defeat him, for all our sakes.\n\nI will ask Belenus to protect you, [name], and I wish you luck. It's time to show our enemies what a [class] can really do.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat him.</choiceText>
+<choiceAction>QUEST_ADD 204</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BLACKSTONE_DEAD</lineTag>
+<lineText>[name], you're alive!\n\nMy relief at seeing you is made all the greater by what your return heralds - have you slain Manus Blackstone?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 204 1</choiceAction>
+<choiceGoto>BLACKSTONE_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BLACKSTONE_DEAD_2</lineTag>
+<lineText pageNext="Next.">Then you have saved Lir's Reach from certain demise.\n\nThough the dark clouds of Crom Cruach and the Blackstone Cabal still gather over us, you have pierced those clouds with a beam of light.</lineText>
+
+<lineText>The Curse has been ended, and all Lir's Reach will rejoice when they hear the news.\n\nYou should go straight to Farcrag Castle and let Lord MacLir know that these lands are safe, thanks to you!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction>QUEST_ADD 205</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_OBELISK</lineTag>
+<lineText>To the east there is a strange obelisk, an artefact from the Otherworld. It is an Obelisk of Crom, and is a conduit to the Otherworld and whatever fell power the Blackstone Cabal serve.\n\nManus Blackstone draws his power from the Obelisk of Crom. Before you defeat him, the Obelisk of Crom must be destroyed.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll destroy it.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_BLACKSTONE</lineTag>
+<!--<lineText>You must defeat Manus Blackstone, [name] and ensure Lir's Reach is saved for good. He lurks in a passage far into these Catacombs, further than you have yet travelled. It will be a difficult journey, and a harder battle still... but you must seek him out, and defeat him, for all our sakes.\n\nI will ask Belenus to protect you, [name], and I wish you luck. It's time to show our enemies what a [class] can really do.</lineText>-->
+<lineText>You must defeat Manus Blackstone, [name] and ensure Lir's Reach is saved for good. He lurks in a passage to the northwest -  you must seek him out, and defeat him, for all our sakes.\n\nI will ask Belenus to protect you, [name], and I wish you luck. It's time to show our enemies what a [class] can really do.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat him.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_VICTORY</lineTag>
+<lineText pageNext="Next.">Then you have saved Lir's Reach from certain demise.\n\nThough the dark clouds of Crom Cruach and the Blackstone Cabal still gather over us, you have pierced those clouds with a beam of light.</lineText>
+
+<lineText>The Curse has been ended, and all Lir's Reach will rejoice when they hear the news.\n\nYou should go straight to Farcrag Castle and let Lord MacLir know that these lands are safe, thanks to you!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DARKNESS</lineTag>
+<lineText>Alas, I must remain here in Dustwither Catacombs, for the magical barrier that was erected long ago to keep the evil here from leaving this place is gone!\n\nThe Blackstone Cabal must have broken it to allow the undead creatures here to emerge from their confinement.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Darkness Released</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Dustwither Catacombs.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO</lineTag>
+<lineText>You wish to know the tale of Dustwither Catacombs? Well, long ago, before the Temple of Belenus was built in Lir's Reach, there was a temple that stood in worship of Donn, our god of death.\n\nWhile all Dalriatans respect the cycle of life, and its inevitable end, we also know that to interfere with that process, and to toy with the power of death itself, is a road best left untravelled.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>The Cult of Donn was a powerful force here once. They worshipped death, and built these catacombs to house the deceased. The dead buried here were a form of sacrifice, an offering to Donn.\n\nIndeed, the cult had its own band of warriors and mages, who would meet in battle with Lir's Reach's enemies before carring the dead back to their underground lair.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_3</lineTag>
+<lineText pageNext="Next.">This was a beneficial arrangement for Clan MacLir, but things soon took a turn for the worse.\n\nThe leaders of the Cult of Donn, the so called 'Disciples', sought to weave a spell that would bring Donn himself into their presence.</lineText>
+
+<lineText>They learned too late, though,  that one does not make demands of the god of death.\n\nDonn turned them into vile undead, forcing the cultists to walk the catacombs in an eternal limbo between the death they worshipped and the life they shunned.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_4</lineTag>
+<lineText>From then on, the undead cultists were merely puppets of Donn, bent on destruction. The druids of Lir's Reach had to act quickly, and in conjunction with our friends, the mages, we created a magical barrier that would stop any undead being from leaving Dustwither Catacombs.\n\nHowever, that was long ago, and it seems that now the barrier has vanished, which brings me to where we are now.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DARKNESS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>Many years ago the evil forces in the catacombs were sealed inside. I believe that the Blackstone Cabal have disrupted the magical barrier that prevented the undead from leaving these catacombs, so that they can cause chaos in the lands above.\n\nI can weave a spell that will restore the barrier, but the presence of some powerful beings prevents me from doing so.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What beings?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2</lineTag>
+<lineText>Three powerful beings together create a zone of negative magic which prevents me from weaving my spell. Their names are Disciple Ducarius, Disciple Kiara, and the Avatar of Donn.\n\nIf you can destroy these beings, I will be able to work my magic. It will be a difficult task, [name], but I can reward you with a magical Book of Alteration.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll destroy them.</choiceText>
+<choiceAction>QUEST_ADD 56</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PICKS</lineTag>
+<lineText>I sensed the fell presence that disturbed my magic fade, and I knew you had prevailed. Tell me, was I correct?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have prevailed.</choiceText>
+<choiceAction>STAGE_COMPLETE 56 3</choiceAction>
+<choiceGoto>GOT_PICKS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_PICKS_2</lineTag>
+<lineText>Well done, brave [name], you've done us a great service today. I'd like you to have this Book of Alteration as a reward. The spells written within lull the reader into a trance, only to re-emerge with a new, deeper understanding of their own skills. Powerful magic indeed, eh? \n\nNow, I must attend to my own spell-weaving. Farewell.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DARKNESS</lineTag>
+<lineText>The creatures you must slay lie ahead, deeper into the catacombs.\n\nThe stairs to my right lead to Ducarius, while Kiara can be found by taking the stairs to the left. I don't know where the Avatar of Donn can be found. You'll have to discover that foul creature for yourself.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Dustwither Catacombs</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BINFO</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You have my gratitude [name]. You have helped to avert many threats to our lands.\n\nThere may still be treasures to be found in these catacombs for a skilled [class] like you, but many adventures await you above ground also.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BINFO</lineTag>
+<lineText>You wish to know the tale of Dustwither Catacombs? Well, long ago, before the Temple of Belenus was built in Lir's Reach, there was a temple that stood in worship of Donn, our god of death.\n\nWhile all Dalriatans respect the cycle of life, and its inevitable end, we also know that to interfere with that process, and to toy with the power of death itself, is a road best left untravelled.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BINFO_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BINFO_2</lineTag>
+<lineText>The Cult of Donn was a powerful force here once. They worshipped death, and built these catacombs to house the deceased. The dead buried here were a form of sacrifice, an offering to Donn.\n\nIndeed, the cult had its own band of warriors and mages, who would meet in battle with Lir's Reach's enemies before carring the dead back to their underground lair.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BINFO_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BINFO_3</lineTag>
+<lineText pageNext="Next.">This was a beneficial arrangement for Clan MacLir, but things soon took a turn for the worse.\n\nThe leaders of the Cult of Donn, the so called 'Disciples', sought to weave a spell that would bring Donn himself into their presence.</lineText>
+
+<lineText>They learned too late, though,  that one does not make demands of the god of death.\n\nDonn turned them into vile undead, forcing the cultists to walk the catacombs in an eternal limbo between the death they worshipped and the life they shunned.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BINFO_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>BINFO_4</lineTag>
+<lineText>From then on, the undead cultists were merely puppets of Donn, bent on destruction. The druids of Lir's Reach had to act quickly, and in conjunction with our friends, the mages, we created a magical barrier that would stop any undead being from leaving Dustwither Catacombs.\n\nHowever, that was long ago, and it seems that now the barrier has vanished, which brings me to where we are now.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DARKNESS</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

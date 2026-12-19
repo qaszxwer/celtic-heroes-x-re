@@ -1,0 +1,764 @@
+<xml>
+
+<!-- Sara MacCroin -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<start>
+<startCondition>STAGE_AVAILABLE 2580 1</startCondition>
+<startGoto>DONE_SEEKERS_REPEAT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2458</startCondition>
+<startGoto>POSTCOMP_CORRUPT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2458 2</startCondition>
+<startGoto>DONE_CORRUPT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2454 3</startCondition>
+<startGoto>DONE_DRAGON</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2451 2</startCondition>
+<startGoto>DONE_SEEKERS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2450 2</startCondition>
+<startGoto>DONE_DIV</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2458</startCondition>
+<startGoto>CURRENT_CORRUPT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2454</startCondition>
+<startGoto>CURRENT_FINGALS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2453</startCondition>
+<startGoto>CURRENT_FINGALS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2452</startCondition>
+<startGoto>CURRENT_FINGALS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2451</startCondition>
+<startGoto>CURRENT_SEEKERS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2450</startCondition>
+<startGoto>CURRENT_DIV</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 73</startCondition>
+<startCondition>QUEST_COMPLETE 2454</startCondition>
+<startGoto>BLOCK_TRAITOR</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2458</startCondition>
+<startGoto>OPEN_CORRUPT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 68</startCondition>
+<startCondition>QUEST_COMPLETE 2451</startCondition>
+<startGoto>BLOCK_TOWER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2452</startCondition>
+<startGoto>CURRENT_FINGALS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2452</startCondition>
+<startGoto>OPEN_FINGALS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2451</startCondition>
+<startGoto>OPEN_SEEKERS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2450</startCondition>
+<startGoto>OPEN_DIV</startGoto>
+</start>
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail, [class].\n\nIt doesn't look like you're strong enough to assist me just yet.\n\n[FFFF33]Return to me when you reach [00CCFF]Level 28[-] and I'll gladly accept your help.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Divining Their Plans -->
+
+<line>
+<lineTag>OPEN_DIV</lineTag>
+<lineText>Thank the gods you're here [class]! I'm one of Clan MacCroin's [CC00FF]Loremasters[-], Sara MacCroin.\n\nEver since the Connacht invaded Shalemont Ravine and seized Bromhold Keep they've been plotting something sinister.\n\nI need your help finding out exactly what they're after.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Divining Their Plans</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DIV_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Loremasters?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_LOREMASTERS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Nope, not interested!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DIV_2</lineTag>
+<lineText>A group of filthy Connacht to the east of here have been defiling the graves of MacCroin ancestors. Their lack of honour and decency disgusts me, [name].\n\nI want you to go and defeat six [FF3300]Connacht Diviners[-], and retrieve the [FFFF33]Connacht Chest[-] they're keeping in their camp, it may hold a clue regarding what they're planning.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider it done!</choiceText>
+<choiceAction>QUEST_ADD 2450</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_DIV</lineTag>
+<lineText>Well [name]? Have you shown those Connacht fools a thing or two about vengeance?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>That I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 2450 2</choiceAction>
+<choiceGoto>END_DIV</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_DIV</lineTag>
+<lineText>Just as I suspected, this chest is full of stolen relics!\n\nIt looks like there's some papers in here too, orders from the Connacht high command?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What do they say?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>END_DIV_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_DIV_2</lineTag>
+<lineText>It's a missive from [CC00FF]Lord MacRoth[-], commander of the Connacht forces in Shalemont!\n\n"I anticipate the rapid unearthing of the "honourless dog's" fragments is going smoothly. Proceed as instructed, we're on a tight schedule. MacRoth."\n\n"Honourless dog"...[name], this is much more serious than I thought!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What does it mean?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>END_DIV_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_DIV_3</lineTag>
+<lineText>They're referring to [CC00FF]Cuhcullain[-], the legendary hero from ages past.\n\nThis is terrible [name]! They're gathering the ancient fragments of Cuhcullain's armour for some insidious purpose, and we need to find out what!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>What's the plan?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEKERS</choiceGoto>
+</choice>
+</line>
+
+<!-- Desperately Seeking Seekers -->
+
+<line>
+<lineTag>OPEN_SEEKERS</lineTag>
+<lineText>One of the missives in the chest contained information on who took the armour fragments.\n\nWe don't have much time if we're going to recover them before the Connacht do anything sinister with them!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Desperately Seeking Seekers</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEKERS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'm sure it can wait.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SEEKERS_2</lineTag>
+<lineText>I need you to recover five [FFFF33]Damaged Armour Fragments[-] from the [FF3300]Connacht Seekers[-] to the west of here and return them to me.\n\nThen, bring me your Signet of Lir and I'll enchant it, strengthening and enhancing it's power.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider it done!</choiceText>
+<choiceAction>QUEST_ADD 2451</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Armour Fragments?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_FRAGMENTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SEEKERS</lineTag>
+<lineText>I take it by the look in your eye, [name], that you've managed to seek out those vile thieves and put an end to their grave robbing ways?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>That I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 2451 2</choiceAction>
+<choiceGoto>END_SEEKERS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_SEEKERS</lineTag>
+<lineText>Wonderful! I'll take those fragments from you hold them safely here until we can retake Bromhold Keep, where our druids will purge the Connacht taint from them before they're re-entombed with their rightful owners.\n\nAs promised, I'll enchant your Signet of Lir for you, bolstering it's power with a little magic of my own.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Enchant my signet?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_ENCHANT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 68</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Glad I could help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BLOCK_TOWER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 68</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>What's our next step?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FINGALS_ALT</choiceGoto>
+</choice>
+</line>
+
+<!-- Repeatable: More Fragments -->
+
+<line>
+<lineTag>OPEN_SEEKERS_REPEAT</lineTag>
+<lineText>Those damned Connacht Seekers still have some stolen fragments in their possession [name]. If you could spare the time, I'd like you to recover five more [FFFF33]Damaged Armour Fragments[-] from those [FF3300]Connacht Seekers[-] and bring them to me for safe keeping.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider it done!</choiceText>
+<choiceAction>QUEST_ADD 2580</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SEEKERS_REPEAT</lineTag>
+<lineText>Have you recovered more stolen fragments for me [name]?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>That I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 2580 1</choiceAction>
+<choiceGoto>END_SEEKERS_REPEAT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_SEEKERS_REPEAT</lineTag>
+<lineText>Wonderful! I'll put these armour fragments alongside the ones you've already recovered.\n\nYou're doing the MacCroin a great service [name]!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Glad I could help.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- To Fingal's Cave -->
+
+<line>
+<lineTag>BLOCK_TOWER</lineTag>
+<lineText>I appreciate all the help you've given me [name]. My scouts are keeping a close eye on the Connacht in case they try anything else.\n\n[FFFF33]In the mean time, you should see what else can be done around the camp. I'll call for you later should I need your assistance![-]</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: More Fragments</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEKERS_REPEAT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Will do!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FINGALS</lineTag>
+<lineText>[name]! Your timing couldn't be more perfect. We have a major problem on our hands!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Ruptured Caves</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FINGALS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: More Fragments</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEKERS_REPEAT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Sorry, I'm a little busy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FINGALS_ALT</lineTag>
+<lineText>Just a moment ago my scouts brought me dire news! We have a major problem on our hands!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Ruptured Caves</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FINGALS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: More Fragments</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEKERS_REPEAT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Sorry, I'm a little busy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FINGALS_2</lineTag>
+<lineText>My scouts intercepted a message from the Connacht Commander, Lord MacRoth.\n\n"Our interrogations have revealed that some MacCroin Loremasters escaped the keep with caches of relics containing the fragments we seek. These caches are buried in Fingal's Cave. Find them. MacRoth."</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Relic Caches?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FINGALS_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FINGALS_3</lineTag>
+<lineText>Not all of Cuhcullain's armour was buried with those who fought alongside him. Some pieces were kept in Bromhold Keep, studied by our Loremasters throughout the ages.\n\nWhen the Connacht attacked, they were swiftly moved to safety and buried in Fingal's Cave, under the watchful eye of Loremaster Calder.\n\nI now fear for his safety, [name].</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How can I help?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FINGALS_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_FINGALS_4</lineTag>
+<lineText>I want you to travel south to Fingal's Cave and check on [00CC00]Loremaster Calder[-]. He should be laying low in the MacLir Mining Camp within the cave.\n\nWhen you find him, tell him "the tome's bindings hold". That way he'll know a Loremaster sent you.\n\nHopefully we're not too late to do something about this!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider it done!</choiceText>
+<choiceAction>QUEST_ADD 2452</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Dragonfire -->
+
+<line>
+<lineTag>DONE_DRAGON</lineTag>
+<lineText>[name]! Please tell me you bear good news from Fingal's Cave?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Grim news I'm afraid.</choiceText>
+<choiceAction>STAGE_COMPLETE 2454 3</choiceAction>
+<choiceGoto>END_DRAGON</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_DRAGON</lineTag>
+<lineText>Those curs don't know when to stop!\n\nRansacking our caches of ancient relics for their own twisted ends, Owain dead..they've got my blood boiling!</lineText>
+<choice>
+<choiceCondition>QUEST_NOT_COMPLETE 73</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>What's next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>BLOCK_TRAITOR</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 73</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>What's next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CORRUPT_ALT</choiceGoto>
+</choice>
+</line>
+
+<!-- Connacht Corruption -->
+
+<line>
+<lineTag>BLOCK_TRAITOR</lineTag>
+<lineText>As much as I hate sitting and waiting, we can't make a move until my scouts track down the Connacht who stole the relics. As soon as I get word, we'll strike them hard and fast!\n\n[FFFF33]Check back with me once you've helped Commander Cullen and Mage Fallon with any tasks they might have for you.[-]</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: More Fragments</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEKERS_REPEAT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Of course!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>OPEN_CORRUPT</lineTag>
+<lineText>[name], am I glad to see you! With what's come to light regarding that traitorous dog Cullen, I was worried he'd sent you to your death! I guess it takes a lot more than Connacht corruption to fell a talented [class] such as yourself.\n\nSpeaking of which, I've managed to track down those damned thieves that stole the relic cache in Fingal's Cave.\n\nWould you like to do the honours?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Connacht Corruption</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CORRUPT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: More Fragments</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEKERS_REPEAT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CORRUPT_ALT</lineTag>
+<lineText>I can't believe Commander Cullen was a Connacht spy! You're lucky he didn't send you to your death! I guess it takes a lot more than Connacht corruption to fell a talented [class] such as yourself.\n\nSpeaking of which, I've managed to track down those damned thieves that stole from the relic cache in Fingal's Cave.\n\nWould you like to do the honours?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Connacht Corruption</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CORRUPT_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: More Fragments</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEKERS_REPEAT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CORRUPT_2</lineTag>
+<lineText>My scouts and I have tracked the Connacht dogs responsible for the act to the Connacht's encampment near the steps to Bromhold Keep. Their leaders have handed out the fragments to some soldiers in preparation for the dark rites they're planning.\n\nThey cannot be allowed to complete their dark ritual, [name]!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What do you need?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CORRUPT_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CORRUPT_3</lineTag>
+<lineText>I want you to recover five [FFFF33]Pristine Armour Fragments[-] from the [FF3300]Connacht forces[-] in the camp near the steps up to Bromhold Keep.\n\nBring me your Signet of Lir alongside the fragments, [name], and I will bestow it with the full power of Clan MacCroin.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Consider it done.</choiceText>
+<choiceAction>QUEST_ADD 2458</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>It can wait.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CORRUPT</lineTag>
+<lineText>Finally, the fragments of Cuhcullain's armour have been returned to our clan! I thank you from the bottom of my heart, [name].\n\nAs a token of my thanks, I shall strengthen the enchantment on your Signet of Lir one last time.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Happy to help!</choiceText>
+<choiceAction>STAGE_COMPLETE 2458 2</choiceAction>
+<choiceGoto>END_CORRUPT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>END_CORRUPT</lineTag>
+<lineText>The new energies coursing through the ring will protect you from the Connacht's ice magics, and further boost your abilities while wearing it. This is a gift from Clan MacCroin to you, [class], a token of the bond you have forged with us this day.\n\nNow go! Chase those Connacht right out of Shalemont!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>It's been an honour, Sara.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_CORRUPT</lineTag>
+<lineText>The armour fragments you recovered for me are safely stowed away [name], waiting to be returned to their rightful owners. I'm sure Cuhcullain smiles upon you this day.\n\nIf you're interested, you can still hunt down some more Connacht Seekers for me and recover any fragments they may still have.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: More Fragments</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEKERS_REPEAT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_DIV</lineTag>
+<lineText>I need you to defeat six [FF3300]Connacht Diviners[-] to the east of here, by the lake, and retrieve the [FFFF33]Connacht Chest[-] that they're guarding.\n\nThen report back to me so we can figure out exactly what those Connacht scum are after.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Consider them gone!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SEEKERS</lineTag>
+<lineText>I need you to recover five [FFFF33]Damaged Armour Fragments[-] from the [FF3300]Connacht Seekers[-] to the west of here and return them to me.\n\nDo this for me and I'll enchant your Signet of Lir with my magics, strengthening it and enhancing it's power.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Armour Fragments?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_FRAGMENTS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I've lost my Signet of Lir!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SIGNET_LOST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll teach those Connacht a lesson!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FINGALS</lineTag>
+<lineText>I thought I sent you to [00CC00]Loremaster Calder[-] in Fingal's Cave, [name]? [FFFF33]The cave is to the south of Shalemont Ravine, and Calder should be in the MacLir mining camp within.[-]\n\nYou must go there as soon as possible and see if he has the situation under control!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: More Fragments</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEKERS_REPEAT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>At once!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CORRUPT</lineTag>
+<lineText>I need you to recover five [FFFF33]Pristine Armour Fragments[-] from the [FF3300]Connacht forces[-] in the camp near the steps up to Bromhold Keep.\n\nBring me your Signet of Lir when you've accomplished this, and I'll bestow it with the full power of Clan MacCroin!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: More Fragments</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEKERS_REPEAT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I've lost my Signet of Lir!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SIGNET_LOST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll hunt them down!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+<line>
+<lineTag>INFO_LOREMASTERS</lineTag>
+<lineText>The Loremasters are an ancient order of relic keepers from Clan MacCroin. It's our responsibility to preserve and protect the ancient relics of our clan's past.\n\nWhen the Connacht invaded, our order was scattered throughout Shalemont. I worry for their safety.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DIV</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_FRAGMENTS</lineTag>
+<lineText>These armour fragments belonged to the great hero [CC00FF]Cuhcullain[-], [name]. They were retrieved by our ancestral clansmen who fought alongside him the day he fell in battle, as a token to bolster their spirits on the fields of battle.\n\nThe fragments were entombed with those clansmen, and now the Connacht are stealing them for some vile purpose.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Cuhcullain?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_CUHCULLAIN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_CUHCULLAIN</lineTag>
+<lineText>Cuhcullain wasn't a MacCroin by blood, but many of our early clan members considered him a MacCroin by bond.\n\nLegends say he fought [CC00FF]The Morrigan[-] to a standstill, the battle between the two raging on until they parted ways, exhausted from their brutal, days-long duel. [CC00FF]The Morrigan[-] tried everything in her power to defeat Cuhcullain, shifting into monstrous beasts to best him, but he stood his ground and fought.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Connacht involvement.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_CONNACHT</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_CONNACHT</lineTag>
+<lineText>The Connacht despise Cuhcullain and spread vile lies about his heroic deeds, twisting them to make the Connacht seem like victims.\n\nThere are rumours of dark rites that can be performed on objects of great importance, twisting the artifact's imprint of the original wielder to conjure a warrior of shadow in their likeness.\n\nThat is why we must recover these armour fragments as soon as possible [name]!</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2451</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SEEKERS_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2451</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SEEKERS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_SIGNET_LOST</lineTag>
+<lineText>You've misplaced your Signet of Lir? The priceless, ancient treasure granted to you by Lord MacLir?\n\n[FFFF33]If you've somehow managed to lose it, speak with Eagle-eyed Edmund in the MacCroin Encampment, he has a knack for finding lost items![-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SEEKERS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_ENCHANT</lineTag>
+<lineText>The Signet of Lir is very receptive to being strengthened with magic, the arcane weaves meld effortlessly with the existing power of the ring.\n\nI'm sure Lord MacLir knew this when he bestowed this relic upon you, [name]. Perhaps he hoped that the ring would be strengthened thusly by the bonds you formed on your journey.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>END_SEEKERS</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_SIGNET_LOST_2</lineTag>
+<lineText>You've misplaced your Signet of Lir? The priceless, ancient treasure granted to you by Lord MacLir?\n\n[FFFF33]If you've somehow managed to lose it, speak with Eagle-eyed Edmund in the MacCroin Encampment, he has a knack for finding lost items![-][-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_CORRUPT</choiceGoto>
+</choice>
+</line>
+
+
+</xml>

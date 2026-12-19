@@ -1,0 +1,678 @@
+<xml>
+
+<start>
+<startCondition>STAGE_AVAILABLE 526 1</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 525 1</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 524 1</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 523 1</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 522 1</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 521 1</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 520 1</startCondition>
+<startGoto>TURN_IN_PAYMASTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 519 2</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 518 1</startCondition>
+<startGoto>TURN_IN_PAYMASTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 517 1</startCondition>
+<startGoto>TURN_IN</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 526</startCondition>
+<startGoto>CURRENT_170</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 525</startCondition>
+<startGoto>CURRENT_169</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 524</startCondition>
+<startGoto>CURRENT_168</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 523</startCondition>
+<startGoto>CURRENT_167</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 522</startCondition>
+<startGoto>CURRENT_166</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 521</startCondition>
+<startGoto>CURRENT_165</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 520</startCondition>
+<startGoto>CURRENT_164</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 519</startCondition>
+<startGoto>CURRENT_163</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 518</startCondition>
+<startGoto>CURRENT_162</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 517</startCondition>
+<startGoto>CURRENT_161</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 526</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 525</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 524</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 523</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 522</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 521</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 520</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 519</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 518</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 517</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_LESS_THAN 9</startCondition>
+<startGoto>OPEN_LOW_LEVEL</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>You've already done today's bounty - please come back tomorrow.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave the Bounty Board.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_LOW_LEVEL</lineTag>
+<lineText>This is the Bounty Board - available bounties are posted here for levels 10 and above. Please return when you reach level 10.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave the Bounty Board.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>This Bounty Board is used by adventurers to undertake Bounty Hunts for gold and experience. The board is covered in notes detailing Bounty Hunts all across the land. One of these notes catches your eye.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 160</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 162</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 517</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repel the Reavers</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_161</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 161</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 163</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 518</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Arrows in the Dark</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_162</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 162</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 164</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 519</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Beat the Bloodcrusher</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_163</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 163</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 165</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 520</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Bounty Test 164</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_164</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 164</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 166</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 521</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Bounty Test 165</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_165</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 165</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 167</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 522</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Bounty Test 166</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_166</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 166</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 168</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 523</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Bounty Test 167</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_167</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 167</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 169</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 524</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Bounty Test 168</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_168</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 168</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 170</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 525</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Bounty Test 169</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_169</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 169</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 171</choiceCondition>
+<choiceCondition>QUEST_AVAILABLE 526</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Bounty Test 170</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_170</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave the Bounty Board.</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_161</lineTag>
+<lineText>A note is pinned to the Bounty Board. It reads: "Firbolg Reavers have been launching raids on our camp. The Fianna seek a brave adventurer to dispatch ten of these creatures and give us time to retaliate. A reward awaits whoever completes this task." Will you accept the Bounty Hunt?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Accept the Bounty Hunt!</choiceText>
+<choiceAction>QUEST_ADD 517</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Leave the Bounty Board.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_162</lineTag>
+<lineText>You see a notice on the Bounty Board. It reads: "The arrows of the Darkhand Firbolg Bowfighters have seen many Fianna laid low. We seek an experienced [class] to rid us of six of these creatures, and will pay handsomly for any aid offered." Will you accept the Bounty Hunt?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Accept the Bounty Hunt!</choiceText>
+<choiceAction>QUEST_ADD 518</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Leave the Bounty Board.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_163</lineTag>
+<lineText>A note is pinned to the Bounty Board, written in a wavering hand. It reads: "A Bloodcrusher of Bolg commands the Firbolg in the early section of the tunnels. I tried to defeat the creature, but was bested myself. Slay the beast in my stead, and restore my honour." Will you accept the Bounty Hunt?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Accept the Bounty Hunt!</choiceText>
+<choiceAction>QUEST_ADD 519</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Leave the Bounty Board.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_164</lineTag>
+<lineText>Defeat 5 Firbolg Brute BOUNTY TEST 164s. You can find them beyond the Deep Caverns Leystone. If you accept this Bounty Hunt, you will not be able to take others until this one is complete. Do you wish to accept the Bounty Hunt?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Accept the Bounty Hunt!</choiceText>
+<choiceAction>QUEST_ADD 520</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Leave the Bounty Board.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_165</lineTag>
+<lineText>Defeat 4 Boggan Throneguard BOUNTY TEST 165s. You can find them far beyond the Tribal Tunnels Leystone. If you accept this Bounty Hunt, you will not be able to take others until this one is complete. Do you wish to accept the Bounty Hunt?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Accept the Bounty Hunt!</choiceText>
+<choiceAction>QUEST_ADD 521</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Leave the Bounty Board.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_166</lineTag>
+<lineText>Defeat 11 Firbolg Crusher BOUNTY TEST 166s. You can find them beyond the Deep Caverns Leystone. If you accept this Bounty Hunt, you will not be able to take others until this one is complete. Do you wish to accept the Bounty Hunt?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Accept the Bounty Hunt!</choiceText>
+<choiceAction>QUEST_ADD 522</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Leave the Bounty Board.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_167</lineTag>
+<lineText>Defeat 6 Firbolg Shaman BOUNTY TEST 167s. You can find them far beyond the Deep Caverns Leystone. If you accept this Bounty Hunt, you will not be able to take others until this one is complete. Do you wish to accept the Bounty Hunt?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Accept the Bounty Hunt!</choiceText>
+<choiceAction>QUEST_ADD 523</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Leave the Bounty Board.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_168</lineTag>
+<lineText>Defeat 7 Firbolg Crusher BOUNTY TEST 168s. You can find them far beyond the Deep Caverns Leystone. If you accept this Bounty Hunt, you will not be able to take others until this one is complete. Do you wish to accept the Bounty Hunt?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Accept the Bounty Hunt!</choiceText>
+<choiceAction>QUEST_ADD 524</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Leave the Bounty Board.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_169</lineTag>
+<lineText>Defeat 4 Firbolg Bruiser BOUNTY TEST 169s. You can find them far beyond the Deep Caverns Leystone. If you accept this Bounty Hunt, you will not be able to take others until this one is complete. Do you wish to accept the Bounty Hunt?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Accept the Bounty Hunt!</choiceText>
+<choiceAction>QUEST_ADD 525</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Leave the Bounty Board.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_170</lineTag>
+<lineText>Defeat 8 Firbolg Rampager BOUNTY TEST 170s. You can find them far beyond the Deep Caverns Leystone. If you accept this Bounty Hunt, you will not be able to take others until this one is complete. Do you wish to accept the Bounty Hunt?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Accept the Bounty Hunt!</choiceText>
+<choiceAction>QUEST_ADD 526</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>Leave the Bounty Board.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN</lineTag>
+<lineText>On returning to the Bounty Board, you place your mark on the bounty note, showing that the Bounty Hunt has been successfully completed. Below the Bounty Board, you see a bag of gold waiting for you.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 517 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Take the gold.</choiceText>
+<choiceAction>STAGE_COMPLETE 517 1</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 518 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Take the gold.</choiceText>
+<choiceAction>STAGE_COMPLETE 518 1</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 519 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Take the gold.</choiceText>
+<choiceAction>STAGE_COMPLETE 519 2</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 520 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Take the gold.</choiceText>
+<choiceAction>STAGE_COMPLETE 520 1</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 521 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Take the gold.</choiceText>
+<choiceAction>STAGE_COMPLETE 521 1</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 522 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Take the gold.</choiceText>
+<choiceAction>STAGE_COMPLETE 522 1</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 523 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Take the gold.</choiceText>
+<choiceAction>STAGE_COMPLETE 523 1</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 524 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Take the gold.</choiceText>
+<choiceAction>STAGE_COMPLETE 524 1</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 525 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Take the gold.</choiceText>
+<choiceAction>STAGE_COMPLETE 525 1</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 526 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Take the gold.</choiceText>
+<choiceAction>STAGE_COMPLETE 526 1</choiceAction>
+<choiceGoto>TURN_IN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_2</lineTag>
+<lineText>You have successfully completed your Bounty Hunt! You will be able to repeat this Bounty Hunt tomorrow, and will receive a new Bounty Hunt when you level up!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave the Bounty Board.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_161</lineTag>
+<lineText>You have undertaken a Bounty Hunt to defeat ten Firbolg Reavers. The Firbolg Reavers can be found near the entrance to the Firbolg tunnels, northeast of the Deep Caverns Leystone in Carrowmore Tunnels.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return to the Bounty Hunt!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_162</lineTag>
+<lineText>You are on a Bounty Hunt to defeat six Darkhand Firbolg Bowfighters. You can find them near the chasm, northwest of the Deep Caverns Leystone in Carrowmore Tunnels. If you can't see any Bowfighters, then defeating the nearby Darkhand Firbolg Choppers will cause the Darkhand Firbolg Bowfighters to appear.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return to the Bounty Hunt!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_163</lineTag>
+<lineText>You have agreed to defeat a Bloodcrusher of Bolg and its Henchmen, which can all be found at the end of the chasm, northwest of the Deep Caverns Leystone in Carrowmore Tunnels.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return to the Bounty Hunt!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_164</lineTag>
+<lineText>You need to Defeat 5 Firbolg Brute BOUNTY TEST 164s. You can find them beyond the Deep Caverns Leystone.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return to the Bounty Hunt!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_165</lineTag>
+<lineText>You need to Defeat 4 Boggan Throneguard BOUNTY TEST 165s. You can find them far beyond the Tribal Tunnels Leystone.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return to the Bounty Hunt!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_166</lineTag>
+<lineText>You need to Defeat 11 Firbolg Crusher BOUNTY TEST 166s. You can find them beyond the Deep Caverns Leystone.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return to the Bounty Hunt!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_167</lineTag>
+<lineText>You need to Defeat 6 Firbolg Shaman BOUNTY TEST 167s. You can find them far beyond the Deep Caverns Leystone.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return to the Bounty Hunt!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_168</lineTag>
+<lineText>You need to Defeat 7 Firbolg Crusher BOUNTY TEST 168s. You can find them far beyond the Deep Caverns Leystone.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return to the Bounty Hunt!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_169</lineTag>
+<lineText>You need to Defeat 4 Firbolg Bruiser BOUNTY TEST 169s. You can find them far beyond the Deep Caverns Leystone.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return to the Bounty Hunt!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_170</lineTag>
+<lineText>You need to Defeat 8 Firbolg Rampager BOUNTY TEST 170s. You can find them far beyond the Deep Caverns Leystone.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Return to the Bounty Hunt!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TURN_IN_PAYMASTER</lineTag>
+<lineText>You should go and talk to Payton the Paymaster to receive your payment. He's standing next to this Bounty Board.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

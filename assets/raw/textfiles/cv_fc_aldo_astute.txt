@@ -1,0 +1,161 @@
+<!-- Aldo the Astute -->
+
+<xml>
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<start>
+<startCondition>QUEST_COMPLETE 2644</startCondition>
+<startGoto>POSTCOMP_QUEST</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2644 1</startCondition>
+<startGoto>DONE_XP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 2644</startCondition>
+<startGoto>CURRENT_XP</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_LESS_THAN 6</startCondition>
+<startGoto>OPEN_ABILITIES_NOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 2644</startCondition>
+<startGoto>OPEN_XP</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hello there, [class], I am Aldo the Astute, a hero from times past.\n\nI train heroes in the Scholar ability which I gained through my brave adventures, although my training is not as vigorous as the fights and quests I had to undertake to learn.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Sounds great.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ABILITIES_NOT</lineTag>
+<lineText>Hello there, [class], I am Aldo the Astute, a hero from times past.\n\nI train heroes in the Scholar ability which I gained through my brave exploits, although my training is not as vigorous as the fights and quests I had to undertake.\n\n[FFFF33]You don't appear to be ready for my training however so please return to me when you are [00CCFF]Level 6[-].[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Lucky Learning XP Boost Ability Quest -->
+
+<line>
+<lineTag>OPEN_XP</lineTag>
+<lineText>So, [name], you want to learn the Scholar ability, aiding your experience as you battle through the lands of Dal Riata?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Lucky Learning.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_XP_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_XP_2</lineTag>
+<lineText>There are some special enemies around the world, ones who give a much higher reward of experience and whose name seems to reflect that fact.\n\nIn every larger group of monsters and enemies there is usually one who is smarter than any of the others. Their name usually contains [FFFF33]'Scholar'[-] or [FFFF33]'Wise'[-].\n\n[FFFF33]If you find one of those enemies and defeat them, return to me[-] and I will teach you the [FFFF33]Scholar[-] ability.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Sounds easy enough.</choiceText>
+<choiceAction>QUEST_ADD 2644</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_XP</lineTag>
+<lineText>Have you defeated a 'Wise' or 'Scholar' enemy, [name]?\n\nYou seem to be slightly wiser than the last time we met.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 2644 1</choiceAction>
+<choiceAction>LEARN_ABILITY 32 0</choiceAction>
+<choiceGoto>DONE_XP_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_XP_2</lineTag>
+<lineText>Then you have completed my agreed task and I am delighted to teach you the [FFFF33]Scholar[-] ability.\n\nThe more you attack enemies the greater the chance the ability will trigger and, if that's the case, it will give you extra experience and also slowly improve.\n\nI wish you well in your adventures.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll take my leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Postcomp all -->
+
+<line>
+<lineTag>POSTCOMP_QUEST</lineTag>
+<lineText>Well, [name], I've trained you in the Scholar ability, there are others in the castle who can train you in other special abilities and, to let you into a secret, there are new abilities that are taught by the gods.\n\nSo any time you see a statue to a god you should find out how to make an offering, learning an ability once those offerings have been made.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks, Aldo.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current -->
+
+<line>
+<lineTag>CURRENT_XP</lineTag>
+<lineText>There are some special enemies around the world, ones who give a much higher reward of experience and whose name seems to reflect that fact.\n\nIn every larger group of monsters and enemies there is usually one who is smarter than any of the others. Their name usually contains [FFFF33]'Scholar'[-] or [FFFF33]'Wise'[-].\n\n[FFFF33]If you find one of those enemies and defeat them, return to me[-] and I will teach you the [FFFF33]Scholar[-] ability.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thanks, Aldo.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

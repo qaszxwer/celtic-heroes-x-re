@@ -1,0 +1,447 @@
+<!-- Mirain the Seer -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 204</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1823</startCondition>
+<startGoto>CURRENT_MANUS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1823</startCondition>
+<startGoto>CURRENT_DRUIDS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1823</startCondition>
+<startGoto>HAGVAR_DEAD_7</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1852 0</startCondition>
+<startGoto>HAGVAR_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1822</startCondition>
+<startGoto>CURRENT_SKULLCRUSHERS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1822</startCondition>
+<startGoto>CURRENT_GRUMPSHOT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1822</startCondition>
+<startGoto>WATCHER_DEAD_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1821 0</startCondition>
+<startCondition>HAVE_ITEM 17987 1</startCondition>
+<startGoto>WATCHER_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1821 0</startCondition>
+<startGoto>CURRENT_WATCHER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1821</startCondition>
+<startGoto>NIGHTMARE_DEAD_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1820</startCondition>
+<startGoto>NIGHTMARE_DEAD_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1820 0</startCondition>
+<startCondition>HAVE_ITEM 17986 1</startCondition>
+<startGoto>NIGHTMARE_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1820 0</startCondition>
+<startGoto>CURRENT_NIGHTMARE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1820</startCondition>
+<startGoto>GOT_MUSHROOM_3</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1819</startCondition>
+<startGoto>GOT_MUSHROOM_2</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1819 0</startCondition>
+<startCondition>HAVE_ITEM 17985 3</startCondition>
+<startGoto>GOT_MUSHROOM</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1819 0</startCondition>
+<startGoto>CURRENT_MUSHROOM</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1819</startCondition>
+<startGoto>DONE_SKILL_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1818 0</startCondition>
+<startGoto>DONE_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1818 0</startCondition>
+<startCondition>HAVE_ITEM 1083 1</startCondition>
+<startGoto>CURRENT_SKILL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1818 0</startCondition>
+<startGoto>DROPPED_BOOK</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1818</startCondition>
+<startGoto>ASSASSINS_DEAD_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1817 0</startCondition>
+<startGoto>ASSASSINS_DEAD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 1817</startCondition>
+<startGoto>CURRENT_ASSASSINS</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 1817</startCondition>
+<startGoto>OPEN_QUEST_12</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 1836</startCondition>
+<startGoto>OPEN_QUEST_11</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1836 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Your future is clouded, [race]. The fates hold their own counsel.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Greetings, [name]. I can still smell the dust of Crookback on your skin and know why Ranger MacKay sent you to me.\n\nI am Mirain, born blind to the natural world but gifted with a far more powerful sight by the goddess Cerridwen. Able to see the fates of those around me and sometimes even glimpse into their futures.\n\nYou seek to know more about the black robed men who plague this land.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I do.</choiceText>
+<choiceAction>STAGE_COMPLETE 1836 0</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>I sense the darkness that surrounds them, I even feel them close, like a dark shadow closing upon me.\n\nQuick, [name], there are assassins in the field of corn immediately east of here.\n\nYou must stop them.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Assassins</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>They have used dark magick to conceal their approach, even from my powerful senses, but now I know they plot to attack and kill me.\n\nPlease, [name], defeat three Assassins and then I can aid you further in discovering the truth of what has befallen these lands.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll defeat them.</choiceText>
+<choiceAction>QUEST_ADD 1817</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_ASSASSINS</lineTag>
+<lineText>I sense the Assassins are immediately east of here, hiding in a field of corn and cloaked in dark magick to conceal them until they are ready to strike.\n\nPlease, [name], defeat three Assassins and then I can aid you further in discovering the truth of what has befallen these lands.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll defeat them.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ASSASSINS_DEAD</lineTag>
+<lineText>Ah, [name].\n\nAs soon as I sensed you had seen through their shadowy cloaks I perceived your victory and decided to grant you the gift of meditation to honour your victory.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>My thanks.</choiceText>
+<choiceAction>STAGE_COMPLETE 1817 1</choiceAction>
+<choiceGoto>ASSASSINS_DEAD_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>ASSASSINS_DEAD_2</lineTag>
+<lineText>Think nothing of it. Your deeds sing out in the astral plane, like the names of those mighty heroes who helped the gods drive The Morrigan from these lands.\n\nI sense you are destined for greatness, [name]. Yet more of that later as it is time for you to gather the things I need to perform the ritual of farsight.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Ritual of Farsight</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_4</lineTag>
+<lineText>The ritual requires a number of ingredients which are bound together in my brazier and then ignited with an incantation.\n\nThe astral flame guiding my sight as I seek what you need to know. The answer to your questions.\n\nI need three types of ingredient to grind together in my pestle and mortar, will you seek them out?</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>I will indeed</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_SKILL_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_SKILL_5</lineTag>
+<lineText>I need three Red Wanderer Mushrooms which grow on the ridge behind the temple of Belenus, to the southeast of here.\n\nA White Stags antler, who graze on the grass before the temple itself and a Wyverns Egg.\n\nThere is a wyvern nest, which is just north of the village on the cliff top overlooking the bay.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find those items.</choiceText>
+<choiceAction>QUEST_ADD 1819</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_MUSHROOM</lineTag>
+<lineText>It is good to hear your steps, [name]?\n\nHave you brought me the items for the ritual?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have indeed.</choiceText>
+<choiceAction>STAGE_COMPLETE 1819 1</choiceAction>
+<choiceGoto>GOT_MUSHROOM_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_MUSHROOM_2</lineTag>
+<lineText>Then I am ready to begin the process... but wait! I sense a new foe, whose forces mass to the east.\n\nA norse king dressed in gold. A red tide of death and destruction. A force of MacLir soldiers desperate for supplies.\n\nI see you running into battle, [name]! You must aid them. It is your destiny!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>A New Threat</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>WATCHER_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>WATCHER_DEAD_4</lineTag>
+<lineText>Shadowy magick is blocking me from travelling further on the astral plane, but the danger is imminent, [name].\n\nJourney south-east of  here and meet with Sergeant Grumpshot of the MacLir guards, who waits for aid by the Temple of Belenus. Perhaps he can shed some light on this new threat.\n\nFear not, we will speak again soon.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll talk to Grumpshot.</choiceText>
+<choiceAction>QUEST_ADD 1822</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MUSHROOM</lineTag>
+<lineText>I need three Red Wanderer Mushrooms which grow on the ridge behind the temple of Belenus, to the southeast of here.\n\nA White Stags antler, who graze on the grass before the temple itself and a Wyverns Egg.\n\nThere is a wyvern nest, which is just north of the village on the cliff top overlooking the bay.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll find the items.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_GRUMPSHOT</lineTag>
+<lineText>Journey south-east of Highshore Village to meet with Sergeant Grumpshot of the MacLir guards who waits by the Temple of Belenus.\n\nPerhaps he can shed some light on thie new threat.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Grumpshot.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SKULLCRUSHERS</lineTag>
+<lineText>I'm preparing to perform the Ritual of Farsight, [name]. Go and fight the Skullcrushers - I'll be safe here for the time being.\n\nI'll send word if I discover anything regarding the whereabouts of Manus Blackstone.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD</lineTag>
+<lineText>The golden king has been slain and you have returned, [name]. I felt each one of your victories send a ripple across the astral plane.\n\nAs soon as those scryers were beaten I could perform the ritual you helped me prepare and, alas, I now sense more about the evil that we face.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What did you foresee?</choiceText>
+<choiceAction>STAGE_COMPLETE 1852 0</choiceAction>
+<choiceGoto>HAGVAR_DEAD_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_3</lineTag>
+<lineText>I saw the black cloaked figures gathering. A dark cabal: Blackstone! Formed by the will of a powerful evil, chained deep in a prison that was once a palace of the gods.\n\nI peered deeper still, wishing to know this evil's name, starring into the abyss to find him, realising the legends may be true and they were.\n\nIt is the dark god of murder and sacrifce himself. It is Crom!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Crom?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_4</lineTag>
+<lineText>A child of the mother of chaos and evil, The Morrigan, Crom is a tyrant of malice who was spared death after the Battle of Magh Tuirhead and locked deep in the dungeon of Rath Parras.\n\nImprisoned by six mighty seals that bound him to that place and stopped his power.\n\nYet the some seals have been broken, his darkness is loose.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Loose!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_5</lineTag>
+<lineText>It corrupted those who were there to guard him, twisted their minds centuries ago. Set brother against brother and left the Blackstone Cabal.\n\nA sinister force dedicated to Crom's release and now in the final throes of completing that task, unless a hero of your might and power can stop them, [name].</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What must I do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>HAGVAR_DEAD_6</lineTag>
+<lineText>Travel to the druids at the Temple of Belenus.\n\nThey know more than they have been telling, they hold a secret I cannot see and you should face them directly and ask the following question.\n\nAsk them "What happened to the sun!".</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Eclipse</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>HAGVAR_DEAD_7</choiceGoto>
+</choice>
+</line>
+
+
+<!-- I am here!!! -->
+
+<line>
+<lineTag>HAGVAR_DEAD_7</lineTag>
+<lineText>You should journey to the Temple of Belenus that lies next to the Distwither Catacmobs, and speak with the Druids there.\n\nThey know more about this evil then they have been telling and I foresee that they can help you stop the darkness spreading.\n\nAsk them "What happened to the sun!".</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I will.</choiceText>
+<choiceAction>QUEST_ADD 1823</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DRUIDS</lineTag>
+<lineText>You should journey to the Temple of Belenus that lies next to the Distwither Catacmobs, and speak with the Druids there.\n\nThey know more about this evil then they have been telling and I foresee that they can help you stop the darkness spreading.\n\nAsk them "What happened to the sun!".</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll speak to the Druids.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MANUS</lineTag>
+<lineText>I have assisted you all I can, but I cannot go after Manus Blackstone myself.\n\nThe salvation of this land is now up to you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DROPPED_BOOK</lineTag>
+<lineText>You've dropped your Meditate skill book, [name]? How did that happen?\n\nNever mind, I can give you a replacement for five gold, if you like.</lineText>
+    <choice>
+<choiceOptions>[S]</choiceOptions>
+        <choiceText>Yes please.</choiceText>
+        <choiceAction>SHOP 2020</choiceAction>
+        <choiceGoto>CURRENT_SKILL</choiceGoto>
+    </choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Your victory over Manus Blackstone has freed my sight. Though you have stopped a dark chapter in the history of Lir's Reach, I feel the darkness is spreading in other lands.\n\nI will be here if you need me in the future, [name].\n\nI know we shall here more of your adventures.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

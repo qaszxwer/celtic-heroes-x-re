@@ -1,0 +1,69 @@
+<!-- Rory the Scout -->
+
+<xml>
+
+<!--
+<start>
+<startCondition>QUEST_COMPLETE 21</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+-->
+
+<start>
+<startCondition>STAGE_AVAILABLE 63 1</startCondition>
+<startGoto>GOT_CHICKEN</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Please keep quiet. There are Connacht troops all about these crags.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN</lineTag>
+<lineText>I'll fight to the death... No, sorry, [class]. You're not one of the Connacht invaders. You look like a [race]. </lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Ranger Camryn sent me.</choiceText>
+<choiceAction>STAGE_COMPLETE 63 1</choiceAction>
+<choiceGoto>GOT_CHICKEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_CHICKEN_2</lineTag>
+<lineText>I'm so glad Camryn is alive. I'll make my way to him as quickly as I can now you've cleared a path through the Connacht forces patrolling the ravine.\n\nI always liked [class]s.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Pleased to help.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

@@ -1,0 +1,418 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 95</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 95 1</startCondition>
+<startGoto>GOT_STUFF</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 95</startCondition>
+<startGoto>CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 95</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!-- Not completed quest 'A Hero Rises'
+<start>
+<startCondition>QUEST_NOT_COMPLETE 146</startCondition> 
+<startGoto>NOT_DONE_HERO_RISES</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 154</startCondition> - Not completed quest 'The Lighthouse'-
+<startGoto>NOT_DONE_LIGHTHOUSE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 158</startCondition> - Not completed quest 'The Healer'-
+<startGoto>NOT_DONE_HEALER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 160</startCondition> - Not completed quest 'The Crossroads Guard'-
+<startGoto>NOT_DONE_CROSSROADS_GUARD</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 162</startCondition> - Not completed quest 'Farcrag Castle'-
+<startGoto>NOT_DONE_FARCRAG_CASTLE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_NOT_COMPLETE 164</startCondition> - Not completed quest 'Lord MacLir'-
+<startGoto>NOT_DONE_LORD_MACLIR</startGoto>
+</start>
+-->
+
+<!--
+<start>
+<startCondition> </startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!--
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>I can see the shock evident on your face stranger, but rest assured I mean you no harm. Perhaps my appearance is horrible to you, yes? Well that is because I am cursed... yes, cursed, as are all the Pumpkinheads.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Lanterns of Samhain</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>It was long ago, at this time of year. I was a member of a gang of bandits, the 'Pumpkinheads'. We used to hold up travellers on the roads around these parts, wearing carved-out pumpkins on our heads to disguise our identities.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Let's skip this.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2</lineTag>
+<lineText>We were captured by the guards, and were sentenced to be hanged on Samhain eve for our crimes. Now, Samhain is the Celtic day of the dead when the world of magic draws closer to our own. As they marched us to the gallows, something strange happened. It seemed like time itself stopped, and there in front of us was a creature the like of which we'd never seen before - a giant floating pumpkin!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_3</lineTag>
+<lineText>The pumpkin introduced himself as 'Lord Pumpleroot', and said that he could save us with his magic if we would pledge ourselves to his service. We agreed, but without knowing the cost. Our heads were transformed to grinning pumpkin lanterns, and we found ourselves trapped in the service of Lord Pumpleroot, forever slaves to his will.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_4</lineTag>
+<lineText>Lord Pumpleroot draws his power from people's fear. He believes that if he terrorizes Lir's Reach enough, he'll be able to stay above ground permanently, and rule over the whole land as an evil pumpkin tyrant. Now that he has the Pumpkinheads to help him, he might just do it! Only I have the will to resist him, but I can't do it alone. [name], I need your help.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What can I do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_5</lineTag>
+<lineText>I can make enchanted pumpkin lanterns that reflect the fear that Lord Pumpleroot spreads right back at him! I need you to bring me ten Pumpkins and ten Pumpkinhead Candles. You can get the Candles by defeating any Pumpkinhead, and you'll find Pumpkins all over Lir's Reach. In return I'll give you a Pumpkin Helmet of your own. Will you help me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help.</choiceText>
+<choiceAction>QUEST_ADD 95</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_STUFF</lineTag>
+<lineText>Do you have the pumpkins and the candles, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here they are.</choiceText>
+<choiceAction>STAGE_COMPLETE 95 2</choiceAction>
+<choiceAction>STAGE_COMPLETE 95 3</choiceAction>
+<choiceAction>STAGE_COMPLETE 95 4</choiceAction>
+<choiceGoto>GOT_STUFF_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_STUFF_2</lineTag>
+<lineText>That's wonderful! Now I'll be able to make lots of pumpkin lanterns and put a stop to Lord Pumpleroot's rampage. Of course, if you want to end Lord Pumpleroot's Samhaim reign of terror once and for all, you can probably find him somewhere in Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>You need to bring me ten Pumpkins and ten Pumpkin Candles, [name], so I can make enough pumpkin lanterns to stop Lord Pumpleroot's reign of terror.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Although I am still trapped in Lord Pumpleroot's service, if I keep on doing good, if I keep on fighting him, then I may one day break the curse placed upon me. You have my thanks, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I can see the shock evident on your face stranger, but rest assured I mean you no harm. Perhaps my appearance is horrible to you, yes? Well that is because I am cursed... yes, cursed, as are all the Pumpkinheads. Alas, you are not yet strong enough to help me. Return to me when you are level 3, and I will tell you more of my sorry tale.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>I can see the shock evident on your face stranger, but rest assured I mean you no harm. Perhaps my appearance is horrible to you, yes? Well that is because I am cursed... yes, cursed, as are all the Pumpkinheads.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>The Lanterns of Samhain</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST</lineTag>
+<lineText>It was long ago, at this time of year. I was a member of a gang of bandits, the 'Pumpkinheads'. We used to hold up travellers on the roads around these parts, wearing carved-out pumpkins on our heads to disguise our identities.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Let's skip this.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_2</lineTag>
+<lineText>We were captured by the guards, and were sentenced to be hanged on Samhain eve for our crimes. Now, Samhain is the Celtic day of the dead when the world of magic draws closer to our own. As they marched us to the gallows, something strange happened. It seemed like time itself stopped, and there in front of us was a creature the like of which we'd never seen before - a giant floating pumpkin!</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_3</lineTag>
+<lineText>The pumpkin introduced himself as 'Lord Pumpleroot', and said that he could save us with his magic if we would pledge ourselves to his service. We agreed, but without knowing the cost. Our heads were transformed to grinning pumpkin lanterns, and we found ourselves trapped in the service of Lord Pumpleroot, forever slaves to his will.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Go on.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_4</lineTag>
+<lineText>Every Samhain, lord Pumpleroot sends us - his Pumpkinheads - to Lir's Reach to spread terror. Lord Pumpleroot thrives on fear, and if the Pumpkinheads can make people frightened enough, he'll be able to come to this land himself and rule over it as an evil pumpkin tyrant. But with your help, [class], I can stop him.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>What can I do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>QUEST_5</lineTag>
+<lineText>I can make enchanted pumpkin lanterns that reflect the fear that Lord Pumpleroot spreads right back at him! I need you to bring me five Pumpkinhead Candles. You can get the Candles by defeating any Pumpkinhead, who you can near the front of Farcrag Castle. In return I'll give you a Pumpkin Helmet of your own. Will you help me?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help.</choiceText>
+<choiceAction>QUEST_ADD 95</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_STUFF</lineTag>
+<lineText>Do you have the candles, [name]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, here they are.</choiceText>
+<choiceAction>STAGE_COMPLETE 95 1</choiceAction>
+<choiceGoto>GOT_STUFF_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_STUFF_2</lineTag>
+<lineText>That's wonderful! Now I'll be able to make lots of pumpkin lanterns and put a stop to Lord Pumpleroot's rampage. In a small way, I'm making amends for my crimes. Maybe one day I'll even be able to shed this pumpkin head and become a real man once again. Here, please take this Pumpkin Hat as a reward, with my thanks.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Thank you. Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT</lineTag>
+<lineText>You need to bring me five Pumpkin Candles, [name], so I can make enough pumpkin lanterns to stop Lord Pumpleroot's reign of terror.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Although I am still trapped in Lord Pumpleroot's service, if I keep on doing good, if I keep on fighting him, then I may one day break the curse placed upon me. You have my thanks, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_HERO_RISES</lineTag>
+<lineText>You have strayed from your path, brave [class]. You should head back to the beach where you first landed and talk to Brennan the Mighty.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_LIGHTHOUSE</lineTag>
+<lineText>You have strayed from your path, brave [class]. You should head back to the lighthouse by the beach where you first landed and talk to Eryn the Lighthouse Keeper.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_HEALER</lineTag>
+<lineText>You have come far, noble [class], but I sense that you have unfinished work behind you. You should go and talk to Lilas the Healer, who you can find north of the Crossroads in Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_CROSSROADS_GUARD</lineTag>
+<lineText>You have come far, noble [class], but I sense that you have unfinished work behind you. You should go and talk to Sergeant Arnhuin, who you can find at the Crossroads in Lir's Reach.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_FARCRAG_CASTLE</lineTag>
+<lineText>You have come far, noble [class], but I sense that you have unfinished work behind you. You should go and talk to Gate Captain Grun, who you can find near the castle gates in Farcrag Castle.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>NOT_DONE_LORD_MACLIR</lineTag>
+<lineText>You have come far, noble [class], but I sense that you have unfinished work behind you. You should go and talk to Lord MacLir, who you can find in the courtyard of Farcrag Castle.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

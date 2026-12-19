@@ -1,0 +1,153 @@
+<xml>
+
+<line>
+	<lineTag>OPEN</lineTag>
+	<lineText>Welcome [name]. I sell a range of items for [FFFF33]Verdant Shamrocks[-] and [FFFF33]Sacred Brigid Flames[-] which can be retrieved by defeating special seasonal mobs across Lir's Reach, Shalemont Ravine, Stonevale and Otherworld. Collect some [FFFF33]Seasonal Tokens[-] to get one step closer to a rare piece of fashion or valuable item.</lineText>
+	
+	<choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Exchange Seasonal Tokens</choiceText>
+    <choiceAction>TOKENVENDOR 710</choiceAction>
+    <choiceGoto>AFTER</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[P]</choiceOptions>
+    <choiceText>Sacred Brigid Flame Shop</choiceText>
+    <choiceAction></choiceAction>
+    <choiceGoto>PREMIUM_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[P]</choiceOptions>
+    <choiceText>Verdant Shamrock Shop</choiceText>
+    <choiceAction></choiceAction>
+    <choiceGoto>NON_PREMIUM_SHOP</choiceGoto>
+    </choice>
+
+      <choice>
+    <choiceOptions>[P]</choiceOptions>
+    <choiceText>Wreaths Shop</choiceText>
+    <choiceAction></choiceAction>
+    <choiceGoto>WREATHS_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Goodbye.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>-1</choiceGoto>
+    </choice>
+
+</line>
+
+<!--Premium SHOP -->
+
+ <line>
+    <lineTag>PREMIUM_SHOP</lineTag>
+    <lineText>Here you can find seasonal specials, fashion, particle fashion, and novelty weapons sold for [FFFF33]Sacred Brigid Flames[-]. These can be earned through seasonal quests, seasonal mobs, bounty quests, and seasonal mystery boxes.</lineText>
+
+    <choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Beltane Specials</choiceText>
+    <choiceAction>TOKENVENDOR 717</choiceAction>
+    <choiceGoto>PREMIUM_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Ostara Specials</choiceText>
+    <choiceAction>TOKENVENDOR 714</choiceAction>
+    <choiceGoto>PREMIUM_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Seasonal Fashion</choiceText>
+    <choiceAction>TOKENVENDOR 711</choiceAction>
+    <choiceGoto>PREMIUM_SHOP</choiceGoto>
+    </choice>
+    
+	<choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Seasonal Particle Fashion</choiceText>
+    <choiceAction>TOKENVENDOR 712</choiceAction>
+    <choiceGoto>PREMIUM_SHOP</choiceGoto>
+    </choice>
+
+	<choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Seasonal Novelty Weapons</choiceText>
+    <choiceAction>TOKENVENDOR 713</choiceAction>
+    <choiceGoto>PREMIUM_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Return.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>OPEN</choiceGoto>
+    </choice>
+
+    </line>
+
+	<!--NoN Premium SHOP -->
+
+	<line>
+    <lineTag>NON_PREMIUM_SHOP</lineTag>
+    <lineText>Here you can find seasonal potions and elixirs sold for [FFFF33]Verdant Shamrocks[-]. These can be earned through seasonal quests, seasonal mobs, bounty quests, and seasonal mystery boxes.</lineText>
+
+
+    <choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Seasonal Potion Supplies</choiceText>
+    <choiceAction>TOKENVENDOR 715</choiceAction>
+    <choiceGoto>NON_PREMIUM_SHOP</choiceGoto>
+    </choice>
+    
+	<choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Seasonal Elixir Supplies</choiceText>
+    <choiceAction>TOKENVENDOR 716</choiceAction>
+    <choiceGoto>NON_PREMIUM_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Return.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>OPEN</choiceGoto>
+    </choice>
+
+    </line>
+
+  <!--WREATHS_SHOP -->
+
+  <line>
+    <lineTag>WREATHS_SHOP</lineTag>
+    <lineText>Here you can exchange Legacy [FFFF33]Wreaths[-] for rewards and supplies. During the current season Wreaths can only be obtained from the Beltane Mystery Chest.</lineText>
+
+
+    <choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Wreaths Beltane Beoite Hats</choiceText>
+    <choiceAction>TOKENVENDOR 502</choiceAction>
+    <choiceGoto>WREATHS_SHOP</choiceGoto>
+    </choice>
+    
+    <choice>
+    <choiceOptions>[TVG]</choiceOptions>
+    <choiceText>Wreaths Supply Shop</choiceText>
+    <choiceAction>TOKENVENDOR 506</choiceAction>
+    <choiceGoto>WREATHS_SHOP</choiceGoto>
+    </choice>
+
+    <choice>
+    <choiceOptions>[X]</choiceOptions>
+    <choiceText>Return.</choiceText>
+    <choiceAction> </choiceAction>
+    <choiceGoto>OPEN</choiceGoto>
+    </choice>
+
+    </line>
+</xml>

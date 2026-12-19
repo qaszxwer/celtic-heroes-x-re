@@ -1,0 +1,92 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 458</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 458 7</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 458 6</startCondition>
+<startGoto>CURRENT_MINER</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<!--<lineText>Aaargh, I'm so ill.</lineText>-->
+<lineText>My... my skin, it... *cough*... it feel like the skin of a dead man... cold and clammy. Tell me, [class], am I already dead?</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 458 6</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Offer purified water.</choiceText>
+<choiceAction>STAGE_COMPLETE 458 6</choiceAction>
+<choiceGoto>GIVE_WATER</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_NOT_AVAILABLE 458 6</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GIVE_WATER</lineTag>
+<!--<lineText>Ah, thank you, [class], now I feel much better. You should go and talk to the next miner now.</lineText>-->
+<lineText>Ah... I can feel the blood returning to my skin, I feel... I feel alive again! Thank you, friend, but there is still one of my fellows who needs that purified water. You should give it to him now.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MINER</lineTag>
+<lineText>You should go and give that water to the last sick miner now.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do that.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I feel alive again, thanks to you [race]. Soon I shall be well enough to move, and then we shall return to the Expedition Encampment.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

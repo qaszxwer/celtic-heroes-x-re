@@ -1,0 +1,127 @@
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 453</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 453 0</startCondition>
+<startGoto>CURRENT_NPC_1</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 453 1</startCondition>
+<startGoto>CURRENT_NPC_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 453</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+<!--
+<stringSub originalString="">
+<stringSubLine replacementString=""/>
+</stringSub>
+
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I'd taken less than a dozen steps into Shalemont Ravine before I was attacked by Connacht Skirmishers. I tell you, [class], it's one thing carrying messages around Lir's Reach, but another one entirely taking them across enemy territory. I'd ask for your help, [class], but you're not experienced enough. Come back when you're level 30 and I might have some work for you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<!--<lineText>I have a message to take to Commander Greig in the Fingal's Cave, but there's no way I could get through these Connacht soldiers. It'll be a shame to give up my fee for delivering the mail, but I'd rather keep my life. If only I had a brave [class] to do it for me.</lineText>-->
+<lineText>I'd taken less than a dozen steps into Shalemont Ravine before I was attacked by Connacht Skirmishers. I tell you, [class], it's one thing carrying messages around Lir's Reach, but another one entirely taking them across enemy territory. Still, I bear a message from Lord MacLir, and one way or another it must reach Commander Greig in Fingal's Cave.</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Message for Greig</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<!--<lineText>I've never been to Fingal's Cave, so I was going to meet NPC_2 near the entrance, here in Shalemont Ravine. If you want to take the message for me, you can claim my fee from Commander Greig. Will you take my message to Commander Greig?</lineText>-->
+<lineText>You want to help? Well, I suppose this message isn't worth risking my life over. Very well, you deliver the message. You should meet with Ellig the Scout near the cave entrance in the southwest of Shalemont Ravine - he'll guide you into the cave itself. Good luck, [class] -  you'll have to fight your way through the Connachts to get there!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll carry the message.</choiceText>
+<choiceAction>QUEST_ADD 453</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_NPC_1</lineTag>
+<lineText>My work's done, [race]. Now you're delivering the message from Clan MacLir to Commander Greig in Fingal's Cave. You should meet with NPC_2 near the cave entrance in the southwest of Shalemont Ravine - he'll guide you into the cave itself. Prepare yourself well though, [class], because you'll have to fight your way through the Connachts to get there!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll carry the message.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_NPC_2</lineTag>
+<lineText>It looks like you found Ellig the Scout, so now you should take the message directly to Commander Greig in Fingal's Cave.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll carry the message.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>I know that carrying messages through enemy territory might earn me a better reward, but I'd rather stick to smaller, safer jobs in future. I was wise to entrust the difficult job of taking the message to Commander Greig to a [class] like you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

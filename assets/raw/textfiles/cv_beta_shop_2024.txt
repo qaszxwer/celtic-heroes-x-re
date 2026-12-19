@@ -1,0 +1,189 @@
+<xml>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>Hello, and welcome to the beta for Valley of the Ancients Follow-Up Update #1\n\nThis update with bring some additional content to add to the Valley's experience and reward pool.\n\nI have gear for sale for you to test. Please enjoy!</lineText>
+		<choice>
+			<choiceOption>[P]</choiceOption>
+			<choiceText>Show me the shop list.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>SHOP_HUB</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOption>[X]</choiceOption>
+			<choiceText>I don't need anything.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>SHOP_HUB</lineTag>
+		<lineText>Here is the shop list. Please select the type of merchandise you want to peruse.\n\nChoose Nightmare Essence for mount-related items, or Rare Mob-Drop Accessories for the newest equipment addition.\n\nThe Hiddenfolks Accessories and Blessed Doch Gul gear are as they appear in the game, presented here for combination testing with new Rare Mob-Drop Accessories.</lineText>
+		<choice>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Nightmare Essence</choiceText>
+			<choiceAction>SHOP 16039</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOption>[P]</choiceOption>
+			<choiceText>Rare Mob-Drop Accessories.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>RARE_ACC_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOption>[P]</choiceOption>
+			<choiceText>Hiddenfolks Faction Accessories.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>HIDDENFOLKS_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOption>[P]</choiceOption>
+			<choiceText>Blessed Doch Gul Gear.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>BDG_SHOPS</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOption>[X]</choiceOption>
+			<choiceText>I don't need anything.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>RARE_ACC_SHOP</lineTag>
+		<lineText>These are the available mob-dropped accessories for testing.\n\nPlease note that you cannot wear 'Elusive' rings at the same time as a 'Vested' or 'Hasted' rings.</lineText>
+		<choice>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Elemental Damage Rings.</choiceText>
+			<choiceAction>SHOP 16033</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Defensive Bracelets.</choiceText>
+			<choiceAction>SHOP 16031</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Elusive Rings.</choiceText>
+			<choiceAction>SHOP 16032</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS DRUID</choiceCondition>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Druid Vested and Hasted Rings.</choiceText>
+			<choiceAction>SHOP 16034</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS MAGE</choiceCondition>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Mage Vested and Hasted Rings.</choiceText>
+			<choiceAction>SHOP 16035</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Ranger Vested and Hasted Rings.</choiceText>
+			<choiceAction>SHOP 16036</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Rogue Vested and Hasted Rings.</choiceText>
+			<choiceAction>SHOP 16037</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Warrior Vested and Hasted Rings.</choiceText>
+			<choiceAction>SHOP 16038</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOption>[X]</choiceOption>
+			<choiceText>Something else.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>SHOP_HUB</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>HIDDENFOLKS_SHOP</lineTag>
+		<lineText>These are the available Hiddenfolks accessories available at faction rank "Friendly", and faction rank "Dignified".</lineText>
+		<choice>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Friendly-Level Accessories.</choiceText>
+			<choiceAction>SHOP 16023</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Dignified-Level Accessories.</choiceText>
+			<choiceAction>SHOP 16024</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>BDG_SHOPS</lineTag>
+		<lineText>These are the available Blessed Doch Gul equipment, each partially upgraded.</lineText>
+		<choice>
+			<choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Blessed Doch Gul Warrior Gear.</choiceText>
+			<choiceAction>SHOP 16025</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Blessed Doch Gul Warrior Fortitude Gear.</choiceText>
+			<choiceAction>SHOP 16030</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS DRUID</choiceCondition>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Blessed Doch Gul Druid Gear.</choiceText>
+			<choiceAction>SHOP 16026</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Blessed Doch Gul Ranger Gear.</choiceText>
+			<choiceAction>SHOP 16027</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS MAGE</choiceCondition>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Blessed Doch Gul Mage Gear.</choiceText>
+			<choiceAction>SHOP 16028</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[S]</choiceOptions>
+			<choiceText>Blessed Doch Gul Rogue Gear.</choiceText>
+			<choiceAction>SHOP 16029</choiceAction>
+			<choiceGoto>OPEN_SHOP</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOption>[X]</choiceOption>
+			<choiceText>Something else.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>SHOP_HUB</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

@@ -1,0 +1,206 @@
+<!-- Dying Soul -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1782</startCondition>
+<startGoto>SOUL_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1782 2</startCondition>
+<startGoto>SOUL_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1782 2</startCondition>
+<startGoto>SOUL_COMPLETE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1782 1</startCondition>
+<startGoto>SOUL_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1782 0</startCondition>
+<startGoto>SOUL_OPEN</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The Dying Soul stands there impassively.\n\nScarred and battered it seems as if it's failing soul is trapped, unable to escape its torment.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SOUL_OPEN</lineTag>
+<lineText>As you approach the Dying Soul appears to stir.\n\n"Help... Me!"</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>Yes, I'll help!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SOUL_QUEST</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SOUL_QUEST</lineTag>
+<lineText>Soouull Caaasing. Broken. Need soul casings.\n\nNeed three soul casings.\n\nFind them on the Shadowsouls... often soul casings destroyed when they are defeated.\n\nThen return to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get the soul casings!</choiceText>
+<choiceAction>STAGE_COMPLETE 1782 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SOUL_CURRENT</lineTag>
+<lineText>Need three soul casings then return to me.\n\nFind them on the Shadowsouls... often soul casings destroyed when they are defeated.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SOUL_COMPLETE</lineTag>
+<lineText>Thank you. I am released... saved.\n\nYet, before I pass on, I see you seek knowledge of Gelebron and his final plan, his foolish final plan. All I glimpsed when I saw into his mind were six symbols, the sun, moon, oak, elm, crown and dragon.\n\nI hope that helps, [class]. I only hope it helps!</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Soul Armour</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ARMOUR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>North Gate</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GATE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'll return to Magnum Opus!</choiceText>
+<choiceAction>STAGE_COMPLETE 1782 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SOUL_AFTER</lineTag>
+<lineText>The armour lies empty now. Devoid of life but somehow calm, as if finally at rest.\n\nIt's last words seem to hang in the air..."All I glimpsed when I saw into his mind were six symbols, the sun, moon, oak, elm, crown and dragon.\n\nI hope that helps, [class]. I only hope it helps!"</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Soul Armour</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>ARMOUR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>North Gate</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>GATE</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>May your soul rest now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Story Info -->
+
+<line>
+<lineTag>ARMOUR</lineTag>
+<lineText>As you gaze closely at the armour you can see dark magick spells etched into its surface and can sense its purpose.\n\nEach armour contained a human soul, forced into slavery by Gelebron... nay Dradriel. Forced to do the bidding of Crom and aid the denizens of the tower.\n\nKnowing that each you strike down reduces Crom's power and releases another soul into the ether, to try to find peace and rest after their torment, fills you with pride.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1782 2</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SOUL_COMPLETE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 1782 2</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SOUL_COMPLETE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1782</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SOUL_AFTER</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GATE</lineTag>
+<lineText>The North Gate stands as a symbol of days gone past. A time when Gelebron allowed those who sought his knowledge and wisdom an audience in his Arcane Sanctum.\n\nYet as he changed, twisting deeper on the path to evil, he became suspicious of these visitors who fell foul of Gelebron's Minions as the wizard ignored their cries or simply never left the Sanctum alive.\n\nFinally he locked the gate with his dark magick so none could disturb him from this path.</lineText>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 1782 2</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SOUL_COMPLETE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_COMPLETE 1782 2</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SOUL_COMPLETE</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_COMPLETE 1782</choiceCondition>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SOUL_AFTER</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

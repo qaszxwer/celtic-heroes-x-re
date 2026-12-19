@@ -1,0 +1,67 @@
+<!-- Ginessa Captain -->
+ 
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2320</startCondition>
+<startGoto>INFO_DEAD_END</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2320 2</startCondition>
+<startGoto>INFO_DEAD</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The captains body lies still. She clearly fought boldly against the Sleatskean in this area.\n\nYet you have no clue why she is here and what led her to this place.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DEAD_END</lineTag>
+<lineText>The captain fought for Ginessa's honour and died doing her duty.\n\nA sad loss.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_DEAD</lineTag>
+<lineText>The captain must have died whilst trying desperately to search for Ginessa's family heirlooms.\n\nA tragic death that should be avenged in her honour.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Damn Sleatskean Imps.</choiceText>
+<choiceAction>STAGE_COMPLETE 2320 2</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

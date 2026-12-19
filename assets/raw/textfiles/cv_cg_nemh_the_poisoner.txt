@@ -1,0 +1,221 @@
+<!-- Nemh the Poisoner -->
+ 
+<xml>
+<start>
+<startCondition>STAGE_AVAILABLE 3015 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 3015</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 3014 1</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 3014</startCondition>
+<startGoto>QUEST_ALL</startGoto>
+</start>
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Welcome to the Corrupted Gardens [name]! \n\nI came here with the first group of Heroes like yourself to see what new cures might be found in these mystical gardens. \n\nHeroes like you are so clumsy, always getting injured and poisoned, it certainly keeps me busy.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>QUEST_ALL</lineTag>
+<lineText>Heroes like you are so clumsy, always getting injured and poisoned, it certainly keeps me busy. \n\nIf you spot any of those cursed Serrated Vines in the Gardens make sure you destroy them!</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3014</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Poisoned Vines</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_VINES</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3014</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3014 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What do you need?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_VINES</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3014 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got the barbs.</choiceText>
+<choiceAction>STAGE_COMPLETE 3014 1</choiceAction>
+<choiceGoto>DONE_VINES</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3015</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>More Poisoned Vines</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_VINES_REP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 3015</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 3015 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What do you need?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_VINES_REP</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 3015 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got the barbs.</choiceText>
+<choiceAction>STAGE_COMPLETE 3015 1</choiceAction>
+<choiceGoto>DONE_VINES_REP</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!--Poisoned Vines -->
+<line>
+<lineTag>OPEN_VINES</lineTag>
+<lineText>These cursed Vines are everywhere, one of them even burst through the ground in my tent! \n\nI have found that the Corrupted Barbs of the Serrated Vines can be used to create an amazingly powerful potion to counter many poisons in the Gardens.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What can I do?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_VINES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_VINES_2</lineTag>
+<lineText>Bring me five of the Corrupted Barbs from Serrated Vines found throughout the Corrupted Gardens and I will make a Potion of Purification for you, which will grant great protection against the poisons of the Gardens.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do it!</choiceText>
+<choiceAction>QUEST_ADD 3014</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Maybe Later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_VINES</lineTag>
+<lineText>Bring me five of the Corrupted Barbs from Serrated Vines. \n\nThey can be found throughout the Corrupted Gardens and I will make a Potion of Purification for you, which will grant great protection against the poisons of the Gardens.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll do it!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_VINES</lineTag>
+<lineText>Amazing! Thank you for bringing these great samples. I hope the Vines didn't scratch you too much, their poison can get pretty nasty.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tis but a scratch!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_VINES_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_VINES_2</lineTag>
+<lineText>Your bravery is to be commended! \n\nBring any other Corrupted Barbs that you find to me here and I will be able to make more potions for you.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I will!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- More Poisoned Vines -->
+<line>
+<lineTag>OPEN_VINES_REP</lineTag>
+<lineText>Welcome back [name] I'm glad to still see you in one piece. \n\nThe Corrupted Barbs that you brought me were incredible! \n\nIf you have any more I will gladly take them off your hands and make you a new potion.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Of Course!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_VINES_REP_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_VINES_REP_2</lineTag>
+<lineText>Bring me five of the Corrupted Barbs from Serrated Vines. \n\nThey can be found throughout the Corrupted Gardens and I will make a Potion of Purification for you, which will grant great protection against the poisons of the Gardens.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll get on it!</choiceText>
+<choiceAction>QUEST_ADD 3015</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Maybe Later.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_VINES_REP</lineTag>
+<lineText>Bring me five of the Corrupted Barbs from Serrated Vines found throughout the Corrupted Gardens and I will make a Potion of Purification for you, which will grant great protection against the poisons of the Gardens.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll do it!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_VINES_REP</lineTag>
+<lineText>Amazing! Thank you for bringing these great samples. I hope the Vines didn't scratch you too much, their poison can get pretty nasty.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Tis but a scratch!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_VINES_REP_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_VINES_REP_2</lineTag>
+<lineText>Your bravery is to be commended! \n\nBring any other Corrupted Barbs that you find to me here and I will be able to make more potions for you.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I will!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+
+</xml>

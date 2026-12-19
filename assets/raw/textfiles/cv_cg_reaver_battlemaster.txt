@@ -1,0 +1,204 @@
+<!-- Reaver Battlemaster Lagavul 1 -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 2987</startCondition>
+<startCondition>FACTION_LESS_THAN 5 2</startCondition>
+<startGoto>OPEN_INITIAL_UNDER_FACTION_LEVEL</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2987</startCondition>
+<startCondition>FACTION_LESS_THAN 5 0</startCondition>
+<startGoto>OPEN_DISLIKED</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3088</startCondition>
+<startCondition>STAGE_CURRENT 3088 4</startCondition>
+<startGoto>COMPLETE_CAMPAIGN_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3088</startCondition>
+<startCondition>STAGE_CURRENT 3088 1</startCondition>
+<startGoto>CURRENT_CAMPAIGN_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3088</startCondition>
+<startCondition>STAGE_CURRENT 3088 2</startCondition>
+<startGoto>CURRENT_CAMPAIGN_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 3088</startCondition>
+<startCondition>STAGE_CURRENT 3088 3</startCondition>
+<startGoto>CURRENT_CAMPAIGN_1</startGoto>
+</start>
+
+
+
+<start>
+<startCondition>QUEST_COMPLETE 3088</startCondition>
+<startGoto>POST_COMPLETE_CAMPAIGN_1</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 3009</startCondition>
+<startCondition>FACTION_GREATER_THAN 5 1</startCondition>
+<startGoto>OPEN_INITIAL</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The reaver stares through you, as if you do not exist. For whatever reason it hasn't attacked you.\n\n[FFFF33]You are overcome by a prophetic feeling that perhaps now is not the time to approach this creature, and it may be best to seek other avenues of progression for the time being.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Post-Intro Quest Master -->
+
+<line>
+<lineTag>OPEN_INITIAL_UNDER_FACTION_LEVEL</lineTag>
+<lineText>I don't have time to waste on those yet to prove themselves, [class]. Speak to Captain Bredon if you wish to gain favour, but until then don't bother me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_DISLIKED</lineTag>
+<lineText>It'd wise if you distanced yourself now, [class]. I don't take kindly to those who openly align themselves against us.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_INITIAL</lineTag>
+<lineText>Just in time, [name]. Bredon informed me about your continued support to our forces. You're just what we need to turn the tide of this war.\n\n Throughout these lands lie artifacts of immense power; Spires of untold origin that are positively brimming with untapped potential.\n\n We've fought for what seems like an eternity with those repugnant finger wigglers to obtain them and unlock their secrets.</lineText>
+
+<!-- C1  Options-->
+<choice>
+<choiceCondition>QUEST_AVAILABLE 3088</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Aerial Assault on the Eastern Spire.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CAMPAIGN_1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Campaign 1 Pages -->
+<line>
+<lineTag>OPEN_CAMPAIGN_1</lineTag>
+<lineText>The Eastern wall has always been crawling with Lich.\n\nIt not only provides those arcane abominations with an advantageous strategical location, but we recently learned that it houses a Spire at the centre.\n\nFortunately the local plantlife recently forced the Lich back at the rampart to the South East, and provided us the opportunity to gain a foothold on the Eastern wall by deploying our elite force of Aerial warriors.\n\nHowever, the Lichborne don't take it lightly when they've been outsmarted...</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How did they react?</choiceText>
+<choiceAction></choiceAction>
+<choiceGoto>OPEN_CAMPAIGN_1_2</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CAMPAIGN_1_2</lineTag>
+<lineText>They countered us by maneuvering additional Lichborne forces to every entry point to the wall in a pincer movement, cutting us off from our forces.\n\nI need you to regroup with the head of the campaign focusing their efforts on the Eastern spire, General Caedun. We don't have the numbers to force a gap like that again, but an individual as resourceful as yourself could slip through.\n\n Once you make it through, report directly to General Caedun and do what he asks. The success or failure of the campaign now lies with him.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll report to General Caedun now.</choiceText>
+<choiceAction>QUEST_ADD 3088</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CAMPAIGN_1</lineTag>
+<lineText>Have you regrouped with General Caedun [name]?\n\nLike I said, report directly to him. He's in charge of the campaign on the Eastern wall now, we're spread too thin to divert any more resources.\n\nIt's time for you to prove your worth.</lineText>
+<choice> 
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll head there now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_CAMPAIGN_1</lineTag>
+<lineText>I heard the commotion from here, [name].\n\n What happened? Give me a full report.</lineText>
+
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>The Assault has ended.</choiceText>
+<choiceGoto>COMPLETE_CAMPAIGN_1_2</choiceGoto>
+<choiceAction>STAGE_COMPLETE 3088 4</choiceAction>
+</choice>
+</line>
+
+<line>
+<lineTag>COMPLETE_CAMPAIGN_1_2</lineTag>
+<lineText>It's not the best result, [name], but denying control of the Spire to those finger wigglers is a close second.\n\nNow that General Caedun has a stronger foothold on the wall, we may be able to push the lines of the lich back even further.\n\nHowever, more pressing matters are at hand. We've successfully secured the Spire to the West, but the Lichborne are beginning to send reinforcements.\n\nBe sure to check on Scout General Caedun periodically. I am in no doubt that he will require further assistance holding the eastern wall.</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Campaign 1 Complete -->
+
+<line>
+<lineTag>POST_COMPLETE_CAMPAIGN_1</lineTag>
+<lineText>I can't say I wasn't dissapointed about not acquiring the Spire of Strife, [name], but denying control of the Spire to those finger wigglers was the more preferable option.\n\nOnce you've recovered, come back and speak to me about our next campaign.</lineText>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I will return.</choiceText>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+</xml>

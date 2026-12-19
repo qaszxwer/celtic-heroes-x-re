@@ -1,0 +1,349 @@
+<xml>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 15</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1847</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1842</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1818</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1832</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1912</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>OPEN_RANGER_7</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 14</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1847</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1842</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1818</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1832</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1912</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>OPEN_RANGER_6</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 12</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1842</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1818</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1832</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1912</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>OPEN_RANGER_5</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 9</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1818</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1832</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1912</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>OPEN_RANGER_4</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 4</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1832</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1912</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>OPEN_RANGER_3</startGoto>
+</start>
+
+<start>
+<startCondition>LEVEL_GREATER_THAN 3</startCondition>
+<startCondition>QUEST_NOT_CURRENT 1912</startCondition>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>OPEN_RANGER_2</startGoto>
+</start>
+
+<start>
+<startCondition>CLASS RANGER</startCondition>
+<startGoto>OPEN_RANGER_1</startGoto>
+</start>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText className="WARRIOR">In my years of walking the wild lands I have seen many things, and learned many skills. Now the paths of the wild have brought me here, to teach my skills to any ranger who is ready to learn. You should go and talk to Glamora the Warrior instead.</lineText>
+
+<lineText className="DRUID">In my years of walking the wild lands I have seen many things, and learned many skills. Now the paths of the wild have brought me here, to teach my skills to any ranger who is ready to learn. You should go and talk to Aspen the Druid instead.</lineText>
+
+<lineText className="MAGE">In my years of walking the wild lands I have seen many things, and learned many skills. Now the paths of the wild have brought me here, to teach my skills to any ranger who is ready to learn. You should go and talk to Evonne the Mage instead.</lineText>
+
+<lineText className="ROGUE">In my years of walking the wild lands I have seen many things, and learned many skills. Now the paths of the wild have brought me here, to teach my skills to any ranger who is ready to learn. You should go and talk to Knavelaw the Rogue instead.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_RANGER_1</lineTag>
+<lineText>In my years of walking the wild lands I have seen many things, and learned many skills. Now the paths of the wild have brought me here, to teach my skills to any ranger who is ready to learn.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Training Manuals.</choiceText>
+<choiceAction>SHOP 13</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I use Manuals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_RANGER_2</lineTag>
+<lineText>In my years of walking the wild lands I have seen many things, and learned many skills. Now the paths of the wild have brought me here, to teach my skills to any ranger who is ready to learn.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Training Manuals.</choiceText>
+<choiceAction>SHOP 1033</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I use Manuals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_RANGER_3</lineTag>
+<lineText>In my years of walking the wild lands I have seen many things, and learned many skills. Now the paths of the wild have brought me here, to teach my skills to any ranger who is ready to learn.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Training Manuals.</choiceText>
+<choiceAction>SHOP 1038</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I use Manuals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_3</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_RANGER_4</lineTag>
+<lineText>In my years of walking the wild lands I have seen many things, and learned many skills. Now the paths of the wild have brought me here, to teach my skills to any ranger who is ready to learn.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Training Manuals.</choiceText>
+<choiceAction>SHOP 1043</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I use Manuals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_4</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_RANGER_5</lineTag>
+<lineText>In my years of walking the wild lands I have seen many things, and learned many skills. Now the paths of the wild have brought me here, to teach my skills to any ranger who is ready to learn.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Training Manuals.</choiceText>
+<choiceAction>SHOP 1048</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I use Manuals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_5</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_RANGER_6</lineTag>
+<lineText>In my years of walking the wild lands I have seen many things, and learned many skills. Now the paths of the wild have brought me here, to teach my skills to any ranger who is ready to learn.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Training Manuals.</choiceText>
+<choiceAction>SHOP 1053</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I use Manuals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_6</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_RANGER_7</lineTag>
+<lineText>In my years of walking the wild lands I have seen many things, and learned many skills. Now the paths of the wild have brought me here, to teach my skills to any ranger who is ready to learn.</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Buy Training Manuals.</choiceText>
+<choiceAction>SHOP 1058</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>How do I use Manuals?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_7</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_1</lineTag>
+<lineText>Training Manuals can be read to acquire new skills. You can find Training Manuals in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RANGER_1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_2</lineTag>
+<lineText>Training Manuals can be read to acquire new skills. You can find Training Manuals in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RANGER_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_3</lineTag>
+<lineText>Training Manuals can be read to acquire new skills. You can find Training Manuals in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RANGER_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_4</lineTag>
+<lineText>Training Manuals can be read to acquire new skills. You can find Training Manuals in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RANGER_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_5</lineTag>
+<lineText>Training Manuals can be read to acquire new skills. You can find Training Manuals in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RANGER_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_6</lineTag>
+<lineText>Training Manuals can be read to acquire new skills. You can find Training Manuals in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RANGER_6</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_7</lineTag>
+<lineText>Training Manuals can be read to acquire new skills. You can find Training Manuals in your Inventory, and can read them by tapping on the book icon and then tapping 'use'. If you then go to your Skill Page, you will see your new skill displayed there. Dragging the new skill to the Powerbar will equip it for use.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RANGER_7</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>Farewell [race], and may your arrows always fly true!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction></choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

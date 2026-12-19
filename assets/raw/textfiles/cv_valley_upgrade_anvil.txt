@@ -1,0 +1,647 @@
+<xml>
+
+	<start>
+		<startCondition>QUEST_COMPLETE 3322</startCondition>
+		<startGoto>SHOP_HUB</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3322 2</startCondition>
+		<startGoto>SHOP_HUB</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3322 2</startCondition>
+		<startGoto>EX5_15_2</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]This anvil hums with latent enchantment. It remains in an inactive state.[/i]</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave it be.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_15_2</lineTag>
+		<lineText>[i]This anvil hums with latent enchantment. It remains in an inactive state.[/i]</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>[i]Call its name aloud.[/i]</choiceText>
+			<choiceAction>STAGE_COMPLETE 3322 2</choiceAction>
+			<choiceGoto>SHOP_HUB</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>SHOP_HUB</lineTag>
+		<lineText>[i]The anvil seems to spring to life, rocking in place and exuding a wave of magical energy.\n\nYou will be able to create or enchant items and equipment here, provided you've the schematics and the Hiddenfolks' allowance.[/i]</lineText>		
+		<choice>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Doch Gul Armour Exchange.</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>DG_EXCHANGE_HUB</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Sanity Sliver Conversion.</choiceText>
+			<choiceAction>TOKENVENDOR 509</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>QUEST_COMPLETE 3323</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Blessed Doch Gul Upgrade.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>BDG_HUB</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 2</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Rare Accessories Upgrade.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>ACC_HUB</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 4</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Off-Hands Upgrade.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>OFFHANDS_HUB</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave it be for now.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>DG_EXCHANGE_HUB</lineTag>
+		<lineText>[i]Choose the armour set you wish to create, using Strange and Riddling Conflux Shards. You can gather these Shards by completing Artificer Senga's daily quest, 'A Shard a Day'.[/i]</lineText>
+		<choice>
+			<choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Warrior's Doch Gul.</choiceText>
+			<choiceAction>TOKENVENDOR 508</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS DRUID</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Druid's Doch Gul.</choiceText>
+			<choiceAction>TOKENVENDOR 544</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS MAGE</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Mage's Doch Gul.</choiceText>
+			<choiceAction>TOKENVENDOR 545</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Ranger's Doch Gul.</choiceText>
+			<choiceAction>TOKENVENDOR 546</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Rogue's Doch Gul.</choiceText>
+			<choiceAction>TOKENVENDOR 547</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Go back.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SHOP_HUB</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>ACC_HUB</lineTag>
+		<lineText>[i]Choose the accessory set you wish to upgrade.[/i]</lineText>
+		<choice>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Empower Elusive Rings.</choiceText>
+			<choiceAction>TOKENVENDOR 536</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Empower Endurant Bangles.</choiceText>
+			<choiceAction>TOKENVENDOR 537</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Empower Elemental Rings.</choiceText>
+			<choiceAction>TOKENVENDOR 538</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Empower Vested and Hasted Rings.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>ACC_CLASS_RINGS</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Go back.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SHOP_HUB</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>ACC_CLASS_RINGS</lineTag>
+		<lineText>[i]Choose the class rings set you wish to upgrade.[/i]</lineText>
+		<choice>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Warrior's Rings.</choiceText>
+			<choiceAction>TOKENVENDOR 539</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Druid's Rings.</choiceText>
+			<choiceAction>TOKENVENDOR 540</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Mage's Rings.</choiceText>
+			<choiceAction>TOKENVENDOR 541</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Ranger's Rings.</choiceText>
+			<choiceAction>TOKENVENDOR 542</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Rogue's Rings.</choiceText>
+			<choiceAction>TOKENVENDOR 543</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Go back.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>ACC_HUB</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>BDG_HUB</lineTag>
+		<lineText>[i]Choose the gearset you wish to upgrade.[/i]</lineText>
+		<choice>
+			<choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Warrior's Blessed Doch Gul.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>WAR_LEVEL_SELECT</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS WARRIOR</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Fortitude Warrior's Blessed Doch Gul.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>FORT_LEVEL_SELECT</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS DRUID</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Druid's Blessed Doch Gul.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>DRUID_LEVEL_SELECT</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS MAGE</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Mage's Blessed Doch Gul.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>MAGE_LEVEL_SELECT</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS RANGER</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Ranger's Blessed Doch Gul.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>RAN_LEVEL_SELECT</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>CLASS ROGUE</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Rogue's Blessed Doch Gul.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>ROG_LEVEL_SELECT</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Leave the anvil.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SHOP_HUB</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>WAR_LEVEL_SELECT</lineTag>
+		<lineText>[i]Choose upgrade level for your Warrior's gear upgrade.\n\nMore levels become available as your Hiddenfolks reputation reach the Friendly, Dignified, and Illustrious level.[/i]</lineText>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 0</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 1 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 510</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 1</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 2 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 511</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 2</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 3 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 512</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 3</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 4 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 552</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 4</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 5 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 570</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Go back.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SHOP_HUB</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>FORT_LEVEL_SELECT</lineTag>
+		<lineText>[i]Choose upgrade level for your Fortitude Warrior's gear upgrade.\n\nMore levels become available as your Hiddenfolks reputation reach the Friendly, Dignified, and Illustrious level.[/i]</lineText>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 0</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 1 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 513</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 1</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 2 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 514</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 2</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 3 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 515</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 3</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 4 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 553</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 4</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 5 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 571</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Go back.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SHOP_HUB</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>DRUID_LEVEL_SELECT</lineTag>
+		<lineText>[i]Choose upgrade level for your Druid's gear upgrade.\n\nMore levels become available as your Hiddenfolks reputation reach the Friendly, Dignified, and Illustrious level.[/i]</lineText>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 0</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 1 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 516</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 1</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 2 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 517</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 2</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 3 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 518</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 3</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 4 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 554</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 4</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 5 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 572</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Go back.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SHOP_HUB</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>MAGE_LEVEL_SELECT</lineTag>
+		<lineText>[i]Choose upgrade level for your Mage's gear upgrade.\n\nMore levels become available as your Hiddenfolks reputation reach the Friendly, Dignified, and Illustrious level.[/i]</lineText>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 0</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 1 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 519</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 1</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 2 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 520</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 2</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 3 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 521</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 3</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 4 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 555</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 4</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 5 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 573</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Go back.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SHOP_HUB</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>RAN_LEVEL_SELECT</lineTag>
+		<lineText>[i]Choose upgrade level for your Ranger's gear upgrade.\n\nMore levels become available as your Hiddenfolks reputation reach the Friendly, Dignified, and Illustrious level.[/i]</lineText>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 0</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 1 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 522</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 1</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 2 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 523</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 2</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 3 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 524</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 3</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 4 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 556</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 4</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 5 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 574</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Go back.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SHOP_HUB</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>ROG_LEVEL_SELECT</lineTag>
+		<lineText>[i]Choose upgrade level for your Rogue's gear upgrade.\n\nMore levels become available as your Hiddenfolks reputation reach the Friendly, Dignified, and Illustrious level.[/i]</lineText>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 0</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 1 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 525</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 1</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 2 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 526</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 2</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 3 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 527</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 3</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 4 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 557</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceCondition>FACTION_GREATER_THAN 6 4</choiceCondition>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Tier 5 upgrades.</choiceText>
+			<choiceAction>TOKENVENDOR 575</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>[i]Go back.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>SHOP_HUB</choiceGoto>
+		</choice>
+	</line>
+
+
+<!-- Off-hands Upgrade Token Vendors -->
+
+
+<line>
+	<lineTag>OFFHANDS_HUB</lineTag>
+	<lineText>[i]Choose the gearset you wish to upgrade.[/i]</lineText>
+
+	<!--Bastion4-->
+	<choice>
+		<choiceOptions>[TVB]</choiceOptions>
+		<choiceText>Ascending Cu Chulainn's Bastion.</choiceText>
+		<choiceAction>TOKENVENDOR 558</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	<!--Fury4-->
+	<choice>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Ascending Cuhcullain's Fury.</choiceText>
+			<choiceAction>TOKENVENDOR 559</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	<!--Prowess4-->
+	<choice>
+			<choiceOptions>[TVB]</choiceOptions>
+			<choiceText>Ascending Fingal's Edge of Prowess.</choiceText>
+			<choiceAction>TOKENVENDOR 560</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	<!--Finesse4-->
+	<choice>
+		<choiceOptions>[TVB]</choiceOptions>
+		<choiceText>Ascending Fingal's Edge of Finesse.</choiceText>
+		<choiceAction>TOKENVENDOR 561</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	<!--Featherdraw4-->
+	<choice>
+		<choiceOptions>[TVB]</choiceOptions>
+		<choiceText>Ascending Myrine's Featherdraw</choiceText>
+		<choiceAction>TOKENVENDOR 562</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	<!--Crossfire4-->
+	<choice>
+		<choiceOptions>[TVB]</choiceOptions>
+		<choiceText>Ascending Myrine's Crossfire</choiceText>
+		<choiceAction>TOKENVENDOR 563</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	<!--SacredFlame-->
+	<choice>
+		<choiceOptions>[TVB]</choiceOptions>
+		<choiceText>Ascending Myrrdin's Sacred Flame</choiceText>
+		<choiceAction>TOKENVENDOR 564</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	<!--GlacialEmbrace-->
+	<choice>
+		<choiceOptions>[TVB]</choiceOptions>
+		<choiceText>Ascending Myrrdin's Glacial Embrace</choiceText>
+		<choiceAction>TOKENVENDOR 565</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	<!--Adaptation-->
+	<choice>
+		<choiceOptions>[TVB]</choiceOptions>
+		<choiceText>Ascending Myrrdin's Adaptation</choiceText>
+		<choiceAction>TOKENVENDOR 566</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	<!--Grace-->
+	<choice>
+		<choiceOptions>[TVB]</choiceOptions>
+		<choiceText>Ascending Dian Cecht's Grace</choiceText>
+		<choiceAction>TOKENVENDOR 567</choiceAction>
+		<choiceGoto>QUEST_3_DONE</choiceGoto>
+	</choice>
+
+	<!--Boon-->
+	<choice>
+		<choiceOptions>[TVB]</choiceOptions>
+		<choiceText>Ascending Dian Cecht's Boon</choiceText>
+		<choiceAction>TOKENVENDOR 568</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	<!--Stormrage-->
+	<choice>
+		<choiceOptions>[TVB]</choiceOptions>
+		<choiceText>Ascending Dian Cecht's Stormrage</choiceText>
+		<choiceAction>TOKENVENDOR 569</choiceAction>
+		<choiceGoto>-1</choiceGoto>
+	</choice>
+
+	<choice>
+		<choiceOptions>[X]</choiceOptions>
+		<choiceText>[i]Go back.[/i]</choiceText>
+		<choiceAction> </choiceAction>
+		<choiceGoto>SHOP_HUB</choiceGoto>
+	</choice>
+
+</line>
+</xml>

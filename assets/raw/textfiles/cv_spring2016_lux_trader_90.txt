@@ -1,0 +1,96 @@
+
+<xml>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>Hail, [name], I'm [00CC00]Niall the Hunter[-] and I have travelled to this land with my colleagues to show you some of the finest items we have crafted.\n\nThese items are designed to aid the earlier adventurers and heroes on their adventures as they search for quests and fight more dangerous enemies.</lineText>
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 89</choiceCondition>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Show me your Jewelry.</choiceText>
+<choiceAction>SHOP 1096</choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+
+
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 90</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Why can't I see them?</choiceText>
+<choiceGoto>TOO_LOW</choiceGoto>
+</choice>
+
+
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 139</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where's the Mid Lux Trader?</choiceText>
+<choiceGoto>TO_MID_VENDOR</choiceGoto>
+</choice>
+
+
+<choice>
+<choiceCondition>LEVEL_GREATER_THAN 189</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where's the  High Lux Trader?</choiceText>
+<choiceGoto>TO_HIGH_VENDOR</choiceGoto>
+</choice>
+
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>TOO_LOW</lineTag>
+<lineText>When you have reached Level 90 you will be ready to wear our fine jewelry and it will aid and sustain you in battle.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>My thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TO_MID_VENDOR</lineTag>
+<lineText>If you have already adventured in The Otherworld then I would expect that you would be more interested in the wares of my fellow tribesman [00CC00]Aislin the Hunter[-]\n\nShe stands next to the entrance to Gelebron's Tower, right at the Leystone which stands at the gates and would be glad of your custom.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>My thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TO_HIGH_VENDOR</lineTag>
+<lineText>For those who have entered Gelebron's Tower itself the wares of [00CC00]Caitlin the Hunter[-] should suit you better.\n\n She stands on the Bridge of Despair, in sight of Gelebron's Tower and is open for business for the whole of the Ostara season.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>My thanks.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SHOP</choiceGoto>
+</choice>
+</line>
+
+
+
+</xml>

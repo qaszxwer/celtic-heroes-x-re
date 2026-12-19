@@ -1,0 +1,116 @@
+<xml>
+
+<!-- Fingal's Tour Quest Rat Miner -->
+
+<start>
+<startCondition>STAGE_COMPLETE 452 4</startCondition>
+<startGoto>CURRENT_TOUR_STEWARD</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 452 3</startCondition>
+<startGoto>CURRENT_TOUR_OVERSEER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 452 2</startCondition>
+<startGoto>CURRENT_TOUR_PIRATE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 452 2</startCondition>
+<startGoto>OPEN_TOUR</startGoto>
+</start>
+
+<!--
+<stringSub originalString="">
+<stringSubLine replacementString=""/>
+</stringSub>
+
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>There's some iron in these rocks and no mistake. We'll be able to mine it out if the rats don't get us first!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TOUR</lineTag>
+<!--<lineText>I'm doing some mining here. What do you want?</lineText>-->
+<lineText>There's some iron in these rocks and no mistake, though I'll warrant a [class] like you is more handy with a weapon than a mining pick. What can I do for you, [race]?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>What's going on?</choiceText>
+<choiceAction>STAGE_COMPLETE 452 2</choiceAction>
+<choiceGoto>OPEN_TOUR_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_TOUR_2</lineTag>
+<lineText>Well, I'm supposed to be mining in these tunnels, but have you seen what's in there? Giant rats, as big as your arm! This place isn't fit for mining - the beasts ate our supplies on the first day. By Lir, they'll probably eat us too! You're trying to find out more about Fingal's Cave, is that right? You'd do well to talk to Sergeant Fyfe - he's just north of here, near the edge of the river. I'll see you later, [class], if the rats don't get me first!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Fyfe.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TOUR_PIRATE</lineTag>
+<lineText> You'd do well to talk to Sergeant Fyfe - he's just north of here, near the edge of the river. I'll see you later, [class], if the rats don't get me first!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll talk to Fyfe.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TOUR_OVERSEER</lineTag>
+<lineText>You had a talk with Sergeant Fyfe, did you? Well, I've not got much more to add. You should head on back to Overseer Greig now.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_TOUR_STEWARD</lineTag>
+<lineText>You've talked to OVERSEER? Sounds like you need to head back to Farcrag Castle in that case. I'm sure Steward Aldwin will be waiting to hear what you have to say.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

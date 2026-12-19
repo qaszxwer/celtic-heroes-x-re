@@ -1,0 +1,85 @@
+<!-- Sage Conroy -->
+
+<xml>
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Hail, [class]! I'm Sage Conroy of the Ancient Order of Brath.\n\nI felt a disturbance in the lands of Dal Riata from our distant temple and called upon our elders to send aid.\n\nThis onerous task fell to me and, having been born within the sight of Farcrag I was overjoyed to return and help my former Clan.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Ancient Order of Brath.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SUMMER2015_BRATH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Morcas Creatures.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SUMMER2015_MORCAS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Sage Conroy.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SUMMER2015_CONROY</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SUMMER2015_BRATH</lineTag>
+<lineText>Aeons ago soothsayers foretold of a great cataclysm that would engulf the world, their words oft falling on deaf ears.\n\nYet one man of wisdom, Brath, spoke out, gathering valuable knowledge to keep safe in the coming calamity and helped by others of a similar ilk.\n\nThat group became the Order of Brath; seeking knowledge and storing it safely for future generations.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Great Cataclysm.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SUMMER2015_CATACLYSM</choiceGoto>
+</choice>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SUMMER2015_MORCAS</lineTag>
+<lineText>Alas, [class], when we thought the Morcas curse was freed from our lands we never realised the insidious nature of these creatures.\n\nEach ones remains lay deep beneath the earth, gathering strength and reforming into a curse that would wreak havoc upon the lands of Dal Riata each year.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>SUMMER2015_CONROY</lineTag>
+<lineText>Yes, [name] you heard right. I was born in the village of Highshore many moons ago.\n\nI travelled far from the lands and was aided by the Order when I fell to a group of bandits.\n\nFeeling a debt of gratitude for their help I stayed and now am training to become one of the temple elders.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN</choiceGoto>
+</choice>
+</line>
+
+
+<line>
+<lineTag>SUMMER2015_CATACLYSM</lineTag>
+<lineText>Ah, [name], I speak of the time the evil gods ruled over all lands, having poisoned the gods we worship now.\n\nA time when Dunskeig was a mighty Firbolg citadel, its walls blackened by congealed blood of its victims and when Cuchulain and the heroes awoke the gods.\n\nTogether gathering an army of good and smiting the darkness from our lands at the battle of Magh Tuirhead.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SUMMER2015_BRATH</choiceGoto>
+</choice>
+</line>
+
+</xml>

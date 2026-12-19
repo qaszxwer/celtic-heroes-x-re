@@ -1,0 +1,151 @@
+<xml>
+
+<!--
+<start>
+<startCondition>QUEST_COMPLETE 464</startCondition>
+<startGoto>OPEN_SHOP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 461 1</startCondition>
+<startGoto>DONE_QUEST_REQ</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 461</startCondition>
+<startGoto>OPEN_QUEST_2</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_AVAILABLE 461</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+-->
+
+<!--
+<start>
+<startCondition> </startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!--
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>They brought me back from the grave... I do not know if I am a man, or some kind of monster. Still, I can smell the scent of gold as keenly as ever I could when I was alive. I'm selling magical charms that can change your appearance into one of a number of fell creatures of undeath, but I think such garb is too ghastly for so inexperienced a [race] as you. Come back when you're level 17 and we'll talk further.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>They brought me back from the grave... I do not know if I am a man, or some kind of monster. Still, I can smell the scent of gold as keenly as ever I could when I was alive. I'm selling magical charms that can change your appearance into one of a number of fell creatures of undeath, but if you wish to see them you must do something for me...</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Igor's Task</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>Severina the Alchemist makes an alchemical potion that helps bind my crumbling body, keeping me in this realm a little longer... she needs certain items, though, to make the potion. Help Severina to obtain these items, and I will allow you to see the charms I have for sale.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 461</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll help Severina.</choiceText>
+<choiceAction>QUEST_ADD 461</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 461</choiceCondition>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll help Severina.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 461</choiceCondition>
+<choiceOptions>[N]</choiceOptions>
+<choiceText>I can't help right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_QUEST_REQ</lineTag>
+<lineText>Have you helped Severina the Alchemist acquire more Rotting Flesh?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have.</choiceText>
+<choiceAction>STAGE_COMPLETE 461 1</choiceAction>
+<choiceGoto>DONE_QUEST_REQ_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_QUEST_REQ_2</lineTag>
+<lineText>Then you have earned the right to look at the charms I am selling, [class]. Would you like to look at them now?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 1065</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not right now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+-->
+
+<line>
+<lineTag>OPEN_SHOP</lineTag>
+<lineText>They brought me back from the grave... I do not know if I am a man, or some kind of monster. Still, I can smell the scent of gold as keenly as ever I could when I was alive. I'm selling magical charms that can change your appearance into one of a number of fell creatures of undeath. Would you like to have a look at what I'm selling?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Yes please.</choiceText>
+<choiceAction>SHOP 1065</choiceAction>
+<choiceGoto>AFTER</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>AFTER</lineTag>
+<lineText>These charms are made from the finest materials, cursed by the most evil necromancers in the land. Only the best for a [class] like you.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

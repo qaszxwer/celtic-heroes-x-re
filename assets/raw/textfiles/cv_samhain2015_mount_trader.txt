@@ -1,0 +1,103 @@
+<!-- Spring2015 Mount Trader -->
+
+<xml>
+
+<start>
+<startCondition>HAS_COINS 10000</startCondition>
+<startGoto>OPEN_ENOUGH</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[FF33CC]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I am Telor Stewart an artisan who creates sorcerous mounts from the remains of the enemies we have defeated from [FF33CC]Yoch Darach[-].\n\nAlas, you do not have enough coin to purchase anything I sell - return to me when you have at least [FFFF33]10,000 gold[-], and I will be happy to show you all I have to offer.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_ENOUGH</lineTag>
+<lineText>I am Telor Stewart an artisan who creates sorcerous mounts from the remains of the enemies we have defeated from [FF33CC]Yoch Darach[-].\n\nPlease take a look at the array of [00CC00]Crowspine Skirr's[-] and the set of [00CC00]Ascendant Archfiend Wings[-]\n\nWould you like to take a look?</lineText>
+<choice>
+<choiceOptions>[S]</choiceOptions>
+<choiceText>Please show me.</choiceText>
+<choiceAction>SHOP 1085</choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Crowspine Skirr.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_SKIRR</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Archfiend Wings.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFO_WINGS</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>No thank you.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- INFO -->
+
+<line>
+<lineTag>INFO_SKIRR</lineTag>
+<lineText>The [00CC00]Crowspine Skirr's[-] was enchanted from the remains of [FF33CC]Yoch Darach[-] skeletal warriors and their companions who were defeated in battles by the Riders of Epona.\n\nThere are other Crowspine Skirr's to find in the [00CC00]Nightrider Mystery Chest[-] and as rare drops from the Samhain Bounties.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>INFO_WINGS</lineTag>
+<lineText>The [00CC00]Ascendant Archfiend Wings[-] are the most powerful [00CC00]Archfiend Wings[-] that have been created and were formed from the remains of Archfiends from the realms of [FF33CC]Yoch Darach[-], slain by our brave Riders of Epona.\n\nThere are other [00CC00]Archfiend Wings[-] to find in the [00CC00]Nightrider Mystery Chest[-] and as rare drops from the Samhain Bounties.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Return.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_ENOUGH</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>

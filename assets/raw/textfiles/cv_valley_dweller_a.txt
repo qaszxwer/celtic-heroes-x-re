@@ -1,0 +1,227 @@
+<xml>
+
+	<start>
+		<startCondition>STAGE_COMPLETE 3277 1</startCondition>
+		<startGoto>EXPAC_5_QUEST_4_POSTSTEP</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3277 1</startCondition>
+		<startGoto>EXPAC_5_QUEST_4_TURNIN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_CURRENT 3277</startCondition>
+		<startGoto>EXPAC_5_QUEST_4</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3276 1</startCondition>
+		<startGoto>EXPAC_5_QUEST_3_TURNIN</startGoto>
+	</start>
+
+	<start>
+		<startCondition>QUEST_CURRENT 3276</startCondition>
+		<startGoto>EXPAC_5_QUEST_3</startGoto>
+	</start>
+
+	<start>
+		<startCondition>STAGE_AVAILABLE 3275 5</startCondition>
+		<startGoto>EXPAC_5_QUEST_2</startGoto>
+	</start>
+
+	<line>
+		<lineTag>OPEN</lineTag>
+		<lineText>[i]A raggedly dweller mumbles to himself until you approach. He clams up and scans you with a wary stare.[/i]\n\nNothing on me, friend. Nothing down there in the valley, either. Best go back the way you came.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>As you say...</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_2</lineTag>
+		<lineText>[i]A raggedly dweller mumbles to himself until you approach. He clams up and scans you with a wary stare.[/i]\n\nWho goes there? You lost?\n\nYou don't look like you're from around here, but you don't look like one of them warlocks, either...</lineText>
+		<choice>
+			<choiceCondition>STAGE_AVAILABLE 3275 5</choiceCondition>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>I'm looking for a Seer who lives here.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q2_4</choiceGoto>
+		</choice>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Why don't I just leave you be, then.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q2_4</lineTag>
+		<lineText>A Seer? Maybe...I've seen one. But it's all a haze, old horse.\n\nNot like I have the mind the worry about Seers, anyway. I don't remember much, but I do know that if I move out of this little shelter, I'll die for certain.\n\n[i]You've seen this kind of demeanor before. In the Bedlam and his peers who has fallen to the madness propagated by Crom's influence.[/i]</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Is there a way to jog your memory?</choiceText>
+			<choiceAction>STAGE_COMPLETE 3275 5</choiceAction>
+			<choiceGoto>EX5_Q2_4_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q2_4_2</lineTag>
+		<lineText>If there was, I haven't tried it. Or I have. But then I wouldn't remember. Hah! Funny thing, isn't it?\n\nThere's these...things moving around, do you see the smog? The smog coming off of them?</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>Wandering the Haze</choiceText>
+			<choiceAction>QUEST_ADD 3276</choiceAction>
+			<choiceGoto>EX5_Q2_4_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q2_4_3</lineTag>
+		<lineText>I don't remember the last time I've taken my eyes off them. Can't think of much else.\n\nMaybe if they'd just stop haunting me for a while, damned harrying things.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>I'll get you a view if you start reminiscing.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_3</lineTag>
+		<lineText>I don't remember the last time I've taken my eyes off them. Can't think of much else.\n\nView still looks plenty frightful to me. Clear it, and I'll remember. Promised you that, right?</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>I'll get you a view if you start reminiscing.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_3_TURNIN</lineTag>
+		<lineText>Ahh, you got rid of it. The haze, the noise, the...things. Gone.\n\nI'm starting to remember. You know what I remember?\n\nThis place used to be plenty pretty. As a picture. For the heart, too.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>For the heart?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q3_1_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q3_1_1</lineTag>
+		<lineText>Sure, for the heart! Don't you know what I mean? Focus, oneness, natural sanctuary. Inner peace. That kind of beauty. 'S what it means to be [i]this[/i] close to divinity, right?\n\nNot like that anymore, though. Something's changed, and irreversibly so, I reckon...</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>So the gods were actually, physically here?</choiceText>
+			<choiceAction></choiceAction>
+			<choiceGoto>EX5_Q3_1_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q3_1_2</lineTag>
+		<lineText>I think so. I'm very sure of it. Except...\n\n[i]He looks back out over the view. The haze-infused beasts have begun to return.[/i]\n\n...Damn it all. I'll need something a little more permanent. </lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>I already did as you asked once.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3276 1</choiceAction>
+			<choiceGoto>EX5_Q4_0</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q4_0</lineTag>
+		<lineText>But I'm hungry. Serious-like, you know? If I can't get a view to stick with me...Maybe a meal would stick better.\n\nYou gotta lure out one of them normal beasties. Gotta thin out the haze first.\n\nBring me prime cuts. A bunch of them. To share. Trust me.</lineText>
+		<choice>
+			<choiceOptions>[Q]</choiceOptions>
+			<choiceText>How Rare a Morsel</choiceText>
+			<choiceAction>QUEST_ADD 3277</choiceAction>
+			<choiceGoto>EXPAC_5_QUEST_4</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_4</lineTag>
+		<lineText>You got no business telling a man how to take his food!\n\nJust trust me on this. Thin the herd, hunt some untinged meat. Bring me a bunch!\n\nThese hazy ones aren't good eats, I can feel it in my belly.\n\nChase them off, see if you can't lure out something edible?</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>This better be it...</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_4_TURNIN</lineTag>
+		<lineText>You got no business telling a man how to take his food!\n\nJust trust me on this. Thin the herd, hunt some untinged meat. Bring me a bunch!\n\nThese hazy ones aren't good eats, I can feel it in my belly.\n\nChase them off, see if you can't lure out something edible?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>[i]Hand him a cut of meat.[/i]</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q4_2_1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q4_2_1</lineTag>
+		<lineText>There you go, [class]! That's what I'm talking about. Serve it up. I can't wait to eat. I can't think straight on an empty belly.\n\n[i]He eats the red meat like some sort of ghoul, and it seems to affect him the same way a juicy steak might affect you. The energy flushes back into him.[/i]</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Won't turn insane, will you?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q4_2_2</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q4_2_2</lineTag>
+		<lineText>More than I already am? Ha! I think not. Where was I...?\n\nAh, right, because the view was magnificent, and it came with a divine sensation. One of closeness, and safety, and all.\n\nThis was the gardens of the gods, after all. The yard and path leading up to their abodes.\n\nYou must've passed the doors on the way down here. The archways?</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>Yes, I have. How do I open them?</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q4_2_3</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q4_2_3</lineTag>
+		<lineText>You want to open...? Every child of three knows, you don't get to walk up and knock, get a god to welcome you.\n\nThey're busy on the other side. Wouldn't know what-with, though. Not a god. But I did once tend to the arches. Kept them clean.\n\nHardly a need for that now.</lineText>
+		<choice>
+			<choiceOptions>[P]</choiceOptions>
+			<choiceText>And the Seer? Speak of the Seer.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>EX5_Q4_2_4</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EX5_Q4_2_4</lineTag>
+		<lineText>Still haven't the foggiest about Seers. But tell you what, I thought ahead.\n\nThose extra cuts you brought? Bring it to the other dwellers in the valley. They'll know more.</lineText>
+		<choice>
+			<choiceOptions>[C]</choiceOptions>
+			<choiceText>Fine. Let's see what they have.</choiceText>
+			<choiceAction>STAGE_COMPLETE 3277 1</choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+	<line>
+		<lineTag>EXPAC_5_QUEST_4_POSTSTEP</lineTag>
+		<lineText>Thanks for the help, [class], but that was all I can muster.\n\nGood luck to you. Hope the others can tell you more.</lineText>
+		<choice>
+			<choiceOptions>[X]</choiceOptions>
+			<choiceText>Hope you're right.</choiceText>
+			<choiceAction> </choiceAction>
+			<choiceGoto>-1</choiceGoto>
+		</choice>
+	</line>
+
+</xml>

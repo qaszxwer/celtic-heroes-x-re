@@ -1,0 +1,1393 @@
+<xml>
+
+<!-- Denwal the Mad -->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]ROSE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<!-- Logic -->
+
+<start>
+<startCondition>QUEST_COMPLETE 2674</startCondition>
+<startGoto>OPEN_QUEST_ALL</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2674 1</startCondition>
+<startGoto>DONE_PUZZLE</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 2673</startCondition>
+<startGoto>POSTCOMP</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2673 2</startCondition>
+<startGoto>CURRENT_DEATHMUTE_5</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2673 1</startCondition>
+<startGoto>CURRENT_DEATHMUTE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2660 1</startCondition>
+<startGoto>CURRENT_RAVINGS</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 2660 0</startCondition>
+<startGoto>OPEN_RAVINGS</startGoto>
+</start>
+
+<!-- Open -->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>The man before you looks at you with a vacant, pained expression. He mumbles quietly to himself as he stares at you, gesturing in a relatively slow and calm manner around the room before suddenly clutching his head and groaning in agony.\n\nThere is nothing you can do for him at this time.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I take my leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!-- Desperate Ravings -->
+
+
+<line>
+<lineTag>OPEN_RAVINGS</lineTag>
+<lineText>The man before you looks at you with a vacant, pained expression.\n\nHe mumbles quietly to himself as he stares at you, gesturing in a relatively slow and calm manner around the room before suddenly clutching his head and groaning in agony.\n\nThis appears to be the man Boone told you about.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Introduce yourself.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RAVINGS_2</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Might be a bad time...</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_RAVINGS_2</lineTag>
+<lineText>Denwal peers up at you as you introduce yourself, wincing at some invisible pain as you speak. You see a flash of lucidity in his eyes as he trys to communicate with you.\n\n[FFFF33]B...bla...stone...[-]\n\nHis head twitches sharply to the left before he looks back at you again with a perplexed, pained expression.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What happened to you?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_RAVINGS_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_RAVINGS_3</lineTag>
+<lineText>Denwal's expression becomes one of terror as you ask him what happened. In a panic his eyes shoot down to a bandaged wound in his side, and then back up to meet your gaze.\n\n[FFFF33]Blackst...no t-time...[-]\n\nOnce again his head twitches sharply to the left, and he observes you with a look of confused pain.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>That's enough for now...</choiceText>
+<choiceAction>STAGE_COMPLETE 2660 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_RAVINGS</lineTag>
+<lineText>Denwal winces as you approach and cowers away.\n\n[FFFF33]You should return to Boone the Smuggler and impart what little you have learnt.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto> </choiceGoto>
+</choice>
+</line>
+
+<!-- Deathmute -->
+
+<line>
+<lineTag>CURRENT_DEATHMUTE</lineTag>
+<lineText>Denwal looks up at you with a vacant but pained expression.\n\nHe regards the vial of Deathmute that you're holding with unease.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Administer the antidote.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DEATHMUTE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DEATHMUTE_2</lineTag>
+<lineText>The man before you convulses violently as he imbibes the antidote, and for a brief moment, you think you may have been tricked by Delph the Poisoner...\n\nHowever, Denwal begins to stir, his gaze now seems much less distant and pained than it did before.\n\nHe opens his mouth and speaks clearly to you for the first time.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DEATHMUTE_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DEATHMUTE_3</lineTag>
+<lineText>Hero, you have done me a great service on this day, that vile poison had poisoned my soul and stained my mind.\n\nI wish I could impart the knowledge you seek, but in truth, my mind was fragmented, shattered by the Blackstone Cabal.\n\n[FFFF33]You are in great peril here, dark eyes are on you, aware of your presence, aware of your meddling in their grand scheme.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How did this happen?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DEATHMUTE_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DEATHMUTE_4</lineTag>
+<lineText>As I said, I remember very little. The Blackstone have sharded my memories and stolen them.\n\nI had a journal once, I remember that much.\n\n[FFFF33]Perhaps you should speak with those who brought me here, and see if they know what became of it?[-]</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction>STAGE_COMPLETE 2673 1</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DEATHMUTE_5</lineTag>
+<lineText>I must rest for now, hero. [FFFF33]Perhaps you should speak with those who brought me here, and see if they know what became of my journal?[-]\n\nWith that in hand, I may be able to help you uncover the answers you seek.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Pieces of the Puzzle -->
+
+<line>
+<lineTag>DONE_PUZZLE</lineTag>
+<lineText>[name], that book you hold...something on the edge of my memories...is that my journal?\n\nIf you would be so kind, I'd very much like to see it.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the journal.</choiceText>
+<choiceAction>STAGE_COMPLETE 2674 1</choiceAction>
+<choiceGoto>DONE_PUZZLE_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_PUZZLE_2</lineTag>
+<lineText>These pages...the words within...it's coming back to me in fragments...\n\nThe Blackstone found us, ambushed us and shattered our memories, left us for dead. This journal is written by my hand yes, but the words upon the pages are encoded with a cipher, a cipher that the Blackstone have robbed from my mind!</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Fragmented Memories.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FRAGMENT</choiceGoto>
+</choice>
+</line>
+
+<!-- After Pieces of the Puzzle -->
+
+<line>
+<lineTag>OPEN_QUEST_ALL</lineTag>
+<lineText>We've got a lot of important work to do here [name], the fate of Dal Riata hangs in the balance!\n\nLet's get to work, shall we?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2675</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Fragmented Memories</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_FRAGMENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2675</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2675 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where can I get Mindtrap Shards?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_FRAGMENT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2675 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I have the Mindtrap Shards!</choiceText>
+<choiceAction>STAGE_COMPLETE 2675 1</choiceAction>
+<choiceGoto>DONE_FRAGMENT</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2676</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Obelisk Obliteration</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_OBELISK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2676</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2676 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are these obelisks?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_OBELISK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2676 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've destroyed the obelisks.</choiceText>
+<choiceAction>STAGE_COMPLETE 2676 2</choiceAction>
+<choiceGoto>DONE_OBELISK</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_COMPLETE 2675</choiceCondition>
+<choiceCondition>QUEST_COMPLETE 2676</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 123</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'm ready for another task!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXUS_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2677</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Nexus of Darkness</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_NEXUS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2677</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2677 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is the Nexus?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_NEXUS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2677 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got the Darkmind Core.</choiceText>
+<choiceAction>STAGE_COMPLETE 2677 2</choiceAction>
+<choiceGoto>DONE_NEXUS</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2678</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Dark Thoughts Reform</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_REFORM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2678</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2678 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is the Nexus?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_REFORM</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2678 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got the Darkmind Core.</choiceText>
+<choiceAction>STAGE_COMPLETE 2678 3</choiceAction>
+<choiceGoto>DONE_REFORM</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2679</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Darkmind Secrets.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SECRETS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2679</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is the Spirit of the Wardens?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_SECRETS</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2683 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I bring news!</choiceText>
+<choiceAction>STAGE_COMPLETE 2683 3</choiceAction>
+<choiceGoto>DONE_OPUS</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2684</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Dragoncult</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DRAGONCULT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2684</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2684 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Dragoncult?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_DRAGONCULT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2684 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've dealt with the Dragoncult.</choiceText>
+<choiceAction>STAGE_COMPLETE 2684 2</choiceAction>
+<choiceGoto>DONE_DRAGONCULT</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2685</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Keeping Them Down</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KEEPING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2685</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2685 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Dragoncult?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_KEEPING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2685 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've dealt with the Dragoncult.</choiceText>
+<choiceAction>STAGE_COMPLETE 2685 3</choiceAction>
+<choiceGoto>DONE_KEEPING</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2686</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>False Coronation</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CORONATION</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2686</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2686 1</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is the Tome of the Crown?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_CORONATION</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2686 1</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got the Tome.</choiceText>
+<choiceAction>STAGE_COMPLETE 2686 1</choiceAction>
+<choiceGoto>DONE_CORONATION</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2687</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Of Oak and Elm</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_OAK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2687</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2687 4</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Elmspite and Oakrot?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_OAK</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2687 4</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've got the Tablets.</choiceText>
+<choiceAction>STAGE_COMPLETE 2687 4</choiceAction>
+<choiceGoto>DONE_OAK</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2688</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Repeatable: Weeding</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WEEDING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2688</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2688 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where are the Elmspite and Oakrot?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_WEEDING</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2688 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've dealt with the Elmspite and Oakrot.</choiceText>
+<choiceAction>STAGE_COMPLETE 2688 2</choiceAction>
+<choiceGoto>DONE_WEEDING</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_COMPLETE 2687</choiceCondition>
+<choiceCondition>LEVEL_LESS_THAN 128</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'm ready to proceed!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFUSION_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2689</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Deathmute Infusion</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_INFUSION</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2689</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2689 2</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Maligath's chamber?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_INFUSION</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2689 2</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've destroyed the Beacons.</choiceText>
+<choiceAction>STAGE_COMPLETE 2689 2</choiceAction>
+<choiceGoto>DONE_INFUSION</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2690</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Maligath's Malice</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MALIGATH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_CURRENT 2690</choiceCondition>
+<choiceCondition>STAGE_NOT_AVAILABLE 2690 3</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Where is Maligath's chamber?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_MALIGATH</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>STAGE_AVAILABLE 2690 3</choiceCondition>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I've defeated Maligath!</choiceText>
+<choiceAction>STAGE_COMPLETE 2690 3</choiceAction>
+<choiceGoto>DONE_MALIGATH</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>QUEST_COMPLETE 2690</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What next, Denwal?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>POSTCOMP_MALIGATH</choiceGoto>
+</choice>
+
+<choice>
+<choiceCondition>LEVEL_LESS_THAN 120</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>Got any tougher tasks?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>MUCUS_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Maybe in a bit.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Fragmented Memories -->
+
+<line>
+<lineTag>OPEN_FRAGMENT</lineTag>
+<lineText>My mind is in pieces [name], and I need you to help put it back together, the fate of Dal Riata is at stake!\n\n[FFFF33]Delve into the Southern Tunnels and recover five Mindtrap Shards, so that I can reverse the foul magic of the Blackstone.[-] They're carried by [FF3300]Blackstone Mindbenders[-] and [FF3300]Blackstone Scions[-].</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction>QUEST_ADD 2675</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Later, perhaps?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_FRAGMENT</lineTag>
+<lineText>We don't have much time [name], you must delve into the [FFFF33]tunnels south of the leystone[-] and recover [FFFF33]five Mindtrap Shards[-] from the [FF3300]Blackstone Mindbenders[-] and [FF3300]Blackstone Scions[-].\n\nMake haste!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>At once!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FRAGMENT</lineTag>
+<lineText>Those shards, such vile magic. The Blackstone use them to absorb the memories of their prisoners, a skilled Mindbender or Scion can pluck thoughts from a mind with casual ease.\n\nI was not strong enough to resist, but you were, [name].</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the shards.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_FRAGMENT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_FRAGMENT_2</lineTag>
+<lineText>It will take some time for me to complete the ritual required to purify these shards and return my memories to their unfractured state.\n\nIn the mean time, I have a concern that I'd like you to address...</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2676</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Obelisk Obliteration</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_OBELISK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need a break.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Obelisk Obliteration -->
+
+<line>
+<lineTag>OPEN_OBELISK</lineTag>
+<lineText>Where there are Blackstone creating shards, there are sure to be more sinister things lurking, dark thoughts given form.\n\n[FFFF33]Head into the Southern Tunnels and search for a ritual chamber full of [FF3300]Cursed Obelisks[-][-]. Destroy six of them to stop them from forming into something more sinister.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>At once!</choiceText>
+<choiceAction>QUEST_ADD 2676</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Later, perhaps?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_OBELISK</lineTag>
+<lineText>You need to scour the [FFFF33]tunnels south of the leystone[-] and search for the ritual chamber the Blackstone have surely constructed.\n\nOnce you find it, [FFFF33]Destroy six [FF3300]Cursed Obelisks[-] and then return to me.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Okay.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_OBELISK</lineTag>
+<lineText>You've destroyed the Obelisks, but there's something more sinister festering within that chamber, did you see anything else?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>A large, dark object of power.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_OBELISK_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_OBELISK_2</lineTag>
+<lineText>Worrying news indeed, and as long as it is present, the smaller obelisks will continue to coalesce from the dark thoughts enshrouding the chamber.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2677</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>What's our next move?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_NEXUS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2677</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's our next move?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>NEXUS_NOT</choiceGoto>
+</choice>
+</line>
+
+<!-- Nexus of Darkness -->
+
+<line>
+<lineTag>NEXUS_NOT</lineTag>
+<lineText>Though you have shown your skill, I'm not confident that you could take on such a challenge in your current state, [name].\n\nReturn to me when you are [00CCFF]Level 123[-] and have gathered the [FFFF33]Mindtrap Shards[-], and we can see about dismantling that nexus.\n\nIf you require more tasks, perhaps pay [FFFF33]Delph in Fingals Cave[-] a visit!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_NEXUS</lineTag>
+<lineText>I need you to go to the ritual chamber, find the Darkmind Nexus, and destroy it. Bring me it's heart, the Darkmind Core, so I can siphon off the information contained within before I shatter it.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction>QUEST_ADD 2677</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_NEXUS</lineTag>
+<lineText>Remember, I need you to go to the ritual chamber and destroy the Darkmind Nexus. Bring me it's heart, the Darkmind Core, so that I can destroy it properly.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Okay.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_NEXUS</lineTag>
+<lineText>You've destroyed the Nexus, but I fear it may reform over time if not kept in check, such is the nature of the dark magics that the Blackstone use.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>What then?></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_NEXUS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_NEXUS_2</lineTag>
+<lineText>We must press on, though the next leg of this journey may be perilous. I must send you to the Otherworld. If you aren't yet strong enough for such a task, you should scout out the ritual chamber to ensure the nexus does not reform.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2679</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to go to the Otherworld.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SECRETS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2679</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'm ready to go to the Otherworld.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SECRETS_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll check the ritual chamber again.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_REFORM</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to recuperate.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Dark Thoughts Reform -->
+
+<line>
+<lineTag>OPEN_REFORM</lineTag>
+<lineText>I need you to go to the ritual chamber, find the Darkmind Nexus, and destroy it. Bring me it's heart, the Darkmind Core, so I can destroy it. I also want you to defeat ten of any Blackstone Cabal members throughout the sewers, to keep their numbers down.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction>QUEST_ADD 2678</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_REFORM</lineTag>
+<lineText>Remember, I need you to go to the ritual chamber and destroy the Darkmind Nexus. Bring me it's heart, the Darkmind Core, so that I can destroy it properly. I also want you to defeat ten of any Blackstone Cabal members throughout the sewers, to keep their numbers down.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Okay.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_REFORM</lineTag>
+<lineText>You've destroyed the Nexus, but I fear it may reform over time if not kept in check, such is the nature of the dark magics that the Blackstone use.</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What next?></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_REFORM_2</lineTag>
+<lineText>We must press on, though the next leg of this journey may be perilous. I must send you to the Otherworld. If you aren't yet strong enough for such a task, you should scout out the ritual chamber to ensure the nexus does not reform.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2679</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to go to the Otherworld.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_SECRETS</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2679</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'm ready to go to the Otherworld.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>SECRETS_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll check the ritual chamber again.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_REFORM</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to recuperate.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Darkmind Secrets -->
+
+<line>
+<lineTag>SECRETS_NOT</lineTag>
+<lineText>Though you have shown your skill, I'm not confident that you could take on such a challenge in your current state, [name].\n\nReturn to me when you are [00CCFF]Level 124[-], and we can see about sending you to the Otherworld once again.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_SECRETS</lineTag>
+<lineText>The Darkmind Core contains some disturbing information. It looks like the Blackstone in the sewers have sharded into various cults, each one researching one of the seals of [CC00FF]Crom's Prison[-] and how to break them!\n\nI'd like you to go to the Otherworld with the utmost urgency and speak with the Spirit of the Wardens, perhaps he can offer some insight into their actions here.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction>QUEST_ADD 2679</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_SECRETS</lineTag>
+<lineText>Remember [name], I need you to travel to the Otherworld and speak with the Spirit of the Wardens. It's of the utmost importance that you do so as soon as possible!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Okay.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Maligath's Opus -->
+
+<line>
+<lineTag>DONE_OPUS</lineTag>
+<lineText>The Blackstone are etching prophecies onto golems and other constructs? What do these etchings foretell?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Communicate what you've learnt.></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_OPUS_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_OPUS_2</lineTag>
+<lineText>Dire tidings indeed, but thankfully now we have the information we need to dismantle their little operation here in Dunskeig. Hubris is a terrible thing, [name], and we're lucky we've been able to take advantage of Maligath's inflated ego.\n\nLet's get to work.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2684</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Dragoncult</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_DRAGONCULT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need a break.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Dragoncult -->
+
+<line>
+<lineTag>OPEN_DRAGONCULT</lineTag>
+<lineText>Head into the southern tunnels, find the chamber where the remnants of the dragoncult reside, and defeat six apprentices. Recover a Dragoncult Tome, usually held by the Taskmasters.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction>QUEST_ADD 2684</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_DRAGONCULT</lineTag>
+<lineText>Remember, I need you to head into the southern tunnels, find the chamber where the remnants of the dragoncult reside, and defeat six apprentices. Recover a Dragoncult Tome, usually held by the Taskmasters.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Okay.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_DRAGONCULT</lineTag>
+<lineText>You've thinned out the dragoncult a bit and recovered the tome? Excellent, that should shut down the last of their research, at least for a while.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Glad I could help.></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_DRAGONCULT_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_DRAGONCULT_2</lineTag>
+<lineText>There are more Dragoncult remaining, and if you need to build strength, you can defeat more of them.\n\nOtherwise, if you're strong enough, we can press on to shutting down the other remnants of the seal groups.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2686</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll seek out other groups.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CORONATION</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2686</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll seek out other groups.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CORONATION_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll defeat more Dragoncult.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KEEPING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to recuperate.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Keeping Them Down -->
+
+<line>
+<lineTag>OPEN_KEEPING</lineTag>
+<lineText>Head into the southern tunnels, find the chamber where the remnants of the dragoncult reside, and defeat six apprentices, two wretched, and one taskmaster.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction>QUEST_ADD 2685</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_KEEPING</lineTag>
+<lineText>Remember, I need you to head into the southern tunnels, find the chamber where the remnants of the dragoncult reside, and defeat six apprentices, two wretched, and one taskmaster.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Okay.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_KEEPING</lineTag>
+<lineText>You've thinned out the dragoncult a bit and recovered the tome? Excellent, that should shut down the last of their research, at least for a while.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Glad I could help.></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_KEEPING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_KEEPING_2</lineTag>
+<lineText>There are more Dragoncult remaining, and if you need to build strength, you can defeat more of them.\n\nOtherwise, if you're strong enough, we can press on to shutting down the other remnants of the seal groups.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2686</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll seek out other groups.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_CORONATION</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2686</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll seek out other groups.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CORONATION_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll defeat more Dragoncult.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_KEEPING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to recuperate.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- False Coronation -->
+
+<line>
+<lineTag>CORONATION_NOT</lineTag>
+<lineText>Though you have shown your skill, I'm not confident that you could take on such a challenge in your current state, [name].\n\nReturn to me when you are [00CCFF]Level 127[-], and we can see about dismantling that nexus.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_CORONATION</lineTag>
+<lineText>The runic prophecies say that the group studying the Crown seal are deep in the southern tunnels, but I cannot sense their presence.\n\nSee if you can find the Tome of the Crown lying around in the tunnels [name], and return it to me.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction>QUEST_ADD 2686</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_CORONATION</lineTag>
+<lineText>I sense that the Blackstone studying the crown seal are no longer in the southern tunnels, but I feel the pull of a powerful arcane tome. See if you can find the Tome of the Crown lying around down there, and return it to me if you do.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Okay.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CORONATION</lineTag>
+<lineText>Ah, is that the Tome of the Crown? I knew I felt its pull from deep within those tunnels. Perhaps with some study, we may learn what became of the group studying the Crown Seal.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>What next?></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_CORONATION_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_CORONATION_2</lineTag>
+<lineText>While I pore over these pages and gather information, you can press on, and discover what the Blackstone cells researching the seals of Oak and Elm are doing in these foul sewers.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2687</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Of Oak And Elm</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_OAK</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need a break.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Of Oak And Elm -->
+
+<line>
+<lineTag>OPEN_OAK</lineTag>
+<lineText>The Blackstone cells in charge of researching the Oak and Elm seals are known as the Oakrot and Elmspite. They'll be working closely together, and they need to be stopped. Defeat three Oakrot Defilers, three Elmspite Ritualists, and recover the Scroll of Oak and Scroll of Elm that they have stashed in chests near their location.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction>QUEST_ADD 2687</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_OAK</lineTag>
+<lineText>Remember, I need you to defeat three Oakrot Defilers, three Elmspite Ritualists, and recover the Scroll of Oak and Scroll of Elm that they have stashed in chests near their location.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Okay.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_OAK</lineTag>
+<lineText>Taking the scrolls from them should slow them down considerably, well done.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Glad I could help.></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_OAK_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_OAK_2</lineTag>
+<lineText>There are more Elmspite and Oakrot remaining, and if you need to build strength, you can defeat more of them.\n\nOtherwise, if you're strong enough, we can press on to finding Maligath, and putting an end to this plot!</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2689</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to hunt down Maligath.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_INFUSION</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2689</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'm ready to hunt down Maligath.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFUSION_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll defeat more Oakrot and Elmspite.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WEEDING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to recuperate.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Weeding -->
+
+<line>
+<lineTag>OPEN_WEEDING</lineTag>
+<lineText>Those Oakrot and Elmspite may have been dealt a fierce blow by your interference, but they're still bolstering their numbers. I want you to defeat five Oakrot Defilers and five Elmspite Ritualists in the southern tunnels, to keep them under control.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction>QUEST_ADD 2688</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Not just now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_WEEDING</lineTag>
+<lineText>Remember, I need you to defeat five Oakrot Defilers and five Elmspite Ritualists to keep them under control.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Okay.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_WEEDING</lineTag>
+<lineText>I take it you're back bearing good news? Have more Oakrot and Elmspite been defeated?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>They have.></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_WEEDING_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_WEEDING_2</lineTag>
+<lineText>More Oakrot and Elmspite have been thinned out. I greatly appreciate your help in these matters, as always [name].\n\nWhat's your next move?</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2689</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2689</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 2689</choiceCondition>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'm ready to hunt down Maligath.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_INFUSION</choiceGoto>
+</choice>
+<choice>
+<choiceCondition>QUEST_NOT_AVAILABLE 2689</choiceCondition>
+<choiceCondition>QUEST_NOT_CURRENT 2689</choiceCondition>
+<choiceCondition>QUEST_NOT_COMPLETE 2689</choiceCondition>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'm ready to hunt down Maligath.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>INFUSION_NOT</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I'll defeat more Oakrot and Elmspite.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_WEEDING</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to recuperate.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Deathmute Infusion -->
+
+<line>
+<lineTag>INFUSION_NOT</lineTag>
+<lineText>Though you have shown your skill, I'm not confident that you could take on such a challenge in your current state, [name].\n\nI suggest you steel yourself, train harder, and return to me when you reach [00CCFF]Level 128[-]. Once you've prepared appropriately for the challenge you are about to face, we shall proceed.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I shall.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_INFUSION</lineTag>
+<lineText>Maligath's chamber is shrouded with a thick, dark magic. I can sense the obelisks that have formed within his chamber, Beacons of Corruption. Work your way through to the end of the southern tunnels, and destroy four Beacons of Corruption. Recover a Deathshard Crystal from each, and return them to me so I may bolster you for your final battle with Maligath and his champions.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>At once!</choiceText>
+<choiceAction>QUEST_ADD 2689</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Later, perhaps?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_INFUSION</lineTag>
+<lineText>Work your way through to the end of the southern tunnels, and destroy four Beacons of Corrpution. Recover a Deathshard Crystal from each, and return them to me so I may bolster you for your final battle with Maligath and his champions.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Okay.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_INFUSION</lineTag>
+<lineText>You've destroyed the Beacons of Corruption, I assume you've also recovered the four Deathshard Crystals I asked for?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>Hand over the crystals.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_INFUSION_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_INFUSION_2</lineTag>
+<lineText>Excellent, now for our masterstroke. I'll empower you with these fragments using a Warden purification ritual, bolstering your strength enough to protect you from Maligath the Corruptor's sinister sway.\n\nIt's time [name], time to end the dregs of the Blackstone in Dunskeig for good.</lineText>
+<choice>
+<choiceCondition>QUEST_AVAILABLE 2690</choiceCondition>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Maligath's Malice</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_MALIGATH</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I need to rest first.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Maligath's Malice -->
+
+<line>
+<lineTag>OPEN_MALIGATH</lineTag>
+<lineText>You've seen Maligath and his champions already [name], within the chamber that contains the Beacons of Corruption. You'll need to defeat his Champions of Agony and Misery first. Defeat both his champions and Maligath, then return to me.\n\nGood luck, [name].</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>At once!</choiceText>
+<choiceAction>QUEST_ADD 2690</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Later, perhaps?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MALIGATH</lineTag>
+<lineText>You've seen Maligath and his champions already [name], within the chamber that contains the Beacons of Corruption. You'll need to defeat his Champions of Agony and Misery first. Defeat both his champions and Maligath, then return to me.\n\nGood luck, [name].</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Okay.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MALIGATH</lineTag>
+<lineText>I am relieved to see you standing here before me [name].\n\nMaligath was a vicious foe, a tyrant of the Blackstone, but it seems I was right to have faith in your prowess as a [class]. It is as if the air down here can breathe again, a great weight lifted from this place, and a miasma cleared from it.</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>What next?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>DONE_MALIGATH_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>DONE_MALIGATH_2</lineTag>
+<lineText>You have accomplished a great thing here today [name], and struck a blow to the machinations of the Blackstone, though some stragglers still remain.\n\nWe must regroup and examine what we've learnt here today before making our next move.\n\n[FFFF33]For now you can assist me with clearing up the stragglers that still imperil Dal Riata in the southern tunnels, if you so wish, but I am not yet sure of our next move.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I shall assist you further.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I bid you farewell, for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Current -->
+
+<!-- Postcomp -->
+
+<line>
+<lineTag>POSTCOMP</lineTag>
+<lineText>Ah, hero, good to see you.\n\nI wish I could give you some more direction, but my memories are fragmented, and without my journal I am unable to assist you.\n\n[FFFF33]Until that time, I wish you the best of luck. I must rest for the time being and recover my strength.[-]</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Rest up, friend.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_MALIGATH</lineTag>
+<lineText>You have accomplished a great thing here today [name], and struck a blow to the machinations of the Blackstone, though some stragglers still remain.\n\nWe must regroup and examine what we've learnt here today before making our next move.\n\n[FFFF33]For now you can assist me with clearing up the stragglers that still imperil Dal Riata in the southern tunnels, if you so wish, but I am not yet sure of our next move.[-]</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>I shall assist you further.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_ALL</choiceGoto>
+</choice>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I bid you farewell, for now.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- Info -->
+
+
+</xml>

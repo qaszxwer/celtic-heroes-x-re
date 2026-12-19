@@ -1,0 +1,165 @@
+<!-- Ellen the Guard -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 1496</startCondition>
+<startGoto>TT_COMPLETE</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1496 7</startCondition>
+<startGoto>TT_SEARCH_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1496 6</startCondition>
+<startGoto>TT_SEARCH_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1496 6</startCondition>
+<startGoto>TT_SEARCH_OPEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1496 1</startCondition>
+<startGoto>TT_PRESEARCH_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 1496 0</startCondition>
+<startGoto>TT_PRESEARCH_CURRENT</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 1496 0</startCondition>
+<startGoto>TT_PRESEARCH_OPEN</startGoto>
+</start>
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>Captain Arthur and the rest of my unit travelled into the Twisted Tunnels to find the source of the rat infestation and the attacks on the miners supply routes.\n\nI haven't heard from them since and they've been gone too long.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- TT Presearch Quest Data -->
+
+<line>
+<lineTag>TT_PRESEARCH_OPEN</lineTag>
+<lineText>Hail [class]. My commanding officer, Captain Arthur, told me to stay guard here whilst he took the rest of our unit into the Twisted Tunnels to investigate the growing vermin problem.\n\nThat was over a day ago now and I need to know what has happened to them all so I can report back, or call for reinforcements.</lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText>Next.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>TT_PRESEARCH_OPEN_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TT_PRESEARCH_OPEN_2</lineTag>
+<lineText>The Captain was a stickler for regulations and always made lots of notes in his journal.\n\nIf the worst has happened you should try and retrieve the journal as it may explain what happened.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'll find your unit.</choiceText>
+<choiceAction>STAGE_COMPLETE 1496 0</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TT_PRESEARCH_CURRENT</lineTag>
+<lineText>You need to find out what has happened to my unit, [class].\n\nOnce we know what happened to Captain Arthur and all the guards, as well as retrieving the Captain's journal, we'll be in a better place to assess what to do next. They went into the Twisted Tunnels which can be accessed from this tunnel to the South, beside me.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TT_PRESEARCH_AFTER</lineTag>
+<lineText>You've found some of my units bodies, [name], for that I am grateful.\n\nThere are still others to find as well as Captain Arthur's journal.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!-- TT post search Quest Data -->
+
+<line>
+<lineTag>TT_SEARCH_OPEN</lineTag>
+<lineText>That's terrible news, [class]. The whole unit dead!\n\nYou should hurry back to Foreman Boyd and explain what you found in the tattered pages of the journal before you forget.\n\nThere are mages and druids in the Clan MacLir Encampment who might understand what the incantations you read and symbols you saw mean.</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I'll talk to Foreman Boyd.</choiceText>
+<choiceAction>STAGE_COMPLETE 1496 6</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TT_SEARCH_CURRENT</lineTag>
+<lineText>You need to go back to the Clan MacLir Encampment and talk to Foreman Boyd about the loss of the unit and what you read in Captain Arthur's journal.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TT_SEARCH_AFTER</lineTag>
+<lineText>Thank you for finding out what happened to Captain Arthur and the rest of my unit, [name].\n\nI hope you managed to relay your findings to Foreman Boyd in the Clan MacLir Encampment.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>TT_COMPLETE</lineTag>
+<lineText>Thank you for finding out what happened to Captain Arthur and the rest of my unit, [name].\n\nI have been told to stay guard here until my relief arrives. I must say that I can't wait to see the back of these hellish tunnels.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Leave.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>
+

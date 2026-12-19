@@ -1,0 +1,216 @@
+<!-- Boris the Sneaky -->
+
+<xml>
+
+<start>
+<startCondition>QUEST_COMPLETE 177</startCondition>
+<startGoto>POSTCOMP_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 177 2</startCondition>
+<startGoto>POSTCOMP_AFTER</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_COMPLETE 271</startCondition>
+<startGoto>POSTCOMP_MORDEN</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 271 2</startCondition>
+<startCondition>HAVE_ITEM 15060 1</startCondition>
+<startGoto>GOT_POISON</startGoto>
+</start>
+
+<start>
+<startCondition>QUEST_CURRENT 271</startCondition>
+<startGoto>CURRENT_POISON</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_COMPLETE 177 0</startCondition>
+<startGoto>OPEN_QUEST_3</startGoto>
+</start>
+
+<start>
+<startCondition>STAGE_AVAILABLE 177 0</startCondition>
+<startGoto>OPEN_QUEST</startGoto>
+</start>
+
+
+<!--
+<start>
+<startCondition></startCondition>
+<startGoto></startGoto>
+</start>
+-->
+
+<!--
+
+[FF3300]RED[-]
+[00CC00]GREEN[-]
+[FFFF33]YELLOW[-]
+[00CCFF]BLUE[-]
+[CC00FF]PURPLE[-]
+[FF9900]ORANGE[-]
+
+-->
+
+<line>
+<lineTag>OPEN</lineTag>
+<lineText>I've been spying on these Crookbacks for Clan MacLir, but they discovered me and I barely escaped with my life!\n\nI'll be alright, but you watch yourself in here, [class]. You never know what's lurking in the dark.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST</lineTag>
+<lineText>Oh, hello, [race]. You must have got past those Crookback Caveguards safely.\n\nI assume that Ranger McKay sent you to help?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>She did.</choiceText>
+<choiceAction>STAGE_COMPLETE 177 0</choiceAction>
+<choiceGoto>OPEN_QUEST_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_2</lineTag>
+<lineText>You must be hunting The Man in Black too.\n\nI've heard some of the Crookback's mention the name Morden, I think The Man in Black and he must be one in the same.\n\nWell my friend, I know where Morden is, but I have uncovered something which is far more concerning.\n\nPerhaps we can help each other out?</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>How so?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_3</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_3</lineTag>
+<lineText>I recently saw the Crookback's dragging some poisoned barrels into the room close to us; Poison that Grimbreath the Plunderer intends to use on the Farcrag Castle water supply, to kill the guards so they can seize the castle!\n\nWe simply cannot let this happen, [name]. Can you help me stop their terrible plan?</lineText>
+<choice>
+<choiceOptions>[Q]</choiceOptions>
+<choiceText>Green Death</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_4</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_4</lineTag>
+<lineText>If you [FFFF33]destroy three Poison Barrels[-] and then [FFFF33]tackle Grimbreath the Plunderer, to get the map of Farcrag Castle's Sewers[-] he holds, I'll tell you where Morden is.\n\nNow, the Crookbacks have stored the Poison Barrels in the rooms just ahead of us and Grimbreath the Plunderer is in the cavern beyond that.\n\nOh, there is one more thing...</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's that?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>OPEN_QUEST_5</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>OPEN_QUEST_5</lineTag>
+<lineText>The [FF3300]Crookback Runts[-] who are guarding the Poison Barrels in the room ahead are [FFFF33]very vigilant and will begin [FF3300]attacking you[-] as soon as you get close[-].\n\nYou can tell when an enemy will do this because [FFFF33]their name will be displayed in [FF3300]red[-][-], so be on your guard, [name]!\n\nSo, are you ready to save the castle?</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll do as you ask.</choiceText>
+<choiceAction>QUEST_ADD 271</choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_POISON</lineTag>
+<lineText>You're back, [name].\n\nDid you destroy the Poison Barrels and recover the map of Farcrag Castle Sewers?</lineText>
+<choice>
+<choiceOptions>[C]</choiceOptions>
+<choiceText>I did.</choiceText>
+<choiceAction>STAGE_COMPLETE 271 2</choiceAction>
+<choiceGoto>GOT_MAP_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>GOT_MAP_2</lineTag>
+<lineText>Excellent work my brave companion. I wonder how Grimbreath got hold of the map?\n\nI mark it will have something to do with [00CC00]Morden[-], The Man in Black.\n\nI saw him a little bit further into the tunnels but [FFFF33]you'll need to gain his trust to find out more about him and his purpose here[-]. Good luck!</lineText>
+<choice>
+<choiceOptions>[Y]</choiceOptions>
+<choiceText>I'll find Morden.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_POISON</lineTag>
+<lineText>If you [FFFF33]destroy three Poison Barrels[-] and then [FFFF33]tackle Grimbreath the Plunderer, to get the map of Farcrag Castle's Sewers[-] he holds, I'll tell you where Morden is.\n\nNow, the Crookbacks have stored the Poison Barrels in the rooms just ahead of us and Grimbreath the Plunderer is in the cavern beyond that.\n\nOh, there is one more thing...</lineText>
+<choice>
+<choiceOptions>[I]</choiceOptions>
+<choiceText>What's that?</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>CURRENT_POISON_2</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_POISON_2</lineTag>
+<lineText>The [FF3300]Crookback Runts[-] who are guarding the Poison Barrels in the room ahead are [FFFF33]very vigilant and will begin [FF3300]attacking you[-] as soon as you get close[-].\n\nYou can tell when an enemy will do this because [FFFF33]their name will be displayed in [FF3300]red[-][-], so be on your guard, [name]!\n\nSo, are you ready to save the castle?</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll save the castle!</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>CURRENT_MAP</lineTag>
+<lineText>[name], I need you to track down Grimbreath and recover the map he is carrying, so that we can stop the Crookbacks attacking the castle!\n\nIf you do this, [race], I will tell you where I have seen Morden.</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>I'll get the map.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_MORDEN</lineTag>
+<lineText>I saw [FFFF33][00CC00]Morden[-] a little further into the tunnels[-].\n\n[FFFF33]You'll need to gain his trust to find out more about him and his purpose here.[-] Good luck!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Goodbye.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<line>
+<lineTag>POSTCOMP_AFTER</lineTag>
+<lineText>Thanks for helping me destroy those poison barrels and retrieving the map, [name].\n\nThey'll be writing ballads about your heroics in Farcrag Castle tonight!</lineText>
+<choice>
+<choiceOptions>[X]</choiceOptions>
+<choiceText>Farewell.</choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto>-1</choiceGoto>
+</choice>
+</line>
+
+<!--
+<line>
+<lineTag></lineTag>
+<lineText></lineText>
+<choice>
+<choiceOptions></choiceOptions>
+<choiceText></choiceText>
+<choiceAction> </choiceAction>
+<choiceGoto></choiceGoto>
+</choice>
+</line>
+-->
+
+</xml>
