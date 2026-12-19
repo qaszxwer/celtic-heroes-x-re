@@ -1,0 +1,7 @@
+
+void sendItemShopRequest(void)
+
+{
+  return;
+}
+
