@@ -82,11 +82,53 @@ Static RE found no client-side dedup or in-flight lock on the item-moving paths,
 
 ---
 
+## Test 7 — RECONNECT RESYNC (strengthened in phase 6)
+**Why:** `WaitForBalanceAndProcess` (0x26B86D4) drain is straight-line with **no in-flight flag** — it fires a burst of messages (codes 0x21/0x20/0xC/0x80/0x66/0x32/0x24). Double-start during balance download ⇒ double burst.
+
+**Steps:**
+1. Start a bank/trade transfer or pick up a drop.
+2. Immediately background the app / toggle connectivity mid-flight (while balance is downloading or a reply is buffered).
+3. Reconnect; let resync land.
+4. Repeat 10×, varying which in-flight action is interrupted.
+
+**Compare:** inventory/bank/coins vs baseline. **Dupe if:** the interrupted action applies twice after reconnect.
+
+---
+
+## Test 8 — DAILY REWARD DOUBLE-CLAIM (new, phase 6)
+**Why:** `RequestReward` (0x2634E30) checks an in-flight flag at handler+0x20 then sends RewardRequest (type 1) — check-then-send, not atomic.
+
+**Steps:**
+1. At daily-reward reset (or with a claimable reward), **double-tap / rapid-tap Claim** within the same frame.
+2. Repeat 10× across days or with a reward that can be re-claimed.
+
+**Compare:** reward received vs claims allowed. **Dupe if:** two RewardRecievedReply (type 3) grants land for one claim.
+
+---
+
+## Test 9 — MYSTERY CHEST OPEN RACE (new, phase 6)
+**Why:** `ITM_OPEN_ITEM_SHOP_MYSTERY_CHEST = 4`; GUIMagicBox has an `opening` UI flag but the network sender is not yet located — treat as unknown-guard.
+
+**Steps:** open a mystery chest and **spam the Open button** (and NextChest) before the reward reply lands. Repeat 10×.
+
+**Compare:** chest count + reward items. **Dupe if:** one chest yields two rewards.
+
+---
+
+## Test 10 — CURRENCY/REWARD REPLY DOUBLE-APPLY (new, phase 6)
+**Why:** `ProcessPlatinumBundleInfo` (18 appends), `processTweakReply`, `ProcessOfferwallPopup`, `processUpdateAchievementUpdate` all append unconditionally — same shape as the item dupes.
+
+**Steps:** trigger a platinum bundle purchase / offerwall reward / achievement unlock and **re-trigger the reply** (reconnect mid-popup, or double-fire the granting action). Repeat 10×.
+
+**Compare:** platinum/points/achievement state. **Dupe if:** currency or reward applies twice.
+
+---
+
 ## Logging what to record (per trial)
 | Trial | Item | Baseline | After | Delta | Dupe? | Notes (connection, zoning) |
 |---|---|---|---|---|---|---|
 
 ## Interpretation
 - Any **Delta > expected** on a stackable = confirmed dupe; note the exact trigger (which two actions, timing).
-- If all six reconcile across 10× each, the server validates quantities/dedups by id and the client-trust findings are cosmetic — no exploitable dupe in this build.
-- Strongest expected hit: **Test 1** and **Test 2** (client-chosen quantity, no lock, async handshake).
+- If all ten reconcile across 10× each, the server validates quantities/dedups by id and the client-trust findings are cosmetic — no exploitable dupe in this build.
+- Strongest expected hit: **Test 1** and **Test 2** (client-chosen quantity, no lock, async handshake); **Test 7** now has an identified mechanism (unguarded WBaP burst).

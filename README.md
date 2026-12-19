@@ -18,10 +18,14 @@ This repo is the persistent findings store — decompile output and reports land
 | `decompiled/ghidra-out11/12/13/` | Phase 3: 67 exact-range decompiles (reply processors, senders, dispatch, inventory mutation) |
 | `decompiled/ghidra-out14/` | Phase 4: 39 more (clan bank, shop, currency, mailbox, trade UI, respawn) |
 | `decompiled/ghidra-out15/16/` | Phase 5: voucher system + coroutine MoveNext (11 bodies) |
+| `decompiled/ghidra-out17/` | Phase 6: 26 bodies — DailyReward, mystery chest, factions, crafting, combat, tarot, platinum, tweak, offerwall, achievements, quest refresh, purchase |
+| `decompiled/ghidra-out18/` | Phase 6: WaitForBalanceAndProcess 31 KB drain + iterator runner (2 bodies) |
+| `decompiled/ghidra-out19/` | Phase 6: GUIMagicBox buttons + HashSign worker (5 bodies) |
 | `reports/thunk_callees_findings.md` | Identity of every helper/thunk — all are runtime stubs, no hidden game logic |
 | `reports/dupe_analysis_report_phase3.md` | Phase 3: no client dedup, spinlock wrapper, resync overwrite mechanism |
 | `reports/dupe_analysis_report_phase4.md` | Phase 4: one shape everywhere; client is a pass-through; server decides |
 | `reports/dupe_analysis_report_phase5.md` | Phase 5: voucher = redux misattribution; map complete for network classes |
+| `reports/dupe_analysis_report_phase6.md` | Phase 6: unmapped sweep corrected (1,373 not 20,153); voucher bodies resolved; WBaP drain traced; 6 new surfaces; tooling installed |
 | `tools/` | Pyghidra/Ghidra 12.2 driver scripts (decomp, symbolize, label, thunk-resolve) |
 | `data/rva_map.json` | RVA → full method name map (76,586 methods, from Il2CppInspectorRedux stubs) |
 
@@ -36,4 +40,6 @@ This repo is the persistent findings store — decompile output and reports land
 - 2026-12-17: phase 3 — 67 exact-range decompiles (out11/12/13) + findings; exact-range recipe in `tools/decomp_all2.py`.
 - 2026-12-17: phase 4 — 39 more (out14); cumulative 176 functions. Remaining unknowns: voucher handler methods, WaitForBalanceAndProcess queue internals, server behavior.
 - 2026-12-17: phase 5 — voucher + MoveNext chased (out15/16): mapped voucher methods are string utilities (redux misattribution); map is 76,586/96,739 stub methods, NM class 263/265 — network surface complete. Cumulative 183 functions. Client RE exhausted.
-- Next: in-game confirmation of the ranked races (`reports/dupe_test_script.md`) — needs a device/two accounts.
+- 2026-12-19: phase 6 — unmapped-stub sweep corrected (real unmapped methods = 1,373; game-region = 107 operator stubs; no hidden item-movers). Voucher: all 10 bodies read, pure string/error utilities, 0x4276 replay is server-side accounting only. WaitForBalanceAndProcess: 31 KB straight-line drain, burst codes 0x21/0x20/0xC/0x80/0x66/0x32/0x24, no in-flight flag → candidate #7 strengthened. Six new handler classes covered (DailyReward, mystery chest, factions, PVP, party, clan-full) + platinum/tweak/offerwall/achievement append surfaces. Cumulative 216 functions.
+- 2026-12-19: tooling — GitHub survey installed 15 RE skills (~/.claude/skills: reverse-skill router, P4nda0s rev-*, XYREVERSE il2cpp/ghidra/frida, game-client-to-server-reverse), ghidra-mcp v7.2.0 registered (Ghidra 12.2 extension + bridge-mcp-ghidra), frida-il2cpp-bridge (npm), UnityPy + frida-mcp (pip). Defender FP quarantined reverse-skill pentest-tools playbooks — subtree deleted.
+- Next: in-game confirmation of the ranked races (`reports/dupe_test_script.md`) — needs a device/two accounts. Open: mystery-chest ITM-4 sender, DailyReward flag set/clear timing, frida-il2cpp-bridge live trace.
