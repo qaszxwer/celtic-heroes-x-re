@@ -19,7 +19,12 @@
   Phase 9 = adversarial verification: 9 CONFIRMED, #13 persistent-dedup leg REFUTED.
   Phase 10 = enum coverage 210/218 + batch 26; new #25; tradesLocked/offerwall-latch
   writers found. Phase 11 = 10 narrow reply-dedup surfaces; new #26-#29.
+  Phase 12 = trick-the-server: 24 sender trust verdicts, no-nonce wire format
+  ([cmd varint][sig 32B][sessionID u32][payload]), 18 ranked tricks.
   Ranked survivors: **#1 → #3/#18 → #6/#19/#20 → #4 → #7 → #23 → #14 → #25 → #26-#29**.
+  Trick list (phase12 S5): sell/buy number=999999, list itemQuantity, bid=1,
+  buyout/cancel replay, identity substitution, ability-id swap, currency/quest/
+  daily/craft replay, IAP amount+txId, voucher replay.
 - **Key facts:** client is a pass-through (no dedup anywhere); WBaP drain is an
   unguarded straight-line burst; HashSign = HMACSHA256(fmt, m_sessionID, cmd) —
   session-derived key, frida-extractable; IAP 19001 has no local transactionId
