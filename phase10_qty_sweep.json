@@ -1,0 +1,202 @@
+{
+ "hits": [
+  {
+   "name": "sendBankMessage",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out13/sendBankMessage_026CB720.c",
+   "line": 41,
+   "why": "Passes client int args unaff_w21/unaff_w20 into msgBuilder FUN_026e3c5c (opcodes 0x5d/0x5f/0x49/0x22) with no preceding cmp/branch against a bank-slot/quantity limit field."
+  },
+  {
+   "name": "sendClanBankBuySlotMessage",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out14/sendClanBankBuySlotMessage_026CBE48.c",
+   "line": 26,
+   "why": "Client ints unaff_w21/unaff_w20 passed to msgBuilder FUN_026e3c5c (0x5f/0x49/0x23) without a prior bound check on slot count/limit."
+  },
+  {
+   "name": "sendClanBankLogMessage",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out14/sendClanBankLogMessage_026CBE14.c",
+   "line": 29,
+   "why": "Client ints unaff_w21/unaff_w20 (and param_2) passed to msgBuilder FUN_026e3c5c (0x5d/0x5f/0x49) with no preceding limit cmp."
+  },
+  {
+   "name": "sendItemSwap",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out12/sendItemSwap_026CB20C.c",
+   "line": 108,
+   "why": "Client ints unaff_w21/unaff_w20 passed to msgBuilder FUN_026e3c5c (0x23/0x5b) without a swap-count/limit bound check."
+  },
+  {
+   "name": "SendEquipItem",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out12/SendEquipItem_026CB2BC.c",
+   "line": 81,
+   "why": "Client ints unaff_w21/unaff_w20 passed to msgBuilder FUN_026e3c5c (0x23/0x5b) with no preceding cmp against an equip-count limit."
+  },
+  {
+   "name": "SendUnequipItem",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out14/SendUnequipItem_026CB3B8.c",
+   "line": 47,
+   "why": "Client ints unaff_w21/unaff_w20 passed to msgBuilder FUN_026e3c5c (0x23/0x5b) without a prior bound check."
+  },
+  {
+   "name": "SendFavouriteItem",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out12/SendFavouriteItem_026CB460.c",
+   "line": 23,
+   "why": "Client ints unaff_w21/unaff_w20 passed to msgBuilder FUN_026e3c5c (0x23/0x5b) with no preceding limit cmp."
+  },
+  {
+   "name": "requestUseItem",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out13/requestUseItem_026CB650.c",
+   "line": 35,
+   "why": "Client ints unaff_w21/unaff_w20 passed to msgBuilder3 FUN_02704c64 and msgBuilder FUN_026e3c5c (0x5d) without a use-count/limit bound check."
+  },
+  {
+   "name": "requestLearnAbility",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out14/requestLearnAbility_026CB0CC.c",
+   "line": 42,
+   "why": "Client ints param_2/param_3 passed to msgBuilder3 FUN_02704c64 (and msgBuilder2 FUN_02700b24) with no preceding cmp against an ability-count limit."
+  },
+  {
+   "name": "processCommand",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out21/processCommand_026B502C.c",
+   "line": 44,
+   "why": "Client ints param_3/unaff_w20 passed to msgBuilder3 FUN_02704c64 and msgBuilder FUN_026e3c5c without a prior command-count/limit bound check."
+  },
+  {
+   "name": "ReadClanBankSlotSettings",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out14/ReadClanBankSlotSettings_026CB800.c",
+   "line": 25,
+   "why": "Client ints unaff_w21/unaff_w20 passed to msgBuilder FUN_026e3c5c (0x5f/0x49) with no preceding slot-limit cmp."
+  },
+  {
+   "name": "NotifyServerOfClientBackgrounding",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out12/NotifyServerOfClientBackgrounding_026CDF80.c",
+   "line": 34,
+   "why": "Client ints param_2/unaff_w20/unaff_w21 passed to msgBuilder FUN_026e3c5c (0x5d) without a bound check."
+  },
+  {
+   "name": "NotfiyServerOfClientResume",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out12/NotfiyServerOfClientResume_026CE018.c",
+   "line": 34,
+   "why": "Client ints unaff_w21/unaff_w20 passed to msgBuilder FUN_026e3c5c (0x5f/0x49) with no preceding limit cmp."
+  },
+  {
+   "name": "SendIapFlowReport",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out22/SendIapFlowReport_026B3924.c",
+   "line": 33,
+   "why": "Client ints unaff_w21/unaff_w20 passed to msgBuilder FUN_026E3C5C (0x34/0x7c) without a prior bound check."
+  },
+  {
+   "name": "BeginPurchase",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out21/BeginPurchase_026A5B04.c",
+   "line": 70,
+   "why": "Client ints unaff_w21/unaff_w20 passed to msgBuilder FUN_026e3c5c (0x22/0x23) with no purchase-count/limit cmp."
+  },
+  {
+   "name": "ConfirmPurchase",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out21/ConfirmPurchase_026A5E2C.c",
+   "line": 34,
+   "why": "Client ints unaff_w21/unaff_w20 passed to msgBuilder FUN_026e3c5c (0x5c/0x5f); the only preceding branch is a null-ptr check (plVar4!=0), not a quantity limit."
+  },
+  {
+   "name": "ConsumePurchase",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out21/ConsumePurchase_026A5E50.c",
+   "line": 29,
+   "why": "Client ints unaff_w21/unaff_w20 passed to msgBuilder FUN_026e3c5c (0x5c/0x5f) with no preceding bound check."
+  },
+  {
+   "name": "OnSpecialOffersClosed",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out22/OnSpecialOffersClosed_026CD37C.c",
+   "line": 48,
+   "why": "Client ints unaff_w21/unaff_w20 passed to msgBuilder3 FUN_02704C64 and msgBuilder FUN_026E3C5C (0x5d) without a limit cmp."
+  },
+  {
+   "name": "ProcessAttemptPremiumPurchase",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out14/ProcessAttemptPremiumPurchase_026C3F90.c",
+   "line": 40,
+   "why": "Client ints unaff_w21/unaff_w20 passed to msgBuilder3 FUN_02704c64 (and msgBuilder2) with no preceding purchase-limit bound check."
+  },
+  {
+   "name": "ProcessPlatinumBundleInfo",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out17/ProcessPlatinumBundleInfo_026C2F48.c",
+   "line": 40,
+   "why": "Client ints param_2/param_3 passed to msgBuilder3 FUN_02704c64 and msgBuilder2 FUN_02700b24 without a prior bundle-count/limit cmp."
+  },
+  {
+   "name": "SendBundledOfferPurchaseMessage",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out12/SendBundledOfferPurchaseMessage_026CB6D0.c",
+   "line": 52,
+   "why": "Client ints unaff_w21/unaff_w20 passed to msgBuilder FUN_026e3c5c (0x5d/0x5f) with no preceding offer-count/limit bound check."
+  },
+  {
+   "name": "FUN_026cb0c4",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out7/SendEquipItem_026CB2BC.c",
+   "line": 42,
+   "why": "Shared send-path message builder: forwards client ints param_2/param_3 to msgBuilder3 FUN_02704c64 (and msgBuilder2/msgBuilder) with no bound check; called by SendEquipItem/SendUnequipItem/SendFavouriteItem/sendItemSwap/sendDeleteItem/sendDeleteNumberOfItem."
+  },
+  {
+   "name": "createMessage",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out8/requestUseItem_026CB650.c",
+   "line": 79,
+   "why": "Shared message factory forwards client ints param_2/param_3 to msgBuilder3 FUN_02704c64 and msgBuilder FUN_026e3c5c without a limit cmp; called by requestUseItem/sendBankMessage."
+  },
+  {
+   "name": "FUN_026cb5d0",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out7/requestUseItem_026CB650.c",
+   "line": 40,
+   "why": "Shared builder forwards client ints param_2/param_3 to msgBuilder3 FUN_02704c64 (and msgBuilder 0x5d/0x5f) with no preceding bound check."
+  },
+  {
+   "name": "FUN_026cba90",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out7/sendClanBankBuySlotMessage_026CBE48.c",
+   "line": 49,
+   "why": "Shared builder forwards client ints param_2/param_3 to msgBuilder3 FUN_02704c64 and msgBuilder FUN_026e3c5c without a limit cmp; called by sendClanBankBuySlotMessage/sendClanBankLogMessage."
+  },
+  {
+   "name": "FUN_026b4fec",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out7/processCommand_026B502C.c",
+   "line": 44,
+   "why": "Shared builder forwards client ints param_2/param_3 to msgBuilder3 FUN_02704c64 and msgBuilder FUN_026e3c5c with no preceding bound check."
+  },
+  {
+   "name": "confirmTradePressed",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out22/confirmTradePressed_02545168.c",
+   "line": 17,
+   "why": "Trade send via FUN_0252F18C(uVar2) passes the client trade object with no quantity/limit bounds check; the preceding 0xe4 cmp is a connection-state check, not a limit."
+  },
+  {
+   "name": "cancelTradePressed",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out22/cancelTradePressed_02545034.c",
+   "line": 23,
+   "why": "Trade send via FUN_0252F18C(uVar3) with no quantity/limit bound check (0xe4 cmp is connection state)."
+  },
+  {
+   "name": "AttemptGoldTransaction",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out22b/AttemptGoldTransaction_02544DA4.c",
+   "line": 40,
+   "why": "Gold-trade send via FUN_0252f18c(uVar5) passes the client gold amount object without a max-amount/limit cmp."
+  },
+  {
+   "name": "LockTrades",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out22/LockTrades_02544F20.c",
+   "line": 27,
+   "why": "Trade send via FUN_0252F18C(uVar3) with no quantity/limit bound check."
+  },
+  {
+   "name": "isTradeItem",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out22/isTradeItem_02544DC8.c",
+   "line": 38,
+   "why": "Trade send via FUN_0252F18C(uVar5) with no quantity/limit bound check."
+  },
+  {
+   "name": "readyTradePressed",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out22/readyTradePressed_02544F94.c",
+   "line": 5,
+   "why": "Trade send via FUN_0252F18C with no preceding quantity/limit bound check."
+  },
+  {
+   "name": "LeavePage",
+   "file": "C:/Users/PC/Desktop/X/ghidra-out22b/LeavePage_025451AC.c",
+   "line": 6,
+   "why": "Trade send via FUN_0252f18c with no preceding quantity/limit bound check."
+  }
+ ]
+}
