@@ -12,9 +12,17 @@
 6. Open work: decryptor C# cross-check (task #9), device frida + dupe_test_script.md.
 
 ## Where things stand
-- **Phases 1–11 complete.** 247+101+15+13+~85 Ghidra-decompiled bodies (ghidra-out4..26,
-  ah8, mail dirs), all 15 NetworkHandler classes covered, dupe board at **29**
-  (reports/dupe_analysis_report{,_phase3..11}.md), test script with 10 races.
+- **Phases 1–14 complete.** Phase 13 = raw-disasm ground truth (all 7 core
+  senders + mail/AH, byte-level wire layouts, no clamps). Phase 14 = LIVE:
+  server 34.121.78.192:21008 UDP, **plaintext, no XTEA**; buy/sell packets
+  decoded live (`[npc][shop][template][number]` / `[+serverID][number]`,
+  sig covers session+cmd only). Tamper via Frida socket hooks and iptables
+  DNAT/REDIRECT both failed (Houdini path / nat OUTPUT bypassed); MARK +
+  local-route proxy (0.0.0.0:21008) built, untested with a buy — user was
+  kicked, game relaunched. See `reports/dupe_analysis_report_phase14.md`.
+- **Phases 1–12 (summary):** 247+101+15+13+~85 Ghidra-decompiled bodies
+  (ghidra-out4..26, ah8, mail dirs), all 15 NetworkHandler classes covered,
+  dupe board at **29** (reports/dupe_analysis_report{,_phase3..11}.md).
   Phase 8 = 8 surface agents verdict each race; board 1-17 updated + 7 new (18-24).
   Phase 9 = adversarial verification: 9 CONFIRMED, #13 persistent-dedup leg REFUTED.
   Phase 10 = enum coverage 210/218 + batch 26; new #25; tradesLocked/offerwall-latch
@@ -37,19 +45,18 @@
   v39 → unusable. Replaced by stripesvr/il2cpp-metadata-decryptor (v0.1.0,
   C:\Users\PC\Desktop\X\decryptor\MetadataDecryptor.exe, GUI running PID 29328).
 
-## Next action
-1. Decryptor GUI (PID 29328): run **C# extraction** (dump.cs + DummyDll) and
-   **Method bodies** (Code\<Ns>\<Class>.cs) on base.apk. Decrypt-only already done
-   (byte-identical to probe metadata, sha d18416ed…). Output →
-   `Desktop\Decrypted Metadata\base\`. Bodies ~30–60 min (86.7 MB .so).
-2. When dump.cs + Code\ land: cross-check the 24 candidates against real C#
-   (priority: CH_TradeNetworkHandler, UI_MailOpen/CPlayerMail, AuctionHouse
-   senders, InAppPurchaseManager/ConsumeAsync, CGame pickup, clan-bank,
-   special-offers), append to phase-8 report, commit/push.
-3. Device work (when a phone is available): `frida -U -f com.onethumbmobile.celticheroes
-   -l frida/ch_trace.js` — grabs session key + traces senders/replies; then run
-   dupe_test_script.md tests 1–10.
-4. Optional: decompile the 12 un-decompiled guard sites listed in phase-8 S5.
+## Next action (Phase 14, pick up here)
+
+1. Verify game is back in-world after relaunch; note gold baseline.
+2. One buy with the MARK/local-route proxy (bound 0.0.0.0:21008,
+   log `proxy4.log` on device). `[proxy] pkt` debug lines = capture working;
+   `[proxy] FIRST BUY ... -> 999999` = wire proof. If still no packets,
+   kill both proxies + `ip rule del priority 100`, try Frida on
+   `__sendto` internal or `socketcall`.
+3. If tamper fires: gold delta 999999x price = dupe; 1x price = server
+   re-derives. One-shot only.
+4. If proxy wins: also test sell `number=999999` and trade `quantity`
+   (cmd 17013 sub-op 4). Gold at last check: 94132 (94192 -> -60 over 6 buys).
 
 ## Repo layout reminders
 - Local clone: `C:\Users\PC\Desktop\X\repo` (origin qaszxwer/celtic-heroes-x-re).
